@@ -1,10 +1,12 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://baxx6q2ggu2mw"]
 
 [ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_tt75v"]
+[ext_resource type="Texture2D" uid="uid://bnq84iuu4pbtw" path="res://assets/textures/block/stripped_acacia_log.png" id="2_gddl2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vi8ds"]
 render_priority = 0
 shader = ExtResource("1_tt75v")
+shader_parameter/texture_2d = ExtResource("2_gddl2")
 
 [resource]
 material = SubResource("ShaderMaterial_vi8ds")

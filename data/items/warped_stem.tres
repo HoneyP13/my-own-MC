@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ci0qfty81nlnw"]
+
+[ext_resource type="Texture2D" uid="uid://bti5ot553mbos" path="res://assets/textures/block/warped_stem_top.png" id="1_ea5u8"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_0od3t"]
+
+[resource]
+script = ExtResource("2_0od3t")
+block_id = &"warped_stem"
+id = &"warped_stem"
+display_name = "warped_stem"
+icon = ExtResource("1_ea5u8")
+tags = Array[int]([188])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

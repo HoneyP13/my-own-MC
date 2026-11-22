@@ -9,4 +9,5 @@ block_id = &"acacia_planks"
 id = &"acacia_planks"
 display_name = "acacia_planks"
 icon = ExtResource("1_b1dkf")
+tags = Array[int]([139])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

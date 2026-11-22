@@ -1,10 +1,14 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://c6tp551sl7oxb"]
 
 [ext_resource type="Shader" uid="uid://bp4b6uvfwkd4o" path="res://assets/shaders/directional_3_axis.gdshader" id="1_nk4sp"]
+[ext_resource type="Texture2D" uid="uid://nxpf71wjxxh6" path="res://assets/textures/block/stripped_jungle_log.png" id="2_rbsn6"]
+[ext_resource type="Texture2D" uid="uid://ca77v363hifgu" path="res://assets/textures/block/stripped_jungle_log_top.png" id="3_0tku8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vi8ds"]
 render_priority = 0
 shader = ExtResource("1_nk4sp")
+shader_parameter/texture_top = ExtResource("3_0tku8")
+shader_parameter/texture_side = ExtResource("2_rbsn6")
 shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
 
 [resource]

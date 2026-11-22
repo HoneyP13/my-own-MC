@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://djeq3t2vp116q"]
+
+[ext_resource type="Texture2D" uid="uid://cs0has7bh6n3d" path="res://assets/textures/block/mangrove_log.png" id="1_6wbr7"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_yhflr"]
+
+[resource]
+script = ExtResource("2_yhflr")
+block_id = &"mangrove_log"
+id = &"mangrove_log"
+display_name = "mangrove_log"
+icon = ExtResource("1_6wbr7")
+tags = Array[int]([110])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

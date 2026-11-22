@@ -1,0 +1,16 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cqkljg6jl04kw"]
+
+[ext_resource type="Shader" uid="uid://bor4swe5yp3de" path="res://assets/shaders/damn_doors.gdshader" id="1_mkjkg"]
+[ext_resource type="Texture2D" uid="uid://c234w2el8jpa6" path="res://assets/textures/block/crimson_door_top.png" id="2_osnam"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_mkjkg")
+shader_parameter/texture_front = ExtResource("2_osnam")
+shader_parameter/is_top = true
+shader_parameter/is_mirrored = false
+shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.906)
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")
+size = Vector3(1, 1, 0.188)

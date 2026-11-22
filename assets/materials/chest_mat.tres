@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ctemhrawhh8hf"]
+
+[ext_resource type="Texture2D" uid="uid://ci7cquj30y5wk" path="res://assets/textures/entity/chest/normal.png" id="1_rljed"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_rljed")
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0

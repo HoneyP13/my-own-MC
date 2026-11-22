@@ -7,6 +7,7 @@
 script = ExtResource("1_vsdc5")
 block_id = &"oak_log"
 id = &"oak_log"
-display_name = "oak log"
+display_name = "oak_log"
 icon = ExtResource("1_tqmra")
+tags = Array[int]([123])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

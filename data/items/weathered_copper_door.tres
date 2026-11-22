@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://carjonq8inlhu"]
+
+[ext_resource type="Texture2D" uid="uid://xxvcid6pfu37" path="res://assets/textures/item/weathered_copper_door.png" id="1_gabym"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_5qvwp"]
+
+[resource]
+script = ExtResource("2_5qvwp")
+block_id = &"weathered_copper_door"
+id = &"weathered_copper_door"
+display_name = "weathered_copper_door"
+icon = ExtResource("1_gabym")
+tags = Array[int]([58])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

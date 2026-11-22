@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://g2i43aurb5la"]
+
+[ext_resource type="Texture2D" uid="uid://cjkfew77u8i0n" path="res://assets/textures/item/bamboo_door.png" id="1_20is5"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_st7st"]
+
+[resource]
+script = ExtResource("2_st7st")
+block_id = &"bamboo_door"
+id = &"bamboo_door"
+display_name = "bamboo_door"
+icon = ExtResource("1_20is5")
+tags = Array[int]([58, 194])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

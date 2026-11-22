@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cmwsub3x6qf8e"]
+
+[ext_resource type="Texture2D" uid="uid://cyy6oky2uhnbi" path="res://assets/textures/block/acacia_log.png" id="1_b4wdk"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_yuqpx"]
+
+[resource]
+script = ExtResource("2_yuqpx")
+block_id = &"acacia_log"
+id = &"acacia_log"
+display_name = "acacia_log"
+icon = ExtResource("1_b4wdk")
+tags = Array[int]([0])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

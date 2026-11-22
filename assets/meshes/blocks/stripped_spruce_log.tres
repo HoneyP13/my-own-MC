@@ -1,10 +1,14 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://cqh0b563pjjqu"]
 
 [ext_resource type="Shader" uid="uid://bp4b6uvfwkd4o" path="res://assets/shaders/directional_3_axis.gdshader" id="1_4vph1"]
+[ext_resource type="Texture2D" uid="uid://dildjuup0q70" path="res://assets/textures/block/stripped_spruce_log.png" id="2_u63j2"]
+[ext_resource type="Texture2D" uid="uid://c3sfs3xfc3dxh" path="res://assets/textures/block/stripped_spruce_log_top.png" id="3_jm2hj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_if8u3"]
 render_priority = 0
 shader = ExtResource("1_4vph1")
+shader_parameter/texture_top = ExtResource("3_jm2hj")
+shader_parameter/texture_side = ExtResource("2_u63j2")
 shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
 
 [resource]

@@ -1,10 +1,12 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://cef7gbyi88vc7"]
 
 [ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_b6bb3"]
+[ext_resource type="Texture2D" uid="uid://d12l5igyrrnqk" path="res://assets/textures/block/stripped_cherry_log.png" id="2_28w7e"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vi8ds"]
 render_priority = 0
 shader = ExtResource("1_b6bb3")
+shader_parameter/texture_2d = ExtResource("2_28w7e")
 
 [resource]
 material = SubResource("ShaderMaterial_vi8ds")

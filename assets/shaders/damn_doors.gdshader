@@ -23,7 +23,7 @@ void fragment() {
 		if (faces_up != is_top) {
 			discard; // top face hidden when is_top is false, bottom face hidden when true
 		}
-		uv = 1.0 - block_pos.xz;
+		uv = block_pos.xz;
 		c = texture(texture_front, uv);
 	} else if (a.x > a.z) {
 		bool faces_in = block_normal.x > 0.0;

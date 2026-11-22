@@ -1,10 +1,14 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://bixymep8vppg"]
 
 [ext_resource type="Shader" uid="uid://bp4b6uvfwkd4o" path="res://assets/shaders/directional_3_axis.gdshader" id="1_0gwrn"]
+[ext_resource type="Texture2D" uid="uid://qi6xav6txh16" path="res://assets/textures/block/stripped_pale_oak_log.png" id="2_gnen5"]
+[ext_resource type="Texture2D" uid="uid://bo2sr3a0u8sw" path="res://assets/textures/block/stripped_pale_oak_log_top.png" id="3_v7q76"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_if8u3"]
 render_priority = 0
 shader = ExtResource("1_0gwrn")
+shader_parameter/texture_top = ExtResource("3_v7q76")
+shader_parameter/texture_side = ExtResource("2_gnen5")
 shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
 
 [resource]
