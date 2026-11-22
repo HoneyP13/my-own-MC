@@ -59,8 +59,8 @@ func setup(p_env: Environment, p_sun: DirectionalLight3D = null) -> void:
 
 
 func _process(delta: float) -> void:
-	if paused or _world.player.is_game_paused:
-		return
+	#if paused or _world.player.is_game_paused:
+		#return
 	time += delta * time_scale
 	if time >= DAY_LENGTH:
 		time -= DAY_LENGTH

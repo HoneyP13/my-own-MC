@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bja5u1ugbku54"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ta4d4"]
+
+[resource]
+script = ExtResource("1_ta4d4")
+id = &"jungle_sapling"
+mesh_name = "jungle_sapling"
+drop_id = &"jungle_sapling"
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

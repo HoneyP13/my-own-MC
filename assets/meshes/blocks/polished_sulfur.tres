@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bn67mo8e5p41c"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_crdue"]
+[ext_resource type="Texture2D" uid="uid://dvtufdcspksuc" path="res://assets/textures/block/polished_sulfur.png" id="2_dfk0i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_crdue")
+shader_parameter/texture_2d = ExtResource("2_dfk0i")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

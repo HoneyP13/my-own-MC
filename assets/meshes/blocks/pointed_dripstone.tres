@@ -1,0 +1,11 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bf816en3ts3kl"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_lsusl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_lsusl")
+shader_parameter/grow_amount = 0.0
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

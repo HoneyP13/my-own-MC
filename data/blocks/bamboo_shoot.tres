@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b210kti2xs2pa"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_8qjqa"]
+
+[resource]
+script = ExtResource("1_8qjqa")
+id = &"bamboo_shoot"
+mesh_name = "bamboo_shoot"
+drop_id = &"cherry_sapling"
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

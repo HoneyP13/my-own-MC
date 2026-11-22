@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://c7dx72xv8om8n"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_8jjvl"]
+[ext_resource type="Texture2D" uid="uid://42j3vg5n4mqu" path="res://assets/textures/block/brown_concrete.png" id="2_xlpdt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_8jjvl")
+shader_parameter/texture_2d = ExtResource("2_xlpdt")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")
+size = Vector3(1, 0.5, 1)

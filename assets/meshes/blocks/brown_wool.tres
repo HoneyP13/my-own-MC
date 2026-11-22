@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://2arw7k3ifvwe"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_yll7j"]
+[ext_resource type="Texture2D" uid="uid://bsn80rtt84o5l" path="res://assets/textures/block/brown_wool.png" id="2_2a4le"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_yll7j")
+shader_parameter/texture_2d = ExtResource("2_2a4le")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

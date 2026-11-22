@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cf45ir0ulp4lw"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_56fqx"]
+
+[resource]
+script = ExtResource("1_56fqx")
+id = &"green_concrete_powder"
+mesh_name = "green_concrete_powder"
+drop_id = &"green_concrete_powder"
+tool_kind = &"shovel"
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

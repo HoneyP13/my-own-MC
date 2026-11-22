@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dljbtsjb2dre6"]
+
+[ext_resource type="PackedScene" uid="uid://c714subs7q56s" path="res://scenes/player_model.tscn" id="1_g2els"]
+[ext_resource type="PackedScene" uid="uid://be7ht011s66ye" path="res://scenes/HUD.tscn" id="2_qhqgy"]
+
+[node name="SubViewportContainer" type="SubViewportContainer" unique_id=951156739]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=2125156958]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="player" parent="SubViewport" unique_id=408094235 instance=ExtResource("1_g2els")]
+
+[node name="HUD" parent="SubViewport" unique_id=1757020517 instance=ExtResource("2_qhqgy")]

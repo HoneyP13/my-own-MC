@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://i1mtc5ynpbee"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_n1jh5"]
+
+[resource]
+script = ExtResource("1_n1jh5")
+id = &"warped_hyphae"
+mesh_name = "warped_hyphae"
+drop_id = &"warped_hyphae"
+hardness = 2.0
+tool_kind = &"axe"
+flammable = true
+ignite_odds = 5
+burn_odds = 5
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

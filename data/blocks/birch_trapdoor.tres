@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bewgkhuhdt1nn"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_bnxvv"]
+
+[resource]
+script = ExtResource("1_bnxvv")
+id = &"birch_trapdoor"
+mesh_name = "birch_trapdoor"
+drop_id = &"birch_trapdoor"
+hardness = 3.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+transparent = true
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

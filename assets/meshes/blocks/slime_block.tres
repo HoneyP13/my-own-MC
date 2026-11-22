@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cdun6kwkuk8m8"]
+
+[ext_resource type="Shader" uid="uid://cru2eo06psci1" path="res://assets/shaders/transparent.gdshader" id="1_qllij"]
+[ext_resource type="Texture2D" uid="uid://cejfw1sdk3bn8" path="res://assets/textures/block/slime_block.png" id="2_7gu2b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_qllij")
+shader_parameter/grow_amount = 0.0
+shader_parameter/albedo_texture = ExtResource("2_7gu2b")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

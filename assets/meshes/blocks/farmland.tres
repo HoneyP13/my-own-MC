@@ -10,6 +10,8 @@ shader = ExtResource("1_2are4")
 shader_parameter/texture_top = ExtResource("3_2are4")
 shader_parameter/texture_side = ExtResource("2_2are4")
 shader_parameter/texture_bottom = ExtResource("2_2are4")
+shader_parameter/grow_amount = 0.0
+shader_parameter/enable_aplha = false
 
 [resource]
 material = SubResource("ShaderMaterial_jvtcq")

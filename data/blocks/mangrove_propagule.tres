@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b8uo1h5au32ig"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_nu8rv"]
+
+[resource]
+script = ExtResource("1_nu8rv")
+id = &"mangrove_propagule"
+mesh_name = "mangrove_propagule"
+drop_id = &"mangrove_propagule"
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

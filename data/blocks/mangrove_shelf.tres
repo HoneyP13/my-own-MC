@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bte74lgdg30ld"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_anu1r"]
+
+[resource]
+script = ExtResource("1_anu1r")
+id = &"mangrove_shelf"
+mesh_name = "mangrove_shelf"
+drop_id = &"mangrove_shelf"
+hardness = 2.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+flammable = true
+ignite_odds = 30
+burn_odds = 20
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

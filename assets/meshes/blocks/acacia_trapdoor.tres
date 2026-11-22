@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dhaml6yqbhg6a"]
+
+[ext_resource type="Shader" uid="uid://bor4swe5yp3de" path="res://assets/shaders/damn_doors.gdshader" id="1_wwkvf"]
+[ext_resource type="Texture2D" uid="uid://6amlfbbe3rtw" path="res://assets/textures/block/acacia_door_bottom.png" id="2_ibebw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_wwkvf")
+shader_parameter/texture_front = ExtResource("2_ibebw")
+shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cs7ens618upjd"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_cp3gt"]
+[ext_resource type="Texture2D" uid="uid://bx0fv4u11odvs" path="res://assets/textures/block/mangrove_planks.png" id="2_mb5es"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_cp3gt")
+shader_parameter/texture_2d = ExtResource("2_mb5es")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

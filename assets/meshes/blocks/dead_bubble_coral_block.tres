@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cpf0kte3etjjw"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_ljn8c"]
+[ext_resource type="Texture2D" uid="uid://cffk8xo0ybh5k" path="res://assets/textures/block/dead_bubble_coral_block.png" id="2_t2uf6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_ljn8c")
+shader_parameter/texture_2d = ExtResource("2_t2uf6")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://drjtcd7fw0tay"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_cycgo"]
+
+[resource]
+script = ExtResource("1_cycgo")
+id = &"birch_button"
+mesh_name = "birch_button"
+drop_id = &"birch_button"
+hardness = 0.5
+tool_kind = &"axe"
+blast_resistance = 0.5
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

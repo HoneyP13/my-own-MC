@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bc87ycjnqbnqn"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_scqq2"]
+
+[resource]
+script = ExtResource("1_scqq2")
+id = &"crimson_sign"
+mesh_name = "crimson_sign"
+drop_id = &"crimson_sign"
+tool_kind = &"axe"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://b7f7clc5b6xn5"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_jv37v"]
+[ext_resource type="Texture2D" uid="uid://fq4o7ostme76" path="res://assets/textures/block/mossy_cobblestone.png" id="2_v6jgf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_jv37v")
+shader_parameter/texture_2d = ExtResource("2_v6jgf")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

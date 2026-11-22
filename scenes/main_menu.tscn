@@ -20,6 +20,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TitleScreen" type="CenterContainer" parent="." unique_id=808349719]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -44,10 +45,12 @@ text = "MEINKRAFT"
 
 [node name="Button" type="Button" parent="TitleScreen/VBoxContainer2" unique_id=809155286]
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../Button2")
 text = "PLAY"
 
 [node name="Button2" type="Button" parent="TitleScreen/VBoxContainer2" unique_id=48333857]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Button")
 text = "QUIT"
 
 [node name="Saves" type="MarginContainer" parent="." unique_id=554113680]
@@ -67,6 +70,7 @@ layout_mode = 2
 custom_minimum_size = Vector2(0, 147)
 layout_mode = 2
 size_flags_vertical = 0
+focus_neighbor_bottom = NodePath("../../WorldOptions/Button")
 toggle_mode = true
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Saves/PanelContainer/Button" unique_id=393195320]
@@ -109,6 +113,7 @@ theme_override_constants/separation = 74
 
 [node name="Button" type="Button" parent="Saves/WorldOptions" unique_id=1450602082]
 layout_mode = 2
+focus_neighbor_top = NodePath("../../PanelContainer/Button")
 theme_override_font_sizes/font_size = 32
 text = "Play"
 

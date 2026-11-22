@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://4xfo26hse7d4"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_fknx5"]
+
+[resource]
+script = ExtResource("1_fknx5")
+id = &"acacia_sign"
+mesh_name = "acacia_sign"
+drop_id = &"acacia_sign"
+tool_kind = &"axe"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

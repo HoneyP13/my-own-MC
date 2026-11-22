@@ -1,0 +1,17 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://b0l7x4a724xti"]
+
+[ext_resource type="Shader" uid="uid://b8m2h7pmj5ihg" path="res://assets/shaders/tinted_greenery.gdshader" id="1_nsay5"]
+[ext_resource type="Texture2D" uid="uid://de21dtfe7v26k" path="res://assets/textures/block/large_fern_top.png" id="2_qcnlg"]
+[ext_resource type="Texture2D" uid="uid://dl10nayjksjlg" path="res://assets/textures/colormap/grass.png" id="3_le0oc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_nsay5")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_qcnlg")
+shader_parameter/colormap = ExtResource("3_le0oc")
+shader_parameter/climate_origin = Vector2(-48, -48)
+shader_parameter/climate_size = Vector2(96, 96)
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

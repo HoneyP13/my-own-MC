@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://coomqm84a7ng3"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_i8jlh"]
+[ext_resource type="Texture2D" uid="uid://dsnxr2s7l0xv" path="res://assets/textures/block/oak_planks.png" id="2_5gge5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_i8jlh")
+shader_parameter/texture_2d = ExtResource("2_5gge5")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")
+size = Vector3(1, 0.5, 1)

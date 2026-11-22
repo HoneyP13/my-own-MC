@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dg02xqyij8j7w"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_gkm2k"]
+
+[resource]
+script = ExtResource("1_gkm2k")
+id = &"oxeye_daisy"
+mesh_name = "oxeye_daisy"
+drop_id = &"oxeye_daisy"
+hardness = 0.0
+transparent = true
+flammable = true
+ignite_odds = 60
+burn_odds = 100
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

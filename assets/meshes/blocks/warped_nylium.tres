@@ -1,0 +1,18 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dtb0wxfi64wje"]
+
+[ext_resource type="Shader" uid="uid://b4ge0cueitoa4" path="res://assets/shaders/constant_texture_3.gdshader" id="1_6uxy3"]
+[ext_resource type="Texture2D" uid="uid://c4i84rgyq5xpp" path="res://assets/textures/block/netherrack.png" id="2_prs6e"]
+[ext_resource type="Texture2D" uid="uid://crnetr4cig2o8" path="res://assets/textures/block/warped_nylium_side.png" id="3_gt1p3"]
+[ext_resource type="Texture2D" uid="uid://bxua3disswbqf" path="res://assets/textures/block/warped_nylium.png" id="4_nnp23"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_6uxy3")
+shader_parameter/texture_top = ExtResource("4_nnp23")
+shader_parameter/texture_side = ExtResource("3_gt1p3")
+shader_parameter/texture_bottom = ExtResource("2_prs6e")
+shader_parameter/grow_amount = 0.0
+shader_parameter/enable_aplha = false
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

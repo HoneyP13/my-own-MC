@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://clponkxkgsxcf"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_1e3xc"]
+
+[resource]
+script = ExtResource("1_1e3xc")
+id = &"crimson_shelf"
+mesh_name = "crimson_shelf"
+drop_id = &"crimson_shelf"
+hardness = 2.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

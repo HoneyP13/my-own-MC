@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cp2oeuf5dxb2m"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_gcidt"]
+
+[resource]
+script = ExtResource("1_gcidt")
+id = &"brown_wool"
+mesh_name = "brown_wool"
+drop_id = &"brown_wool"
+hardness = 0.8
+blast_resistance = 0.8
+flammable = true
+ignite_odds = 30
+burn_odds = 60
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

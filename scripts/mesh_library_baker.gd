@@ -27,15 +27,21 @@ static func bake_scene_item(lib: MeshLibrary, scene_path: String, item_name: Str
 		if child is MeshInstance3D:
 			main = child
 			break
-	if main == null:
-		push_error("MeshLibraryBaker: '%s' has no MeshInstance3D directly under its root" % scene_path)
-		root.free()
-		return -1
-
-	# Gather the main mesh plus everything nested under it, each with its transform relative to the main mesh.
 	var parts: Array = []
-	_collect(main, Transform3D.IDENTITY, parts)
-
+	var item_basis := Basis.IDENTITY
+	var item_origin := Vector3.ZERO
+	if main != null:
+		# Old behaviour: main mesh + everything nested under it.
+		_collect(main, Transform3D.IDENTITY, parts)
+		item_basis = main.transform.basis
+		item_origin = main.transform.origin
+	else:
+		# Fallback: merge every mesh anywhere in the scene, relative to the root.
+		_collect(root, Transform3D.IDENTITY, parts)
+		if parts.is_empty():
+			push_error("MeshLibraryBaker: '%s' has no MeshInstance3D at all" % scene_path)
+			root.free()
+			return -1
 	# Merge into one mesh. Parts that share a material share a surface; different materials stay separate.
 	var groups: Array = []    # [{material, tool}]
 	for part: Dictionary in parts:
@@ -63,7 +69,7 @@ static func bake_scene_item(lib: MeshLibrary, scene_path: String, item_name: Str
 
 	# The item transform is the main mesh's own transform (that's what "Apply MeshInstance Transforms" does)
 	# plus the drop to the floor of the cell.
-	var item_xform := Transform3D(main.transform.basis, main.transform.origin + shift)
+	var item_xform := Transform3D(item_basis, item_origin + shift)
 	var cell_aabb := item_xform * merged.get_aabb()
 	var box := BoxShape3D.new()
 	box.size = cell_aabb.size

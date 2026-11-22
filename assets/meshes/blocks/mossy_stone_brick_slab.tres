@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cglthhw12wxn7"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_yvjaa"]
+[ext_resource type="Texture2D" uid="uid://b8g6ej2vkin1l" path="res://assets/textures/block/mossy_stone_bricks.png" id="2_aipfj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_yvjaa")
+shader_parameter/texture_2d = ExtResource("2_aipfj")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")
+size = Vector3(1, 0.5, 1)

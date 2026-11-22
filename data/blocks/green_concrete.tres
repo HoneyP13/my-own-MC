@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://xbewp5a3m8by"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_djr3q"]
+
+[resource]
+script = ExtResource("1_djr3q")
+id = &"green_concrete"
+mesh_name = "green_concrete"
+drop_id = &"green_concrete"
+tool_kind = &"pickaxe"
+req_tier = &"wooden"
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

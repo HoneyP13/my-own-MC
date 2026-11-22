@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://0xw1dogi3jgp"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_bvkpr"]
+[ext_resource type="Texture2D" uid="uid://dajsv625fvj1y" path="res://assets/textures/block/acacia_planks.png" id="2_g4edu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_bvkpr")
+shader_parameter/texture_2d = ExtResource("2_g4edu")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")
+size = Vector3(1, 0.5, 1)

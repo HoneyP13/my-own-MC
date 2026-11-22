@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://duralns066bbu"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_s8d4t"]
+[ext_resource type="Texture2D" uid="uid://bjso6spedlpxe" path="res://assets/textures/block/cactus_flower.png" id="2_u7ayw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_s8d4t")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_u7ayw")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

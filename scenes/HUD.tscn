@@ -1,19 +1,26 @@
 [gd_scene format=3 uid="uid://be7ht011s66ye"]
 
 [ext_resource type="Script" uid="uid://c242l27tccfee" path="res://scripts/hud.gd" id="1_qpvh6"]
-[ext_resource type="Texture2D" uid="uid://djyw2tavut04a" path="res://assets/sprites/full_heart.png" id="2_fls4u"]
-[ext_resource type="Texture2D" uid="uid://j01ee113mi0m" path="res://assets/sprites/slot.png" id="3_1etfg"]
-[ext_resource type="Texture2D" uid="uid://cq2wuxythsc3" path="res://assets/sprites/full_shank.png" id="3_7hsmw"]
-[ext_resource type="Texture2D" uid="uid://boytvciuq1c8g" path="res://assets/sprites/helmet_slot_hint.png" id="5_twldb"]
-[ext_resource type="Texture2D" uid="uid://c6wv1gb2gsvra" path="res://assets/sprites/chestplate_slot_hint.png" id="6_8cuoo"]
-[ext_resource type="Texture2D" uid="uid://6un28ehnxl1f" path="res://assets/sprites/leggings_slot_hint.png" id="7_cf6ij"]
-[ext_resource type="Texture2D" uid="uid://le7sxt7k6owg" path="res://assets/sprites/boots_slot_hint.png" id="8_meimr"]
+[ext_resource type="Texture2D" uid="uid://c0440tbal0ars" path="res://assets/textures/gui/sprites/hud/crosshair.png" id="2_p625d"]
+[ext_resource type="Texture2D" uid="uid://7eyu0yaa1jsr" path="res://assets/textures/gui/container/inventory.png" id="9_pn61u"]
+[ext_resource type="Texture2D" uid="uid://dtalk5n6tsvgs" path="res://assets/textures/gui/sprites/container/slot.png" id="10_rvumk"]
+[ext_resource type="Texture2D" uid="uid://crchhvtkguobh" path="res://assets/textures/gui/sprites/container/slot/shield.png" id="11_ll5b4"]
+[ext_resource type="Texture2D" uid="uid://cx4bewo5me3ad" path="res://assets/textures/gui/sprites/container/slot/boots.png" id="12_3k6xw"]
+[ext_resource type="Texture2D" uid="uid://dwislqjr2hhaj" path="res://assets/textures/gui/sprites/container/slot/leggings.png" id="13_dkerm"]
+[ext_resource type="Texture2D" uid="uid://bpgexylcglqsu" path="res://assets/textures/gui/sprites/container/slot/chestplate.png" id="14_72onm"]
+[ext_resource type="Texture2D" uid="uid://cntqf1lyw6py7" path="res://assets/textures/gui/sprites/container/slot/helmet.png" id="15_db6u7"]
+[ext_resource type="Texture2D" uid="uid://dqj6ppyqy1ux4" path="res://assets/textures/gui/sprites/hud/hotbar.png" id="16_yy3iv"]
+[ext_resource type="Texture2D" uid="uid://dnhbo0helnbcq" path="res://assets/textures/gui/sprites/hud/hotbar_selection.png" id="17_7mxsn"]
+[ext_resource type="Texture2D" uid="uid://b6w5l4jyb4esi" path="res://assets/textures/gui/sprites/hud/experience_bar_progress.png" id="18_vlu7s"]
+[ext_resource type="Texture2D" uid="uid://6yk3vou7agms" path="res://assets/textures/gui/sprites/hud/heart/container.png" id="19_igqi4"]
+[ext_resource type="Texture2D" uid="uid://cqi0jl45sk753" path="res://assets/textures/gui/sprites/hud/heart/full.png" id="20_jath5"]
+[ext_resource type="Texture2D" uid="uid://ycvfi3o7csfo" path="res://assets/textures/gui/sprites/hud/food_empty.png" id="21_fuvlu"]
+[ext_resource type="Texture2D" uid="uid://i7exg1psqg37" path="res://assets/textures/gui/sprites/hud/food_full.png" id="22_3xtru"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hyap7"]
 bg_color = Color(0, 0, 0, 0)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ogq8d"]
-bg_color = Color(0.33288068, 0.3328807, 0.33288056, 1)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ogq8d"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_71j4m"]
 bg_color = Color(0, 0, 0, 0)
@@ -34,219 +41,295 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+metadata/_edit_group_ = true
 
 [node name="CrosshairContainer" type="CenterContainer" parent="GameplayHUD" unique_id=386665162]
+propagate_maximum_size = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -308.0
-offset_top = -36.0
-offset_right = 308.0
-offset_bottom = 36.0
+offset_left = -7.5
+offset_top = -7.5
+offset_right = 7.5
+offset_bottom = 7.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="GameplayHUD/CrosshairContainer" unique_id=112591613]
+[node name="TextureRect" type="TextureRect" parent="GameplayHUD/CrosshairContainer" unique_id=707890976]
 layout_mode = 2
-text = "+"
+texture = ExtResource("2_p625d")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameplayHUD" unique_id=995465758]
+propagate_maximum_size = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -308.0
-offset_top = -72.0
-offset_right = 308.0
+offset_left = -101.0
+offset_top = -32.0
+offset_right = 101.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(4, 4)
+pivot_offset = Vector2(102, 36)
+theme_override_constants/separation = 1
+alignment = 1
 
-[node name="MarginContainer" type="MarginContainer" parent="GameplayHUD/VBoxContainer" unique_id=479949411]
+[node name="HBoxContainer" type="HBoxContainer" parent="GameplayHUD/VBoxContainer" unique_id=2069267669]
+propagate_maximum_size = false
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
 
-[node name="HBoxContainer" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/MarginContainer" unique_id=2069267669]
-layout_mode = 2
-
-[node name="HealthBar" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2147122770]
+[node name="HealthBar" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/HBoxContainer" unique_id=2147122770]
 unique_name_in_owner = true
+propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 2
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 
-[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=1100283776]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=1100283776]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect2" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=191763850]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect2" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=191763850]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect3" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=294643411]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect3" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=294643411]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect4" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=2124152063]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect4" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=2124152063]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect5" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=1074588216]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect5" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=1074588216]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect6" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=896192666]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect6" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=896192666]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect7" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=1457881825]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect7" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=1457881825]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect8" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=180805638]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect8" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=180805638]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect9" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=1734599590]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect9" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=1734599590]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="TextureRect10" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HealthBar" unique_id=20845331]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect10" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HealthBar" unique_id=20845331]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("2_fls4u")
+texture = ExtResource("19_igqi4")
+stretch_mode = 3
 
-[node name="HungerBar" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1922196831]
+[node name="HungerBar" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/HBoxContainer" unique_id=1922196831]
 unique_name_in_owner = true
+propagate_maximum_size = false
 layout_mode = 2
 size_flags_horizontal = 10
-theme_override_constants/separation = 0
+theme_override_constants/separation = 1
 
-[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=1918313500]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=1918313500]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect2" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=987109893]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect2" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=987109893]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect3" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=1283647809]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect3" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=1283647809]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect4" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=1097346176]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect4" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=1097346176]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect5" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=1954818160]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect5" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=1954818160]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect6" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=189287903]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect6" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=189287903]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect7" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=1226955231]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect7" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=1226955231]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect8" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=512535145]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect8" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=512535145]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect9" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=877667427]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect9" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=877667427]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="TextureRect10" type="TextureRect" parent="GameplayHUD/VBoxContainer/MarginContainer/HBoxContainer/HungerBar" unique_id=323194763]
-custom_minimum_size = Vector2(24, 24)
+[node name="TextureRect10" type="TextureRect" parent="GameplayHUD/VBoxContainer/HBoxContainer/HungerBar" unique_id=323194763]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_7hsmw")
+texture = ExtResource("21_fuvlu")
+stretch_mode = 3
 
-[node name="HotBarContainer" type="PanelContainer" parent="GameplayHUD/VBoxContainer" unique_id=1756964406]
-layout_mode = 2
-metadata/_edit_group_ = true
-
-[node name="MarginContainer" type="MarginContainer" parent="GameplayHUD/VBoxContainer/HotBarContainer" unique_id=235137120]
-layout_mode = 2
-theme_override_constants/margin_left = 4
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
-theme_override_constants/margin_bottom = 4
-
-[node name="HotBar" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer" unique_id=1996933106]
-unique_name_in_owner = true
+[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer" unique_id=832708241]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("16_yy3iv")
+stretch_mode = 3
 
-[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=1418563519]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
+[node name="HotBar" type="HBoxContainer" parent="GameplayHUD/VBoxContainer/TextureRect" unique_id=388855140]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 179.0
+offset_bottom = 19.0
 
-[node name="TextureRect2" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=1546726338]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=1142639623]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect3" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=1392534503]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect2" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=1749827175]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect4" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=556784969]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect3" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=401152942]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect5" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=533559616]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect4" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=665241044]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect6" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=291671883]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect5" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=1272635532]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect7" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=1827977043]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect6" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=1008296432]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect8" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=1832772692]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect7" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=2135509407]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="TextureRect9" type="TextureRect" parent="GameplayHUD/VBoxContainer/HotBarContainer/MarginContainer/HotBar" unique_id=1954741245]
-custom_minimum_size = Vector2(64, 64)
+[node name="TextureRect8" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=204563180]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="TextureRect9" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect/HotBar" unique_id=1213884052]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HotBarHighlight" type="TextureRect" parent="GameplayHUD/VBoxContainer/TextureRect" unique_id=131441095]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 0
+offset_left = -1.0
+offset_top = -0.99998474
+offset_right = 23.0
+offset_bottom = 22.000015
+texture = ExtResource("17_7mxsn")
 
 [node name="Chat" type="VBoxContainer" parent="." unique_id=1352050066]
 unique_name_in_owner = true
@@ -286,6 +369,7 @@ middle_mouse_paste_enabled = false
 
 [node name="InventoryMenu" type="Panel" parent="." unique_id=789841521]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -294,364 +378,486 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_hyap7")
 metadata/_edit_group_ = true
 
-[node name="Inventory" type="PanelContainer" parent="InventoryMenu" unique_id=1274981195]
+[node name="CenterContainer" type="CenterContainer" parent="InventoryMenu" unique_id=853764514]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -308.0
-offset_top = -282.0
-offset_right = 308.0
-offset_bottom = 282.0
+offset_left = -88.0
+offset_top = -83.0
+offset_right = 88.0
+offset_bottom = 83.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ogq8d")
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="MarginContainer" type="MarginContainer" parent="InventoryMenu/Inventory" unique_id=1600717845]
+[node name="Inventory" type="TextureRect" parent="InventoryMenu/CenterContainer" unique_id=372815638]
+texture_filter = 1
+texture_repeat = 1
+custom_maximum_size = Vector2(176, 166)
 layout_mode = 2
+texture = ExtResource("9_pn61u")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="InventoryMenu/CenterContainer/Inventory" unique_id=1600717845]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -85.0
+offset_top = -80.0
+offset_right = 85.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 4
+theme_override_constants/margin_right = 2
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="InventoryMenu/Inventory/MarginContainer" unique_id=1559100199]
-layout_mode = 2
-theme_override_constants/separation = 12
-
-[node name="MarginContainer" type="MarginContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer" unique_id=767748034]
-layout_mode = 2
-theme_override_constants/margin_left = 32
-theme_override_constants/margin_right = 32
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer" unique_id=80008552]
-layout_mode = 2
-
-[node name="PlayerWindow" type="PanelContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1977391638]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow" unique_id=979373542]
-layout_mode = 2
-stretch = true
-
-[node name="SubViewport" type="SubViewport" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer" unique_id=1647324796]
-own_world_3d = true
-transparent_bg = true
-handle_input_locally = false
-scaling_3d_mode = 5
-size = Vector2i(202, 268)
-render_target_update_mode = 4
-
-[node name="Camera3D" type="Camera3D" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer/SubViewport" unique_id=302704386]
-transform = Transform3D(-1, 0, 8.742278e-08, 1.7763568e-15, 0.99999994, 1.4901161e-08, -8.742276e-08, 1.4901161e-08, -0.99999994, 0, 1.4000001, 0)
-projection = 1
-current = true
-fov = 50.9
-size = 2.5
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer/SubViewport" unique_id=130690817]
-transform = Transform3D(-1, 4.371139e-08, -7.5710346e-08, 0, 0.8660254, 0.5, 8.742278e-08, 0.5, -0.8660254, 0, 0, 0)
-
-[node name="ArmorSlots" type="VBoxContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=65930874]
-layout_mode = 2
-
-[node name="HelmetSlot" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=1848255484]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("5_twldb")
-
-[node name="TorsoSlot" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=658015278]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("6_8cuoo")
-
-[node name="PantsSlot" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=1969689239]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("7_cf6ij")
-
-[node name="BootsSlot" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=1382420090]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("8_meimr")
-
-[node name="InventoryCrafting" type="GridContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=75306722]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
-columns = 2
-
-[node name="CraftSlot1" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/InventoryCrafting" unique_id=2093708880]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-
-[node name="CraftSlot2" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/InventoryCrafting" unique_id=598007245]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-
-[node name="CraftSlot3" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/InventoryCrafting" unique_id=458957271]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-
-[node name="CraftSlot4" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/InventoryCrafting" unique_id=325922299]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-
-[node name="CraftResult" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=681783218]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-texture = ExtResource("3_1etfg")
-
-[node name="Inventory" type="GridContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer" unique_id=1407553843]
-layout_mode = 2
-columns = 9
-
-[node name="InvSlot1" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1708390737]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 1
-metadata/Location = "Inv"
-
-[node name="InvSlot2" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=374284865]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 2
-metadata/Location = "Inv"
-
-[node name="InvSlot3" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1028896261]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 3
-metadata/Location = "Inv"
-
-[node name="InvSlot4" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=309379344]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 4
-metadata/Location = "Inv"
-
-[node name="InvSlot5" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1233123428]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 5
-metadata/Location = "Inv"
-
-[node name="InvSlot6" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=2017915014]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 6
-metadata/Location = "Inv"
-
-[node name="InvSlot7" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1482748749]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 7
-metadata/Location = "Inv"
-
-[node name="InvSlot8" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1046020041]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 8
-metadata/Location = "Inv"
-
-[node name="InvSlot9" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1215103405]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 9
-metadata/Location = "Inv"
-
-[node name="InvSlot10" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=785249153]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 10
-metadata/Location = "Inv"
-
-[node name="InvSlot11" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=838746857]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 11
-metadata/Location = "Inv"
-
-[node name="InvSlot12" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=443266101]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 12
-metadata/Location = "Inv"
-
-[node name="InvSlot13" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=309659435]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 13
-metadata/Location = "Inv"
-
-[node name="InvSlot14" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1873108874]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 14
-metadata/Location = "Inv"
-
-[node name="InvSlot15" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=129757166]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 15
-metadata/Location = "Inv"
-
-[node name="InvSlot16" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1542086340]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 16
-metadata/Location = "Inv"
-
-[node name="InvSlot17" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1025074547]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 17
-metadata/Location = "Inv"
-
-[node name="InvSlot18" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=927322032]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 18
-metadata/Location = "Inv"
-
-[node name="InvSlot19" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1151241007]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 19
-metadata/Location = "Inv"
-
-[node name="InvSlot20" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1043795938]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 20
-metadata/Location = "Inv"
-
-[node name="InvSlot21" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=1856583864]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 21
-metadata/Location = "Inv"
-
-[node name="InvSlot22" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=770502012]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 22
-metadata/Location = "Inv"
-
-[node name="InvSlot23" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=2077930456]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 23
-metadata/Location = "Inv"
-
-[node name="InvSlot24" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=842108051]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 24
-metadata/Location = "Inv"
-
-[node name="InvSlot25" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=507500784]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 25
-metadata/Location = "Inv"
-
-[node name="InvSlot26" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=874495840]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 26
-metadata/Location = "Inv"
-
-[node name="InvSlot27" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/Inventory" unique_id=56179772]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_1etfg")
-metadata/Slot = 27
-metadata/Location = "Inv"
-
-[node name="HotBar" type="HBoxContainer" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer" unique_id=944638124]
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer" unique_id=1559100199]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="HBSlot1" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=1642283770]
-custom_minimum_size = Vector2(64, 64)
+[node name="MarginContainer" type="MarginContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer" unique_id=767748034]
 layout_mode = 2
-texture = ExtResource("3_1etfg")
 
-[node name="HBSlot2" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=1895326551]
-custom_minimum_size = Vector2(64, 64)
+[node name="HBoxContainer2" type="HBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer" unique_id=80008552]
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+theme_override_constants/separation = 0
 
-[node name="HBSlot3" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=2030135048]
-custom_minimum_size = Vector2(64, 64)
+[node name="ArmorSlots" type="VBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=65930874]
+unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 0
+theme_override_constants/separation = 0
 
-[node name="HBSlot4" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=271203672]
-custom_minimum_size = Vector2(64, 64)
+[node name="HelmetSlot" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=1848255484]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+focus_neighbor_top = NodePath("../../../../MarginContainer2/VBoxContainer/InvHotBar/HBSlot1")
+focus_neighbor_right = NodePath("../../MarginContainer/HBoxContainer/MarginContainer/InventoryCrafting/CraftSlot1")
+focus_neighbor_bottom = NodePath("../TorsoSlot")
+texture = ExtResource("10_rvumk")
 
-[node name="HBSlot5" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=1919085252]
-custom_minimum_size = Vector2(64, 64)
+[node name="TorsoSlot" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=658015278]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
-[node name="HBSlot6" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=846131352]
-custom_minimum_size = Vector2(64, 64)
+[node name="PantsSlot" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=1969689239]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
-[node name="HBSlot7" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=2139877342]
-custom_minimum_size = Vector2(64, 64)
+[node name="BootsSlot" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/ArmorSlots" unique_id=1382420090]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
-[node name="HBSlot8" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=1227997561]
-custom_minimum_size = Vector2(64, 64)
+[node name="PlayerWindow" type="PanelContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1977391638]
+unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ogq8d")
 
-[node name="HBSlot9" type="TextureRect" parent="InventoryMenu/Inventory/MarginContainer/VBoxContainer/HotBar" unique_id=2100252945]
-custom_minimum_size = Vector2(64, 64)
+[node name="SubViewportContainer" type="SubViewportContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow" unique_id=979373542]
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer" unique_id=1647324796]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+scaling_3d_mode = 5
+size = Vector2i(51, 72)
+render_target_update_mode = 0
+
+[node name="Camera3D" type="Camera3D" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer/SubViewport" unique_id=302704386]
+transform = Transform3D(-1, 0, 8.742278e-08, 1.7763568e-15, 0.99999994, 1.4901161e-08, -8.742276e-08, 1.4901161e-08, -0.99999994, 0, 1.4000001, 0)
+projection = 1
+fov = 50.9
+size = 2.5
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer/SubViewport" unique_id=130690817]
+transform = Transform3D(-1, 4.371139e-08, -7.5710346e-08, 0, 0.8660254, 0.5, 8.742278e-08, 0.5, -0.8660254, 0, 0, 0)
+
+[node name="OffhandSlot" type="VBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=789626388]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/OffhandSlot" unique_id=1245730024]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_vertical = 10
+texture = ExtResource("10_rvumk")
+
+[node name="MarginContainer" type="MarginContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1031528950]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 14
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer" unique_id=286797020]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MarginContainer" type="MarginContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer" unique_id=826213157]
+layout_mode = 2
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 1
+
+[node name="InventoryCrafting" type="GridContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer/MarginContainer" unique_id=75306722]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 2
+
+[node name="CraftSlot1" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer/MarginContainer/InventoryCrafting" unique_id=2093708880]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="CraftSlot2" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer/MarginContainer/InventoryCrafting" unique_id=598007245]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="CraftSlot3" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer/MarginContainer/InventoryCrafting" unique_id=458957271]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="CraftSlot4" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer/MarginContainer/InventoryCrafting" unique_id=325922299]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="CraftResult" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/MarginContainer/HBoxContainer" unique_id=681783218]
+unique_name_in_owner = true
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("10_rvumk")
+
+[node name="MarginContainer2" type="MarginContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer" unique_id=934858215]
+layout_mode = 2
+theme_override_constants/margin_right = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2" unique_id=1997129628]
+layout_mode = 2
+
+[node name="Inventory" type="GridContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=1407553843]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+
+[node name="InvSlot1" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1708390737]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+focus_neighbor_left = NodePath("../InvSlot9")
+focus_neighbor_top = NodePath("../../../../MarginContainer/HBoxContainer2/ArmorSlots/BootsSlot")
+focus_neighbor_right = NodePath("../InvSlot2")
+focus_neighbor_bottom = NodePath("../InvSlot10")
+focus_next = NodePath("../InvSlot2")
+focus_previous = NodePath("../../../../MarginContainer/HBoxContainer2/OffhandSlot/TextureRect")
+texture = ExtResource("10_rvumk")
+metadata/Slot = 1
+metadata/Location = "Inv"
+
+[node name="InvSlot2" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=374284865]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 2
+metadata/Location = "Inv"
+
+[node name="InvSlot3" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1028896261]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 3
+metadata/Location = "Inv"
+
+[node name="InvSlot4" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=309379344]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 4
+metadata/Location = "Inv"
+
+[node name="InvSlot5" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1233123428]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 5
+metadata/Location = "Inv"
+
+[node name="InvSlot6" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=2017915014]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 6
+metadata/Location = "Inv"
+
+[node name="InvSlot7" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1482748749]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 7
+metadata/Location = "Inv"
+
+[node name="InvSlot8" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1046020041]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 8
+metadata/Location = "Inv"
+
+[node name="InvSlot9" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1215103405]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 9
+metadata/Location = "Inv"
+
+[node name="InvSlot10" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=785249153]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvSlot1")
+texture = ExtResource("10_rvumk")
+metadata/Slot = 10
+metadata/Location = "Inv"
+
+[node name="InvSlot11" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=838746857]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 11
+metadata/Location = "Inv"
+
+[node name="InvSlot12" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=443266101]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 12
+metadata/Location = "Inv"
+
+[node name="InvSlot13" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=309659435]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 13
+metadata/Location = "Inv"
+
+[node name="InvSlot14" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1873108874]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 14
+metadata/Location = "Inv"
+
+[node name="InvSlot15" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=129757166]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 15
+metadata/Location = "Inv"
+
+[node name="InvSlot16" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1542086340]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 16
+metadata/Location = "Inv"
+
+[node name="InvSlot17" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1025074547]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 17
+metadata/Location = "Inv"
+
+[node name="InvSlot18" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=927322032]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 18
+metadata/Location = "Inv"
+
+[node name="InvSlot19" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1151241007]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvSlot10")
+texture = ExtResource("10_rvumk")
+metadata/Slot = 19
+metadata/Location = "Inv"
+
+[node name="InvSlot20" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1043795938]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 20
+metadata/Location = "Inv"
+
+[node name="InvSlot21" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=1856583864]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 21
+metadata/Location = "Inv"
+
+[node name="InvSlot22" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=770502012]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 22
+metadata/Location = "Inv"
+
+[node name="InvSlot23" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=2077930456]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 23
+metadata/Location = "Inv"
+
+[node name="InvSlot24" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=842108051]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 24
+metadata/Location = "Inv"
+
+[node name="InvSlot25" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=507500784]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 25
+metadata/Location = "Inv"
+
+[node name="InvSlot26" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=874495840]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 26
+metadata/Location = "Inv"
+
+[node name="InvSlot27" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/Inventory" unique_id=56179772]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+metadata/Slot = 27
+metadata/Location = "Inv"
+
+[node name="InvHotBar" type="HBoxContainer" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=944638124]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 0
+
+[node name="HBSlot1" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=1642283770]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+focus_neighbor_top = NodePath("../../Inventory/InvSlot19")
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot2" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=1895326551]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot3" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=2030135048]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot4" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=271203672]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot5" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=1919085252]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot6" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=846131352]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot7" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=2139877342]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot8" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=1227997561]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
+
+[node name="HBSlot9" type="TextureRect" parent="InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer2/VBoxContainer/InvHotBar" unique_id=2100252945]
+texture_filter = 1
+texture_repeat = 1
+layout_mode = 2
+texture = ExtResource("10_rvumk")
 
 [node name="MenuBG" type="PanelContainer" parent="." unique_id=725429711]
 unique_name_in_owner = true
@@ -813,7 +1019,6 @@ text = "Quit"
 
 [node name="CreativeInventory" type="Panel" parent="." unique_id=1116187236]
 unique_name_in_owner = true
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -822,12 +1027,14 @@ grow_vertical = 2
 metadata/_edit_group_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CreativeInventory" unique_id=107402742]
-layout_mode = 1
-anchors_preset = 15
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+offset_right = -960.0
+offset_bottom = -540.0
+scale = Vector2(4, 4)
+theme_override_constants/separation = 0
+metadata/_edit_use_anchors_ = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CreativeInventory/VBoxContainer" unique_id=1359961336]
 layout_mode = 2
@@ -837,59 +1044,212 @@ size_flags_vertical = 3
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
 columns = 9
 
 [node name="HotBar" type="HBoxContainer" parent="CreativeInventory/VBoxContainer" unique_id=572592643]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
+theme_override_constants/separation = 0
 
 [node name="HBSlot1" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=541404759]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot2" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=233595037]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot3" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=208557700]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot4" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=1622298178]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot5" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=1952043861]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot6" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=2055744735]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot7" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=730853025]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot8" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=904985391]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
 
 [node name="HBSlot9" type="TextureRect" parent="CreativeInventory/VBoxContainer/HotBar" unique_id=1462816768]
-custom_minimum_size = Vector2(64, 64)
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 2
-texture = ExtResource("3_1etfg")
+texture = ExtResource("10_rvumk")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=34517499]
+visible = false
+offset_right = 256.0
+offset_bottom = 256.0
+texture = ExtResource("9_pn61u")
+
+[node name="TextureRect4" type="TextureRect" parent="TextureRect" unique_id=1791181637]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 61.0
+offset_right = 94.0
+offset_bottom = 79.0
+texture = ExtResource("10_rvumk")
+
+[node name="TextureRect9" type="TextureRect" parent="TextureRect/TextureRect4" unique_id=54413559]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 17.0
+texture = ExtResource("11_ll5b4")
+
+[node name="TextureRect5" type="TextureRect" parent="TextureRect" unique_id=1268429453]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 61.0
+offset_right = 25.0
+offset_bottom = 79.0
+texture = ExtResource("10_rvumk")
+
+[node name="TextureRect10" type="TextureRect" parent="TextureRect/TextureRect5" unique_id=26242943]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 17.0
+texture = ExtResource("12_3k6xw")
+
+[node name="TextureRect6" type="TextureRect" parent="TextureRect" unique_id=289998911]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 43.0
+offset_right = 25.0
+offset_bottom = 61.0
+texture = ExtResource("10_rvumk")
+
+[node name="TextureRect11" type="TextureRect" parent="TextureRect/TextureRect6" unique_id=1041950563]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 17.0
+texture = ExtResource("13_dkerm")
+
+[node name="TextureRect7" type="TextureRect" parent="TextureRect" unique_id=1361563626]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 25.0
+offset_right = 25.0
+offset_bottom = 43.0
+texture = ExtResource("10_rvumk")
+
+[node name="TextureRect12" type="TextureRect" parent="TextureRect/TextureRect7" unique_id=921204851]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 17.0
+texture = ExtResource("14_72onm")
+
+[node name="TextureRect8" type="TextureRect" parent="TextureRect" unique_id=1958149429]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 25.0
+offset_bottom = 25.0
+texture = ExtResource("10_rvumk")
+
+[node name="TextureRect13" type="TextureRect" parent="TextureRect/TextureRect8" unique_id=150350998]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 17.0
+offset_bottom = 17.0
+texture = ExtResource("15_db6u7")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=514506535]
+visible = false
+offset_left = -4.0
+offset_top = 172.0
+offset_right = 178.0
+offset_bottom = 194.0
+texture = ExtResource("16_yy3iv")
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect2" unique_id=617361641]
+layout_mode = 0
+offset_left = 19.0
+offset_top = -1.0
+offset_right = 43.0
+offset_bottom = 22.0
+texture = ExtResource("17_7mxsn")
+
+[node name="ExperienceBarProgress" type="TextureRect" parent="." unique_id=60471899]
+visible = false
+offset_left = -3.0
+offset_top = 167.0
+offset_right = 179.0
+offset_bottom = 172.0
+texture = ExtResource("18_vlu7s")
+
+[node name="Container" type="TextureRect" parent="." unique_id=864509419]
+visible = false
+offset_left = 2.0
+offset_top = 196.0
+offset_right = 11.0
+offset_bottom = 205.0
+texture = ExtResource("19_igqi4")
+
+[node name="Full" type="TextureRect" parent="Container" unique_id=1972036941]
+visible = false
+layout_mode = 0
+offset_right = 9.0
+offset_bottom = 9.0
+texture = ExtResource("20_jath5")
+
+[node name="FoodEmpty" type="TextureRect" parent="." unique_id=2026517391]
+visible = false
+offset_left = 14.0
+offset_top = 196.0
+offset_right = 23.0
+offset_bottom = 205.0
+texture = ExtResource("21_fuvlu")
+
+[node name="FoodFull" type="TextureRect" parent="FoodEmpty" unique_id=1102729093]
+visible = false
+layout_mode = 0
+offset_right = 9.0
+offset_bottom = 9.0
+texture = ExtResource("22_3xtru")
 
 [connection signal="current_hotbar_slot_changed" from="." to="." method="_on_current_hotbar_slot_changed"]
 [connection signal="text_submitted" from="Chat/TypeInterface" to="." method="_on_type_interface_text_submitted"]
 [connection signal="pressed" from="MenuBG/PauseMenu/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="MenuBG/PauseMenu/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MenuBG/PauseMenu/Save" to="." method="_on_save_pressed"]

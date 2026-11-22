@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://hxdektpld4lb"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_m5p7v"]
+
+[resource]
+script = ExtResource("1_m5p7v")
+id = &"red_wool"
+mesh_name = "red_wool"
+drop_id = &"red_wool"
+hardness = 0.6
+tool_kind = &"hoe"
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

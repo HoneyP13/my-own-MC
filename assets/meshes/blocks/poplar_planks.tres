@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://c60fqo4ukbwql"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_ycl4w"]
+[ext_resource type="Texture2D" uid="uid://m1cmleso2ivn" path="res://assets/textures/block/poplar_planks.png" id="2_b7tv3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_ycl4w")
+shader_parameter/texture_2d = ExtResource("2_b7tv3")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

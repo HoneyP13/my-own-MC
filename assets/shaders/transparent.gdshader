@@ -26,5 +26,4 @@ void fragment() {
 
 	ALBEDO = c.rgb;
 	ALPHA = c.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.5;
 }

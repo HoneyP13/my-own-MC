@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cmtfvcv326get"]
+
+[ext_resource type="Shader" uid="uid://cru2eo06psci1" path="res://assets/shaders/transparent.gdshader" id="1_360gs"]
+[ext_resource type="Texture2D" uid="uid://dhsq0hlso2etx" path="res://assets/textures/block/light_blue_stained_glass.png" id="2_kxb6c"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_360gs")
+shader_parameter/grow_amount = 0.0
+shader_parameter/albedo_texture = ExtResource("2_kxb6c")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

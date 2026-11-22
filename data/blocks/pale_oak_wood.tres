@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c84rf67t1biho"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_603ck"]
+
+[resource]
+script = ExtResource("1_603ck")
+id = &"pale_oak_wood"
+mesh_name = "pale_oak_wood"
+drop_id = &"pale_oak_wood"
+hardness = 2.0
+tool_kind = &"axe"
+flammable = true
+ignite_odds = 5
+burn_odds = 5
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

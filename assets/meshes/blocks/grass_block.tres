@@ -10,14 +10,16 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2mkex"]
 render_priority = 0
 shader = ExtResource("1_w6xi1")
-shader_parameter/top_tex = ExtResource("4_0auak")
-shader_parameter/side_tex = ExtResource("3_m1038")
-shader_parameter/side_overlay_tex = ExtResource("4_abt50")
-shader_parameter/bottom_tex = ExtResource("2_m1038")
+shader_parameter/texture_top = ExtResource("4_0auak")
+shader_parameter/texture_side = ExtResource("3_m1038")
+shader_parameter/texture_side_overlay = ExtResource("4_abt50")
+shader_parameter/texture_bottom = ExtResource("2_m1038")
 shader_parameter/use_side_overlay = true
+shader_parameter/grow_amount = 0.0
 shader_parameter/colormap = ExtResource("3_dc11l")
 shader_parameter/climate_origin = Vector2(-48, -48)
 shader_parameter/climate_size = Vector2(96, 96)
+shader_parameter/item_climate = Vector2(0.8, 0.4)
 
 [resource]
 material = SubResource("ShaderMaterial_2mkex")

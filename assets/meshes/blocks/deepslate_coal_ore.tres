@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://ciino1in66muv"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_o2il1"]
+[ext_resource type="Texture2D" uid="uid://dqa8aix7fax15" path="res://assets/textures/block/deepslate_coal_ore.png" id="2_raydt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_o2il1")
+shader_parameter/texture_2d = ExtResource("2_raydt")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

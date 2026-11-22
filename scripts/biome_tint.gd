@@ -2,8 +2,8 @@ class_name BiomeTint
 extends RefCounted
 ## Minecraft's grass, leaves and plants are drawn in grey and coloured in-game: the colour comes from
 ## grass.png / foliage.png, looked up by the biome's temperature and rainfall. This file is the
-## "which temperature and rainfall is it HERE?" half; the shaders (tinted_cutout.gdshader and
-## tinted_grass_block.gdshader) do the colormap lookup.
+## "which temperature and rainfall is it HERE?" half; the shaders (tinted_grass_block, tinted_transparent
+## and tinted_greenery) do the colormap lookup.
 ##
 ## How it works: we bake a small texture covering the whole world, one pixel per block column,
 ## red = temperature, green = rainfall (both 0..1), from the same noise your TerrainGenerator already
@@ -58,7 +58,7 @@ static func setup(gen: TerrainGenerator, libraries: Array, half_world: int) -> i
 				if mat != null and not done.has(mat) and apply(mat):
 					done[mat] = true
 	if done.is_empty():
-		push_warning("BiomeTint: no material uses a tint shader yet (tinted_cutout / tinted_grass_block), so nothing is being tinted.")
+		push_warning("BiomeTint: no material uses a tint shader yet (tinted_grass_block / tinted_transparent / tinted_greenery), so nothing is being tinted.")
 	return done.size()
 
 

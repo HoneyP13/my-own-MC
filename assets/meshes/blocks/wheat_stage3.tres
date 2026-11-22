@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dc1x6xh5mfpjt"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_c2lal"]
+[ext_resource type="Texture2D" uid="uid://djhc8vrslsysj" path="res://assets/textures/block/wheat_stage3.png" id="2_c2lal"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_c2lal")
+shader_parameter/grow_amount = 0.250000011875
+shader_parameter/albedo_texture = ExtResource("2_c2lal")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

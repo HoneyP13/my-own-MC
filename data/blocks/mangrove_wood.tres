@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://djopfms1wfi6f"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_16sjf"]
+
+[resource]
+script = ExtResource("1_16sjf")
+id = &"mangrove_wood"
+mesh_name = "mangrove_wood"
+drop_id = &"mangrove_wood"
+hardness = 2.0
+tool_kind = &"axe"
+flammable = true
+ignite_odds = 5
+burn_odds = 5
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

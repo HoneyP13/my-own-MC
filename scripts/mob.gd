@@ -82,6 +82,13 @@ func _ready() -> void:
 	if running_speed <= 0.0:
 		running_speed = walking_speed * 1.6
 
+func find_nearest_player() -> Node:
+	var distances := []
+	var players := {}
+	for p in get_tree().get_nodes_in_group(&"players"):
+		distances.append(_flat_vector_to(p))
+		players[str(_flat_vector_to(p))] = p
+	return players.get(min(distances))
 
 func _apply_preset() -> void:
 	if not PRESETS.has(mob_id):
@@ -101,14 +108,14 @@ func _apply_preset() -> void:
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20.0: queue_free(); return
-	var player: Player = world.player
-	if player.is_game_paused: return
+	for player in get_tree().get_nodes_in_group(&"players"):
+		if player.is_game_paused: return
 	if not is_on_floor(): velocity += get_gravity() * delta
 	_attack_timer -= delta
 
 	# A player who can't be hurt (creative, flying, dead) is not a target. Give up at once, otherwise
 	# CHASE and ATTACK would hand the mob back and forth every frame while it stands next to them.
-	if (behavior == Behavior.CHASE or behavior == Behavior.ATTACK) and not _can_target(player):
+	if (behavior == Behavior.CHASE or behavior == Behavior.ATTACK) and not _can_target(find_nearest_player()):
 		_cancel_fuse()
 		behavior = Behavior.HUNT
 		_sees_player = false
@@ -126,29 +133,29 @@ func _physics_process(delta: float) -> void:
 				behavior = Behavior.ROAM
 		Behavior.CHASE:
 			speed = running_speed
-			var to_player := _flat_vector_to(player)
+			var to_player := _flat_vector_to(find_nearest_player())
 			_dir = to_player.normalized()
-			_update_awareness(delta, player)
+			_update_awareness(delta, find_nearest_player())
 			if _lost_timer <= 0.0:
 				behavior = Behavior.HUNT
-			elif to_player.length() < _reach() and _vertical_gap(player) < 1.6:
+			elif to_player.length() < _reach() and _vertical_gap(find_nearest_player()) < 1.6:
 				behavior = Behavior.ATTACK
 		Behavior.ATTACK:
 			_dir = Vector3.ZERO
-			face_target = _flat_vector_to(player)
-			_update_awareness(delta, player)
-			var close := face_target.length() < _reach() * 1.4 and _vertical_gap(player) < 1.8
-			if not _can_target(player) or not close:
+			face_target = _flat_vector_to(find_nearest_player())
+			_update_awareness(delta, find_nearest_player())
+			var close := face_target.length() < _reach() * 1.4 and _vertical_gap(find_nearest_player()) < 1.8
+			if not _can_target(find_nearest_player()) or not close:
 				_cancel_fuse()
 				behavior = Behavior.CHASE
 			elif explodes:
 				_tick_fuse(delta)
 			elif _attack_timer <= 0.0:
-				_melee(player)
+				_melee(find_nearest_player())
 		_:    # ROAM, HUNT, FOLLOW
 			_wander(delta)
 			if hostile:
-				_update_awareness(delta, player)
+				_update_awareness(delta, find_nearest_player())
 				if _sees_player:
 					behavior = Behavior.CHASE
 					_lost_timer = FORGET_TIME

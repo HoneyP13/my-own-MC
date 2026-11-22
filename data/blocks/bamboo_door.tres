@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dkrbqm008l4qy"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_p37dn"]
+
+[resource]
+script = ExtResource("1_p37dn")
+id = &"bamboo_door"
+mesh_name = "bamboo_door"
+drop_id = &"bamboo_door"
+hardness = 3.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

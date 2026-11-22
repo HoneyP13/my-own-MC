@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cwnc7qomk2pun"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_vlf6j"]
+
+[resource]
+script = ExtResource("1_vlf6j")
+id = &"yellow_poplar_leaves"
+mesh_name = "yellow_poplar_leaves"
+drop_id = &"poplar_sapling"
+drop_chance = 5
+drop_id_2 = &"stick"
+drop_chance_2 = 2
+hardness = 0.2
+tool_kind = &"hoe"
+blast_resistance = 0.2
+flammable = true
+ignite_odds = 30
+burn_odds = 60
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

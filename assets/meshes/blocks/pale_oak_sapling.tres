@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://b3lnnv464w4hy"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_e2wvy"]
+[ext_resource type="Texture2D" uid="uid://ck701wlacgstb" path="res://assets/textures/block/pale_oak_sapling.png" id="2_pd4qw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_e2wvy")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_pd4qw")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

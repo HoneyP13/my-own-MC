@@ -1,7 +1,7 @@
 class_name Player
 extends CharacterBody3D
 
-@export var username : String
+@export var username : StringName
 ## Can we move around?
 @export var can_move : bool = true
 ## Are we affected by gravity?
@@ -16,6 +16,7 @@ extends CharacterBody3D
 @export_group("Speeds")
 ## Look around rotation speed.
 @export var look_speed : float = 0.002
+@export var joy_look_speed : int = 1000
 ## Normal speed.
 @export var base_speed : float = 5.0
 ## Speed of jump.
@@ -55,15 +56,24 @@ extends CharacterBody3D
 @export var input_scroll_down : String = "scroll down"
 @export var input_select : String = "select block"
 @export var input_hide_ui : String = "hide ui"
+@export var input_go_back : String = "go back"
+@export var input_accept : String = "accept"
+@export var input_settings : String = "settings"
+@export var input_look_left : String = "look left"
+@export var input_look_right : String = "look right"
+@export var input_look_up : String = "look up"
+@export var input_look_down : String = "look down"
 
 @export_group("Block Targeting")
 ## How far (in world units) we can reach to hit/use a block.
 @export var reach : float = 5.0
 
+
 const FULL_HEALTH := 20
 const FULL_HUNGER := 20
 var health = FULL_HEALTH
 var hunger = FULL_HUNGER
+var player_id: StringName
 
 var mouse_captured : bool = false
 var look_rotation : Vector2
@@ -95,8 +105,9 @@ signal hit_pressed()
 signal use_pressed()
 signal select_pressed()
 signal drop_item_pressed()
+signal go_back()
 signal scrolled(is_up: bool)
-enum Gamemode { SURVIVAL, CREATIVE }
+enum Gamemode { SURVIVAL, CREATIVE, SPECTATOR, HARDCORE }
 signal current_gamemode_changed(Gamemode)
 var current_gamemode = Gamemode.SURVIVAL:
 	set(value):
@@ -104,26 +115,73 @@ var current_gamemode = Gamemode.SURVIVAL:
 		current_gamemode_changed.emit(current_gamemode)
 var can_be_hurt : bool = true
 enum { LIQUID, ENTITY, BLOCK }
+var bed_spawn := Vector3i(0, -999999, 0)   # cell of the foot of the bed you last used (NO_CELL = none)
+# Always reflects the selected slot
+var held_item:
+	get:
+		return inv.hotbar[hud.current_hotbar_slot]
 
 ## IMPORTANT REFERENCES
 @onready var head: Node3D = $player_model/Waist/Head2
 @onready var collider: CollisionShape3D = $Collider
 @onready var hud: CanvasLayer = $"../HUD"
-@onready var world: Node3D = $".."
+@onready var world := get_parent()
+@onready var inv: Inventory = $Inventory
+@onready var dimension: int = 0
+@onready var viewport: SubViewportContainer = $"../.."
+@onready var sub_viewport: SubViewport = $".."
 
 
+var is_debug_enabled : bool = false
 var is_crouching : bool = false
 var crouch_height : float = 1.0
 @onready var stand_height : float = collider.shape.height   # 1.8, read from the scene
 @onready var head_stand_y : float = head.position.y         # 0.5, read from the scene
 
 func _ready() -> void:
-	if username.length() < 4 or username.length() > 18:
-		username = "InvalidUser"
+	if username.length() < 4 or username.length() > 20:
+		username = &"InvalidUser"
+	var p: int = 1 if not get_tree().has_group(&"p1") else 2 if not \
+	get_tree().has_group(&"p2") else 3 if not get_tree().has_group(&"p3") \
+	else 4 if not get_tree().has_group(&"p4") else 0
+	if p == 0: return
+	var group: StringName
+	match p:
+		1: group = &"p1"
+		2: group = &"p2"
+		3: group = &"p3"
+		4: group = &"p4"
+	viewport.add_to_group(group, true)
+	sub_viewport.add_to_group(group, true)
+	self.add_to_group(group, true)
+	hud.add_to_group(group, true)
+	self.add_to_group(&"players", true)
+	hud.add_to_group(&"UIs", true)
+	player_id = username + group
 	check_input_mappings()
 	look_rotation.y = rotation.y
 	look_rotation.x = head.rotation.x
 	capture_mouse()
+
+var uses_mouse := true
+
+func bind_to_device(slot: int, device: int, use_keyboard: bool) -> void:
+	uses_mouse = use_keyboard
+	for prop in get_property_list():
+		if prop.name.begins_with("input_") and prop.type == TYPE_STRING:
+			var base: String = get(prop.name)
+			if not InputMap.has_action(base): continue
+			var new_name := "%s p%d" % [base, slot]
+			if not InputMap.has_action(new_name):
+				InputMap.add_action(new_name, InputMap.action_get_deadzone(base))
+				for ev in InputMap.action_get_events(base):
+					if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
+						var e := ev.duplicate()
+						e.device = device
+						InputMap.action_add_event(new_name, e)
+					elif use_keyboard:
+						InputMap.action_add_event(new_name, ev.duplicate())
+			set(prop.name, new_name)
 
 var double_tapped := false
 func _unhandled_input(event: InputEvent) -> void:
@@ -135,7 +193,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Look around
-	if mouse_captured and event is InputEventMouseMotion:
+	if mouse_captured and uses_mouse and event is InputEventMouseMotion:
 		rotate_look(event.relative)
 	# Scroll through the hotbar
 	if mouse_captured and event.is_action_pressed(input_scroll_up):
@@ -164,8 +222,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	# CLOSE a screen too. The world ignores them when they don't apply.
 	if event.is_action_pressed(input_open_inventory):
 		open_inventory.emit()
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed(input_settings) and event.device != InputEvent.DEVICE_ID_KEYBOARD:
 		open_menu.emit()
+	if event.is_action_pressed("ui_cancel") and not event.is_echo():
+		open_menu.emit()
+	if event.is_action_pressed(input_go_back):
+		go_back.emit()
 
 	# Toggle freefly mode.
 	# Use the event itself here, not Input.is_action_just_pressed(): _unhandled_input runs once per
@@ -268,10 +330,17 @@ func apply_knockback(dir: Vector3, strength: float) -> void:
 
 var hunger_timer := 0.0
 var regen_timer := 0.0
+var input_check_timer := 0.0
+
 func _process(delta: float) -> void:
-	if current_gamemode == Gamemode.CREATIVE: return
 	if is_game_paused: return
-	elif health < FULL_HEALTH and not is_dead and not taking_damage and is_satiated:
+	if not is_menu_open and not is_dead:
+		var joy_input := Input.get_vector(input_look_left, input_look_right, input_look_up, input_look_down)
+		if joy_input != Vector2.ZERO:
+			rotate_look(joy_input * joy_look_speed * delta)
+
+	if current_gamemode == Gamemode.CREATIVE: return
+	if health < FULL_HEALTH and not is_dead and not taking_damage and is_satiated:
 		regen_timer += delta
 		if regen_timer >= 3.0:
 			regen_timer = 0.0
@@ -283,9 +352,6 @@ func _process(delta: float) -> void:
 			feast(-1)
 	else:
 		regen_timer = 0.0
-
-
-
 
 
 
@@ -335,7 +401,7 @@ func feast(value: int, item: Variant = null) -> void:
 	if value > 0:
 		hunger = clampi(hunger + value, 0, FULL_HUNGER)
 	hunger_changed.emit(hunger)
-	if item: world._consume_held_item()
+	if item: world._consume_held_item(self)
 	is_satiated = true if hunger >= 17 else false
 	is_starving = true if hunger == 0 else false
 
@@ -360,8 +426,10 @@ func die() -> void:
 ## Bring the player back to life at `pos`.
 func respawn(pos: Vector3) -> void:
 	velocity = Vector3.ZERO
+	knockback = Vector3.ZERO
 	global_position = pos
 	hurt(-20)
+	feast(20)
 	is_dead = false
 
 @onready var collider_stand_y : float = collider.position.y   # 0.9, read from the scene
@@ -434,3 +502,11 @@ func _on_is_dead_changed(is_true: bool) -> void:
 
 func _on_current_gamemode_changed(gamemode: Variant) -> void:
 	can_be_hurt = false if gamemode == Gamemode.CREATIVE else true
+
+
+func _on_hud_current_hotbar_slot_changed(slot: int) -> void:
+	held_item = inv.hotbar[slot]
+
+
+func _on_inventory_refresh_slots() -> void:
+	hud.refresh_slots()

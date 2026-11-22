@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bcw25alrmjjf7"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_xa03l"]
+[ext_resource type="Texture2D" uid="uid://c4i84rgyq5xpp" path="res://assets/textures/block/netherrack.png" id="2_53dcd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_xa03l")
+shader_parameter/texture_2d = ExtResource("2_53dcd")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

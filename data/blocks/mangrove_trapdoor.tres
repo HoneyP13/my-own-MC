@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://w488uvi1svgu"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_etg2q"]
+
+[resource]
+script = ExtResource("1_etg2q")
+id = &"mangrove_trapdoor"
+mesh_name = "mangrove_trapdoor"
+drop_id = &"mangrove_trapdoor"
+hardness = 3.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+transparent = true
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

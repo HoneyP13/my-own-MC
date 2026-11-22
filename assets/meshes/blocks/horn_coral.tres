@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bsag2n1xf0mkg"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_gmd63"]
+[ext_resource type="Texture2D" uid="uid://btv83k0rl62k5" path="res://assets/textures/block/horn_coral.png" id="2_mswoh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_gmd63")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_mswoh")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

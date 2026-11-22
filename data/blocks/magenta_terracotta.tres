@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dr3rrq14g8ywb"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_deon7"]
+
+[resource]
+script = ExtResource("1_deon7")
+id = &"magenta_terracotta"
+mesh_name = "magenta_terracotta"
+drop_id = &"magenta_terracotta"
+tool_kind = &"pickaxe"
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

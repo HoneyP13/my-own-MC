@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://d3nekd20d44ep"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_epge7"]
+
+[resource]
+script = ExtResource("1_epge7")
+id = &"_tracrimson_trapdoorpdoor"
+mesh_name = "crimson_trapdoor"
+drop_id = &"crimson_trapdoor"
+hardness = 3.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+transparent = true
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

@@ -10,6 +10,8 @@ shader = ExtResource("1_d7uvr")
 shader_parameter/texture_top = ExtResource("2_fh2me")
 shader_parameter/texture_side = ExtResource("3_d7uvr")
 shader_parameter/texture_bottom = ExtResource("2_fh2me")
+shader_parameter/grow_amount = 0.0
+shader_parameter/enable_aplha = false
 
 [resource]
 material = SubResource("ShaderMaterial_p88hg")

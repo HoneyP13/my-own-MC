@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://qmwu6jct6n1g"]
+
+[ext_resource type="Texture2D" uid="uid://b61g12mi7tri1" path="res://assets/textures/item/acacia_door.png" id="1_vmb8u"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_8k1ng"]
+
+[resource]
+script = ExtResource("2_8k1ng")
+block_id = &"acacia_door"
+id = &"acacia_door"
+display_name = "acacia_door"
+icon = ExtResource("1_vmb8u")
+tags = Array[int]([58, 194])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

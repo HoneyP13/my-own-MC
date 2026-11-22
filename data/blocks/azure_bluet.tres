@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cwrjk2t3nd65"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_jmb3a"]
+
+[resource]
+script = ExtResource("1_jmb3a")
+id = &"azure_bluet"
+mesh_name = "azure_bluet"
+drop_id = &"azure_bluet"
+hardness = 0.0
+transparent = true
+flammable = true
+ignite_odds = 60
+burn_odds = 100
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://sguh884arvqj"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_prlpl"]
+
+[resource]
+script = ExtResource("1_prlpl")
+id = &"birch_door"
+mesh_name = "birch_door"
+drop_id = &"birch_door"
+hardness = 3.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

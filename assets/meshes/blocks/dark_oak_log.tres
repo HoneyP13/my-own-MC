@@ -1,0 +1,15 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://beq03h4ij7y0l"]
+
+[ext_resource type="Shader" uid="uid://bp4b6uvfwkd4o" path="res://assets/shaders/directional_3_axis.gdshader" id="1_mbfpi"]
+[ext_resource type="Texture2D" uid="uid://cmcxkggftxwtp" path="res://assets/textures/block/dark_oak_log.png" id="2_1vg63"]
+[ext_resource type="Texture2D" uid="uid://do06xdl2r8158" path="res://assets/textures/block/dark_oak_log_top.png" id="3_m2pxk"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eqxey"]
+render_priority = 0
+shader = ExtResource("1_mbfpi")
+shader_parameter/texture_top = ExtResource("3_m2pxk")
+shader_parameter/texture_side = ExtResource("2_1vg63")
+shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
+
+[resource]
+material = SubResource("ShaderMaterial_eqxey")

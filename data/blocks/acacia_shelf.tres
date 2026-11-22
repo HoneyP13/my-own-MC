@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://s7ko2y0ug0qv"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3j2xo"]
+
+[resource]
+script = ExtResource("1_3j2xo")
+id = &"acacia_shelf"
+mesh_name = "acacia_shelf"
+drop_id = &"acacia_shelf"
+hardness = 2.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+flammable = true
+ignite_odds = 30
+burn_odds = 20
+waterloggable = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

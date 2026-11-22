@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bouuyj2f30e3x"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_3e4fi"]
+[ext_resource type="Texture2D" uid="uid://0fa52ue7cbfl" path="res://assets/textures/block/stone_bricks.png" id="2_h8cnl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_3e4fi")
+shader_parameter/texture_2d = ExtResource("2_h8cnl")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

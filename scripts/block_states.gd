@@ -85,7 +85,7 @@ func refresh(cell: Vector3i) -> void:
 	if want_item != GridMap.INVALID_CELL_ITEM and want_item != item:
 		grid.set_cell_item(cell, want_item, grid.get_cell_item_orientation(cell))
 
-	if block.id == &"fence":
+	if BlockRules.kind_of(block.id) == &"fence":
 		_update_fence(cell)
 	else:
 		_remove_overlay(cell)
@@ -96,28 +96,28 @@ func refresh_neighbors(cell: Vector3i) -> void:
 		refresh(cell + n)
 
 
-## Fence arms are overlays, so after loading a save they have to be rebuilt.
+## Fence arms are overlays, so after loading a save they have to be rebuilt (for every kind of fence).
 func rebuild_overlays() -> void:
-	var fence: BlockDef = Registry.get_block(&"fence")
-	if fence == null:
-		return
-	var id := grid.mesh_library.find_item_by_name(fence.mesh_name)
-	if id == GridMap.INVALID_CELL_ITEM:
-		return
-	for cell: Vector3i in grid.get_used_cells_by_item(id):
-		refresh(cell)
+	for b: BlockDef in Registry.blocks.values():
+		if BlockRules.kind_of(b.id) != &"fence":
+			continue
+		var id := grid.mesh_library.find_item_by_name(b.mesh_name)
+		if id == GridMap.INVALID_CELL_ITEM:
+			continue
+		for cell: Vector3i in grid.get_used_cells_by_item(id):
+			refresh(cell)
 
 
 # --- Multi-cell blocks -----------------------------------------------------------
 
-func can_place_multi(block_id: StringName, origin: Vector3i, turns: int) -> bool:
+func can_place_multi(block_id: StringName, origin: Vector3i, turns: int, player: Player) -> bool:
 	for part: StringName in BlockRules.parts(block_id):
 		var c := origin + BlockRules.part_offset(block_id, part, turns)
 		if c.y < world.MIN_BUILD_HEIGHT or c.y > world.MAX_BUILD_HEIGHT:
 			return false
 		if grid.get_cell_item(c) != GridMap.INVALID_CELL_ITEM or world.is_solid_at(c):
 			return false
-		if world._cell_overlaps_player(c):
+		if world._cell_overlaps_player(c, player):
 			return false
 	return true
 

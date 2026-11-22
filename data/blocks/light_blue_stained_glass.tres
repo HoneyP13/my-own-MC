@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c8nqgy2kfup3u"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_tnedv"]
+
+[resource]
+script = ExtResource("1_tnedv")
+id = &"light_blue_stained_glass"
+mesh_name = "light_blue_stained_glass"
+drop_id = &"light_blue_stained_glass"
+tool_kind = &"pickaxe"
+needs_silk_touch = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

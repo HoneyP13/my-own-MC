@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cvrfhps01654h"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_405eg"]
+[ext_resource type="Texture2D" uid="uid://be8c8ccsrp8hb" path="res://assets/textures/block/cobweb.png" id="2_ct8bt"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_405eg")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_ct8bt")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

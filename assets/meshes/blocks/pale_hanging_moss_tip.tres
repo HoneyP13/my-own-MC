@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://ql4dkoxwupfw"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_qdb7t"]
+[ext_resource type="Texture2D" uid="uid://cv8phkldqhfyp" path="res://assets/textures/block/pale_hanging_moss_tip.png" id="2_qdb7t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_qdb7t")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_qdb7t")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

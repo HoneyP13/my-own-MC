@@ -10,6 +10,8 @@ shader = ExtResource("1_fh6xn")
 shader_parameter/texture_top = ExtResource("4_f1hss")
 shader_parameter/texture_side = ExtResource("3_kfl27")
 shader_parameter/texture_bottom = ExtResource("4_f1hss")
+shader_parameter/grow_amount = 0.0
+shader_parameter/enable_aplha = false
 
 [resource]
 material = SubResource("ShaderMaterial_p88hg")

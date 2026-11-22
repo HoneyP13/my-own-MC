@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://did5yycf5bph6"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_41von"]
+[ext_resource type="Texture2D" uid="uid://g6o4tc8k7gh1" path="res://assets/textures/block/azure_bluet.png" id="2_dico0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_41von")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_dico0")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

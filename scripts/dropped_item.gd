@@ -46,7 +46,7 @@ func setup(id: StringName, n: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20.0: queue_free(); return
-	var world := get_parent()
+	var _world := get_parent()
 	_age += delta
 	_retry -= delta
 	_model.rotation.y += delta
@@ -54,11 +54,12 @@ func _physics_process(delta: float) -> void:
 	if _age > DESPAWN_TIME:
 		queue_free()
 		return
-	if _age < 0.5 or world.player.is_dead or _retry > 0.0: return   # delay, so a fresh drop isn't instantly vacuumed
-	var to_player: Vector3 = world.player.global_position + Vector3.UP * 0.9 - global_position
-	if to_player.length() < PICKUP_RANGE:
-		count = world.hud.add_item(item_id, count)
-		if count <= 0: queue_free()
-		else: _retry = 0.3    # inventory full: try again shortly
-	elif to_player.length() < MAGNET_RANGE:
-		linear_velocity = to_player.normalized() * 6.0
+	for player in get_tree().get_nodes_in_group(&"players"):
+		if _age < 0.5 or player.is_dead or _retry > 0.0: return   # delay, so a fresh drop isn't instantly vacuumed
+		var to_player: Vector3 = player.global_position + Vector3.UP * 0.9 - global_position
+		if to_player.length() < PICKUP_RANGE:
+			count = player.inv.add_item(item_id, count)
+			if count <= 0: queue_free()
+			else: _retry = 0.3    # inventory full: try again shortly
+		elif to_player.length() < MAGNET_RANGE:
+			linear_velocity = to_player.normalized() * 6.0

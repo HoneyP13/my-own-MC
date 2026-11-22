@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cpu2v8b827sym"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ybysi"]
+
+[resource]
+script = ExtResource("1_ybysi")
+id = &"pale_oak_sapling"
+mesh_name = "pale_oak_sapling"
+drop_id = &"pale_oak_sapling"
+transparent = true
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

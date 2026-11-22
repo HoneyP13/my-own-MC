@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://j00v201pbj1c"]
+
+[ext_resource type="Texture2D" uid="uid://coaie6t4thca6" path="res://assets/textures/block/allium.png" id="1_01niw"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_p60wm"]
+
+[resource]
+script = ExtResource("2_p60wm")
+id = &"allium"
+display_name = "allium"
+icon = ExtResource("1_01niw")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

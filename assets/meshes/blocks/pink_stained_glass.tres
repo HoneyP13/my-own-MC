@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dumpsqx4l1lwt"]
+
+[ext_resource type="Shader" uid="uid://cru2eo06psci1" path="res://assets/shaders/transparent.gdshader" id="1_aljlc"]
+[ext_resource type="Texture2D" uid="uid://c41y6mqt1ywpe" path="res://assets/textures/block/pink_stained_glass.png" id="2_oufx7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_aljlc")
+shader_parameter/grow_amount = 0.0
+shader_parameter/albedo_texture = ExtResource("2_oufx7")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

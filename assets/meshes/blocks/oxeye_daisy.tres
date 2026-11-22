@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://bxkktorojmdro"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_2kvhj"]
+[ext_resource type="Texture2D" uid="uid://bxe2psbhg27yc" path="res://assets/textures/block/oxeye_daisy.png" id="2_7oaeo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_2kvhj")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_7oaeo")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

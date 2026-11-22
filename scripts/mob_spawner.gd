@@ -30,37 +30,39 @@ func setup(p_world: Node3D) -> void:
 
 
 func _process(delta: float) -> void:
-	if not enabled or world.player.is_dead or world.player.is_game_paused:
-		return
+	#if not enabled or world.player.is_dead or world.player.is_game_paused:
+		#return
 	_timer -= delta
 	if _timer > 0.0:
 		return
 	_timer = CHECK_INTERVAL
 	_despawn_far()
-	if world.player.can_be_hurt:    # no point filling a creative-mode world with things that can't hurt you
-		_try_spawn()
+	for player in get_tree().get_nodes_in_group(&"players"):
+		if player.can_be_hurt:    # no point filling a creative-mode world with things that can't hurt you
+			_try_spawn()
 
 
 func _try_spawn() -> void:
 	if get_tree().get_nodes_in_group("hostile").size() >= MAX_HOSTILE:
 		return
-	var p: Vector3 = world.player.global_position
-	for _attempt in ATTEMPTS_PER_CHECK:
-		var angle := randf() * TAU
-		var dist := randf_range(MIN_DISTANCE, MAX_DISTANCE)
-		var x := floori(p.x + cos(angle) * dist)
-		var z := floori(p.z + sin(angle) * dist)
-		if not world.in_world_bounds(x, z):
-			continue
-		var y: int = world.find_standing_y(x, z, floori(p.y))
-		if y == world.NO_Y:
-			continue
-		var cell := Vector3i(x, y, z)
-		var pos := Vector3(x + 0.5, y + 0.5, z + 0.5)
-		if world.fluid_at(pos) != &"" or not _is_dark(cell):
-			continue
-		world.spawn_mob(_pick(), pos)
-		return    # one per check, so a night doesn't start with a crowd
+	for player in get_tree().get_nodes_in_group(&"player"):
+		var p: Vector3 = player.global_position
+		for _attempt in ATTEMPTS_PER_CHECK:
+			var angle := randf() * TAU
+			var dist := randf_range(MIN_DISTANCE, MAX_DISTANCE)
+			var x := floori(p.x + cos(angle) * dist)
+			var z := floori(p.z + sin(angle) * dist)
+			if not world.in_world_bounds(x, z):
+				continue
+			var y: int = world.find_standing_y(x, z, floori(p.y))
+			if y == world.NO_Y:
+				continue
+			var cell := Vector3i(x, y, z)
+			var pos := Vector3(x + 0.5, y + 0.5, z + 0.5)
+			if world.fluid_at(pos) != &"" or not _is_dark(cell):
+				continue
+			world.spawn_mob(_pick(), pos)
+			return    # one per check, so a night doesn't start with a crowd
 
 
 func _is_dark(cell: Vector3i) -> bool:
@@ -83,14 +85,15 @@ func _pick() -> StringName:
 
 
 func _despawn_far() -> void:
-	var p: Vector3 = world.player.global_position
-	var dn: DayNight = world.day_night
-	for m: Mob in get_tree().get_nodes_in_group("hostile"):
-		var d := m.global_position.distance_to(p)
-		if d > DESPAWN_DISTANCE:
-			m.queue_free()
-		elif d > FAR_DISTANCE and randf() < 0.15:
-			m.queue_free()
-		elif d > 20.0 and dn != null and dn.is_daytime() and randf() < 0.25 \
-				and world.is_sky_exposed(m.global_position + Vector3.UP * 1.8):
-			m.queue_free()    # creepers don't burn, so they just wander off when the sun's up
+	for player in get_tree().get_nodes_in_group(&"players"):
+		var p: Vector3 = player.global_position
+		var dn: DayNight = world.day_night
+		for m: Mob in get_tree().get_nodes_in_group("hostile"):
+			var d := m.global_position.distance_to(p)
+			if d > DESPAWN_DISTANCE:
+				m.queue_free()
+			elif d > FAR_DISTANCE and randf() < 0.15:
+				m.queue_free()
+			elif d > 20.0 and dn != null and dn.is_daytime() and randf() < 0.25 \
+					and world.is_sky_exposed(m.global_position + Vector3.UP * 1.8):
+				m.queue_free()    # creepers don't burn, so they just wander off when the sun's up

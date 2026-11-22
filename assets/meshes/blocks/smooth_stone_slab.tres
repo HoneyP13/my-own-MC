@@ -1,0 +1,17 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://d2f4jt5dgo82k"]
+
+[ext_resource type="Shader" uid="uid://b4ge0cueitoa4" path="res://assets/shaders/constant_texture_3.gdshader" id="1_whpjk"]
+[ext_resource type="Texture2D" uid="uid://cdp83xnjhiibe" path="res://assets/textures/block/smooth_stone.png" id="2_whpjk"]
+[ext_resource type="Texture2D" uid="uid://dhoxq04eibknf" path="res://assets/textures/block/smooth_stone_slab_side.png" id="3_dx3jc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_whpjk")
+shader_parameter/texture_top = ExtResource("2_whpjk")
+shader_parameter/texture_side = ExtResource("3_dx3jc")
+shader_parameter/texture_bottom = ExtResource("2_whpjk")
+shader_parameter/grow_amount = 0.0
+shader_parameter/enable_aplha = false
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

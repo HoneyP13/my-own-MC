@@ -1,0 +1,12 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://de23njv1tb24v"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_o8pqe"]
+[ext_resource type="Texture2D" uid="uid://c3vw4u365ds15" path="res://assets/textures/block/cut_copper.png" id="2_phxyq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
+render_priority = 0
+shader = ExtResource("1_o8pqe")
+shader_parameter/texture_2d = ExtResource("2_phxyq")
+
+[resource]
+material = SubResource("ShaderMaterial_6ga24")

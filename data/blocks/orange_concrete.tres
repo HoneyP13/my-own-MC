@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://0qgy74qo7fyq"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_0iypp"]
+
+[resource]
+script = ExtResource("1_0iypp")
+id = &"orange_concrete"
+mesh_name = "orange_concrete"
+drop_id = &"orange_concrete"
+tool_kind = &"pickaxe"
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

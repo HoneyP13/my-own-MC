@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dkwri7vk34enq"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_plvjg"]
+[ext_resource type="Texture2D" uid="uid://41s2tsttqkx1" path="res://assets/textures/block/acacia_sapling.png" id="2_22k6m"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_plvjg")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_22k6m")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")
