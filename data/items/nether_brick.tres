@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dd65ju4uauifn"]
+
+[ext_resource type="Texture2D" uid="uid://bo3ta0an5eyiw" path="res://assets/textures/item/nether_brick.png" id="1_46mdj"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_mlsh7"]
+
+[resource]
+script = ExtResource("1_mlsh7")
+id = &"nether_brick"
+display_name = "nether_brick"
+icon = ExtResource("1_46mdj")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

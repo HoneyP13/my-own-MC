@@ -15,4 +15,5 @@ flammable = true
 ignite_odds = 5
 burn_odds = 20
 waterloggable = true
+sound = &"wood"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

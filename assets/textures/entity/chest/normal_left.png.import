@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx7sjaqpmjtyl"
-path.s3tc="res://.godot/imported/normal_left.png-3f5551d308148e3a55fc1c18fc2c740f.s3tc.ctex"
+path="res://.godot/imported/normal_left.png-3f5551d308148e3a55fc1c18fc2c740f.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/textures/entity/chest/normal_left.png"
-dest_files=["res://.godot/imported/normal_left.png-3f5551d308148e3a55fc1c18fc2c740f.s3tc.ctex"]
+dest_files=["res://.godot/imported/normal_left.png-3f5551d308148e3a55fc1c18fc2c740f.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,9 +23,9 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
-roughness/mode=0
+roughness/mode=1
 roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1

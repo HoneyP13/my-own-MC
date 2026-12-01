@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bmjwynd3k6sof"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_jassf"]
+[ext_resource type="Texture2D" uid="uid://by07an75psg5g" path="res://assets/textures/item/copper_helmet.png" id="1_o7ylk"]
+
+[resource]
+script = ExtResource("1_jassf")
+id = &"copper_helmet"
+display_name = "copper_helmet"
+icon = ExtResource("1_o7ylk")
+max_stack = 1
+tags = Array[int]([87])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

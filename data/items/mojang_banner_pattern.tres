@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://u64eh70wfyc1"]
+
+[ext_resource type="Texture2D" uid="uid://w7ovigy8hkdd" path="res://assets/textures/item/mojang_banner_pattern.png" id="1_v8vfh"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_dh86p"]
+
+[resource]
+script = ExtResource("2_dh86p")
+id = &"mojang_banner_pattern"
+display_name = "Mojang Banner Pattern"
+icon = ExtResource("1_v8vfh")

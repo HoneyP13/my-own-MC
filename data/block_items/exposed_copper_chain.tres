@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://vpc24sk78sco"]
+
+[ext_resource type="Texture2D" uid="uid://bvtc6p3q8lsjk" path="res://assets/textures/item/exposed_copper_chain.png" id="1_e3rfr"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_lj061"]
+
+[resource]
+script = ExtResource("2_lj061")
+block_id = &"exposed_copper_chain"
+id = &"exposed_copper_chain"
+display_name = "Exposed Copper Chain"
+icon = ExtResource("1_e3rfr")

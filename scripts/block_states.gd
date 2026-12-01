@@ -82,8 +82,15 @@ func refresh(cell: Vector3i) -> void:
 
 	var want := BlockRules.mesh_for(block.id, block.mesh_name, get_state(cell))
 	var want_item := grid.mesh_library.find_item_by_name(want)
-	if want_item != GridMap.INVALID_CELL_ITEM and want_item != item:
-		grid.set_cell_item(cell, want_item, grid.get_cell_item_orientation(cell))
+	var s := get_state(cell)
+	var want_orient := grid.get_cell_item_orientation(cell)
+	if BlockRules.kind_of(block.id) == &"door" and s.has("turns"):
+		var t: int = s["turns"] + BlockRules.mesh_turns(block.id) + (0 if not s.get("open", false) else (1 if s.get("hinge", &"left") == &"left" else -1))
+		want_orient = grid.get_orthogonal_index_from_basis(Basis(Vector3.UP, t * PI / 2.0))
+	if want_item != GridMap.INVALID_CELL_ITEM and (want_item != item or want_orient != grid.get_cell_item_orientation(cell)):
+		world.chunks.mark_dirty(cell)
+		grid.set_cell_item(cell, want_item, want_orient)
+
 
 	if BlockRules.kind_of(block.id) == &"fence":
 		_update_fence(cell)
@@ -133,6 +140,7 @@ func place_multi(block_id: StringName, origin: Vector3i, turns: int) -> void:
 		if item == GridMap.INVALID_CELL_ITEM:
 			push_warning("BlockStates: no mesh for %s/%s" % [block_id, part])
 			continue
+		world.chunks.mark_dirty(c)
 		grid.set_cell_item(c, item, orientation)
 		data[c] = {"block": block_id, "part": part, "origin": origin, "turns": turns}
 		placed.append(c)
@@ -178,13 +186,22 @@ func _update_fence(cell: Vector3i) -> void:
 
 	var root := Node3D.new()
 	root.set_meta("mask", mask)
+	var body := StaticBody3D.new()
+	body.collision_layer = grid.collision_layer
+	body.collision_mask = 0
+	root.add_child(body)
 	add_child(root)
 	root.global_position = grid.to_global(grid.map_to_local(cell))
 	var mat := _fence_material(cell)
 	for i in SIDES.size():
-		if mask & (1 << i) == 0:
-			continue
+		if mask & (1 << i) == 0: continue
 		var dir := Vector3(SIDES[i])
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(0.25 if dir.x == 0.0 else 0.5, 1.5, 0.25 if dir.z == 0.0 else 0.5)
+		var cs := CollisionShape3D.new()
+		cs.shape = shape
+		cs.position = dir * 0.25 + Vector3(0, 0.25, 0)   # cell centre is y=0, so 1.5 tall from the floor
+		body.add_child(cs)
 		for y in [-0.03, 0.34]:    # the two rails
 			var bar := MeshInstance3D.new()
 			var box := BoxMesh.new()
@@ -216,3 +233,29 @@ func _remove_overlay(cell: Vector3i) -> void:
 	if n != null:
 		n.queue_free()
 		_overlays.erase(cell)
+
+
+
+func interact(cell: Vector3i, player: Player) -> bool:
+	var item := grid.get_cell_item(cell)
+	if item == GridMap.INVALID_CELL_ITEM: return false
+	var block: BlockDef = world._block_for_item(item)
+	if block == null: return false
+	match BlockRules.kind_of(block.id):
+		&"door":
+			if block.id == &"iron_door": return false    # redstone only
+			_toggle_open(cell)
+			return true
+	return false
+
+
+func _toggle_open(cell: Vector3i) -> void:
+	var now: bool = not get_state(cell).get("open", false)
+	for c in cells_of(cell):          # bottom and top halves together
+		set_state(c, &"open", now)
+
+
+func on_neighbor_changed(cell, from): pass
+func on_tick(cell): pass
+func on_placed(cell): pass
+func on_broken(cell): pass

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dem166l8s6gel"]
+
+[ext_resource type="Texture2D" uid="uid://0qb3mg6ywafk" path="res://assets/textures/item/tadpole_spawn_egg.png" id="1_5e47w"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_w8620"]
+
+[resource]
+script = ExtResource("1_w8620")
+id = &"tadpole_spawn_egg"
+display_name = "tadpole_spawn_egg"
+icon = ExtResource("1_5e47w")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://densssfnmyo01"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_bb3pv"]
+[ext_resource type="Texture2D" uid="uid://4an5saajn0sk" path="res://assets/textures/item/brown_egg.png" id="1_wm8u3"]
+
+[resource]
+script = ExtResource("1_bb3pv")
+id = &"brown_egg"
+display_name = "brown_egg"
+icon = ExtResource("1_wm8u3")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

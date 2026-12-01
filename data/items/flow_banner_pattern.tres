@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ctlnvq5ixjkbf"]
+
+[ext_resource type="Texture2D" uid="uid://bs0ulviv8rx3n" path="res://assets/textures/item/flow_banner_pattern.png" id="1_6su7m"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_r6q7g"]
+
+[resource]
+script = ExtResource("1_r6q7g")
+id = &"flow_banner_pattern"
+display_name = "flow_banner_pattern"
+icon = ExtResource("1_6su7m")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

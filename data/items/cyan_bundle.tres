@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://tldthpx43et6"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_po8ka"]
+[ext_resource type="Texture2D" uid="uid://y8i5co2d48ll" path="res://assets/textures/item/cyan_bundle.png" id="1_t1hcm"]
+
+[resource]
+script = ExtResource("1_po8ka")
+id = &"cyan_bundle"
+display_name = "cyan_bundle"
+icon = ExtResource("1_t1hcm")
+tags = Array[int]([18])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

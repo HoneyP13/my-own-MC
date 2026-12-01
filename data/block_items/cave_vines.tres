@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bhso0aijieuu6"]
+
+[ext_resource type="Texture2D" uid="uid://dqq22gnhqhilk" path="res://assets/textures/block/cave_vines.png" id="1_3h7vu"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_urcw7"]
+
+[resource]
+script = ExtResource("2_urcw7")
+block_id = &"cave_vines"
+id = &"cave_vines"
+display_name = "Cave Vines"
+icon = ExtResource("1_3h7vu")

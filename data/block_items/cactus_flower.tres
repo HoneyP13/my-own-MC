@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b4hlg820lekty"]
+
+[ext_resource type="Texture2D" uid="uid://bjso6spedlpxe" path="res://assets/textures/block/cactus_flower.png" id="1_xjmfc"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_q1nve"]
+
+[resource]
+script = ExtResource("2_q1nve")
+block_id = &"cactus_flower"
+id = &"cactus_flower"
+display_name = "Cactus Flower"
+icon = ExtResource("1_xjmfc")

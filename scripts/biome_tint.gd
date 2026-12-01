@@ -5,15 +5,26 @@ extends RefCounted
 ## "which temperature and rainfall is it HERE?" half; the shaders (tinted_grass_block, tinted_transparent
 ## and tinted_greenery) do the colormap lookup.
 ##
-## How it works: we bake a small texture covering the whole world, one pixel per block column,
-## red = temperature, green = rainfall (both 0..1), from the same noise your TerrainGenerator already
-## uses for biomes. Every tint material gets that texture, and each block looks up its own pixel.
+## How it works: a small texture holds one pixel per block column, red = temperature, green = rainfall
+## (both 0..1), from the same noise your TerrainGenerator uses for biomes. Every tint material gets that
+## texture, and each block looks up its own pixel.
+##
+## The world is endless now, so the texture can't cover all of it. Instead it WRAPS: column x lives at
+## pixel x mod TEX_SIZE. Each chunk writes its own 16x16 pixels when it loads (bake_chunk), overwriting
+## whatever was there from a chunk that is now far away. That is correct as long as everything loaded at
+## once fits inside TEX_SIZE columns, which is why TEX_SIZE (512) is well above the load diameter (208).
+##
+## !! The shaders must let the texture wrap. In each tint shader, change the sampler line to
+##        uniform sampler2D climate_map : repeat_enable;     (keep any filter hint you already have)
+##    and make sure the shader doesn't clamp the uv to 0..1 before sampling.
 ##
 ## Call BiomeTint.setup() once the generator exists (see world.gd). Do it again if you make a new generator.
 
+const TEX_SIZE := 512
+
+static var _image: Image
 static var _texture: ImageTexture
-static var _origin := Vector2.ZERO
-static var _size := Vector2.ONE
+static var _gen: TerrainGenerator
 
 
 ## Temperature and rainfall (both 0..1) for a block column.
@@ -30,23 +41,26 @@ static func climate_at(gen: TerrainGenerator, x: int, z: int) -> Vector2:
 	return Vector2(temperature, rainfall)
 
 
-## One pixel per block column, covering x and z from -half_world to +half_world.
-static func build_image(gen: TerrainGenerator, half_world: int) -> Image:
-	var width := half_world * 2
-	var img := Image.create(width, width, false, Image.FORMAT_RG8)
-	for px in width:
-		for pz in width:
-			var c := climate_at(gen, px - half_world, pz - half_world)
-			img.set_pixel(px, pz, Color(c.x, c.y, 0.0))
-	return img
+## Write the climate of one chunk's columns into the texture. Called every time a chunk loads.
+static func bake_chunk(chunk: Vector2i) -> void:
+	if _image == null or _gen == null:
+		return
+	var x0 := chunk.x * TerrainGenerator.CHUNK_SIZE
+	var z0 := chunk.y * TerrainGenerator.CHUNK_SIZE
+	for x in range(x0, x0 + TerrainGenerator.CHUNK_SIZE):
+		for z in range(z0, z0 + TerrainGenerator.CHUNK_SIZE):
+			var c := climate_at(_gen, x, z)
+			_image.set_pixel(posmod(x, TEX_SIZE), posmod(z, TEX_SIZE), Color(c.x, c.y, 0.0))
+	_texture.update(_image)
 
 
-## Build the climate texture and give it to every tint material found in these MeshLibraries.
+## Make an empty climate texture and give it to every tint material found in these MeshLibraries.
 ## Returns how many materials were set up (0 means no material is using a tint shader yet).
-static func setup(gen: TerrainGenerator, libraries: Array, half_world: int) -> int:
-	_texture = ImageTexture.create_from_image(build_image(gen, half_world))
-	_origin = Vector2(-half_world, -half_world)
-	_size = Vector2(half_world * 2, half_world * 2)
+## The texture fills in as chunks load, so call this BEFORE the first chunk is generated.
+static func setup(gen: TerrainGenerator, libraries: Array) -> int:
+	_gen = gen
+	_image = Image.create(TEX_SIZE, TEX_SIZE, false, Image.FORMAT_RG8)
+	_texture = ImageTexture.create_from_image(_image)
 	var done := {}
 	for lib: MeshLibrary in libraries:
 		for id in lib.get_item_list():
@@ -74,6 +88,6 @@ static func apply(mat: ShaderMaterial) -> bool:
 	if not uses_it:
 		return false
 	mat.set_shader_parameter("climate_map", _texture)
-	mat.set_shader_parameter("climate_origin", _origin)
-	mat.set_shader_parameter("climate_size", _size)
+	mat.set_shader_parameter("climate_origin", Vector2.ZERO)
+	mat.set_shader_parameter("climate_size", Vector2(TEX_SIZE, TEX_SIZE))
 	return true

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://tjchilimmkh1"]
+
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_l17dj"]
+[ext_resource type="Texture2D" uid="uid://cj6nvdnl1kvnk" path="res://assets/textures/block/stripped_oak_log.png" id="1_mymyx"]
+
+[resource]
+script = ExtResource("1_l17dj")
+block_id = &"stripped_oak_wood"
+id = &"stripped_oak_wood"
+display_name = "Stripped Oak Wood"
+icon = ExtResource("1_mymyx")
+tags = Array[int]([123])

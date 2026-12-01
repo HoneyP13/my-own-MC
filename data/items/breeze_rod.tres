@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ccqwkxlfsp54u"]
+
+[ext_resource type="Texture2D" uid="uid://2ws3h40bjbns" path="res://assets/textures/item/breeze_rod.png" id="1_66bkw"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_uhgf1"]
+
+[resource]
+script = ExtResource("1_uhgf1")
+id = &"breeze_rod"
+display_name = "breeze_rod"
+icon = ExtResource("1_66bkw")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

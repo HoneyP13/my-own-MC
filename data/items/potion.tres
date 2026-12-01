@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bw841evkr00c3"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_0jtar"]
+[ext_resource type="Texture2D" uid="uid://dg8qgajpflk3h" path="res://assets/textures/item/potion_overlay.png" id="1_wdku8"]
+
+[resource]
+script = ExtResource("1_0jtar")
+id = &"potion"
+display_name = "potion"
+icon = ExtResource("1_wdku8")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://ci75nen3t5ywm"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_swpah"]
+
+[resource]
+script = ExtResource("1_swpah")
+id = &"waxed_oxidized_copper_chest_left"
+mesh_name = "waxed_oxidized_copper_chest_left"

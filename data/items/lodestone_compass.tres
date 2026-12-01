@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c53wfilspks0"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_7n6vk"]
+[ext_resource type="Texture2D" uid="uid://5tx5mh305kcf" path="res://assets/textures/item/compass_00.png" id="1_va8du"]
+
+[resource]
+script = ExtResource("1_7n6vk")
+id = &"lodestone_compass"
+display_name = "lodestone_compass"
+icon = ExtResource("1_va8du")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

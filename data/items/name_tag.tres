@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ccrntod52hbnw"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_a7tts"]
+[ext_resource type="Texture2D" uid="uid://db33542s47hbb" path="res://assets/textures/item/name_tag.png" id="1_fjwkb"]
+
+[resource]
+script = ExtResource("1_a7tts")
+id = &"name_tag"
+display_name = "name_tag"
+icon = ExtResource("1_fjwkb")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

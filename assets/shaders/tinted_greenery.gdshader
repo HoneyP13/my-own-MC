@@ -13,7 +13,7 @@ uniform float grow_amount: hint_range(0.0, 2.0) = 0.0;
 uniform sampler2D albedo_texture: source_color, repeat_enable, filter_nearest;
 
 uniform sampler2D colormap: source_color, filter_linear, repeat_disable;
-uniform sampler2D climate_map: filter_linear, repeat_disable, hint_default_white;
+uniform sampler2D climate_map: filter_linear, repeat_enable, hint_default_white;
 uniform vec2 climate_origin = vec2(-48.0, -48.0);
 uniform vec2 climate_size = vec2(96.0, 96.0);
 
@@ -31,7 +31,10 @@ void vertex() {
 	VERTEX -= NORMAL * grow_amount;
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = normalize(mat3(MODEL_MATRIX) * NORMAL);
-	vec2 climate = textureLod(climate_map, (MODEL_MATRIX[3].xz - climate_origin) / climate_size, 0.0).rg;
+	// Where this block sits: on a chunk mesh the cell centre is in UV2 (MODEL_MATRIX[3] would be the whole
+	// chunk's origin); for items and GridMap it is still MODEL_MATRIX[3].
+	vec2 cell_xz = (CUSTOM0.w > 0.5) ? UV2 : MODEL_MATRIX[3].xz;
+	vec2 climate = textureLod(climate_map, (cell_xz - climate_origin) / climate_size, 0.0).rg;
 	tint = biome_color(climate);
 }
 

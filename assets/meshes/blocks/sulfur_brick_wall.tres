@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dp2mcmwls5j0k"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_7fk8v"]
+[ext_resource type="Texture2D" uid="uid://cney07qvb01fr" path="res://assets/textures/block/sulfur_bricks.png" id="2_2xbfg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvtcq"]
+render_priority = 0
+shader = ExtResource("1_7fk8v")
+shader_parameter/texture_2d = ExtResource("2_2xbfg")
+
+[resource]
+material = SubResource("ShaderMaterial_jvtcq")
+size = Vector3(0.5, 1, 0.5)

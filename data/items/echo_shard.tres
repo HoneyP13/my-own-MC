@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b5ua03usyn8vv"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_1tydx"]
+[ext_resource type="Texture2D" uid="uid://61fuha4ka3aq" path="res://assets/textures/item/echo_shard.png" id="1_bhhje"]
+
+[resource]
+script = ExtResource("1_1tydx")
+id = &"echo_shard"
+display_name = "echo_shard"
+icon = ExtResource("1_bhhje")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

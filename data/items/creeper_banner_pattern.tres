@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://xcudyijq4axw"]
+
+[ext_resource type="Texture2D" uid="uid://brtf53x6runm0" path="res://assets/textures/item/creeper_banner_pattern.png" id="1_hog4f"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_8rlbp"]
+
+[resource]
+script = ExtResource("2_8rlbp")
+id = &"creeper_banner_pattern"
+display_name = "Creeper Banner Pattern"
+icon = ExtResource("1_hog4f")

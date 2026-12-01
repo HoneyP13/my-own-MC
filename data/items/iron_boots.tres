@@ -15,4 +15,5 @@ attributes = Dictionary[int, float]({
 2: 2.0,
 6: 0.0
 })
+tags = Array[int]([70])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

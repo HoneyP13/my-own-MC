@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cytae2tclosvd"]
+
+[ext_resource type="Texture2D" uid="uid://bee4024okj00u" path="res://assets/textures/item/host_armor_trim_smithing_template.png" id="1_lxkbs"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_stauk"]
+
+[resource]
+script = ExtResource("2_stauk")
+id = &"host_armor_trim_smithing_template"
+display_name = "Host Armor Trim Smithing Template"
+icon = ExtResource("1_lxkbs")

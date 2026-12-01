@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c3v27pbgp7t83"]
+
+[ext_resource type="Texture2D" uid="uid://dy7gftfrr6ks8" path="res://assets/textures/item/glistering_melon_slice.png" id="1_31i85"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_h6kad"]
+
+[resource]
+script = ExtResource("2_h6kad")
+id = &"glistering_melon_slice"
+display_name = "Glistering Melon Slice"
+icon = ExtResource("1_31i85")

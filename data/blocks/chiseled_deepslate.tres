@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cnsab2d2xq1y"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_vua0b"]
+
+[resource]
+script = ExtResource("1_vua0b")
+id = &"chiseled_deepslate"
+mesh_name = "chiseled_deepslate"
+hardness = 3.0

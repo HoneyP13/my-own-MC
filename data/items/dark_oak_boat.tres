@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cesk6p5whv52e"]
+
+[ext_resource type="Texture2D" uid="uid://dplwkohnwx2ga" path="res://assets/textures/item/dark_oak_boat.png" id="1_1amaf"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_2wqwi"]
+
+[resource]
+script = ExtResource("1_2wqwi")
+id = &"dark_oak_boat"
+display_name = "dark_oak_boat"
+icon = ExtResource("1_1amaf")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

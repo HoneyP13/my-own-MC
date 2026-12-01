@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://fr6ejisqx8x7"]
+
+[ext_resource type="Texture2D" uid="uid://s2pka3nk2foc" path="res://assets/textures/item/ghast_tear.png" id="1_77t8k"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_nyliy"]
+
+[resource]
+script = ExtResource("1_nyliy")
+id = &"ghast_tear"
+display_name = "ghast_tear"
+icon = ExtResource("1_77t8k")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

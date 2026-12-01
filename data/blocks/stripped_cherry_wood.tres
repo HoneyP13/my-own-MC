@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b6mced4m58idc"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_g7qfs"]
+
+[resource]
+script = ExtResource("1_g7qfs")
+id = &"stripped_cherry_wood"
+mesh_name = "stripped_cherry_wood"
+hardness = 2.0

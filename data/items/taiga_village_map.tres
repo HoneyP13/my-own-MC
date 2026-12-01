@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bsuygejpv8osq"]
+
+[ext_resource type="Texture2D" uid="uid://c2lcoyevf1l2" path="res://assets/textures/item/taiga_village_map.png" id="1_m78l5"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_y0v34"]
+
+[resource]
+script = ExtResource("1_y0v34")
+id = &"taiga_village_map"
+display_name = "taiga_village_map"
+icon = ExtResource("1_m78l5")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

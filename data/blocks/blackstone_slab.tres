@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://uldajgu7e524"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ph0qy"]
+
+[resource]
+script = ExtResource("1_ph0qy")
+id = &"blackstone_slab"
+mesh_name = "blackstone_slab"
+hardness = 1.5

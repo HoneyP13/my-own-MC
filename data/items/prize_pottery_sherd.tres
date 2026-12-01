@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dby1tosrmu3l0"]
+
+[ext_resource type="Texture2D" uid="uid://gv6t6kw2tmyr" path="res://assets/textures/item/prize_pottery_sherd.png" id="1_pxvbh"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_w2nk8"]
+
+[resource]
+script = ExtResource("1_w2nk8")
+id = &"prize_pottery_sherd"
+display_name = "prize_pottery_sherd"
+icon = ExtResource("1_pxvbh")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

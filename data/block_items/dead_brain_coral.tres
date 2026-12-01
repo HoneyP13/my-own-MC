@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bv8v64wp5rrqp"]
+
+[ext_resource type="Texture2D" uid="uid://bf45rema314ot" path="res://assets/textures/block/dead_brain_coral.png" id="1_h0702"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_escc5"]
+
+[resource]
+script = ExtResource("2_escc5")
+block_id = &"dead_brain_coral"
+id = &"dead_brain_coral"
+display_name = "Dead Brain Coral"
+icon = ExtResource("1_h0702")

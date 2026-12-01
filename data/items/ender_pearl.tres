@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://brbro17y2c7w5"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_8js5w"]
+[ext_resource type="Texture2D" uid="uid://bc3bxp4e858he" path="res://assets/textures/item/ender_pearl.png" id="1_bnc58"]
+
+[resource]
+script = ExtResource("1_8js5w")
+id = &"ender_pearl"
+display_name = "ender_pearl"
+icon = ExtResource("1_bnc58")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

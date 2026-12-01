@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d0pgag7mywwlp"]
+
+[ext_resource type="Texture2D" uid="uid://bbg7hgsgbffm0" path="res://assets/textures/item/armor_stand.png" id="1_hd50a"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_pwwlj"]
+
+[resource]
+script = ExtResource("1_pwwlj")
+id = &"armor_stand"
+display_name = "armor_stand"
+icon = ExtResource("1_hd50a")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

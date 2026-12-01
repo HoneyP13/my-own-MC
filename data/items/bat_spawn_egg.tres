@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://t13anhdxlils"]
+
+[ext_resource type="Texture2D" uid="uid://r54dsxqdrnsv" path="res://assets/textures/item/bat_spawn_egg.png" id="1_cildj"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_thaaf"]
+
+[resource]
+script = ExtResource("1_thaaf")
+id = &"bat_spawn_egg"
+display_name = "bat_spawn_egg"
+icon = ExtResource("1_cildj")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

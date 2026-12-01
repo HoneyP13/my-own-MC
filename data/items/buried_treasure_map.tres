@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c3nhnplnbxkn7"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_1kt4b"]
+[ext_resource type="Texture2D" uid="uid://db86r4as2ygr4" path="res://assets/textures/item/buried_treasure_map.png" id="1_be52v"]
+
+[resource]
+script = ExtResource("1_1kt4b")
+id = &"buried_treasure_map"
+display_name = "buried_treasure_map"
+icon = ExtResource("1_be52v")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

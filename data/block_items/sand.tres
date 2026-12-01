@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://0j7oh4istpw8"]
+
+[ext_resource type="Texture2D" uid="uid://ccstgsklnv8og" path="res://assets/textures/block/sand.png" id="1_ldas1"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_do3p0"]
+
+[resource]
+script = ExtResource("2_do3p0")
+block_id = &"sand"
+id = &"sand"
+display_name = "Sand"
+icon = ExtResource("1_ldas1")
+tags = Array[int]([153, 165])

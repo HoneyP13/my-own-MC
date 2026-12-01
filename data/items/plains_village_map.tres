@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dpk7cmjbdbvc4"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_uisrk"]
+[ext_resource type="Texture2D" uid="uid://bibjbv24fmtf0" path="res://assets/textures/item/plains_village_map.png" id="1_v0vnx"]
+
+[resource]
+script = ExtResource("1_uisrk")
+id = &"plains_village_map"
+display_name = "plains_village_map"
+icon = ExtResource("1_v0vnx")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

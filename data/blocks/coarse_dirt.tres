@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://drm2c2w64e3ss"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_usq51"]
+
+[resource]
+script = ExtResource("1_usq51")
+id = &"coarse_dirt"
+mesh_name = "coarse_dirt"
+hardness = 0.5
+sound = &"gravel"

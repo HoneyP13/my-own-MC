@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://6q5esnfhtxvh"]
+
+[ext_resource type="Texture2D" uid="uid://cluqriv7h0ntd" path="res://assets/textures/entity/camel/camel_baby.png" id="1_k41mk"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_k41mk")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

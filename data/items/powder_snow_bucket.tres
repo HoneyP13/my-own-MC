@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bfb2ygw4gv4ju"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_c7w42"]
+[ext_resource type="Texture2D" uid="uid://cp324vkgbmunp" path="res://assets/textures/item/powder_snow_bucket.png" id="1_t8ss3"]
+
+[resource]
+script = ExtResource("1_c7w42")
+id = &"powder_snow_bucket"
+display_name = "powder_snow_bucket"
+icon = ExtResource("1_t8ss3")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

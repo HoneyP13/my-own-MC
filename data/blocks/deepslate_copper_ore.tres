@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cwwhxy2p7fyog"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_1uolj"]
+
+[resource]
+script = ExtResource("1_1uolj")
+id = &"deepslate_copper_ore"
+mesh_name = "deepslate_copper_ore"
+hardness = 3.0

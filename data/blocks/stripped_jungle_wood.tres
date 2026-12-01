@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dqra8o44148ik"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_k5ums"]
+
+[resource]
+script = ExtResource("1_k5ums")
+id = &"stripped_jungle_wood"
+mesh_name = "stripped_jungle_wood"
+hardness = 2.0

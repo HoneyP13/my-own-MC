@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://frtbkyw7r8n7"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_7o3sx"]
+[ext_resource type="Texture2D" uid="uid://b2lv4hog0y014" path="res://assets/textures/item/cyan_harness.png" id="1_o6s8q"]
+
+[resource]
+script = ExtResource("1_7o3sx")
+id = &"cyan_harness"
+display_name = "cyan_harness"
+icon = ExtResource("1_o6s8q")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

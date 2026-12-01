@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c7vavmfkiex2l"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_42yo1"]
+[ext_resource type="Texture2D" uid="uid://cfseeudp0tsew" path="res://assets/textures/item/leather_horse_armor.png" id="1_q44nx"]
+
+[resource]
+script = ExtResource("1_42yo1")
+id = &"leather_horse_armor"
+display_name = "leather_horse_armor"
+icon = ExtResource("1_q44nx")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

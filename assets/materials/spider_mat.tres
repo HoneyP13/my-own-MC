@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ct7u1o5le6uep"]
+
+[ext_resource type="Texture2D" uid="uid://c2hepveh1wsj0" path="res://assets/textures/entity/spider/spider.png" id="1_1g2ph"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_1g2ph")
+texture_filter = 0
+texture_repeat = false

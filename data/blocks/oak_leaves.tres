@@ -17,4 +17,5 @@ flammable = true
 ignite_odds = 30
 burn_odds = 60
 waterloggable = true
+sound = &"grass"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

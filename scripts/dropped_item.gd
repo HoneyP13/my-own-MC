@@ -59,6 +59,7 @@ func _physics_process(delta: float) -> void:
 		var to_player: Vector3 = player.global_position + Vector3.UP * 0.9 - global_position
 		if to_player.length() < PICKUP_RANGE:
 			count = player.inv.add_item(item_id, count)
+			Sfx.play_at("random/pop", global_position, get_parent(), -6.0, 0.25)
 			if count <= 0: queue_free()
 			else: _retry = 0.3    # inventory full: try again shortly
 		elif to_player.length() < MAGNET_RANGE:

@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bg1u3x1m20qq"]
 
 [ext_resource type="Texture2D" uid="uid://l4hgxn0clg37" path="res://assets/models/bed_model_0.png" id="1_akt7f"]
+[ext_resource type="Material" uid="uid://cxy2cqd35ym7m" path="res://assets/materials/bed_black_mat.tres" id="1_fqty4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7btf"]
 resource_name = "material_0"
@@ -220,23 +221,29 @@ shadow_mesh = SubResource("ArrayMesh_kkime")
 
 [node name="bed" type="MeshInstance3D" parent="." unique_id=1914596256]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+material_override = ExtResource("1_fqty4")
 mesh = SubResource("ArrayMesh_exsg2")
 
 [node name="bed2" type="MeshInstance3D" parent="." unique_id=1715596472]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
+material_override = ExtResource("1_fqty4")
 mesh = SubResource("ArrayMesh_fqty4")
 
 [node name="leg1" type="MeshInstance3D" parent="." unique_id=70823400]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 1.3125, 0, 0.5)
+material_override = ExtResource("1_fqty4")
 mesh = SubResource("ArrayMesh_pqek7")
 
 [node name="leg3" type="MeshInstance3D" parent="." unique_id=899590285]
 transform = Transform3D(-1, 0, -1.2246469e-16, 0, 1, 0, 1.2246469e-16, 0, -1, -0.8125, 0, 1.8125)
+material_override = ExtResource("1_fqty4")
 mesh = SubResource("ArrayMesh_ulp3u")
 
 [node name="leg0" type="MeshInstance3D" parent="." unique_id=866718313]
+material_override = ExtResource("1_fqty4")
 mesh = SubResource("ArrayMesh_raxto")
 
 [node name="leg2" type="MeshInstance3D" parent="." unique_id=418996482]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.5, 0, -1.3125)
+material_override = ExtResource("1_fqty4")
 mesh = SubResource("ArrayMesh_853xm")

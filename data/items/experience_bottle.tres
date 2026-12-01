@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bv5t23lhu5fr3"]
+
+[ext_resource type="Texture2D" uid="uid://c2o30fccrsu4n" path="res://assets/textures/item/experience_bottle.png" id="1_5t7jh"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_osur8"]
+
+[resource]
+script = ExtResource("2_osur8")
+id = &"experience_bottle"
+display_name = "Experience Bottle"
+icon = ExtResource("1_5t7jh")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://coye0impmear4"]
+
+[ext_resource type="Texture2D" uid="uid://iqxkvw3vaiy" path="res://assets/textures/item/rib_armor_trim_smithing_template.png" id="1_ppkeh"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_8nysg"]
+
+[resource]
+script = ExtResource("2_8nysg")
+id = &"rib_armor_trim_smithing_template"
+display_name = "Rib Armor Trim Smithing Template"
+icon = ExtResource("1_ppkeh")

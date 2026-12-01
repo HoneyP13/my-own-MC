@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bu5lpjnk6gqbp"]
+
+[ext_resource type="Texture2D" uid="uid://g6o4tc8k7gh1" path="res://assets/textures/block/azure_bluet.png" id="1_kj8bb"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_v84vw"]
+
+[resource]
+script = ExtResource("2_v84vw")
+block_id = &"azure_bluet"
+id = &"azure_bluet"
+display_name = "Azure Bluet"
+icon = ExtResource("1_kj8bb")

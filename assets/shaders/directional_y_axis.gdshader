@@ -10,8 +10,11 @@ varying vec3 block_pos;
 varying vec3 block_normal;
 
 void vertex() {
-	block_pos = VERTEX + corner_offset;
-	block_normal = NORMAL;
+	// On a chunk mesh (CUSTOM0.w == 1) the block-local vertex and normal come from CUSTOM0 / CUSTOM1,
+	// because VERTEX is already turned and moved into chunk space. Items and GridMap still use VERTEX / NORMAL.
+	bool baked = CUSTOM0.w > 0.5;
+	block_pos = (baked ? CUSTOM0.xyz : VERTEX) + corner_offset;
+	block_normal = baked ? CUSTOM1.xyz : NORMAL;
 }
 
 void fragment() {

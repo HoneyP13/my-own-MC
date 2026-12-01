@@ -8,4 +8,5 @@ id = &"torch"
 mesh_name = "torch"
 drop_id = &"torch"
 hardness = 0.0
+sound = &"wood"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

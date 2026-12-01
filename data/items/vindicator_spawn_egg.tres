@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dqa167d83gfas"]
+
+[ext_resource type="Texture2D" uid="uid://6tus5xkrbkf4" path="res://assets/textures/item/vindicator_spawn_egg.png" id="1_fy3vp"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_kx3ne"]
+
+[resource]
+script = ExtResource("1_kx3ne")
+id = &"vindicator_spawn_egg"
+display_name = "vindicator_spawn_egg"
+icon = ExtResource("1_fy3vp")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

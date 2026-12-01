@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bpb2dbvplovrk"]
+
+[ext_resource type="Texture2D" uid="uid://diwpsa66yy68u" path="res://assets/textures/block/dead_horn_coral.png" id="1_5lr0v"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_nd6o6"]
+
+[resource]
+script = ExtResource("2_nd6o6")
+block_id = &"dead_horn_coral"
+id = &"dead_horn_coral"
+display_name = "Dead Horn Coral"
+icon = ExtResource("1_5lr0v")

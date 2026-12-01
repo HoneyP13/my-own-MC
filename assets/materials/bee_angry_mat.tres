@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d10meg5ja22er"]
+
+[ext_resource type="Texture2D" uid="uid://1cnmrgpwif41" path="res://assets/textures/entity/bee/bee_angry.png" id="1_f3wfw"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_f3wfw")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

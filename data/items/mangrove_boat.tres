@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dk853ju4srxv8"]
+
+[ext_resource type="Texture2D" uid="uid://cmgtsobsyotm8" path="res://assets/textures/item/mangrove_boat.png" id="1_ou0iy"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_ubymy"]
+
+[resource]
+script = ExtResource("1_ubymy")
+id = &"mangrove_boat"
+display_name = "mangrove_boat"
+icon = ExtResource("1_ou0iy")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

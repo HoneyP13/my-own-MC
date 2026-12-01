@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bi6enb1vf7m5s"]
+
+[ext_resource type="Texture2D" uid="uid://bjlmvpn1vm71" path="res://assets/textures/block/honeycomb_block.png" id="1_j5w8u"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_iam78"]
+
+[resource]
+script = ExtResource("2_iam78")
+block_id = &"honeycomb_block"
+id = &"honeycomb_block"
+display_name = "Honeycomb Block"
+icon = ExtResource("1_j5w8u")

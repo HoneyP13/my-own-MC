@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://62v8w05vi4fc"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_v17no"]
+
+[resource]
+script = ExtResource("1_v17no")
+id = &"mossy_cobblestone_wall"
+mesh_name = "mossy_cobblestone_wall"
+drop_id = &"mossy_cobblestone_wall"
+hardness = 2.0
+tool_kind = &"pickaxe"
+req_tier = &"wooden"
+blast_resistance = 6.0
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

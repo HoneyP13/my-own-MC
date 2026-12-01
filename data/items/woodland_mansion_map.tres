@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dhl453a1qud3p"]
+
+[ext_resource type="Texture2D" uid="uid://c78kkd8iipwjq" path="res://assets/textures/item/woodland_mansion_map.png" id="1_is4c4"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_pyqv3"]
+
+[resource]
+script = ExtResource("1_pyqv3")
+id = &"woodland_mansion_map"
+display_name = "woodland_mansion_map"
+icon = ExtResource("1_is4c4")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

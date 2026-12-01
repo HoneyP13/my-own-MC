@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bo8dwbfqutlsg"]
+
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_7qq71"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_qvpl0"]
+
+[resource]
+script = ExtResource("1_7qq71")
+block_id = &"crimson_hyphae"
+id = &"crimson_hyphae"
+display_name = "Crimson Hyphae"
+icon = ExtResource("1_qvpl0")

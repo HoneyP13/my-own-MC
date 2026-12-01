@@ -18,10 +18,15 @@ boot_splash/show_image=false
 boot_splash/use_filter=false
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://cupidcwbhrdxw"
+
 [autoload]
 
 Registry="*uid://baxh3ih702cxu"
 Global="*uid://dmedkytypsieg"
+Sfx="*uid://cr81uf0pw4lkm"
 
 [display]
 
@@ -59,7 +64,7 @@ texture={
 "process/normal_map_invert_y": false,
 "process/premult_alpha": false,
 "process/size_limit": 0,
-"roughness/mode": 0,
+"roughness/mode": 1,
 "roughness/src_normal": ""
 }
 
@@ -102,13 +107,13 @@ crouch={
 ]
 }
 hit={
-"deadzone": 0.2,
+"deadzone": 0.5,
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":1,"position":Vector2(322, 21),"global_position":Vector2(331, 69),"factor":1.0,"button_index":1,"canceled":false,"pressed":true,"double_click":false,"script":null)
 , Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":5,"axis_value":1.0,"script":null)
 ]
 }
 use={
-"deadzone": 0.2,
+"deadzone": 0.5,
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":2,"position":Vector2(324, 0),"global_position":Vector2(333, 48),"factor":1.0,"button_index":2,"canceled":false,"pressed":true,"double_click":false,"script":null)
 , Object(InputEventJoypadMotion,"resource_local_to_scene":false,"resource_name":"","device":-1,"axis":4,"axis_value":1.0,"script":null)
 ]
@@ -258,7 +263,7 @@ settings={
 
 3d/run_on_separate_thread=true
 3d/physics_engine="Jolt Physics"
-3d/default_gravity=25.0
+3d/default_gravity=25.6
 
 [rendering]
 

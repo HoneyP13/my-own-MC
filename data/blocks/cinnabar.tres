@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cdl4vvu8dq43"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_fq6jg"]
+
+[resource]
+script = ExtResource("1_fq6jg")
+id = &"cinnabar"
+mesh_name = "cinnabar"

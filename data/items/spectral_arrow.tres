@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cvvmcj3qi3y62"]
+
+[ext_resource type="Texture2D" uid="uid://bijh8ard5h1tp" path="res://assets/textures/item/spectral_arrow.png" id="1_htc8b"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_il1ah"]
+
+[resource]
+script = ExtResource("1_il1ah")
+id = &"spectral_arrow"
+display_name = "spectral_arrow"
+icon = ExtResource("1_htc8b")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

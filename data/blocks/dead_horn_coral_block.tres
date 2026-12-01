@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://leso5ah7loha"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_v141g"]
+
+[resource]
+script = ExtResource("1_v141g")
+id = &"dead_horn_coral_block"
+mesh_name = "dead_horn_coral_block"

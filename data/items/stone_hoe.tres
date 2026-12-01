@@ -10,4 +10,5 @@ display_name = "stone hoe"
 icon = ExtResource("1_03fli")
 max_stack = 1
 item_type = 1
+tags = Array[int]([88])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b62ue4cchwa4d"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_cms2t"]
+[ext_resource type="Texture2D" uid="uid://dct1bo05oxqf0" path="res://assets/textures/item/raw_gold.png" id="1_vj5k0"]
+
+[resource]
+script = ExtResource("1_cms2t")
+id = &"raw_gold"
+display_name = "raw_gold"
+icon = ExtResource("1_vj5k0")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

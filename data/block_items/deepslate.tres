@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c8greshmw4ume"]
+
+[ext_resource type="Texture2D" uid="uid://ba5lhu3h1gjun" path="res://assets/textures/block/deepslate.png" id="1_gf6lc"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_fdkdw"]
+
+[resource]
+script = ExtResource("2_fdkdw")
+block_id = &"deepslate"
+id = &"deepslate"
+display_name = "Deepslate"
+icon = ExtResource("1_gf6lc")

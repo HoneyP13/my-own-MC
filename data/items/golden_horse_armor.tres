@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cbg3iw2apfkka"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_l6bak"]
+[ext_resource type="Texture2D" uid="uid://dvg1ww8lc4wue" path="res://assets/textures/item/golden_horse_armor.png" id="1_wm1w8"]
+
+[resource]
+script = ExtResource("1_l6bak")
+id = &"golden_horse_armor"
+display_name = "golden_horse_armor"
+icon = ExtResource("1_wm1w8")
+max_stack = 1
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

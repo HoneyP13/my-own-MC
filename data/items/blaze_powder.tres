@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://fod732u31q7l"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_nb45s"]
+[ext_resource type="Texture2D" uid="uid://br450yt47svul" path="res://assets/textures/item/blaze_powder.png" id="1_yveme"]
+
+[resource]
+script = ExtResource("1_nb45s")
+id = &"blaze_powder"
+display_name = "blaze_powder"
+icon = ExtResource("1_yveme")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

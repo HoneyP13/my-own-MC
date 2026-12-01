@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://btjf1xuoecm7b"]
+
+[ext_resource type="Texture2D" uid="uid://bj6drqaffyt4p" path="res://assets/textures/item/silverfish_spawn_egg.png" id="1_667m8"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_rbi6v"]
+
+[resource]
+script = ExtResource("1_rbi6v")
+id = &"silverfish_spawn_egg"
+display_name = "silverfish_spawn_egg"
+icon = ExtResource("1_667m8")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

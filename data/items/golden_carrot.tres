@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://mjjk1tps43u8"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_bkfq1"]
+[ext_resource type="Texture2D" uid="uid://d3pd7hwridtx6" path="res://assets/textures/item/golden_carrot.png" id="1_vm5ve"]
+
+[resource]
+script = ExtResource("1_bkfq1")
+id = &"golden_carrot"
+display_name = "golden_carrot"
+icon = ExtResource("1_vm5ve")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

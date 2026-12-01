@@ -1,0 +1,6 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://cjpffhkxx5m2r"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cjbvp"]
+
+[resource]
+material = SubResource("ShaderMaterial_cjbvp")

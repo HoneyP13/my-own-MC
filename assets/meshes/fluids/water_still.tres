@@ -1,0 +1,19 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://g6mnpdc6h38i"]
+
+[ext_resource type="Shader" uid="uid://dyuvuc5m73e6b" path="res://assets/shaders/fluid_base.gdshader" id="1_thrld"]
+[ext_resource type="Texture2D" uid="uid://chowdcj1mjer4" path="res://assets/textures/block/water_still.png" id="2_mvvch"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mvvch"]
+render_priority = 0
+shader = ExtResource("1_thrld")
+shader_parameter/transparency = 0.400000019
+shader_parameter/emissive = false
+shader_parameter/albedo_texture = ExtResource("2_mvvch")
+shader_parameter/fps = 7.0
+shader_parameter/interpolate = true
+shader_parameter/use_biome_tint = true
+shader_parameter/climate_origin = Vector2(-48, -48)
+shader_parameter/climate_size = Vector2(96, 96)
+
+[resource]
+material = SubResource("ShaderMaterial_mvvch")

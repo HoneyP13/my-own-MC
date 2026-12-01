@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b75w3kjs8bej0"]
+
+[ext_resource type="Texture2D" uid="uid://ccstgsklnv8og" path="res://assets/textures/block/sand.png" id="1_gxf0t"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_gxf0t")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

@@ -38,31 +38,28 @@ func _process(delta: float) -> void:
 	_timer = CHECK_INTERVAL
 	_despawn_far()
 	for player in get_tree().get_nodes_in_group(&"players"):
-		if player.can_be_hurt:    # no point filling a creative-mode world with things that can't hurt you
-			_try_spawn()
+		if player.can_be_hurt and not player.is_dead:
+			_try_spawn(player)
 
-
-func _try_spawn() -> void:
-	if get_tree().get_nodes_in_group("hostile").size() >= MAX_HOSTILE:
-		return
-	for player in get_tree().get_nodes_in_group(&"player"):
-		var p: Vector3 = player.global_position
-		for _attempt in ATTEMPTS_PER_CHECK:
-			var angle := randf() * TAU
-			var dist := randf_range(MIN_DISTANCE, MAX_DISTANCE)
-			var x := floori(p.x + cos(angle) * dist)
-			var z := floori(p.z + sin(angle) * dist)
-			if not world.in_world_bounds(x, z):
-				continue
-			var y: int = world.find_standing_y(x, z, floori(p.y))
-			if y == world.NO_Y:
-				continue
-			var cell := Vector3i(x, y, z)
-			var pos := Vector3(x + 0.5, y + 0.5, z + 0.5)
-			if world.fluid_at(pos) != &"" or not _is_dark(cell):
-				continue
-			world.spawn_mob(_pick(), pos)
-			return    # one per check, so a night doesn't start with a crowd
+func _try_spawn(player: Player) -> void:
+	if get_tree().get_nodes_in_group("hostile").size() >= MAX_HOSTILE: return
+	var p: Vector3 = player.global_position
+	for _attempt in ATTEMPTS_PER_CHECK:
+		var angle := randf() * TAU
+		var dist := randf_range(MIN_DISTANCE, MAX_DISTANCE)
+		var x := floori(p.x + cos(angle) * dist)
+		var z := floori(p.z + sin(angle) * dist)
+		if not world.in_world_bounds(x, z):
+			continue
+		var y: int = world.find_standing_y(x, z, floori(p.y))
+		if y == world.NO_Y:
+			continue
+		var cell := Vector3i(x, y, z)
+		var pos := Vector3(x + 0.5, y + 0.5, z + 0.5)
+		if world.fluid_at(pos) != &"" or not _is_dark(cell):
+			continue
+		world.spawn_mob(_pick(), pos)
+		return    # one per check, so a night doesn't start with a crowd
 
 
 func _is_dark(cell: Vector3i) -> bool:

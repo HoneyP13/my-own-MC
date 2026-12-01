@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b0yobpvsbrpis"]
+
+[ext_resource type="Texture2D" uid="uid://dkjikaxjylo08" path="res://assets/textures/item/sentry_armor_trim_smithing_template.png" id="1_mjhfw"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_bigmn"]
+
+[resource]
+script = ExtResource("2_bigmn")
+id = &"sentry_armor_trim_smithing_template"
+display_name = "Sentry Armor Trim Smithing Template"
+icon = ExtResource("1_mjhfw")

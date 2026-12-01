@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://co5ihj0bj3hhu"]
+
+[ext_resource type="Texture2D" uid="uid://brk5sjb85pdhd" path="res://assets/textures/item/danger_pottery_sherd.png" id="1_ekuw0"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_v8hdt"]
+
+[resource]
+script = ExtResource("1_v8hdt")
+id = &"danger_pottery_sherd"
+display_name = "danger_pottery_sherd"
+icon = ExtResource("1_ekuw0")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dndry0867lc16"]
+
+[ext_resource type="Texture2D" uid="uid://bt1p0xuspemti" path="res://assets/textures/block/exposed_copper_grate.png" id="1_64gv5"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_wpjhr"]
+
+[resource]
+script = ExtResource("2_wpjhr")
+block_id = &"exposed_copper_grate"
+id = &"exposed_copper_grate"
+display_name = "Exposed Copper Grate"
+icon = ExtResource("1_64gv5")

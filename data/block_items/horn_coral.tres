@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ccg1ox8a70sm5"]
+
+[ext_resource type="Texture2D" uid="uid://btv83k0rl62k5" path="res://assets/textures/block/horn_coral.png" id="1_8g74s"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_634wv"]
+
+[resource]
+script = ExtResource("2_634wv")
+block_id = &"horn_coral"
+id = &"horn_coral"
+display_name = "Horn Coral"
+icon = ExtResource("1_8g74s")

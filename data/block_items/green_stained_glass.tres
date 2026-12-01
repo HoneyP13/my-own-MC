@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://muw3nf85au03"]
+
+[ext_resource type="Texture2D" uid="uid://ie36rn6s4iyg" path="res://assets/textures/block/green_stained_glass.png" id="1_sluck"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_m28jh"]
+
+[resource]
+script = ExtResource("2_m28jh")
+block_id = &"green_stained_glass"
+id = &"green_stained_glass"
+display_name = "Green Stained Glass"
+icon = ExtResource("1_sluck")

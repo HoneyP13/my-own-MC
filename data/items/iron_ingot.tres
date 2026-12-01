@@ -8,4 +8,5 @@ script = ExtResource("2_b4tt0")
 id = &"iron_ingot"
 display_name = "iron ingot"
 icon = ExtResource("1_beyju")
+tags = Array[int]([94, 148])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

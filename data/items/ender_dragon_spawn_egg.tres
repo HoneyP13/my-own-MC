@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dxvejp8iu5xvd"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_82s4w"]
+[ext_resource type="Texture2D" uid="uid://b5ag6ul1d16m6" path="res://assets/textures/item/ender_dragon_spawn_egg.png" id="1_dkthn"]
+
+[resource]
+script = ExtResource("1_82s4w")
+id = &"ender_dragon_spawn_egg"
+display_name = "ender_dragon_spawn_egg"
+icon = ExtResource("1_dkthn")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

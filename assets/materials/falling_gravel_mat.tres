@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cisq8r8rkfaqr"]
+
+[ext_resource type="Texture2D" uid="uid://boauomu8s3g6p" path="res://assets/textures/block/gravel.png" id="1_b2yom"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_b2yom")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

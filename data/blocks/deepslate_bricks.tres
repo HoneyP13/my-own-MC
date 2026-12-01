@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bqtmcvlf3yv8i"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_5gcpx"]
+
+[resource]
+script = ExtResource("1_5gcpx")
+id = &"deepslate_bricks"
+mesh_name = "deepslate_bricks"
+hardness = 3.0

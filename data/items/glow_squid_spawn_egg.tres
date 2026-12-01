@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://db7wsv608m56l"]
+
+[ext_resource type="Texture2D" uid="uid://bsxkna3q3r4oq" path="res://assets/textures/item/glow_squid_spawn_egg.png" id="1_aje4i"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_g0um7"]
+
+[resource]
+script = ExtResource("1_g0um7")
+id = &"glow_squid_spawn_egg"
+display_name = "glow_squid_spawn_egg"
+icon = ExtResource("1_aje4i")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

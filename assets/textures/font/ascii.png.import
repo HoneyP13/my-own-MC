@@ -3,20 +3,19 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b7r7ieckxw7dk"
-path.s3tc="res://.godot/imported/ascii.png-3cb92421e887f7342099993e40f214ab.s3tc.ctex"
+path="res://.godot/imported/ascii.png-3cb92421e887f7342099993e40f214ab.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
-"vram_texture": true
+"vram_texture": false
 }
 
 [deps]
 
 source_file="res://assets/textures/font/ascii.png"
-dest_files=["res://.godot/imported/ascii.png-3cb92421e887f7342099993e40f214ab.s3tc.ctex"]
+dest_files=["res://.godot/imported/ascii.png-3cb92421e887f7342099993e40f214ab.ctex"]
 
 [params]
 
-compress/mode=2
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -24,9 +23,9 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
-roughness/mode=0
+roughness/mode=1
 roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1

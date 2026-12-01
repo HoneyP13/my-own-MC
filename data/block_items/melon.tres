@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://5r7y0mvjbi7p"]
+
+[ext_resource type="Texture2D" uid="uid://dh0fxeo711fv" path="res://assets/textures/block/melon_side.png" id="1_f75vy"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_ft77t"]
+
+[resource]
+script = ExtResource("1_ft77t")
+block_id = &"melon"
+id = &"melon"
+display_name = "Melon"
+icon = ExtResource("1_f75vy")

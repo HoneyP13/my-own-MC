@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dhwfkotv5seh6"]
+
+[ext_resource type="Texture2D" uid="uid://gk2ge2arngfd" path="res://assets/textures/item/flow_armor_trim_smithing_template.png" id="1_dh8ut"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_eqvcp"]
+
+[resource]
+script = ExtResource("2_eqvcp")
+id = &"flow_armor_trim_smithing_template"
+display_name = "Flow Armor Trim Smithing Template"
+icon = ExtResource("1_dh8ut")

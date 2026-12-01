@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://hs6gapd4kvyf"]
+
+[ext_resource type="Texture2D" uid="uid://jpuyxso540qx" path="res://assets/textures/item/music_disc_mellohi.png" id="1_i6kfl"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_lmg1m"]
+
+[resource]
+script = ExtResource("2_lmg1m")
+id = &"music_disc_mellohi"
+display_name = "Music Disc Mellohi"
+icon = ExtResource("1_i6kfl")

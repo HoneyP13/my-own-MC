@@ -30,7 +30,7 @@ extends CharacterBody3D
 ## CHASE:  run at the player. Close enough -> ATTACK. Lose them for a few seconds -> back to HUNT.
 ## ATTACK: zombies strike on a cooldown; creepers stand still and light their fuse.
 ## FOLLOW: (pets) not written yet, acts like ROAM.
-enum Behavior { ROAM, FLEE, HUNT, ATTACK, CHASE, FOLLOW }
+enum Behavior { ROAM, FLEE, HUNT, ATTACK, CHASE, FOLLOW, GOTO }
 
 ## Stats for the hostile mobs, keyed by mob_id. They fill in only what the scene left at 0, so
 ## anything you set on the scene itself wins. `behavior` is always forced to HUNT for these.
@@ -47,8 +47,19 @@ const PRESETS := {
 	},
 }
 
+const PATH_PRESETS := {
+	&"default":  {"height": 2},
+	&"zombie":   {"can_swim": true, "max_drop": 3, "max_nodes": 600},
+	&"creeper":  {"max_drop": 3},
+	&"villager": {"max_drop": 2, "water_cost": 12.0},
+}
+var _agent: PathAgent
+var _flee_goal := Vector3.ZERO
+
 const FLEE_TIME := 15.0
 const FORGET_TIME := 5.0    # how long a chasing mob keeps going after it loses sight of you
+
+var goto_target: Vector3
 
 var health : int
 var hostile := false
@@ -81,14 +92,15 @@ func _ready() -> void:
 		add_to_group("hostile")
 	if running_speed <= 0.0:
 		running_speed = walking_speed * 1.6
+	_agent = PathAgent.new(PathProfile.from_dict(PATH_PRESETS.get(mob_id, PATH_PRESETS[&"default"])))
 
 func find_nearest_player() -> Node:
-	var distances := []
-	var players := {}
+	var best: Node = null
+	var best_d := INF
 	for p in get_tree().get_nodes_in_group(&"players"):
-		distances.append(_flat_vector_to(p))
-		players[str(_flat_vector_to(p))] = p
-	return players.get(min(distances))
+		var d := _flat_vector_to(p).length()   # adjust to whatever _flat_vector_to returns
+		if d < best_d: best_d = d; best = p
+	return best
 
 func _apply_preset() -> void:
 	if not PRESETS.has(mob_id):
@@ -105,13 +117,21 @@ func _apply_preset() -> void:
 	if running_speed <= walking_speed and preset.has("running_speed"):
 		running_speed = maxf(preset["running_speed"], walking_speed * 1.5)
 
+var _say_timer := randf_range(4.0, 12.0)
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20.0: queue_free(); return
-	for player in get_tree().get_nodes_in_group(&"players"):
-		if player.is_game_paused: return
+	var all_paused := true
+	for p in get_tree().get_nodes_in_group(&"players"):
+		if not p.is_game_paused: all_paused = false
+	if all_paused: return
+	_say_timer -= delta
+	if _say_timer <= 0.0:
+		_say_timer = randf_range(6.0, 16.0)
+		Sfx.play_at("mob/%s/say" % mob_id, global_position + Vector3.UP, world, -4.0)
 	if not is_on_floor(): velocity += get_gravity() * delta
 	_attack_timer -= delta
+	_agent.needs_jump = false
 
 	# A player who can't be hurt (creative, flying, dead) is not a target. Give up at once, otherwise
 	# CHASE and ATTACK would hand the mob back and forth every frame while it stands next to them.
@@ -126,19 +146,22 @@ func _physics_process(delta: float) -> void:
 		Behavior.FLEE:
 			speed = running_speed
 			_flee_timer -= delta
-			var away := global_position - _flee_from
-			away.y = 0.0
-			_dir = away.normalized() if away.length() > 0.01 else _dir
+			if _flat_dist_to(_flee_goal) < 2.0:    # arrived: pick another point further on
+				var away := global_position - _flee_from
+				away.y = 0.0
+				_flee_goal = global_position + away.normalized() * 12.0
+			_dir = _agent.steer(self, _flee_goal, delta, 1.5)
 			if _flee_timer <= 0.0:
 				behavior = Behavior.ROAM
 		Behavior.CHASE:
 			speed = running_speed
-			var to_player := _flat_vector_to(find_nearest_player())
-			_dir = to_player.normalized()
-			_update_awareness(delta, find_nearest_player())
+			var target := find_nearest_player()
+			var to_player := _flat_vector_to(target)
+			_dir = _agent.steer(self, target.global_position, delta, maxf(_reach() - 0.5, 0.5))
+			_update_awareness(delta, target)
 			if _lost_timer <= 0.0:
 				behavior = Behavior.HUNT
-			elif to_player.length() < _reach() and _vertical_gap(find_nearest_player()) < 1.6:
+			elif to_player.length() < _reach() and _vertical_gap(target) < 1.6:
 				behavior = Behavior.ATTACK
 		Behavior.ATTACK:
 			_dir = Vector3.ZERO
@@ -152,7 +175,17 @@ func _physics_process(delta: float) -> void:
 				_tick_fuse(delta)
 			elif _attack_timer <= 0.0:
 				_melee(find_nearest_player())
-		_:    # ROAM, HUNT, FOLLOW
+		Behavior.FOLLOW:
+			var owner_node := find_nearest_player()
+			if _flat_vector_to(owner_node).length() > 4.0:
+				speed = running_speed
+				_dir = _agent.steer(self, owner_node.global_position, delta, 3.0)
+			else:
+				_dir = Vector3.ZERO
+		Behavior.GOTO:
+			_dir = _agent.steer(self, goto_target, delta, 1.0)
+			if _flat_dist_to(goto_target) < 1.5: behavior = Behavior.ROAM
+		_:    # ROAM, HUNT
 			_wander(delta)
 			if hostile:
 				_update_awareness(delta, find_nearest_player())
@@ -165,7 +198,7 @@ func _physics_process(delta: float) -> void:
 	_knockback = _knockback.move_toward(Vector3.ZERO, 20.0 * delta)
 	if _dir != Vector3.ZERO:
 		rotation.y = lerp_angle(rotation.y, atan2(-_dir.x, -_dir.z), minf(delta * 8.0, 1.0))
-		if is_on_wall() and is_on_floor(): velocity.y = 8.0   # hop up one block
+		if is_on_floor() and (is_on_wall() or _agent.needs_jump): velocity.y = 8.0  # hop up one block
 	elif face_target != Vector3.ZERO:
 		rotation.y = lerp_angle(rotation.y, atan2(-face_target.x, -face_target.z), minf(delta * 10.0, 1.0))
 	_animate_legs(delta)
@@ -178,6 +211,8 @@ func _physics_process(delta: float) -> void:
 	if world.fluid_at(global_position) == &"water": velocity.y = 4.0
 	if burns_in_daylight: _burn_in_sun(delta)
 
+
+func _flat_dist_to(p: Vector3) -> float: return Vector2(p.x - global_position.x, p.z - global_position.z).length()
 
 func _wander(delta: float) -> void:
 	_timer -= delta
@@ -223,7 +258,7 @@ func _update_awareness(delta: float, player: Player) -> void:
 			var d := global_position.distance_to(player.global_position)
 			if d < sight_range:
 				_sees_player = d < 6.0 or world.has_line_of_sight(
-					global_position + Vector3.UP * 1.5, player.get_eye_position())
+					global_position + Vector3.UP * 1.5, player.get_eye_position(), player)
 		if _sees_player:
 			_lost_timer = FORGET_TIME
 	_lost_timer -= delta
@@ -233,6 +268,7 @@ func _update_awareness(delta: float, player: Player) -> void:
 
 func _melee(player: Player) -> void:
 	_attack_timer = attack_cooldown if attack_cooldown > 0.0 else 1.0
+	Sfx.play_at("mob/%s/attack" % mob_id, global_position + Vector3.UP, world)
 	player.hurt(attack_damage)
 	if player.has_method("apply_knockback"):
 		player.apply_knockback((player.global_position - global_position).normalized(), 6.0)
@@ -243,6 +279,7 @@ static var _fuse_overlay: StandardMaterial3D
 func _tick_fuse(delta: float) -> void:
 	if _fuse < 0.0:
 		_fuse = fuse_time
+		Sfx.play_at("random/fuse" % mob_id, global_position + Vector3.UP, world)
 	_fuse -= delta
 	var progress := 1.0 - _fuse / maxf(fuse_time, 0.01)    # 0 -> 1 as it nears going off
 	model_node.scale = Vector3.ONE * (1.0 + 0.3 * progress)
@@ -298,11 +335,15 @@ func hurt(amount: int, from: Vector3) -> void:
 		behavior = Behavior.FLEE
 		_flee_from = from
 		_flee_timer = FLEE_TIME
+		var away := global_position - from
+		away.y = 0.0
+		_flee_goal = global_position + away.normalized() * 12.0
 
 
 func _apply_damage(amount: int, from: Vector3, with_knockback: bool) -> void:
 	if _dead: return
 	_flash_red()
+	Sfx.play_at("mob/%s/hurt" % mob_id, global_position + Vector3.UP, world)
 	health -= amount
 	if with_knockback:
 		var away := global_position - from
@@ -343,6 +384,8 @@ func _flash_red() -> void:
 var _dead := false
 
 func _die() -> void:
+	Sfx.play_at("mob/%s/death" % mob_id, global_position + Vector3.UP, world)
+	world.spawn_puff(global_position + Vector3.UP * 0.5, 14)
 	_dead = true
 	_cancel_fuse()
 	if drop_id != &"": world.spawn_drop(drop_id, 1, global_position + Vector3.UP * 0.5)

@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://i147l04enpwo"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_g1a4w"]
+[ext_resource type="Texture2D" uid="uid://fvwyb54up3xv" path="res://assets/textures/block/lilac_bottom.png" id="2_fsr3d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_g1a4w")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_fsr3d")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

@@ -64,6 +64,9 @@ extends CharacterBody3D
 @export var input_look_up : String = "look up"
 @export var input_look_down : String = "look down"
 
+
+
+
 @export_group("Block Targeting")
 ## How far (in world units) we can reach to hit/use a block.
 @export var reach : float = 5.0
@@ -145,12 +148,9 @@ func _ready() -> void:
 	get_tree().has_group(&"p2") else 3 if not get_tree().has_group(&"p3") \
 	else 4 if not get_tree().has_group(&"p4") else 0
 	if p == 0: return
-	var group: StringName
-	match p:
-		1: group = &"p1"
-		2: group = &"p2"
-		3: group = &"p3"
-		4: group = &"p4"
+	collider.shape = collider.shape.duplicate()   # own capsule per player: crouching resizes it
+	if player_slot < 1 or player_slot > 4: return
+	var group := StringName("p%d" % player_slot)
 	viewport.add_to_group(group, true)
 	sub_viewport.add_to_group(group, true)
 	self.add_to_group(group, true)
@@ -164,26 +164,34 @@ func _ready() -> void:
 	capture_mouse()
 
 var uses_mouse := true
+var player_slot := 1                                    # 1-4: which splitscreen player this is
+var device_id := InputEvent.DEVICE_ID_KEYBOARD          # the keyboard or joypad this player uses
 
 func bind_to_device(slot: int, device: int, use_keyboard: bool) -> void:
 	uses_mouse = use_keyboard
+	player_slot = slot
+	device_id = device
 	for prop in get_property_list():
 		if prop.name.begins_with("input_") and prop.type == TYPE_STRING:
 			var base: String = get(prop.name)
 			if not InputMap.has_action(base): continue
 			var new_name := "%s p%d" % [base, slot]
-			if not InputMap.has_action(new_name):
-				InputMap.add_action(new_name, InputMap.action_get_deadzone(base))
-				for ev in InputMap.action_get_events(base):
-					if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
-						var e := ev.duplicate()
-						e.device = device
-						InputMap.action_add_event(new_name, e)
-					elif use_keyboard:
-						InputMap.action_add_event(new_name, ev.duplicate())
+			# A player who left may have used this slot: rebuild the action for the new device.
+			if InputMap.has_action(new_name):
+				InputMap.erase_action(new_name)
+			InputMap.add_action(new_name, InputMap.action_get_deadzone(base))
+			for ev in InputMap.action_get_events(base):
+				if ev is InputEventJoypadButton or ev is InputEventJoypadMotion:
+					var e := ev.duplicate()
+					e.device = device
+					InputMap.action_add_event(new_name, e)
+				elif use_keyboard:
+					InputMap.action_add_event(new_name, ev.duplicate())
 			set(prop.name, new_name)
 
 var double_tapped := false
+var can_use := true
+
 func _unhandled_input(event: InputEvent) -> void:
 	# Mouse capturing. React to the click event itself, and let the click that grabs the
 	# mouse be only that, so it doesn't also count as a "hit".
@@ -203,8 +211,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Attack, break, use and open
 	if mouse_captured and event.is_action_pressed(input_hit):
 		hit_pressed.emit()
-	if mouse_captured and event.is_action_pressed(input_use):
-		use_pressed.emit()
+	if mouse_captured and event.is_action_pressed(input_use) and can_use:
+		use_pressed.emit(); can_use = false
+		await get_tree().create_timer(0.15).timeout; can_use = true
+		
 	# Select a block
 	if mouse_captured and event.is_action_pressed(input_select):
 		select_pressed.emit()
@@ -244,6 +254,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			await get_tree().create_timer(0.25).timeout
 			double_tapped = false
 
+var _step_dist := 0.0
+var _was_on_floor := true
+var _fall_speed := 0.0
+
 func _physics_process(delta: float) -> void:
 	if is_dead or is_game_paused: return
 
@@ -264,6 +278,7 @@ func _physics_process(delta: float) -> void:
 	# Apply gravity to velocity
 	var fluid: StringName = world.fluid_at(global_position)
 	var in_fluid := fluid != &""
+	var was_in_fluid := false
 
 	if has_gravity and not is_on_floor():
 		velocity += get_gravity() * delta * (0.15 if in_fluid else 1.0)
@@ -271,7 +286,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = clampf(velocity.y, -2.0, 4.0)
 		if Input.is_action_pressed(input_jump) and not is_menu_open:
 			velocity.y = swim_speed
-	
+	if in_fluid and not was_in_fluid:
+		world.spawn_puff(global_position + Vector3.UP * 0.5, 10, Color(0.6, 0.75, 1, 0.9), 2.0, 0.15)
+	was_in_fluid = in_fluid	
+
 	# Apply jumping
 	if can_jump and not is_menu_open:
 		if Input.is_action_just_pressed(input_jump) and is_on_floor():
@@ -314,7 +332,26 @@ func _physics_process(delta: float) -> void:
 	velocity.x += knockback.x
 	velocity.z += knockback.z
 	knockback = knockback.move_toward(Vector3.ZERO, 25.0 * delta)
+	var stuck: Vector3 = world.stuck_factor_at(global_position, collider.shape.height)
+	var is_stuck := stuck != Vector3.ONE
+	if is_stuck: velocity *= stuck
 	move_and_slide()
+	if is_stuck: velocity = Vector3.ZERO   # like vanilla, momentum doesn't build up inside it
+
+
+	if is_on_floor() and not in_fluid:
+		if not _was_on_floor and _fall_speed < -6.0:   # just landed from a real fall
+			Sfx.play_at("block/%s/step" % world.sound_at_cell(world.world_to_cell(global_position + Vector3.DOWN * 0.1)),
+					global_position, world, -2.0)
+		_step_dist += Vector2(velocity.x, velocity.z).length() * delta
+		var stride := 2.2 if move_speed >= sprint_speed else 1.6
+		if _step_dist >= stride:
+			_step_dist = 0.0
+			if not is_crouching:    # sneaking is silent, like Minecraft
+				Sfx.play_at("block/%s/step" % world.sound_at_cell(world.world_to_cell(global_position + Vector3.DOWN * 0.1)),
+						global_position, world, -8.0, 0.15)
+	_was_on_floor = is_on_floor()
+	_fall_speed = velocity.y
 
 var taking_damage := false
 
@@ -380,6 +417,7 @@ func set_game_paused(paused: bool) -> void:
 	is_game_paused = paused
 
 signal health_changed(hp: int)
+var _last_hurt_snd := 0
 
 func hurt(value: int) -> void:
 	if value == null or value == 0: return
@@ -389,6 +427,10 @@ func hurt(value: int) -> void:
 		health = clampi(health + absi(value), 0, FULL_HEALTH)
 	health_changed.emit(health)
 	if health == 0: die()
+
+	if value > 0 and Time.get_ticks_msec() - _last_hurt_snd > 400:   # lava ticks would machine-gun it
+		_last_hurt_snd = Time.get_ticks_msec()
+		Sfx.play_at("entity/player/hurt", global_position + Vector3.UP, world)
 
 signal hunger_changed(value: int)
 var is_satiated := true
@@ -422,6 +464,7 @@ func die() -> void:
 	hud.cursor_item = null
 	hud.refresh_slots()
 	player_died.emit()
+	Sfx.play_at("entity/player/hurt", global_position + Vector3.UP, world)
 
 ## Bring the player back to life at `pos`.
 func respawn(pos: Vector3) -> void:
@@ -459,21 +502,22 @@ func rotate_look(rot_input : Vector2):
 	head.rotate_x(look_rotation.x)
 
 func enable_freefly():
-	collider.disabled = true
+	#collider.disabled = true   <- only in sprectator
 	freeflying = true
 	velocity = Vector3.ZERO
 
 func disable_freefly():
-	collider.disabled = false
+	#collider.disabled = false
 	freeflying = false
 
 func capture_mouse():
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	if uses_mouse: Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	else: Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
 	mouse_captured = true
 
 func release_mouse():
-	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
-	mouse_captured = false
+	if uses_mouse: Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	mouse_captured = false if uses_mouse else true
 
 ## Checks if some Input Actions haven't been created.
 ## Disables functionality accordingly.
@@ -502,6 +546,7 @@ func _on_is_dead_changed(is_true: bool) -> void:
 
 func _on_current_gamemode_changed(gamemode: Variant) -> void:
 	can_be_hurt = false if gamemode == Gamemode.CREATIVE else true
+	can_freefly = true if current_gamemode == Gamemode.CREATIVE else false 
 
 
 func _on_hud_current_hotbar_slot_changed(slot: int) -> void:

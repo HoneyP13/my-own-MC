@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cmcjj06vrj2fv"]
+
+[ext_resource type="Texture2D" uid="uid://dx3ls7sdxytu" path="res://assets/textures/item/music_disc_5.png" id="1_xmkn4"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_xwgx2"]
+
+[resource]
+script = ExtResource("2_xwgx2")
+id = &"music_disc_5"
+display_name = "Music Disc 5"
+icon = ExtResource("1_xmkn4")

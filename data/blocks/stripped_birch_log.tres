@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://n7s8yb1662tx"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_2mffa"]
+
+[resource]
+script = ExtResource("1_2mffa")
+id = &"stripped_birch_log"
+mesh_name = "stripped_birch_log"
+hardness = 2.0

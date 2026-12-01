@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b5aetwds4bqhv"]
+
+[ext_resource type="Texture2D" uid="uid://cvsjyd8oat5su" path="res://assets/textures/entity/breeze/breeze.png" id="1_sga38"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_sga38")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dgkdsk4fncdoo"]
+
+[ext_resource type="Texture2D" uid="uid://dilu1tut8iymu" path="res://assets/textures/item/wither_skeleton_spawn_egg.png" id="1_lmbc2"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_n7b0k"]
+
+[resource]
+script = ExtResource("1_n7b0k")
+id = &"wither_skeleton_spawn_egg"
+display_name = "wither_skeleton_spawn_egg"
+icon = ExtResource("1_lmbc2")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

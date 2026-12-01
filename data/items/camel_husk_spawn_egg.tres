@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dfr2aphdl4qrc"]
+
+[ext_resource type="Texture2D" uid="uid://ma72deuedrv3" path="res://assets/textures/item/camel_husk_spawn_egg.png" id="1_6d6w7"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_6e6gi"]
+
+[resource]
+script = ExtResource("1_6e6gi")
+id = &"camel_husk_spawn_egg"
+display_name = "camel_husk_spawn_egg"
+icon = ExtResource("1_6d6w7")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

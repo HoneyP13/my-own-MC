@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b6f14jqnv3exy"]
+
+[ext_resource type="Texture2D" uid="uid://dh3aykk1q04an" path="res://assets/textures/item/chainmail_chestplate.png" id="1_ggvwe"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_y8ths"]
+
+[resource]
+script = ExtResource("1_y8ths")
+id = &"chainmail_chestplate"
+display_name = "chainmail_chestplate"
+icon = ExtResource("1_ggvwe")
+max_stack = 1
+tags = Array[int]([28])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

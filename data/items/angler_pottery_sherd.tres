@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://diemh0swi3tsp"]
+
+[ext_resource type="Texture2D" uid="uid://bhag3jnpwa6lc" path="res://assets/textures/item/angler_pottery_sherd.png" id="1_rjrgo"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_yu6l0"]
+
+[resource]
+script = ExtResource("1_yu6l0")
+id = &"angler_pottery_sherd"
+display_name = "angler_pottery_sherd"
+icon = ExtResource("1_rjrgo")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

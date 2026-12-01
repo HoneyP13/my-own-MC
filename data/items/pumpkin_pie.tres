@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dnjd0pjs00gnt"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_ob02q"]
+[ext_resource type="Texture2D" uid="uid://bw6ymjssvyarj" path="res://assets/textures/item/pumpkin_pie.png" id="1_oyosy"]
+
+[resource]
+script = ExtResource("1_ob02q")
+id = &"pumpkin_pie"
+display_name = "pumpkin_pie"
+icon = ExtResource("1_oyosy")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://degj40iyd5806"]
+
+[ext_resource type="Texture2D" uid="uid://ctxr7a516bj1o" path="res://assets/textures/item/hoglin_spawn_egg.png" id="1_jl2mo"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_m6hah"]
+
+[resource]
+script = ExtResource("1_m6hah")
+id = &"hoglin_spawn_egg"
+display_name = "hoglin_spawn_egg"
+icon = ExtResource("1_jl2mo")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

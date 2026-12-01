@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cdssfapov8ckd"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_33e6r"]
+[ext_resource type="Texture2D" uid="uid://bloq1k3ivu7b5" path="res://assets/textures/item/polar_bear_spawn_egg.png" id="1_sinrs"]
+
+[resource]
+script = ExtResource("1_33e6r")
+id = &"polar_bear_spawn_egg"
+display_name = "polar_bear_spawn_egg"
+icon = ExtResource("1_sinrs")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

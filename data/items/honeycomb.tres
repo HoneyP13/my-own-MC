@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cng1c1x30qchs"]
+
+[ext_resource type="Texture2D" uid="uid://b0nkdawsgslha" path="res://assets/textures/item/honeycomb.png" id="1_mr27k"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_x4otg"]
+
+[resource]
+script = ExtResource("1_x4otg")
+id = &"honeycomb"
+display_name = "honeycomb"
+icon = ExtResource("1_mr27k")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

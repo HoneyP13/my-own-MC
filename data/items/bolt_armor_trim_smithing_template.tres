@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bm82qnhoxiv2r"]
+
+[ext_resource type="Texture2D" uid="uid://qqhs7nv1mlfc" path="res://assets/textures/item/bolt_armor_trim_smithing_template.png" id="1_g6bof"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_n10s2"]
+
+[resource]
+script = ExtResource("2_n10s2")
+id = &"bolt_armor_trim_smithing_template"
+display_name = "Bolt Armor Trim Smithing Template"
+icon = ExtResource("1_g6bof")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cfb2sgwpq12na"]
+
+[ext_resource type="Texture2D" uid="uid://dc0bt1cu2hsrp" path="res://assets/textures/block/poppy.png" id="1_2j6tp"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_6cus2"]
+
+[resource]
+script = ExtResource("2_6cus2")
+block_id = &"poppy"
+id = &"poppy"
+display_name = "Poppy"
+icon = ExtResource("1_2j6tp")

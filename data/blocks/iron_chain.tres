@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bsumbec00wfcs"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_y7b1e"]
+
+[resource]
+script = ExtResource("1_y7b1e")
+id = &"iron_chain"
+mesh_name = "iron_chain"
+hardness = 3.0
+transparent = true
+waterloggable = true

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cqjmw41vdopee"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_5rmr6"]
+
+[resource]
+script = ExtResource("1_5rmr6")
+id = &"granite_wall"
+mesh_name = "granite_wall"
+drop_id = &"granite_wall"
+hardness = 2.0
+tool_kind = &"pickaxe"
+req_tier = &"wooden"
+blast_resistance = 6.0
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

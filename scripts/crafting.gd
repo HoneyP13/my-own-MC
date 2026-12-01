@@ -15,7 +15,7 @@ static func find_recipe(grid: Array, width: int) -> Dictionary:
 	var shape := _trimmed(ids, width)
 	if shape.is_empty():
 		return {}
-	for r in Registry.RECIPES:
+	for r in RecipeData.RECIPES:
 		if r.ingredients is Dictionary:
 			if _shapeless_matches(r.ingredients, ids):
 				return r

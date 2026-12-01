@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bbcbwcub6dbff"]
+
+[ext_resource type="Texture2D" uid="uid://0or0lhexeae" path="res://assets/textures/item/phantom_membrane.png" id="1_d3mag"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_fsd2e"]
+
+[resource]
+script = ExtResource("1_fsd2e")
+id = &"phantom_membrane"
+display_name = "phantom_membrane"
+icon = ExtResource("1_d3mag")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

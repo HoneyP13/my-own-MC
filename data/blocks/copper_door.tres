@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dbimappcjw5up"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_2ew31"]
+
+[resource]
+script = ExtResource("1_2ew31")
+id = &"copper_door"
+mesh_name = "copper_door_bottom"
+hardness = 3.0

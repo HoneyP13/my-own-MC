@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://wxmmfmi28nrp"]
+
+[ext_resource type="Texture2D" uid="uid://c10hve01kg65q" path="res://assets/textures/block/dead_fire_coral_block.png" id="1_4cigl"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_cs5il"]
+
+[resource]
+script = ExtResource("2_cs5il")
+block_id = &"dead_fire_coral_block"
+id = &"dead_fire_coral_block"
+display_name = "Dead Fire Coral Block"
+icon = ExtResource("1_4cigl")

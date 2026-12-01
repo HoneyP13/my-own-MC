@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://421rdhh8pmem"]
+
+[ext_resource type="Texture2D" uid="uid://coys8ycarkry" path="res://assets/textures/block/mushroom_stem.png" id="1_f6l6a"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4anqj"]
+
+[resource]
+script = ExtResource("2_4anqj")
+block_id = &"mushroom_stem"
+id = &"mushroom_stem"
+display_name = "Mushroom Stem"
+icon = ExtResource("1_f6l6a")

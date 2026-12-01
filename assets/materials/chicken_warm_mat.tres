@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c5xyw0klxmsy3"]
+
+[ext_resource type="Texture2D" uid="uid://baqdofl5mr8v8" path="res://assets/textures/entity/chicken/chicken_warm.png" id="1_112s6"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_112s6")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

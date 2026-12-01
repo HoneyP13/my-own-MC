@@ -46,7 +46,7 @@
 [ext_resource type="BoxMesh" uid="uid://b03oc53b5pnnn" path="res://assets/meshes/blocks/granite.tres" id="24_dol6b"]
 [ext_resource type="BoxMesh" uid="uid://bvwdacrk65hkw" path="res://assets/meshes/blocks/chiseled_resin_bricks.tres" id="24_gv82b"]
 [ext_resource type="BoxMesh" uid="uid://bahig3vmp5x5b" path="res://assets/meshes/blocks/andesite.tres" id="25_gthcv"]
-[ext_resource type="BoxMesh" uid="uid://0oeaufwn4bid" path="res://assets/meshes/blocks/chiseled_soulshade.tres" id="26_leagj"]
+[ext_resource type="BoxMesh" uid="uid://0oeaufwn4bid" path="res://assets/meshes/blocks/chiseled_soulshale.tres" id="26_mc3wb"]
 [ext_resource type="BoxMesh" uid="uid://tp4gjv7a4afw" path="res://assets/meshes/blocks/blue_ice.tres" id="26_w31n8"]
 [ext_resource type="BoxMesh" uid="uid://dk3irngj8usa" path="res://assets/meshes/blocks/chiseled_stone_bricks.tres" id="27_bb3hq"]
 [ext_resource type="BoxMesh" uid="uid://b0em2klaecy5b" path="res://assets/meshes/blocks/snow_layer.tres" id="28_7op3e"]
@@ -81,7 +81,6 @@
 [ext_resource type="BoxMesh" uid="uid://clmkhojc2bsp6" path="res://assets/meshes/blocks/lapis_block.tres" id="45_oi1y7"]
 [ext_resource type="BoxMesh" uid="uid://dd3h07mbs6yn2" path="res://assets/meshes/blocks/crimson_hyphae.tres" id="45_qycwu"]
 [ext_resource type="BoxMesh" uid="uid://cd1nk7ajttq0p" path="res://assets/meshes/blocks/crimson_planks.tres" id="46_62crg"]
-[ext_resource type="BoxMesh" uid="uid://cb85scaxvpxqe" path="res://assets/meshes/blocks/hay_bale.tres" id="46_u6ce4"]
 [ext_resource type="BoxMesh" uid="uid://bc6u0anqrafx0" path="res://assets/meshes/blocks/crimson_roots.tres" id="47_74qsx"]
 [ext_resource type="BoxMesh" uid="uid://bhu5exy7qjtxr" path="res://assets/meshes/blocks/cactus.tres" id="47_gf5wm"]
 [ext_resource type="BoxMesh" uid="uid://dn362ajl1oxy8" path="res://assets/meshes/blocks/crimson_stem.tres" id="48_ywx74"]
@@ -329,8 +328,72 @@
 [ext_resource type="BoxMesh" uid="uid://dl1r7qb77uy8b" path="res://assets/meshes/blocks/stripped_spruce_wood.tres" id="222_odt8m"]
 [ext_resource type="BoxMesh" uid="uid://cehdnlohvoe02" path="res://assets/meshes/blocks/stripped_warped_hyphae.tres" id="223_18o4v"]
 [ext_resource type="BoxMesh" uid="uid://7cxaqylx3rww" path="res://assets/meshes/blocks/warped_hyphae.tres" id="224_m06qg"]
+[ext_resource type="BoxMesh" uid="uid://mokrl1hndoki" path="res://assets/meshes/blocks/jungle_sapling.tres" id="273_f07et"]
+[ext_resource type="BoxMesh" uid="uid://b3lnnv464w4hy" path="res://assets/meshes/blocks/pale_oak_sapling.tres" id="274_nutr1"]
+[ext_resource type="BoxMesh" uid="uid://bvs4yyvudg1mw" path="res://assets/meshes/blocks/spruce_sapling.tres" id="275_nesr2"]
+[ext_resource type="BoxMesh" uid="uid://cxpt8yx6fkffl" path="res://assets/meshes/blocks/oak_sapling.tres" id="276_krueb"]
+[ext_resource type="BoxMesh" uid="uid://bia25kuq30vec" path="res://assets/meshes/blocks/birch_sapling.tres" id="277_wn5uo"]
+[ext_resource type="BoxMesh" uid="uid://cf2271lyyjt2c" path="res://assets/meshes/blocks/poplar_sapling.tres" id="278_hij8j"]
+[ext_resource type="BoxMesh" uid="uid://msisbkf4tt7e" path="res://assets/meshes/blocks/acacia_fence.tres" id="279_lwenc"]
+[ext_resource type="BoxMesh" uid="uid://574ccnbmm4b" path="res://assets/meshes/blocks/pale_oak_fence.tres" id="280_q2r0n"]
+[ext_resource type="BoxMesh" uid="uid://dmqctlncywuki" path="res://assets/meshes/blocks/birch_fence.tres" id="281_w4r74"]
+[ext_resource type="BoxMesh" uid="uid://ci6y484c8arqf" path="res://assets/meshes/blocks/cherry_fence.tres" id="282_nnahd"]
+[ext_resource type="BoxMesh" uid="uid://doqhmy1t468xx" path="res://assets/meshes/blocks/dark_oak_fence.tres" id="284_l1lxi"]
+[ext_resource type="BoxMesh" uid="uid://cb85scaxvpxqe" path="res://assets/meshes/blocks/hay_block.tres" id="284_p26bm"]
+[ext_resource type="BoxMesh" uid="uid://b1ihe7t5072l1" path="res://assets/meshes/blocks/jungle_fence.tres" id="285_3uwp3"]
+[ext_resource type="BoxMesh" uid="uid://dqtgcgefa1svq" path="res://assets/meshes/blocks/mangrove_fence.tres" id="286_xjb0n"]
+[ext_resource type="BoxMesh" uid="uid://cyup1xlkqu2if" path="res://assets/meshes/blocks/crimson_fence.tres" id="287_0uv58"]
+[ext_resource type="BoxMesh" uid="uid://dq87sx06njgxk" path="res://assets/meshes/blocks/bamboo_fence.tres" id="288_qpt5i"]
+[ext_resource type="BoxMesh" uid="uid://dv2pmh1cov247" path="res://assets/meshes/blocks/warped_fence.tres" id="289_y7wkf"]
+[ext_resource type="BoxMesh" uid="uid://dbxosgrkvof7g" path="res://assets/meshes/blocks/poplar_fence.tres" id="290_c5v7h"]
 [ext_resource type="ArrayMesh" uid="uid://c7sxwbo5ldv7s" path="res://assets/meshes/blocks/white_bed_foot.tres" id="291_5xuv1"]
+[ext_resource type="BoxMesh" uid="uid://cvh5hpvkqjcuq" path="res://assets/meshes/blocks/spruce_fence.tres" id="291_x6eeu"]
 [ext_resource type="ArrayMesh" uid="uid://d15qe5c2mxqi5" path="res://assets/meshes/blocks/white_bed_head.tres" id="292_hek2y"]
+[ext_resource type="BoxMesh" uid="uid://b7gapakoiih4u" path="res://assets/meshes/blocks/cobblestone_wall.tres" id="292_n6067"]
+[ext_resource type="BoxMesh" uid="uid://dkth6c84y1kll" path="res://assets/meshes/blocks/andesite_wall.tres" id="293_tnpkw"]
+[ext_resource type="BoxMesh" uid="uid://da4hkgndgqbxa" path="res://assets/meshes/blocks/blackstone_wall.tres" id="294_a57ju"]
+[ext_resource type="BoxMesh" uid="uid://c68atotcyosg0" path="res://assets/meshes/blocks/brick_wall.tres" id="295_5l7fk"]
+[ext_resource type="BoxMesh" uid="uid://g403t24hbay1" path="res://assets/meshes/blocks/calcite_wall.tres" id="296_vevup"]
+[ext_resource type="BoxMesh" uid="uid://byvbj8oiqm1ku" path="res://assets/meshes/blocks/cinnabar_wall.tres" id="297_ns532"]
+[ext_resource type="BoxMesh" uid="uid://df0lihx05pcx" path="res://assets/meshes/blocks/cinnabar_brick_wall.tres" id="298_0ctdg"]
+[ext_resource type="BoxMesh" uid="uid://byqcpj740oix7" path="res://assets/meshes/blocks/cobbled_deepslate_wall.tres" id="299_0orny"]
+[ext_resource type="BoxMesh" uid="uid://crtvxm2xvovir" path="res://assets/meshes/blocks/deepslate_brick_wall.tres" id="300_am3l3"]
+[ext_resource type="BoxMesh" uid="uid://bad8dt1jtau5v" path="res://assets/meshes/blocks/deepslate_tile_wall.tres" id="301_ipacr"]
+[ext_resource type="BoxMesh" uid="uid://coig1fm3coayl" path="res://assets/meshes/blocks/polished_calcite_brick_wall.tres" id="302_c66b0"]
+[ext_resource type="BoxMesh" uid="uid://x1c10jju0cmy" path="res://assets/meshes/blocks/tuff_wall.tres" id="303_p1kv5"]
+[ext_resource type="BoxMesh" uid="uid://52n6ykpyelud" path="res://assets/meshes/blocks/tuff_brick_wall.tres" id="306_cye8l"]
+[ext_resource type="BoxMesh" uid="uid://cce00kwane483" path="res://assets/meshes/blocks/sulfur_wall.tres" id="307_tnxls"]
+[ext_resource type="BoxMesh" uid="uid://dp2mcmwls5j0k" path="res://assets/meshes/blocks/sulfur_brick_wall.tres" id="308_oh7fr"]
+[ext_resource type="BoxMesh" uid="uid://krk5y5u5olf8" path="res://assets/meshes/blocks/stone_brick_wall.tres" id="309_w61pe"]
+[ext_resource type="BoxMesh" uid="uid://b6dvqqc2afg0w" path="res://assets/meshes/blocks/snow_brick_wall.tres" id="310_8p8um"]
+[ext_resource type="BoxMesh" uid="uid://g313l64oahtw" path="res://assets/meshes/blocks/sandstone_wall.tres" id="311_t4blg"]
+[ext_resource type="BoxMesh" uid="uid://c8ax8hnds0kla" path="res://assets/meshes/blocks/resin_brick_wall.tres" id="312_m4oft"]
+[ext_resource type="BoxMesh" uid="uid://bwgraw1ampj4x" path="res://assets/meshes/blocks/red_sandstone_wall.tres" id="313_av1kj"]
+[ext_resource type="BoxMesh" uid="uid://durmqoepqhqxf" path="res://assets/meshes/blocks/red_nether_brick_wall.tres" id="314_xel1v"]
+[ext_resource type="BoxMesh" uid="uid://b1ejgso1n4wvo" path="res://assets/meshes/blocks/prismarine_wall.tres" id="315_r3gov"]
+[ext_resource type="BoxMesh" uid="uid://cab1qyl75eslp" path="res://assets/meshes/blocks/polished_tuff_wall.tres" id="317_v8xwi"]
+[ext_resource type="BoxMesh" uid="uid://dvbc5iccoi2ig" path="res://assets/meshes/blocks/polished_sulfur_wall.tres" id="318_mb8l3"]
+[ext_resource type="BoxMesh" uid="uid://cuajavsqpo56a" path="res://assets/meshes/blocks/polished_deepslate_wall.tres" id="319_j6txg"]
+[ext_resource type="BoxMesh" uid="uid://mhr7bn1y2v7i" path="res://assets/meshes/blocks/polished_cinnabar_wall.tres" id="320_kyooi"]
+[ext_resource type="BoxMesh" uid="uid://4nwsd6h0bb4w" path="res://assets/meshes/blocks/polished_calcite_wall.tres" id="321_trs4t"]
+[ext_resource type="BoxMesh" uid="uid://c4iubd4q3h21i" path="res://assets/meshes/blocks/polished_blackstone_wall.tres" id="322_2rcif"]
+[ext_resource type="BoxMesh" uid="uid://dw0eoqxtuopse" path="res://assets/meshes/blocks/polished_blackstone_brick_wall.tres" id="323_uho2r"]
+[ext_resource type="BoxMesh" uid="uid://jtgd3qvbf0e3" path="res://assets/meshes/blocks/packed_ice_brick_wall.tres" id="324_b8cg1"]
+[ext_resource type="BoxMesh" uid="uid://dwbspo8287y6o" path="res://assets/meshes/blocks/nether_brick_wall.tres" id="325_efpmj"]
+[ext_resource type="BoxMesh" uid="uid://cyv16pvrwslbh" path="res://assets/meshes/blocks/mud_brick_wall.tres" id="326_g40tr"]
+[ext_resource type="BoxMesh" uid="uid://7i5fcjfj634t" path="res://assets/meshes/blocks/mossy_stone_brick_wall.tres" id="328_m0qdb"]
+[ext_resource type="BoxMesh" uid="uid://c5elf5pii5r08" path="res://assets/meshes/blocks/mossy_cobblestone_wall.tres" id="329_xsgg7"]
+[ext_resource type="BoxMesh" uid="uid://dc647dr00ekec" path="res://assets/meshes/blocks/granite_wall.tres" id="330_1vdr6"]
+[ext_resource type="BoxMesh" uid="uid://cfqe8lxh2wb0w" path="res://assets/meshes/blocks/end_stone_brick_wall.tres" id="331_4wbij"]
+[ext_resource type="BoxMesh" uid="uid://cbsex6rhkds34" path="res://assets/meshes/blocks/diorite_wall.tres" id="332_hiatd"]
+[ext_resource type="BoxMesh" uid="uid://bfig0j50mmgit" path="res://assets/meshes/blocks/brick_slab.tres" id="337_l1lxi"]
+[ext_resource type="BoxMesh" uid="uid://c7dx72xv8om8n" path="res://assets/meshes/blocks/brown_concrete_slab.tres" id="339_3uwp3"]
+[ext_resource type="BoxMesh" uid="uid://d0e8l8o0abysl" path="res://assets/meshes/blocks/calcite_slab.tres" id="341_xjb0n"]
+[ext_resource type="BoxMesh" uid="uid://o4gajlfkopot" path="res://assets/meshes/blocks/blue_concrete_slab.tres" id="342_0uv58"]
+[ext_resource type="ArrayMesh" uid="uid://7twmefc0e2qg" path="res://assets/meshes/acacia_stairs_inner.tres" id="346_0uv58"]
+[ext_resource type="ArrayMesh" uid="uid://b6ihltt6hc1s" path="res://assets/meshes/acacia_stairs.tres" id="347_qpt5i"]
+[ext_resource type="ArrayMesh" uid="uid://photvbfua03j" path="res://assets/meshes/acacia_stairs_outer.tres" id="348_y7wkf"]
+[ext_resource type="BoxMesh" uid="uid://b8xf2w57dli3g" path="res://assets/meshes/blocks/redstone_dust.tres" id="349_qpt5i"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_xvgsr"]
 
@@ -1474,6 +1537,8 @@ material = SubResource("ShaderMaterial_jvtcq")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oi1y7"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_w31n8"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_tkvhc"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6l3rs"]
@@ -1483,6 +1548,8 @@ material = SubResource("ShaderMaterial_jvtcq")
 [sub_resource type="BoxShape3D" id="BoxShape3D_1j2fh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2rljr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7jwj1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1j2fh"]
 render_priority = 0
@@ -1499,7 +1566,9 @@ material = SubResource("ShaderMaterial_1j2fh")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dol6b"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_w31n8"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pygws"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tq37v"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dn2ro"]
 
@@ -1892,7 +1961,7 @@ item/50/shapes = [SubResource("BoxShape3D_71v0w"), Transform3D(1, 0, 0, 0, 1, 0,
 item/50/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/50/navigation_layers = 1
 item/51/name = "hay_bale"
-item/51/mesh = ExtResource("46_u6ce4")
+item/51/mesh = ExtResource("284_p26bm")
 item/51/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/51/mesh_cast_shadow = 1
 item/51/shapes = [SubResource("BoxShape3D_m1gdm"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
@@ -2354,7 +2423,7 @@ item/119/shapes = [SubResource("BoxShape3D_qo3l2"), Transform3D(1, 0, 0, 0, 1, 0
 item/119/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/119/navigation_layers = 1
 item/120/name = "chiseled_soulshade"
-item/120/mesh = ExtResource("26_leagj")
+item/120/mesh = ExtResource("26_mc3wb")
 item/120/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/120/mesh_cast_shadow = 1
 item/120/shapes = [SubResource("BoxShape3D_p6ulw"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
@@ -4096,4 +4165,827 @@ item/369/mesh_cast_shadow = 1
 item/369/shapes = [SubResource("BoxShape3D_g4h8n"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
 item/369/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/369/navigation_layers = 1
+item/370/name = "jungle_sapling"
+item/370/mesh = ExtResource("273_f07et")
+item/370/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/370/mesh_cast_shadow = 1
+item/370/shapes = []
+item/370/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/370/navigation_layers = 1
+item/371/name = "pale_oak_sapling"
+item/371/mesh = ExtResource("274_nutr1")
+item/371/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/371/mesh_cast_shadow = 1
+item/371/shapes = []
+item/371/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/371/navigation_layers = 1
+item/372/name = "spruce_sapling"
+item/372/mesh = ExtResource("275_nesr2")
+item/372/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/372/mesh_cast_shadow = 1
+item/372/shapes = []
+item/372/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/372/navigation_layers = 1
+item/373/name = "oak_sapling"
+item/373/mesh = ExtResource("276_krueb")
+item/373/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/373/mesh_cast_shadow = 1
+item/373/shapes = []
+item/373/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/373/navigation_layers = 1
+item/374/name = "birch_sapling"
+item/374/mesh = ExtResource("277_wn5uo")
+item/374/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/374/mesh_cast_shadow = 1
+item/374/shapes = []
+item/374/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/374/navigation_layers = 1
+item/375/name = "poplar_sapling"
+item/375/mesh = ExtResource("278_hij8j")
+item/375/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/375/mesh_cast_shadow = 1
+item/375/shapes = []
+item/375/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/375/navigation_layers = 1
+item/376/name = "acacia_fence"
+item/376/mesh = ExtResource("279_lwenc")
+item/376/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/376/mesh_cast_shadow = 1
+item/376/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/376/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/376/navigation_layers = 1
+item/377/name = "pale_oak_fence"
+item/377/mesh = ExtResource("280_q2r0n")
+item/377/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/377/mesh_cast_shadow = 1
+item/377/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/377/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/377/navigation_layers = 1
+item/378/name = "birch_fence"
+item/378/mesh = ExtResource("281_w4r74")
+item/378/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/378/mesh_cast_shadow = 1
+item/378/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/378/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/378/navigation_layers = 1
+item/379/name = "cherry_fence"
+item/379/mesh = ExtResource("282_nnahd")
+item/379/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/379/mesh_cast_shadow = 1
+item/379/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/379/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/379/navigation_layers = 1
+item/380/name = "dark_oak_fence"
+item/380/mesh = ExtResource("284_l1lxi")
+item/380/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/380/mesh_cast_shadow = 1
+item/380/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/380/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/380/navigation_layers = 1
+item/381/name = "jungle_fence"
+item/381/mesh = ExtResource("285_3uwp3")
+item/381/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/381/mesh_cast_shadow = 1
+item/381/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/381/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/381/navigation_layers = 1
+item/382/name = "mangrove_fence"
+item/382/mesh = ExtResource("286_xjb0n")
+item/382/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/382/mesh_cast_shadow = 1
+item/382/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/382/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/382/navigation_layers = 1
+item/383/name = "crimson_fence"
+item/383/mesh = ExtResource("287_0uv58")
+item/383/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/383/mesh_cast_shadow = 1
+item/383/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/383/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/383/navigation_layers = 1
+item/384/name = "bamboo_fence"
+item/384/mesh = ExtResource("288_qpt5i")
+item/384/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/384/mesh_cast_shadow = 1
+item/384/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/384/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/384/navigation_layers = 1
+item/385/name = "warped_fence"
+item/385/mesh = ExtResource("289_y7wkf")
+item/385/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/385/mesh_cast_shadow = 1
+item/385/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/385/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/385/navigation_layers = 1
+item/386/name = "poplar_fence"
+item/386/mesh = ExtResource("290_c5v7h")
+item/386/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/386/mesh_cast_shadow = 1
+item/386/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/386/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/386/navigation_layers = 1
+item/387/name = "spruce_fence"
+item/387/mesh = ExtResource("291_x6eeu")
+item/387/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/387/mesh_cast_shadow = 1
+item/387/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.25, 0, 0, 0, 1.5, 0, 0, 0, 0.25, 0, 0.5, 0)]
+item/387/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/387/navigation_layers = 1
+item/388/name = "cobblestone_wall"
+item/388/mesh = ExtResource("292_n6067")
+item/388/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/388/mesh_cast_shadow = 1
+item/388/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/388/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/388/navigation_layers = 1
+item/389/name = "andesite_wall"
+item/389/mesh = ExtResource("293_tnpkw")
+item/389/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/389/mesh_cast_shadow = 1
+item/389/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/389/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/389/navigation_layers = 1
+item/390/name = "blackstone_wall"
+item/390/mesh = ExtResource("294_a57ju")
+item/390/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/390/mesh_cast_shadow = 1
+item/390/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/390/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/390/navigation_layers = 1
+item/391/name = "brick_wall"
+item/391/mesh = ExtResource("295_5l7fk")
+item/391/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/391/mesh_cast_shadow = 1
+item/391/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/391/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/391/navigation_layers = 1
+item/392/name = "calcite_wall"
+item/392/mesh = ExtResource("296_vevup")
+item/392/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/392/mesh_cast_shadow = 1
+item/392/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/392/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/392/navigation_layers = 1
+item/393/name = "cinnabar_wall"
+item/393/mesh = ExtResource("297_ns532")
+item/393/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/393/mesh_cast_shadow = 1
+item/393/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/393/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/393/navigation_layers = 1
+item/394/name = "cinnabar_brick_wall"
+item/394/mesh = ExtResource("298_0ctdg")
+item/394/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/394/mesh_cast_shadow = 1
+item/394/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/394/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/394/navigation_layers = 1
+item/395/name = "cobbled_deepslate_wall"
+item/395/mesh = ExtResource("299_0orny")
+item/395/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/395/mesh_cast_shadow = 1
+item/395/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/395/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/395/navigation_layers = 1
+item/396/name = "deepslate_brick_wall"
+item/396/mesh = ExtResource("300_am3l3")
+item/396/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/396/mesh_cast_shadow = 1
+item/396/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/396/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/396/navigation_layers = 1
+item/397/name = "deepslate_tile_wall"
+item/397/mesh = ExtResource("301_ipacr")
+item/397/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/397/mesh_cast_shadow = 1
+item/397/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/397/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/397/navigation_layers = 1
+item/398/name = "polished_calcite_brick_wall"
+item/398/mesh = ExtResource("302_c66b0")
+item/398/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/398/mesh_cast_shadow = 1
+item/398/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/398/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/398/navigation_layers = 1
+item/399/name = "tuff_wall"
+item/399/mesh = ExtResource("303_p1kv5")
+item/399/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/399/mesh_cast_shadow = 1
+item/399/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/399/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/399/navigation_layers = 1
+item/400/name = "tuff_brick_wall"
+item/400/mesh = ExtResource("306_cye8l")
+item/400/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/400/mesh_cast_shadow = 1
+item/400/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/400/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/400/navigation_layers = 1
+item/401/name = "sulfur_wall"
+item/401/mesh = ExtResource("307_tnxls")
+item/401/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/401/mesh_cast_shadow = 1
+item/401/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/401/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/401/navigation_layers = 1
+item/402/name = "sulfur_brick_wall"
+item/402/mesh = ExtResource("308_oh7fr")
+item/402/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/402/mesh_cast_shadow = 1
+item/402/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/402/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/402/navigation_layers = 1
+item/403/name = "stone_brick_wall"
+item/403/mesh = ExtResource("309_w61pe")
+item/403/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/403/mesh_cast_shadow = 1
+item/403/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/403/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/403/navigation_layers = 1
+item/404/name = "snow_brick_wall"
+item/404/mesh = ExtResource("310_8p8um")
+item/404/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/404/mesh_cast_shadow = 1
+item/404/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/404/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/404/navigation_layers = 1
+item/405/name = "sandstone_wall"
+item/405/mesh = ExtResource("311_t4blg")
+item/405/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/405/mesh_cast_shadow = 1
+item/405/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/405/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/405/navigation_layers = 1
+item/406/name = "resin_brick_wall"
+item/406/mesh = ExtResource("312_m4oft")
+item/406/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/406/mesh_cast_shadow = 1
+item/406/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/406/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/406/navigation_layers = 1
+item/407/name = "red_sandstone_wall"
+item/407/mesh = ExtResource("313_av1kj")
+item/407/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/407/mesh_cast_shadow = 1
+item/407/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/407/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/407/navigation_layers = 1
+item/408/name = "red_nether_brick_wall"
+item/408/mesh = ExtResource("314_xel1v")
+item/408/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/408/mesh_cast_shadow = 1
+item/408/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/408/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/408/navigation_layers = 1
+item/409/name = "prismarine_wall"
+item/409/mesh = ExtResource("315_r3gov")
+item/409/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/409/mesh_cast_shadow = 1
+item/409/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/409/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/409/navigation_layers = 1
+item/410/name = "polished_tuff_wall"
+item/410/mesh = ExtResource("317_v8xwi")
+item/410/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/410/mesh_cast_shadow = 1
+item/410/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/410/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/410/navigation_layers = 1
+item/411/name = "polished_sulfur_wall"
+item/411/mesh = ExtResource("318_mb8l3")
+item/411/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/411/mesh_cast_shadow = 1
+item/411/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/411/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/411/navigation_layers = 1
+item/412/name = "polished_deepslate_wall"
+item/412/mesh = ExtResource("319_j6txg")
+item/412/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/412/mesh_cast_shadow = 1
+item/412/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/412/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/412/navigation_layers = 1
+item/413/name = "polished_cinnabar_wall"
+item/413/mesh = ExtResource("320_kyooi")
+item/413/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/413/mesh_cast_shadow = 1
+item/413/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/413/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/413/navigation_layers = 1
+item/414/name = "polished_calcite_wall"
+item/414/mesh = ExtResource("321_trs4t")
+item/414/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/414/mesh_cast_shadow = 1
+item/414/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/414/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/414/navigation_layers = 1
+item/415/name = "polished_blackstone_wall"
+item/415/mesh = ExtResource("322_2rcif")
+item/415/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/415/mesh_cast_shadow = 1
+item/415/shapes = []
+item/415/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/415/navigation_layers = 1
+item/416/name = "polished_blackstone_brick_wall"
+item/416/mesh = ExtResource("323_uho2r")
+item/416/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/416/mesh_cast_shadow = 1
+item/416/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/416/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/416/navigation_layers = 1
+item/417/name = "packed_ice_brick_wall"
+item/417/mesh = ExtResource("324_b8cg1")
+item/417/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/417/mesh_cast_shadow = 1
+item/417/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/417/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/417/navigation_layers = 1
+item/418/name = "nether_brick_wall"
+item/418/mesh = ExtResource("325_efpmj")
+item/418/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/418/mesh_cast_shadow = 1
+item/418/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/418/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/418/navigation_layers = 1
+item/419/name = "mud_brick_wall"
+item/419/mesh = ExtResource("326_g40tr")
+item/419/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/419/mesh_cast_shadow = 1
+item/419/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/419/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/419/navigation_layers = 1
+item/420/name = "mossy_stone_brick_wall"
+item/420/mesh = ExtResource("328_m0qdb")
+item/420/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/420/mesh_cast_shadow = 1
+item/420/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/420/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/420/navigation_layers = 1
+item/421/name = "mossy_cobblestone_wall"
+item/421/mesh = ExtResource("329_xsgg7")
+item/421/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/421/mesh_cast_shadow = 1
+item/421/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/421/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/421/navigation_layers = 1
+item/422/name = "granite_wall"
+item/422/mesh = ExtResource("330_1vdr6")
+item/422/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/422/mesh_cast_shadow = 1
+item/422/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/422/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/422/navigation_layers = 1
+item/423/name = "end_stone_brick_wall"
+item/423/mesh = ExtResource("331_4wbij")
+item/423/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/423/mesh_cast_shadow = 1
+item/423/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/423/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/423/navigation_layers = 1
+item/424/name = "diorite_wall"
+item/424/mesh = ExtResource("332_hiatd")
+item/424/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/424/mesh_cast_shadow = 1
+item/424/shapes = [SubResource("BoxShape3D_w31n8"), Transform3D(0.5, 0, 0, 0, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0)]
+item/424/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/424/navigation_layers = 1
+item/425/name = "acacia_slab_top"
+item/425/mesh = ExtResource("126_7hjsh")
+item/425/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+item/425/mesh_cast_shadow = 1
+item/425/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/425/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/425/navigation_layers = 1
+item/426/name = "acacia_slab_double"
+item/426/mesh = ExtResource("172_q84fp")
+item/426/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/426/mesh_cast_shadow = 1
+item/426/shapes = [SubResource("BoxShape3D_7jwj1"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/426/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/426/navigation_layers = 1
+item/427/name = "andesite_slab_double"
+item/427/mesh = ExtResource("25_gthcv")
+item/427/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/427/mesh_cast_shadow = 1
+item/427/shapes = []
+item/427/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/427/navigation_layers = 1
+item/428/name = "andesite_slab_top"
+item/428/mesh = ExtResource("132_fl3ai")
+item/428/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/428/mesh_cast_shadow = 1
+item/428/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/428/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/428/navigation_layers = 1
+item/429/name = "bamboo_mosaic_slab_top"
+item/429/mesh = ExtResource("133_oatdj")
+item/429/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/429/mesh_cast_shadow = 1
+item/429/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/429/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/429/navigation_layers = 1
+item/430/name = "bamboo_mosaic_slab_double"
+item/430/mesh = ExtResource("179_2r2dg")
+item/430/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/430/mesh_cast_shadow = 1
+item/430/shapes = []
+item/430/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/430/navigation_layers = 1
+item/431/name = "bamboo_slab_top"
+item/431/mesh = ExtResource("134_5q7b7")
+item/431/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/431/mesh_cast_shadow = 1
+item/431/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/431/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/431/navigation_layers = 1
+item/432/name = "bamboo_slab_double"
+item/432/mesh = ExtResource("180_fg8tn")
+item/432/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/432/mesh_cast_shadow = 1
+item/432/shapes = []
+item/432/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/432/navigation_layers = 1
+item/433/name = "birch_slab_top"
+item/433/mesh = ExtResource("136_msgts")
+item/433/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/433/mesh_cast_shadow = 1
+item/433/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/433/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/433/navigation_layers = 1
+item/434/name = "birch_slab_double"
+item/434/mesh = ExtResource("196_nesr2")
+item/434/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/434/mesh_cast_shadow = 1
+item/434/shapes = []
+item/434/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/434/navigation_layers = 1
+item/435/name = "black_concrete_slab_top"
+item/435/mesh = ExtResource("137_iy1ir")
+item/435/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/435/mesh_cast_shadow = 1
+item/435/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/435/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/435/navigation_layers = 1
+item/436/name = "black_concrete_slab_double"
+item/436/mesh = ExtResource("16_fl3ai")
+item/436/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/436/mesh_cast_shadow = 1
+item/436/shapes = []
+item/436/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/436/navigation_layers = 1
+item/437/name = "brick_slab"
+item/437/mesh = ExtResource("337_l1lxi")
+item/437/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/437/mesh_cast_shadow = 1
+item/437/shapes = []
+item/437/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/437/navigation_layers = 1
+item/438/name = "brick_slab_double"
+item/438/mesh = ExtResource("9_v6asg")
+item/438/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/438/mesh_cast_shadow = 1
+item/438/shapes = []
+item/438/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/438/navigation_layers = 1
+item/439/name = "brick_slab_top"
+item/439/mesh = ExtResource("337_l1lxi")
+item/439/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/439/mesh_cast_shadow = 1
+item/439/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/439/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/439/navigation_layers = 1
+item/440/name = "brown_concrete_slab"
+item/440/mesh = ExtResource("339_3uwp3")
+item/440/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/440/mesh_cast_shadow = 1
+item/440/shapes = []
+item/440/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/440/navigation_layers = 1
+item/441/name = "brown_concrete_slab_double"
+item/441/mesh = ExtResource("6_3u6vb")
+item/441/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/441/mesh_cast_shadow = 1
+item/441/shapes = []
+item/441/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/441/navigation_layers = 1
+item/442/name = "brown_concrete_slab_top"
+item/442/mesh = ExtResource("339_3uwp3")
+item/442/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/442/mesh_cast_shadow = 1
+item/442/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/442/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/442/navigation_layers = 1
+item/443/name = "calcite_slab_double"
+item/443/mesh = ExtResource("195_nutr1")
+item/443/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/443/mesh_cast_shadow = 1
+item/443/shapes = []
+item/443/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/443/navigation_layers = 1
+item/444/name = "calcite_slab"
+item/444/mesh = ExtResource("341_xjb0n")
+item/444/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/444/mesh_cast_shadow = 1
+item/444/shapes = []
+item/444/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/444/navigation_layers = 1
+item/445/name = "calcite_slab_top"
+item/445/mesh = ExtResource("341_xjb0n")
+item/445/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/445/mesh_cast_shadow = 1
+item/445/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/445/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/445/navigation_layers = 1
+item/446/name = "blue_concrete_slab"
+item/446/mesh = ExtResource("342_0uv58")
+item/446/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/446/mesh_cast_shadow = 1
+item/446/shapes = []
+item/446/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/446/navigation_layers = 1
+item/447/name = "blue_concrete_slab_double"
+item/447/mesh = ExtResource("12_wd1qx")
+item/447/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/447/mesh_cast_shadow = 1
+item/447/shapes = []
+item/447/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/447/navigation_layers = 1
+item/448/name = "blue_concrete_slab_top"
+item/448/mesh = ExtResource("342_0uv58")
+item/448/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/448/mesh_cast_shadow = 1
+item/448/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/448/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/448/navigation_layers = 1
+item/449/name = "blue_stained_glass_pane"
+item/449/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/449/mesh_cast_shadow = 1
+item/449/shapes = []
+item/449/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/449/navigation_layers = 1
+item/450/name = "blackstone_slab_double"
+item/450/mesh = ExtResource("15_cvti1")
+item/450/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/450/mesh_cast_shadow = 1
+item/450/shapes = []
+item/450/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/450/navigation_layers = 1
+item/451/name = "blackstone_slab_top"
+item/451/mesh = ExtResource("131_cvti1")
+item/451/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/451/mesh_cast_shadow = 1
+item/451/shapes = [SubResource("BoxShape3D_41hej"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, 0.25, 0)]
+item/451/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/451/navigation_layers = 1
+item/452/name = "cherry_slab"
+item/452/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/452/mesh_cast_shadow = 1
+item/452/shapes = []
+item/452/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/452/navigation_layers = 1
+item/453/name = "cherry_slab_top"
+item/453/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/453/mesh_cast_shadow = 1
+item/453/shapes = []
+item/453/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/453/navigation_layers = 1
+item/454/name = "cherry_slab_double"
+item/454/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/454/mesh_cast_shadow = 1
+item/454/shapes = []
+item/454/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/454/navigation_layers = 1
+item/455/name = "cobblestone_slab"
+item/455/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/455/mesh_cast_shadow = 1
+item/455/shapes = []
+item/455/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/455/navigation_layers = 1
+item/456/name = "cobblestone_slab"
+item/456/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/456/mesh_cast_shadow = 1
+item/456/shapes = []
+item/456/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/456/navigation_layers = 1
+item/457/name = "cobblestone_slab"
+item/457/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/457/mesh_cast_shadow = 1
+item/457/shapes = []
+item/457/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/457/navigation_layers = 1
+item/458/name = "cobbled_deepslate_slab"
+item/458/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/458/mesh_cast_shadow = 1
+item/458/shapes = []
+item/458/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/458/navigation_layers = 1
+item/459/name = "cobbled_deepslate_slab"
+item/459/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/459/mesh_cast_shadow = 1
+item/459/shapes = []
+item/459/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/459/navigation_layers = 1
+item/460/name = "cobbled_deepslate_slab"
+item/460/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/460/mesh_cast_shadow = 1
+item/460/shapes = []
+item/460/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/460/navigation_layers = 1
+item/461/name = "cinnabar_slab"
+item/461/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/461/mesh_cast_shadow = 1
+item/461/shapes = []
+item/461/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/461/navigation_layers = 1
+item/462/name = "cinnabar_slab"
+item/462/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/462/mesh_cast_shadow = 1
+item/462/shapes = []
+item/462/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/462/navigation_layers = 1
+item/463/name = "cinnabar_slab"
+item/463/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/463/mesh_cast_shadow = 1
+item/463/shapes = []
+item/463/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/463/navigation_layers = 1
+item/464/name = "cinnabar_brick_slab"
+item/464/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/464/mesh_cast_shadow = 1
+item/464/shapes = []
+item/464/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/464/navigation_layers = 1
+item/465/name = "cinnabar_brick_slab"
+item/465/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/465/mesh_cast_shadow = 1
+item/465/shapes = []
+item/465/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/465/navigation_layers = 1
+item/466/name = "cinnabar_brick_slab"
+item/466/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/466/mesh_cast_shadow = 1
+item/466/shapes = []
+item/466/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/466/navigation_layers = 1
+item/467/name = "cut_copper_slab"
+item/467/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/467/mesh_cast_shadow = 1
+item/467/shapes = []
+item/467/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/467/navigation_layers = 1
+item/468/name = "cut_copper_slab"
+item/468/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/468/mesh_cast_shadow = 1
+item/468/shapes = []
+item/468/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/468/navigation_layers = 1
+item/469/name = "cut_copper_slab"
+item/469/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/469/mesh_cast_shadow = 1
+item/469/shapes = []
+item/469/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/469/navigation_layers = 1
+item/470/name = "crimson_slab"
+item/470/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/470/mesh_cast_shadow = 1
+item/470/shapes = []
+item/470/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/470/navigation_layers = 1
+item/471/name = "crimson_slab"
+item/471/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/471/mesh_cast_shadow = 1
+item/471/shapes = []
+item/471/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/471/navigation_layers = 1
+item/472/name = "crimson_slab"
+item/472/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/472/mesh_cast_shadow = 1
+item/472/shapes = []
+item/472/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/472/navigation_layers = 1
+item/473/name = "cyan_concrete_slab"
+item/473/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/473/mesh_cast_shadow = 1
+item/473/shapes = []
+item/473/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/473/navigation_layers = 1
+item/474/name = "black_stained_glass_pane"
+item/474/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/474/mesh_cast_shadow = 1
+item/474/shapes = []
+item/474/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/474/navigation_layers = 1
+item/475/name = "cyan_concrete_slab"
+item/475/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/475/mesh_cast_shadow = 1
+item/475/shapes = []
+item/475/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/475/navigation_layers = 1
+item/476/name = "cyan_concrete_slab"
+item/476/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/476/mesh_cast_shadow = 1
+item/476/shapes = []
+item/476/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/476/navigation_layers = 1
+item/477/name = "cyan_wool_slab"
+item/477/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/477/mesh_cast_shadow = 1
+item/477/shapes = []
+item/477/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/477/navigation_layers = 1
+item/478/name = "cyan_wool_slab"
+item/478/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/478/mesh_cast_shadow = 1
+item/478/shapes = []
+item/478/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/478/navigation_layers = 1
+item/479/name = "cyan_wool_slab"
+item/479/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/479/mesh_cast_shadow = 1
+item/479/shapes = []
+item/479/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/479/navigation_layers = 1
+item/480/name = "brown_wool_slab"
+item/480/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/480/mesh_cast_shadow = 1
+item/480/shapes = []
+item/480/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/480/navigation_layers = 1
+item/481/name = "brown_wool_slab"
+item/481/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/481/mesh_cast_shadow = 1
+item/481/shapes = []
+item/481/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/481/navigation_layers = 1
+item/482/name = "brown_wool_slab"
+item/482/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/482/mesh_cast_shadow = 1
+item/482/shapes = []
+item/482/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/482/navigation_layers = 1
+item/483/name = "blue_wool_slab"
+item/483/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/483/mesh_cast_shadow = 1
+item/483/shapes = []
+item/483/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/483/navigation_layers = 1
+item/484/name = "blue_wool_slab"
+item/484/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/484/mesh_cast_shadow = 1
+item/484/shapes = []
+item/484/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/484/navigation_layers = 1
+item/485/name = "blue_wool_slab"
+item/485/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/485/mesh_cast_shadow = 1
+item/485/shapes = []
+item/485/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/485/navigation_layers = 1
+item/486/name = "black_wool_slab"
+item/486/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/486/mesh_cast_shadow = 1
+item/486/shapes = []
+item/486/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/486/navigation_layers = 1
+item/487/name = "black_wool_slab"
+item/487/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/487/mesh_cast_shadow = 1
+item/487/shapes = []
+item/487/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/487/navigation_layers = 1
+item/488/name = "black_wool_slab"
+item/488/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/488/mesh_cast_shadow = 1
+item/488/shapes = []
+item/488/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/488/navigation_layers = 1
+item/489/name = "acacia_stairs_inner"
+item/489/mesh = ExtResource("346_0uv58")
+item/489/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/489/mesh_cast_shadow = 1
+item/489/shapes = [SubResource("BoxShape3D_pygws"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, -0.25, 0), SubResource("BoxShape3D_tq37v"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0.25), SubResource("BoxShape3D_tq37v"), Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.25, 0.25, -0.25)]
+item/489/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/489/navigation_layers = 1
+item/490/name = "acacia_stairs"
+item/490/mesh = ExtResource("347_qpt5i")
+item/490/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/490/mesh_cast_shadow = 1
+item/490/shapes = [SubResource("BoxShape3D_pygws"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, -0.25, 0), SubResource("BoxShape3D_tq37v"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.25, 0.25)]
+item/490/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/490/navigation_layers = 1
+item/491/name = "acacia_stairs_outer"
+item/491/mesh = ExtResource("348_y7wkf")
+item/491/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/491/mesh_cast_shadow = 1
+item/491/shapes = [SubResource("BoxShape3D_pygws"), Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 0, -0.25, 0), SubResource("BoxShape3D_tq37v"), Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.25, 0.25, 0.25)]
+item/491/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/491/navigation_layers = 1
+item/492/name = "redstone"
+item/492/mesh = ExtResource("349_qpt5i")
+item/492/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.469, 0)
+item/492/mesh_cast_shadow = 1
+item/492/shapes = []
+item/492/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+item/492/navigation_layers = 1
 metadata/_editor_source_scene = "res://scenes/node_3d.tscn"

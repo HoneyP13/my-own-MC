@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfrcun3sth0b1"]
+
+[ext_resource type="Texture2D" uid="uid://dcs2p6635ewdv" path="res://assets/textures/item/glowstone_dust.png" id="1_hywp0"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_8il22"]
+
+[resource]
+script = ExtResource("2_8il22")
+id = &"glowstone_dust"
+display_name = "Glowstone Dust"
+icon = ExtResource("1_hywp0")

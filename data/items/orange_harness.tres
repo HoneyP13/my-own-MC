@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bcpa8fci1005s"]
+
+[ext_resource type="Texture2D" uid="uid://d1nqqrgxhag3y" path="res://assets/textures/item/orange_harness.png" id="1_8rbu0"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_ymd1d"]
+
+[resource]
+script = ExtResource("1_ymd1d")
+id = &"orange_harness"
+display_name = "orange_harness"
+icon = ExtResource("1_8rbu0")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

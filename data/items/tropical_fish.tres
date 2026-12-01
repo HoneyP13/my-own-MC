@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c6y0tboannwrj"]
+
+[ext_resource type="Texture2D" uid="uid://cs521evo5cmeq" path="res://assets/textures/item/tropical_fish.png" id="1_d5ol7"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_inyox"]
+
+[resource]
+script = ExtResource("1_inyox")
+id = &"tropical_fish"
+display_name = "tropical_fish"
+icon = ExtResource("1_d5ol7")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

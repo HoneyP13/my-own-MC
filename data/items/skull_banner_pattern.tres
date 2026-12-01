@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://i7niu2lx33d3"]
+
+[ext_resource type="Texture2D" uid="uid://bc7a7h0jhp6lq" path="res://assets/textures/item/skull_banner_pattern.png" id="1_q5uuh"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_0hjvr"]
+
+[resource]
+script = ExtResource("2_0hjvr")
+id = &"skull_banner_pattern"
+display_name = "Skull Banner Pattern"
+icon = ExtResource("1_q5uuh")

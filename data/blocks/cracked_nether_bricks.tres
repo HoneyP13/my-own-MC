@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dsmbna6f7n700"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_5qksw"]
+
+[resource]
+script = ExtResource("1_5qksw")
+id = &"cracked_nether_bricks"
+mesh_name = "cracked_nether_bricks"
+hardness = 2.0

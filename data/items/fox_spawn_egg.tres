@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dmfnkikv3bw2t"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_150c1"]
+[ext_resource type="Texture2D" uid="uid://oh8kg4kl44js" path="res://assets/textures/item/fox_spawn_egg.png" id="1_u5b6t"]
+
+[resource]
+script = ExtResource("1_150c1")
+id = &"fox_spawn_egg"
+display_name = "fox_spawn_egg"
+icon = ExtResource("1_u5b6t")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

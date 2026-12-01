@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cywaappeia3cj"]
+
+[ext_resource type="Texture2D" uid="uid://d26ymnfgpedrc" path="res://assets/textures/item/music_disc_mall.png" id="1_52vpc"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_edkx2"]
+
+[resource]
+script = ExtResource("2_edkx2")
+id = &"music_disc_mall"
+display_name = "Music Disc Mall"
+icon = ExtResource("1_52vpc")

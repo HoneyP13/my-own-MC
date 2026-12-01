@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://nly6b7kj16se"]
+
+[ext_resource type="Texture2D" uid="uid://cldfhvgbj8oju" path="res://assets/textures/item/salmon_bucket.png" id="1_2ne5q"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_bhhrt"]
+
+[resource]
+script = ExtResource("2_bhhrt")
+id = &"salmon_bucket"
+display_name = "Salmon Bucket"
+icon = ExtResource("1_2ne5q")
+max_stack = 1

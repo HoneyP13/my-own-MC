@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b6le67uord4yh"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_enlhs"]
+[ext_resource type="Texture2D" uid="uid://dvsqyf85xob6e" path="res://assets/textures/item/copper_chestplate.png" id="1_fqhuc"]
+
+[resource]
+script = ExtResource("1_enlhs")
+id = &"copper_chestplate"
+display_name = "copper_chestplate"
+icon = ExtResource("1_fqhuc")
+max_stack = 1
+tags = Array[int]([28])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

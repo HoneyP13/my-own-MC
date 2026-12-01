@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bxyc7f4t0nk4q"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_1hdk1"]
+[ext_resource type="Texture2D" uid="uid://cuqjirqx5s8jq" path="res://assets/textures/item/ominous_trial_key.png" id="1_s2yln"]
+
+[resource]
+script = ExtResource("1_1hdk1")
+id = &"ominous_trial_key"
+display_name = "ominous_trial_key"
+icon = ExtResource("1_s2yln")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cj3ob7xcyr8sy"]
+
+[ext_resource type="Texture2D" uid="uid://bekpfgmrckxso" path="res://assets/textures/block/lapis_block.png" id="1_smdtd"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_247sh"]
+
+[resource]
+script = ExtResource("2_247sh")
+block_id = &"lapis_block"
+id = &"lapis_block"
+display_name = "Lapis Block"
+icon = ExtResource("1_smdtd")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://rafgikhmkmg8"]
+
+[ext_resource type="Texture2D" uid="uid://ch0ol3eo8qhm" path="res://assets/textures/item/netherite_sword.png" id="1_560wv"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_c14vc"]
+
+[resource]
+script = ExtResource("1_c14vc")
+id = &"netherite_sword"
+display_name = "netherite_sword"
+icon = ExtResource("1_560wv")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

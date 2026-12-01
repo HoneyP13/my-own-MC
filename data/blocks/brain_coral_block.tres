@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dtsk11i0kx5ms"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_l2dtf"]
+
+[resource]
+script = ExtResource("1_l2dtf")
+id = &"brain_coral_block"
+mesh_name = "brain_coral_block"

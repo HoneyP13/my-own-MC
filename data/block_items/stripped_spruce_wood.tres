@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c7kxt1a2rhoff"]
+
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_f35jh"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_fhs4m"]
+
+[resource]
+script = ExtResource("1_f35jh")
+block_id = &"stripped_spruce_wood"
+id = &"stripped_spruce_wood"
+display_name = "Stripped Spruce Wood"
+icon = ExtResource("1_fhs4m")

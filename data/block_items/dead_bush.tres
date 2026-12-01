@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://887vpft44ddu"]
+
+[ext_resource type="Texture2D" uid="uid://bu2kt4wx8ladl" path="res://assets/textures/block/dead_bush.png" id="1_81xcy"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_xlwoq"]
+
+[resource]
+script = ExtResource("2_xlwoq")
+block_id = &"dead_bush"
+id = &"dead_bush"
+display_name = "Dead Bush"
+icon = ExtResource("1_81xcy")

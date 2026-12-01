@@ -1,11 +1,13 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://bvs4yyvudg1mw"]
 
 [ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_ee0sg"]
+[ext_resource type="Texture2D" uid="uid://dmnoublgt1i3e" path="res://assets/textures/block/spruce_sapling.png" id="2_jm6gd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
 render_priority = 0
 shader = ExtResource("1_ee0sg")
-shader_parameter/grow_amount = 0.0
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_jm6gd")
 
 [resource]
 material = SubResource("ShaderMaterial_qxlbd")

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dxg0fefjd52xa"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_n31y5"]
+
+[resource]
+script = ExtResource("1_n31y5")
+id = &"fire_coral_block"
+mesh_name = "fire_coral_block"

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bhs1jrk84nhq8"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_tcrff"]
+
+[resource]
+script = ExtResource("1_tcrff")
+id = &"copper_block"
+mesh_name = "copper_block"

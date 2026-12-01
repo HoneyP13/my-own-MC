@@ -3,6 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://b0hli3aphtxsv" path="res://assets/textures/entity/creeper/creeper.png" id="1_5v1nn"]
 
 [resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
 albedo_texture = ExtResource("1_5v1nn")
 texture_filter = 0
 texture_repeat = false
+disable_receive_shadows = true

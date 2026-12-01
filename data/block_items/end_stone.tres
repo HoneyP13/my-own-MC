@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://d0wolyh3sfbfy"]
+
+[ext_resource type="Texture2D" uid="uid://ctap0q7x7jsrc" path="res://assets/textures/block/end_stone.png" id="1_svyl5"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_qo3gm"]
+
+[resource]
+script = ExtResource("2_qo3gm")
+block_id = &"end_stone"
+id = &"end_stone"
+display_name = "End Stone"
+icon = ExtResource("1_svyl5")

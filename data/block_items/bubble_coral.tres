@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bewi7ckt20mx1"]
+
+[ext_resource type="Texture2D" uid="uid://dd1sx8g7eysgp" path="res://assets/textures/block/bubble_coral.png" id="1_3fjy7"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_bs2rt"]
+
+[resource]
+script = ExtResource("2_bs2rt")
+block_id = &"bubble_coral"
+id = &"bubble_coral"
+display_name = "Bubble Coral"
+icon = ExtResource("1_3fjy7")

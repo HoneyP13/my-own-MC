@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bbnsiw063joie"]
+
+[ext_resource type="Texture2D" uid="uid://7so1t7kxkdhv" path="res://assets/textures/block/dark_oak_sapling.png" id="1_p4cd2"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_cwais"]
+
+[resource]
+script = ExtResource("2_cwais")
+block_id = &"dark_oak_sapling"
+id = &"dark_oak_sapling"
+display_name = "Dark Oak Sapling"
+icon = ExtResource("1_p4cd2")
+tags = Array[int]([154])

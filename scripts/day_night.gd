@@ -9,6 +9,8 @@ extends Node
 ## the day, fades out as it touches the horizon, and comes back as a dim blue moon on the other
 ## side. Fading to zero BEFORE the swap means you never see the shadows snap to a new direction.
 
+var envs: Array[Environment]
+
 signal phase_changed(new_phase: Phase)
 
 enum Phase { DAWN, DAY, DUSK, NIGHT }
@@ -44,6 +46,7 @@ var _sky_horizon := _make_gradient(
 
 
 func setup(p_env: Environment, p_sun: DirectionalLight3D = null) -> void:
+	envs.append(p_env)
 	env = p_env
 	_world = get_parent()
 	sun = p_sun

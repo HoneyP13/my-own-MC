@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://biqggxsln2clm"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_cs17a"]
+[ext_resource type="Texture2D" uid="uid://beu7jrbsfvug7" path="res://assets/textures/item/desert_pyramid_map.png" id="1_la26c"]
+
+[resource]
+script = ExtResource("1_cs17a")
+id = &"desert_pyramid_map"
+display_name = "desert_pyramid_map"
+icon = ExtResource("1_la26c")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

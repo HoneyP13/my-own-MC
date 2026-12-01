@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://btfqdytuhjamf"]
+
+[ext_resource type="Texture2D" uid="uid://3cvr0ry8ujah" path="res://assets/textures/block/closed_eyeblossom.png" id="1_olxgm"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ybtth"]
+
+[resource]
+script = ExtResource("2_ybtth")
+block_id = &"closed_eyeblossom"
+id = &"closed_eyeblossom"
+display_name = "Closed Eyeblossom"
+icon = ExtResource("1_olxgm")

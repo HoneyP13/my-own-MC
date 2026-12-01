@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://4nwsd6h0bb4w"]
+
+[ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_0637b"]
+[ext_resource type="Texture2D" uid="uid://bdh4pffcp2iu1" path="res://assets/textures/block/polished_calcite.png" id="2_x55ft"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jvtcq"]
+render_priority = 0
+shader = ExtResource("1_0637b")
+shader_parameter/texture_2d = ExtResource("2_x55ft")
+
+[resource]
+material = SubResource("ShaderMaterial_jvtcq")
+size = Vector3(0.5, 1, 0.5)

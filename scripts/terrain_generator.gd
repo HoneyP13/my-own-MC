@@ -6,8 +6,9 @@ extends RefCounted
 ## natural terrain be here?" for ANY cell at ANY time. That's what lets us leave buried blocks out
 ## of the GridMap (they'd never be seen) and put them back when the player digs next to them.
 ##
-## Step 1 of the plan: this writes into your existing GridMaps, one 16x16 column-chunk at a time.
-## In step 2 the same height_at() / block_at() will feed chunk meshes instead of a GridMap.
+## fill_chunk() writes one 16x16 column-chunk into a ChunkData, buried blocks included. It is a pure
+## function of (seed, chunk): no caches, no scene access, so it is safe to run on a worker thread.
+## generate_chunk() is the old GridMap path, kept so the game still runs until ChunkManager is switched over.
 
 const CHUNK_SIZE := 16
 const MAX_HEIGHT := 64
@@ -18,7 +19,7 @@ var sea_level: int
 
 var _continent := FastNoiseLite.new()   # big hills and valleys
 var _detail := FastNoiseLite.new()      # small bumps
-var _height_cache := {}                 # Vector2i -> int (cleared when we move to streaming chunks)
+var _height_cache := {}                 # Vector2i -> int (forget_chunk() prunes it as chunks unload)
 var _item_ids := {}                     # block name -> MeshLibrary item id
 
 const BIOME_FREQ := 0.02   # your world is only 96x96, so this is fairly small. Lower it when you add streaming.
@@ -46,13 +47,19 @@ func _init(p_seed: int = 0, p_sea_level: int = 10) -> void:
 func biome_at(x: int, z: int) -> StringName:
 	var key := Vector2i(x, z)
 	if _biome_cache.has(key): return _biome_cache[key]
+	var b := _compute_biome(x, z)
+	_biome_cache[key] = b
+	return b
+
+
+## biome_at() without the cache. Thread-safe.
+func _compute_biome(x: int, z: int) -> StringName:
 	var t := _temperature.get_noise_2d(x, z)
 	var m := _moisture.get_noise_2d(x, z)
 	var b := &"plains"
 	if t < -0.2: b = &"snowy"
 	elif t > 0.2 and m < 0.15: b = &"desert"
 	elif m > 0.2: b = &"forest"
-	_biome_cache[key] = b
 	return b
 
 
@@ -68,10 +75,15 @@ func height_at(x: int, z: int) -> int:
 	var key := Vector2i(x, z)
 	if _height_cache.has(key):
 		return _height_cache[key]
-	var n := _continent.get_noise_2d(x, z) * 14.0 + _detail.get_noise_2d(x, z) * 3.0
-	var h := clampi(sea_level + 3 + roundi(n), 2, MAX_HEIGHT - 12)
+	var h := _compute_height(x, z)
 	_height_cache[key] = h
 	return h
+
+
+## height_at() without the cache. Thread-safe.
+func _compute_height(x: int, z: int) -> int:
+	var n := _continent.get_noise_2d(x, z) * 14.0 + _detail.get_noise_2d(x, z) * 3.0
+	return clampi(sea_level + 3 + roundi(n), 2, MAX_HEIGHT - 12)
 
 
 ## Natural terrain at a cell: a block name, or &"" for air. Does NOT include trees or plants.
@@ -83,7 +95,11 @@ func block_at(x: int, y: int, z: int) -> StringName:
 	var h := height_at(x, z)
 	if y > h:
 		return &""
-	var biome := biome_at(x, z)
+	return _solid_block(x, y, z, h, biome_at(x, z))
+
+
+## The natural block at (x, y, z) when the column's height h and biome are already known. y is 1..h.
+func _solid_block(x: int, y: int, z: int, h: int, biome: StringName) -> StringName:
 	var sandy := h <= sea_level + 1 or biome == &"desert"
 	if y == h:
 		if h < sea_level:   # lake bed
@@ -111,9 +127,13 @@ func block_at(x: int, y: int, z: int) -> StringName:
 
 
 func has_tree(x: int, z: int) -> bool:
-	if height_at(x, z) <= sea_level + 1: return false
+	return _tree_at(x, z, height_at(x, z), biome_at(x, z))
+
+
+func _tree_at(x: int, z: int, h: int, biome: StringName) -> bool:
+	if h <= sea_level + 1: return false
 	var odds := 70
-	match biome_at(x, z):
+	match biome:
 		&"desert": return false
 		&"forest": odds = 22
 		&"snowy": odds = 120
@@ -123,18 +143,19 @@ func tree_trunk_height(x: int, z: int) -> int:
 	return 4 + _hash(x, 0, z, 13) % 2
 
 
-func _tree_logs(x: int, z: int) -> Array[Vector3i]:
+## `h` is the column's height; pass it when you already have it (leave it out and it is looked up).
+func _tree_logs(x: int, z: int, h := -1) -> Array[Vector3i]:
 	var out: Array[Vector3i] = []
-	var base := height_at(x, z) + 1
+	var base := (height_at(x, z) if h < 0 else h) + 1
 	for i in tree_trunk_height(x, z):
 		out.append(Vector3i(x, base + i, z))
 	return out
 
 
-func _tree_leaves(x: int, z: int) -> Array[Vector3i]:
+func _tree_leaves(x: int, z: int, h := -1) -> Array[Vector3i]:
 	var out: Array[Vector3i] = []
 	var t := tree_trunk_height(x, z)
-	var base := height_at(x, z) + 1
+	var base := (height_at(x, z) if h < 0 else h) + 1
 	for dy in range(t - 2, t + 2):
 		var r := 2 if dy < t else 1
 		for dx in range(-r, r + 1):
@@ -148,9 +169,8 @@ func _tree_leaves(x: int, z: int) -> Array[Vector3i]:
 ## Writes one chunk (a CHUNK_SIZE x CHUNK_SIZE column, chunk.y is the Z index) into the GridMaps.
 ## Buried cells are skipped: a cell is only placed if at least one neighbour is air.
 func generate_chunk(chunk: Vector2i, terrain: GridMap, fluids: GridMap) -> void:
-	var water_id := GridMap.INVALID_CELL_ITEM
-	if fluids.mesh_library != null:
-		water_id = fluids.mesh_library.find_item_by_name("water")
+	var water_id := fluids.mesh_library.find_item_by_name("water")
+	var surface_id := fluids.mesh_library.find_item_by_name("water_surface")
 
 	var x0 := chunk.x * CHUNK_SIZE
 	var z0 := chunk.y * CHUNK_SIZE
@@ -158,6 +178,7 @@ func generate_chunk(chunk: Vector2i, terrain: GridMap, fluids: GridMap) -> void:
 	for x in range(x0, x0 + CHUNK_SIZE):
 		for z in range(z0, z0 + CHUNK_SIZE):
 			var h := height_at(x, z)
+			var biome := biome_at(x, z)
 
 			# A cell at height y has air beside it only if y is above the lowest neighbouring column,
 			# and the top cell always has air above it. Everything below that is buried.
@@ -168,33 +189,112 @@ func generate_chunk(chunk: Vector2i, terrain: GridMap, fluids: GridMap) -> void:
 				_place(terrain, Vector3i(x, y, z), block_at(x, y, z))
 
 			# Water fills lakes up to sea level.
-			var surface_id := fluids.mesh_library.find_item_by_name("water_surface")
 			for y in range(h + 1, sea_level + 1):
 				fluids.set_cell_item(Vector3i(x, y, z), surface_id if y == sea_level else water_id)
-			if h < sea_level and biome_at(x, z) == &"snowy":
+			if h < sea_level and biome == &"snowy":
 				_place(terrain, Vector3i(x, sea_level, z), &"ice")
 			if h > sea_level + 1:
-				_decorate(terrain, x, z, h, biome_at(x, z))
-				# Trees. Look a little outside the chunk so trees on the border aren't cut in half; each chunk
-				# only writes the cells that are inside it, so neighbouring chunks agree with each other.
-				var trees: Array[Vector2i] = []
-				for tx in range(x0 - TREE_RADIUS, x0 + CHUNK_SIZE + TREE_RADIUS):
-					for tz in range(z0 - TREE_RADIUS, z0 + CHUNK_SIZE + TREE_RADIUS):
-						if has_tree(tx, tz):
-							trees.append(Vector2i(tx, tz))
+				_decorate(terrain, x, z, h, biome)
 
-				var tree_blocks := {}   # Vector3i -> StringName
-				for t in trees:
-					for c in _tree_leaves(t.x, t.y):
-						tree_blocks[c] = &"oak_leaves"
-				for t in trees:
-					for c in _tree_logs(t.x, t.y):
-						tree_blocks[c] = &"oak_log"     # logs overwrite leaves
+	# Trees, once per chunk (this used to sit inside the column loop, which redid all of it 256 times).
+	# Look a little outside the chunk so trees on the border aren't cut in half; each chunk only writes
+	# the cells that are inside it, so neighbouring chunks agree with each other.
+	var tree_blocks := {}   # Vector3i -> StringName
+	var trees: Array[Vector2i] = []
+	for tx in range(x0 - TREE_RADIUS, x0 + CHUNK_SIZE + TREE_RADIUS):
+		for tz in range(z0 - TREE_RADIUS, z0 + CHUNK_SIZE + TREE_RADIUS):
+			if has_tree(tx, tz):
+				trees.append(Vector2i(tx, tz))
+	for t in trees:
+		for c in _tree_leaves(t.x, t.y):
+			tree_blocks[c] = &"oak_leaves"
+	for t in trees:
+		for c in _tree_logs(t.x, t.y):
+			tree_blocks[c] = &"oak_log"     # logs overwrite leaves
+	for c: Vector3i in tree_blocks:
+		if c.x < x0 or c.x >= x0 + CHUNK_SIZE or c.z < z0 or c.z >= z0 + CHUNK_SIZE: continue
+		if block_at(c.x, c.y, c.z) != &"": continue    # never overwrite terrain
+		_place(terrain, c, tree_blocks[c])
 
-				for c: Vector3i in tree_blocks:
-					if c.x < x0 or c.x >= x0 + CHUNK_SIZE or c.z < z0 or c.z >= z0 + CHUNK_SIZE: continue
-					if block_at(c.x, c.y, c.z) != &"": continue    # never overwrite terrain
-					_place(terrain, c, tree_blocks[c])
+
+## Writes EVERY block of one chunk into `data`: terrain (buried blocks too), water as fluid level 8, ice,
+## plants and trees. `ids` maps block name -> runtime id (Registry.runtime_of). Names missing from it are
+## skipped, so a block that doesn't exist yet just leaves a gap.
+##
+## This replaces generate_chunk()'s trick of only placing exposed cells. Storing everything is what lets
+## caves, lighting, block updates and explosions work without asking the generator "what would be here?".
+func fill_chunk(data: ChunkData, ids: Dictionary) -> void:
+	var x0 := data.pos.x * CHUNK_SIZE
+	var z0 := data.pos.y * CHUNK_SIZE
+	var span := CHUNK_SIZE + TREE_RADIUS * 2        # the chunk plus the border trees can reach in from
+	var ox := x0 - TREE_RADIUS
+	var oz := z0 - TREE_RADIUS
+	var heights := PackedInt32Array()
+	heights.resize(span * span)
+	var biomes: Array[StringName] = []
+	biomes.resize(span * span)
+	for i in span:
+		for j in span:
+			heights[i * span + j] = _compute_height(ox + i, oz + j)
+			biomes[i * span + j] = _compute_biome(ox + i, oz + j)
+
+	var water_cell := Cell.with_fluid(Cell.AIR, Cell.FLUID_FULL, false)
+	for lx in CHUNK_SIZE:
+		for lz in CHUNK_SIZE:
+			var x := x0 + lx
+			var z := z0 + lz
+			var k := (lx + TREE_RADIUS) * span + (lz + TREE_RADIUS)
+			var h := heights[k]
+			var biome := biomes[k]
+			data.set_cell(lx, 0, lz, Cell.make(ids.get(&"bedrock", 0)), false)
+			for y in range(1, h + 1):
+				data.set_cell(lx, y, lz, Cell.make(ids.get(_solid_block(x, y, z, h, biome), 0)), false)
+			for y in range(h + 1, sea_level + 1):
+				data.set_cell(lx, y, lz, water_cell, false)
+			if h < sea_level and biome == &"snowy":
+				data.set_cell(lx, sea_level, lz, Cell.make(ids.get(&"ice", 0)), false)
+			if h > sea_level + 1:
+				for d in _decor_list(x, z, h, biome):
+					data.set_cell(lx, d[0], lz, Cell.make(ids.get(d[1], 0)), false)
+
+	# Trees. Look a little outside the chunk so trees on the border aren't cut in half; each chunk only
+	# writes the cells inside itself, so neighbouring chunks agree with each other.
+	var trees: Array[Vector3i] = []   # (x, height, z)
+	for i in span:
+		for j in span:
+			var k := i * span + j
+			if _tree_at(ox + i, oz + j, heights[k], biomes[k]):
+				trees.append(Vector3i(ox + i, heights[k], oz + j))
+	var tree_cells := {}   # Vector3i -> StringName
+	for t in trees:
+		for c in _tree_leaves(t.x, t.z, t.y):
+			tree_cells[c] = &"oak_leaves"
+	for t in trees:
+		for c in _tree_logs(t.x, t.z, t.y):
+			tree_cells[c] = &"oak_log"     # logs overwrite leaves
+	for c: Vector3i in tree_cells:
+		if c.x < x0 or c.x >= x0 + CHUNK_SIZE or c.z < z0 or c.z >= z0 + CHUNK_SIZE: continue
+		if c.y <= heights[(c.x - ox) * span + (c.z - oz)]: continue   # never overwrite terrain
+		data.set_cell(c.x - x0, c.y, c.z - z0, Cell.make(ids.get(tree_cells[c], 0)), false)
+
+
+## The height of the tallest column in a chunk (used to know how far up its cells can reach).
+func chunk_top(chunk: Vector2i) -> int:
+	var top := 0
+	for x in range(chunk.x * CHUNK_SIZE, (chunk.x + 1) * CHUNK_SIZE):
+		for z in range(chunk.y * CHUNK_SIZE, (chunk.y + 1) * CHUNK_SIZE):
+			top = maxi(top, height_at(x, z))
+	return top
+
+
+## Drop the cached heights and biomes of an unloaded chunk (plus a one-column border), so the caches
+## don't grow forever as the player walks.
+func forget_chunk(chunk: Vector2i) -> void:
+	for x in range(chunk.x * CHUNK_SIZE - 1, (chunk.x + 1) * CHUNK_SIZE + 1):
+		for z in range(chunk.y * CHUNK_SIZE - 1, (chunk.y + 1) * CHUNK_SIZE + 1):
+			var key := Vector2i(x, z)
+			_height_cache.erase(key)
+			_biome_cache.erase(key)
 
 
 ## A dry, tree-free column near the origin to spawn on.
@@ -208,20 +308,26 @@ func find_spawn() -> Vector3:
 					return Vector3(x + 0.5, h + 2.5, z + 0.5)
 	return Vector3(0.5, MAX_HEIGHT, 0.5)
 
-func _decorate(terrain: GridMap, x: int, z: int, h: int, biome: StringName) -> void:
-	var above := Vector3i(x, h + 1, z)
+## What grows on top of column (x, z): an array of [y, block name]. Shared by the GridMap path and fill_chunk().
+func _decor_list(x: int, z: int, h: int, biome: StringName) -> Array:
+	var out := []
 	var r := _hash(x, 1, z, 17) % 100
 	match biome:
 		&"plains", &"forest":
-			if r < 1: _place(terrain, above, &"cornflower")
-			elif r < 8: _place(terrain, above, &"short_grass")
-			elif r < 10: _place(terrain, above, &"poppy")
-			elif _hash(x, 4, z, 53) % 300 == 0: _place(terrain, above, &"pumpkin")
+			if r < 1: out.append([h + 1, &"cornflower"])
+			elif r < 8: out.append([h + 1, &"short_grass"])
+			elif r < 10: out.append([h + 1, &"poppy"])
+			elif _hash(x, 4, z, 53) % 300 == 0: out.append([h + 1, &"pumpkin"])
 		&"desert":
 			if _hash(x, 2, z, 43) % 70 == 0:
 				for i in 1 + _hash(x, 3, z, 47) % 3:
-					_place(terrain, above + Vector3i(0, i, 0), &"cactus")
+					out.append([h + 1 + i, &"cactus"])
+	return out
 
+
+func _decorate(terrain: GridMap, x: int, z: int, h: int, biome: StringName) -> void:
+	for d in _decor_list(x, z, h, biome):
+		_place(terrain, Vector3i(x, d[0], z), d[1])
 
 
 func _place(terrain: GridMap, cell: Vector3i, block_name: StringName) -> void:

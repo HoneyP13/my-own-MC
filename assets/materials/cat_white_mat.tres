@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpj0jqi3mokyg"]
+
+[ext_resource type="Texture2D" uid="uid://b5nwqwn3uj02n" path="res://assets/textures/entity/cat/cat_white.png" id="1_4lxp6"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_4lxp6")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true
+metadata/_gltf_primary_texture_coord = 0

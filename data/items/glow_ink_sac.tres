@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://n3jce0vpaata"]
+
+[ext_resource type="Texture2D" uid="uid://bfrc0wlcyghj1" path="res://assets/textures/item/glow_ink_sac.png" id="1_ra5d1"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_unrte"]
+
+[resource]
+script = ExtResource("1_unrte")
+id = &"glow_ink_sac"
+display_name = "glow_ink_sac"
+icon = ExtResource("1_ra5d1")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

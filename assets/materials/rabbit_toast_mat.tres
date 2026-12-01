@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hc6gt8n786rw"]
+
+[ext_resource type="Texture2D" uid="uid://dg7pkaji4jxx2" path="res://assets/textures/entity/rabbit/rabbit_toast.png" id="1_dx21n"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_dx21n")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

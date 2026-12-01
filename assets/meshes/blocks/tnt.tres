@@ -12,6 +12,7 @@ shader_parameter/texture_top = ExtResource("4_80c73")
 shader_parameter/texture_side = ExtResource("3_pw8dn")
 shader_parameter/texture_bottom = ExtResource("2_8ta7r")
 shader_parameter/grow_amount = 0.0
+shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
 shader_parameter/enable_aplha = false
 
 [resource]

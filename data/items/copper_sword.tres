@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://csm7gpm35uqmx"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_1560v"]
+[ext_resource type="Texture2D" uid="uid://dgru6obwn7eyp" path="res://assets/textures/item/copper_sword.png" id="1_nedhi"]
+
+[resource]
+script = ExtResource("1_1560v")
+id = &"copper_sword"
+display_name = "copper_sword"
+icon = ExtResource("1_nedhi")
+max_stack = 1
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

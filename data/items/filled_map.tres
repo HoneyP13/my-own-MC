@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://tnf76eiurhhw"]
+
+[ext_resource type="Texture2D" uid="uid://b5p8sklqa5cf4" path="res://assets/textures/item/filled_map.png" id="1_kl202"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_8jdn7"]
+
+[resource]
+script = ExtResource("2_8jdn7")
+id = &"filled_map"
+display_name = "Filled Map"
+icon = ExtResource("1_kl202")

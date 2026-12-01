@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cbxhjxl08l8je"]
+
+[ext_resource type="Texture2D" uid="uid://morwid0odnds" path="res://assets/textures/block/short_grass.png" id="1_5ihks"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_bav8d"]
+
+[resource]
+script = ExtResource("2_bav8d")
+block_id = &"short_grass"
+id = &"short_grass"
+display_name = "Short Grass"
+icon = ExtResource("1_5ihks")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bex4qynv5vqxx"]
+
+[ext_resource type="Texture2D" uid="uid://drlvsoyd6lywu" path="res://assets/textures/item/prismarine_shard.png" id="1_fck84"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_kmr58"]
+
+[resource]
+script = ExtResource("1_kmr58")
+id = &"prismarine_shard"
+display_name = "prismarine_shard"
+icon = ExtResource("1_fck84")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

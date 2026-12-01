@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cli6vii0slmtm"]
+
+[ext_resource type="Texture2D" uid="uid://bw0wsfyw0q4gc" path="res://assets/textures/item/firework_star.png" id="1_c2kow"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_lf3gf"]
+
+[resource]
+script = ExtResource("1_lf3gf")
+id = &"firework_star"
+display_name = "firework_star"
+icon = ExtResource("1_c2kow")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

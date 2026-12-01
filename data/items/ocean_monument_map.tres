@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cpweo4dyq1ohr"]
+
+[ext_resource type="Texture2D" uid="uid://0ih1aox2pvli" path="res://assets/textures/item/ocean_monument_map.png" id="1_eldq1"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_s3ghr"]
+
+[resource]
+script = ExtResource("1_s3ghr")
+id = &"ocean_monument_map"
+display_name = "ocean_monument_map"
+icon = ExtResource("1_eldq1")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

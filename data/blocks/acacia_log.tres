@@ -13,4 +13,5 @@ blast_resistance = 2.0
 flammable = true
 ignite_odds = 5
 burn_odds = 5
+sound = &"wood"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

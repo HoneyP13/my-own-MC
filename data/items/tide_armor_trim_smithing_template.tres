@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://47p8iob70qo1"]
+
+[ext_resource type="Texture2D" uid="uid://bfwdejhwytujm" path="res://assets/textures/item/tide_armor_trim_smithing_template.png" id="1_6y7pa"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_d4nmw"]
+
+[resource]
+script = ExtResource("2_d4nmw")
+id = &"tide_armor_trim_smithing_template"
+display_name = "Tide Armor Trim Smithing Template"
+icon = ExtResource("1_6y7pa")

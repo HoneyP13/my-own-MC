@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bdcus4ynkwhxp"]
+
+[ext_resource type="Texture2D" uid="uid://bahj8w57ryle7" path="res://assets/textures/item/music_disc_relic.png" id="1_wbmkg"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_oebt8"]
+
+[resource]
+script = ExtResource("2_oebt8")
+id = &"music_disc_relic"
+display_name = "Music Disc Relic"
+icon = ExtResource("1_wbmkg")

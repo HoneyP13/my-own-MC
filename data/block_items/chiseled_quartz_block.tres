@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bw8rho7ruynfo"]
+
+[ext_resource type="Texture2D" uid="uid://f612a4so4u6q" path="res://assets/textures/block/chiseled_quartz_block.png" id="1_28o8a"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_2rnrp"]
+
+[resource]
+script = ExtResource("2_2rnrp")
+block_id = &"chiseled_quartz_block"
+id = &"chiseled_quartz_block"
+display_name = "Chiseled Quartz Block"
+icon = ExtResource("1_28o8a")

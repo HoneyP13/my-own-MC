@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bv1seubdketq2"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_2iqhb"]
+[ext_resource type="Texture2D" uid="uid://bq0pwa7ggr0sa" path="res://assets/textures/item/bamboo_raft.png" id="1_6been"]
+
+[resource]
+script = ExtResource("1_2iqhb")
+id = &"bamboo_raft"
+display_name = "bamboo_raft"
+icon = ExtResource("1_6been")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

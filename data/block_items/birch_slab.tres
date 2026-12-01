@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dacmpaqw1oo5g"]
+
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_tix07"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_y0udg"]
+
+[resource]
+script = ExtResource("1_y0udg")
+block_id = &"birch_slab"
+id = &"birch_slab"
+display_name = "Birch Slab"
+icon = ExtResource("1_tix07")

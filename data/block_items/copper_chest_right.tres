@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://by3nccnqtpplh"]
+
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_eosx7"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_jcgqo"]
+
+[resource]
+script = ExtResource("1_jcgqo")
+block_id = &"copper_chest_right"
+id = &"copper_chest_right"
+display_name = "Copper Chest Right"
+icon = ExtResource("1_eosx7")

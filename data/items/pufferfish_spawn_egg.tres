@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ck60svlg7euj1"]
+
+[ext_resource type="Texture2D" uid="uid://daxu33dfurayx" path="res://assets/textures/item/pufferfish_spawn_egg.png" id="1_gd6dh"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_dlbfs"]
+
+[resource]
+script = ExtResource("2_dlbfs")
+id = &"pufferfish_spawn_egg"
+display_name = "Pufferfish Spawn Egg"
+icon = ExtResource("1_gd6dh")

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://xuogfo3rcsjw"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_wb0na"]
+
+[resource]
+script = ExtResource("1_wb0na")
+id = &"deepslate_lapis_ore"
+mesh_name = "deepslate_lapis_ore"
+hardness = 3.0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dmma2jtqxvdhx"]
+
+[ext_resource type="Texture2D" uid="uid://ds5ncxv7w672v" path="res://assets/textures/item/axolotl_bucket.png" id="1_255ea"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_ro7sc"]
+
+[resource]
+script = ExtResource("2_ro7sc")
+id = &"axolotl_bucket"
+display_name = "Axolotl Bucket"
+icon = ExtResource("1_255ea")
+max_stack = 1

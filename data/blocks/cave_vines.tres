@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dfprp2y37yern"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_7on3i"]
+
+[resource]
+script = ExtResource("1_7on3i")
+id = &"cave_vines"
+mesh_name = "cave_vines"

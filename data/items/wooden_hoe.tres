@@ -9,4 +9,5 @@ id = &"wooden_hoe"
 display_name = "wooden hoe"
 icon = ExtResource("1_gdyc5")
 max_stack = 1
+tags = Array[int]([88])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

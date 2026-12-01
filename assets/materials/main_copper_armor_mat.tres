@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cq8228522j26b"]
+
+[ext_resource type="Texture2D" uid="uid://b48kkp38b27ri" path="res://assets/textures/entity/equipment/humanoid/copper.png" id="1_j44ds"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_j44ds")
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0

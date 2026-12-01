@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dncf8e74d5kq1"]
+
+[ext_resource type="Texture2D" uid="uid://bebbtanv3r7iq" path="res://assets/textures/block/chiseled_resin_bricks.png" id="1_fql4y"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_6fps7"]
+
+[resource]
+script = ExtResource("2_6fps7")
+block_id = &"chiseled_resin_bricks"
+id = &"chiseled_resin_bricks"
+display_name = "Chiseled Resin Bricks"
+icon = ExtResource("1_fql4y")

@@ -1,5 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://dwkw170qanvtg"]
 
+[ext_resource type="Texture2D" uid="uid://bv4x4m3l4llp8" path="res://assets/textures/entity/skeleton/skeleton.png" id="1_vnv18"]
+
 [resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_vnv18")
 texture_filter = 0
 texture_repeat = false
+disable_receive_shadows = true

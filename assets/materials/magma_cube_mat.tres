@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bj83k74ayp54w"]
+
+[ext_resource type="Texture2D" uid="uid://b24ht0ahp4wox" path="res://assets/textures/entity/slime/magmacube.png" id="1_qhr6x"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_qhr6x")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bkqobgil1837b"]
+
+[ext_resource type="Texture2D" uid="uid://bxq3ca25kf5ik" path="res://assets/textures/item/elytra.png" id="1_oqcso"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_wwpe6"]
+
+[resource]
+script = ExtResource("1_wwpe6")
+id = &"elytra"
+display_name = "elytra"
+icon = ExtResource("1_oqcso")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

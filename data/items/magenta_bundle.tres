@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bisjiaswpkr28"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_k5jhr"]
+[ext_resource type="Texture2D" uid="uid://8qsf4h5u5b0w" path="res://assets/textures/item/magenta_bundle.png" id="1_te6nm"]
+
+[resource]
+script = ExtResource("1_k5jhr")
+id = &"magenta_bundle"
+display_name = "magenta_bundle"
+icon = ExtResource("1_te6nm")
+tags = Array[int]([18])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

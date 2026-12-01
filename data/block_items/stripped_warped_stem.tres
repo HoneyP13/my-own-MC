@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bofqmki2mikwa"]
+
+[ext_resource type="Texture2D" uid="uid://csigfsvi5cpbh" path="res://assets/textures/block/stripped_warped_stem.png" id="1_me1ae"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_3l1xo"]
+
+[resource]
+script = ExtResource("2_3l1xo")
+block_id = &"stripped_warped_stem"
+id = &"stripped_warped_stem"
+display_name = "Stripped Warped Stem"
+icon = ExtResource("1_me1ae")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dwfwhi5g1i3nm"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_5kisl"]
+[ext_resource type="Texture2D" uid="uid://b0r258mgbqyjq" path="res://assets/textures/item/flower_banner_pattern.png" id="1_8auye"]
+
+[resource]
+script = ExtResource("1_5kisl")
+id = &"flower_banner_pattern"
+display_name = "flower_banner_pattern"
+icon = ExtResource("1_8auye")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

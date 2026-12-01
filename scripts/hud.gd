@@ -41,6 +41,17 @@ JOYCON_LEFT, JOYCON_RIGHT, JOYCON_PAIR, JOYCON_2_LEFT, JOYCON_2_RIGHT, JOYCON_2_
 var ui_state : UIState = UIState.PLAYING
 var cursor_item = null          # item name the mouse is holding, or null
 var cursor_icon: TextureRect
+var block_icons: BlockIcons
+signal is_typing_changed(typing: bool)
+var is_typing := false:
+	set(value):
+		is_typing = value
+		is_typing_changed.emit(is_typing)
+
+# near is_typing
+@onready var vkbs := {"ABC": %UpperVKB, "abc": %LowerVKB, "1&?": %MiscVKB}  # key label -> layout it opens
+var vkb_layout := "ABC"
+
 
 const ABSORBING_FULL = preload("uid://b5qrrappbb6f2")
 const ABSORBING_FULL_BLINKING = preload("uid://cwg2nawoqdjh")
@@ -170,6 +181,10 @@ func _ready() -> void:
 	player.open_chat.connect(_on_open_chat)
 	player.open_debug_info.connect(_on_open_debug_info)
 	player.go_back.connect(_on_go_back)
+	block_icons = BlockIcons.new()
+	add_child(block_icons)
+	block_icons.setup(world)
+	block_icons.icons_ready.connect(refresh_slots)
 	_build_hotbar()
 	_build_inventory()
 	_build_table_menu()
@@ -181,9 +196,23 @@ func _ready() -> void:
 	_build_player_preview()
 	refresh_slots()
 	_refresh_ui()
-	for r in Registry.RECIPES:
+	for r in RecipeData.RECIPES:
 		if Registry.get_item(r.result) == null:
 			push_warning("Recipe result '%s' has no item def" % r.result)
+	var k := [%LowerVKB, %UpperVKB, %MiscVKB]
+	for i in k.size():
+		for key in k[i].find_children("*", "ColorRect", true, false):
+			key.focus_entered.connect(func(): key.color = Color.YELLOW)
+			key.focus_exited.connect(func(): key.color = Color.WHITE)
+		# Make sure the bars hear about changes (guarded in case the editor already connected them)
+	if not player.health_changed.is_connected(_on_player_health_changed):
+		player.health_changed.connect(_on_player_health_changed)
+	if not player.hunger_changed.is_connected(_on_player_hunger_changed):
+		player.hunger_changed.connect(_on_player_hunger_changed)
+	# Draw the starting state
+	_on_player_health_changed(player.health)
+	_on_player_hunger_changed(player.hunger)
+
 
 var tooltip: PanelContainer
 var tooltip_label: Label
@@ -221,8 +250,10 @@ func _build_tooltip() -> void:
 func _make_slot() -> TextureRect:
 	var s := TextureRect.new()
 	s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	s.custom_minimum_size = Vector2(16, 16)
-	s.texture = SLOT
+	#s.custom_minimum_size = Vector2(16, 16)
+	s.custom_minimum_size = Vector2(18.0, 18.0)
+	s.custom_maximum_size = Vector2(18.0, 18.0)
+	s.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
 	return s
 
 @onready var preview_viewport: SubViewport = $InventoryMenu/CenterContainer/Inventory/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer2/PlayerWindow/SubViewportContainer/SubViewport
@@ -257,119 +288,35 @@ func _build_inventory() -> void:
 	pass
 
 
-
-
-
-
 func _build_table_menu() -> void:
-	table_menu = Panel.new()
-	table_menu.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	table_menu.visible = false
-	add_child(table_menu)
-	table_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var center := CenterContainer.new()
-	table_menu.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var window := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.333, 0.333, 0.333)
-	window.add_theme_stylebox_override("panel", sb)
-	center.add_child(window)
-
-	var margin := MarginContainer.new()
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 12)
-	window.add_child(margin)
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 12)
-	margin.add_child(vbox)
-
-	var top := HBoxContainer.new()
-	top.alignment = BoxContainer.ALIGNMENT_CENTER
-	top.add_theme_constant_override("separation", 48)
-	vbox.add_child(top)
-	table_grid = GridContainer.new()
-	table_grid.columns = 3
-	top.add_child(table_grid)
-	for i in 9:
-		var s := _make_slot()
-		table_grid.add_child(s)
-		_wire_slot(s, SlotArea.CRAFTING_TABLE, i)
-	table_result = _make_slot()
-	table_result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(table_result)
+	table_menu = %CraftingTable
+	table_grid = $CraftingTable/CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/GridContainer
+	for i in table_grid.get_child_count():
+		_wire_slot(table_grid.get_child(i), SlotArea.CRAFTING_TABLE, i)
+	table_result = $CraftingTable/CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/InvSlot9
 	_wire_slot(table_result, SlotArea.RESULT, 0)
 
-	table_inv = GridContainer.new()
-	table_inv.columns = 9
-	vbox.add_child(table_inv)
-	for i in 27:
-		var s := _make_slot()
-		table_inv.add_child(s)
-		_wire_slot(s, SlotArea.INVENTORY, i)
+	table_inv = $CraftingTable/CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2
+	for i in table_inv.get_child_count():
+		_wire_slot(table_inv.get_child(i), SlotArea.INVENTORY, i)
 
-	table_hotbar = HBoxContainer.new()
-	table_hotbar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(table_hotbar)
-	for i in 9:
-		var s := _make_slot()
-		table_hotbar.add_child(s)
-		_wire_slot(s, SlotArea.HOTBAR, i)
+	table_hotbar = $CraftingTable/CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer
+	for i in table_hotbar.get_child_count():
+		_wire_slot(table_hotbar.get_child(i), SlotArea.HOTBAR, i)
 
 func _build_chest_menu() -> void:
-	chest_menu = Panel.new()
-	chest_menu.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	chest_menu.visible = false
-	add_child(chest_menu)
-	chest_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	chest_menu = %Chest
+	chest_contents = $Chest/CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2
+	for i in chest_contents.get_child_count():
+		_wire_slot(chest_contents.get_child(i), SlotArea.CHEST, i)
 
-	var center := CenterContainer.new()
-	chest_menu.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	chest_inv = $Chest/CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3
+	for i in chest_inv.get_child_count():
+		_wire_slot(chest_inv.get_child(i), SlotArea.INVENTORY, i)
 
-	var window := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.333, 0.333, 0.333)
-	window.add_theme_stylebox_override("panel", sb)
-	center.add_child(window)
-
-	var margin := MarginContainer.new()
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 12)
-	window.add_child(margin)
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 12)
-	margin.add_child(vbox)
-
-	var top := HBoxContainer.new()
-	top.alignment = BoxContainer.ALIGNMENT_CENTER
-	top.add_theme_constant_override("separation", 48)
-	vbox.add_child(top)
-	chest_contents = GridContainer.new()
-	chest_contents.columns = 9
-	top.add_child(chest_contents)
-	for i in 27:
-		var s := _make_slot()
-		chest_contents.add_child(s)
-		_wire_slot(s, SlotArea.CHEST, i)
-
-	chest_inv = GridContainer.new()
-	chest_inv.columns = 9
-	vbox.add_child(chest_inv)
-	for i in 27:
-		var s := _make_slot()
-		chest_inv.add_child(s)
-		_wire_slot(s, SlotArea.INVENTORY, i)
-
-	chest_hotbar = HBoxContainer.new()
-	chest_hotbar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(chest_hotbar)
-	for i in 9:
-		var s := _make_slot()
-		chest_hotbar.add_child(s)
-		_wire_slot(s, SlotArea.HOTBAR, i)
+	chest_hotbar = $Chest/CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer
+	for i in chest_hotbar.get_child_count():
+		_wire_slot(chest_hotbar.get_child(i), SlotArea.HOTBAR, i)
 
 func open_chest(slots: Array) -> void:
 	player.inv.single_chest_slots = slots   # same array reference, so edits write through to world.furnaces
@@ -377,65 +324,28 @@ func open_chest(slots: Array) -> void:
 
 
 func _build_furnace_menu() -> void:
-	furnace_menu = Panel.new()
-	furnace_menu.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	furnace_menu.visible = false
-	add_child(furnace_menu)
-	furnace_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var center := CenterContainer.new()
-	furnace_menu.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
-	var window := PanelContainer.new()
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.333, 0.333, 0.333)
-	window.add_theme_stylebox_override("panel", sb)
-	center.add_child(window)
-
-	var margin := MarginContainer.new()
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 12)
-	window.add_child(margin)
-	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 12)
-	margin.add_child(vbox)
-
-	var top := HBoxContainer.new()
-	top.alignment = BoxContainer.ALIGNMENT_CENTER
-	top.add_theme_constant_override("separation", 48)
-	vbox.add_child(top)
-	var interface := VBoxContainer.new()
-	interface.add_theme_constant_override("separation", 48)
-	top.add_child(interface)
-	smelting_ingredient = _make_slot()
+	furnace_menu = %Furnace
+	smelting_ingredient = %SmeltInput
 	_wire_slot(smelting_ingredient, SlotArea.INPUT, 0)
-	smelting_ingredient.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	interface.add_child(smelting_ingredient)
-	smelting_fuel = _make_slot()
+
+	smelting_fuel = %SmeltFuel
 	_wire_slot(smelting_fuel, SlotArea.FUEL, 1)
-	smelting_fuel.size_flags_vertical = Control.SIZE_SHRINK_END
-	interface.add_child(smelting_fuel)
-	smelting_result = _make_slot()
-	smelting_result.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	top.add_child(smelting_result)
+
+	smelting_result = %SmeltOutput
 	_wire_slot(smelting_result, SlotArea.OUTPUT, 2)
 
-	furnace_inv = GridContainer.new()
-	furnace_inv.columns = 9
-	vbox.add_child(furnace_inv)
-	for i in 27:
-		var s := _make_slot()
-		furnace_inv.add_child(s)
+	furnace_inv = %FurnaceInv
+	for i in furnace_inv.get_child_count():
+		var s := furnace_inv.get_child(i)
 		_wire_slot(s, SlotArea.INVENTORY, i)
 
-	furnace_hotbar = HBoxContainer.new()
-	furnace_hotbar.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	vbox.add_child(furnace_hotbar)
-	for i in 9:
-		var s := _make_slot()
-		furnace_hotbar.add_child(s)
+	furnace_hotbar = %FurnaceHB
+	for i in furnace_hotbar.get_child_count():
+		var s := furnace_hotbar.get_child(i)
 		_wire_slot(s, SlotArea.HOTBAR, i)
+	
+	var lit_progress = %LitProgress
+	var burn_progress = %BurnProgress
 
 func open_furnace(slots: Array) -> void:
 	player.inv.furnace_slots = slots   # same array reference, so edits write through to world.furnaces
@@ -486,18 +396,57 @@ func _input(event: InputEvent) -> void:
 		var settings := $MenuBG/PauseMenu/Settings
 		if focused in [resume, settings, save_quit_button, respawn_button, death_quit_button]:
 			_press_button(focused)
+		if focused == type_interface:
+			is_typing = true
+		elif _is_vkb_key(focused):
+			_press_key(focused)
+	if event.is_action_pressed("slot split") and is_typing: if type_interface.caret_column > 0: type_interface.delete_text(type_interface.caret_column - 1, type_interface.caret_column)
+	if event.is_action_pressed("go back") and is_typing: is_typing = false
+
+func _is_vkb_key(n: Node) -> bool:
+	if not n is ColorRect: return false
+	for kb in vkbs.values():
+		if kb.is_ancestor_of(n): return true
+	return false
+
+
+func _press_key(key: Control) -> void:
+	var text: String = key.get_node("Label").text   # every key has one Label child
+	match text:
+		"BACK":
+			if type_interface.caret_column > 0:
+				type_interface.delete_text(type_interface.caret_column - 1, type_interface.caret_column)
+		"ENTER": _on_type_interface_text_submitted(type_interface.text)
+		"SPACE": type_interface.insert_text_at_caret(" ")
+		"abc", "ABC", "1&?":
+			vkb_layout = text
+			_refresh_ui()
+			# focus the key in the same spot (MAJ or SYMB) on the new keyboard
+			vkbs[text].get_node("HBoxContainer5/" + str(key.name)).grab_focus()
+		_: type_interface.insert_text_at_caret(text)
+
+
+# _refresh_ui(): replace the %UpperVKB line
+
+# the signal handler
+func _on_is_typing_changed(typing: bool) -> void:
+	if typing and using_gamepad: vkb_layout = "ABC"   # always open on the same layout
+	_refresh_ui()
+	if typing and using_gamepad: vkbs[vkb_layout].get_node("HBoxContainer4/SPACE").grab_focus()
+	elif ui_state == UIState.CHAT: type_interface.grab_focus()
+
+
 
 
 func _pointer() -> Vector2:
 	return vcursor if using_gamepad else get_viewport().get_mouse_position()
 
+
 func _wire_slot(slot: TextureRect, area: int, index: int) -> void:
 	slot_registry.append({"node": slot, "area": area, "index": index})
 	slot.gui_input.connect(_on_slot_gui_input.bind(area, index))
-	#slot.mouse_entered.connect(func(): slot.texture = HELMET_HOVER_HINT if slot.name == "HelmetSlot" else CHESTPLATE_HOVER_HINT if slot.name == "TorsoSlot" else LEGGINGS_HOVER_HINT if slot.name == "PantsSlot" else BOOTS_HOVER_HINT if slot.name == "BootsSlot" else SLOT_HOVER)
-	#slot.mouse_exited.connect(func(): slot.texture = HELMET_SLOT_HINT if slot.name == "HelmetSlot" else CHESTPLATE_SLOT_HINT if slot.name == "TorsoSlot" else LEGGINGS_SLOT_HINT if slot.name == "PantsSlot" else BOOTS_SLOT_HINT if slot.name == "BootsSlot" else SLOT_NORMAL)
-	slot.mouse_entered.connect(func(): slot.texture = SLOT)
-	slot.mouse_exited.connect(func(): slot.texture = SLOT)
+	slot.mouse_entered.connect(func(): slot.texture = SLOT_HIGHLIGHT_BACK)
+	slot.mouse_exited.connect(func(): slot.texture = null)
 	slot.mouse_entered.connect(func(): hover_area = area; hover_index = index)
 	slot.mouse_exited.connect(func(): if hover_area == area and hover_index == index: hover_area = -1)
 
@@ -534,9 +483,12 @@ func _slot_click(button: int, area: int, index: int) -> void:
 	if area == SlotArea.CREATIVE: slots = player.inv.creative_menu
 	if area == SlotArea.CHEST: slots = player.inv.single_chest_slots
 	if cursor_item != null:
-		if area == SlotArea.INPUT and not Registry.SMELTING.has(cursor_item.id): return
-		if area == SlotArea.FUEL and not Registry.FUEL.has(cursor_item.id): return
-		if area == SlotArea.ARMOR and not Registry.ARMOR[Registry.ARMOR_SLOTS[index]].has(cursor_item.id): return
+		if area == SlotArea.INPUT and not Registry.lookup(RecipeData.SMELTING, cursor_item.id): return
+		if area == SlotArea.FUEL and not Registry.lookup(RecipeData.SMELTING_INFO, cursor_item.id): return
+		if area == SlotArea.ARMOR and index == 0 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.HEAD_ARMOR): return
+		if area == SlotArea.ARMOR and index == 1 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.CHEST_ARMOR): return
+		if area == SlotArea.ARMOR and index == 2 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.LEG_ARMOR): return
+		if area == SlotArea.ARMOR and index == 3 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.FOOT_ARMOR): return
 	match button:
 		MOUSE_BUTTON_LEFT: _left_click(slots, index, area)
 		MOUSE_BUTTON_RIGHT: _right_click(slots, index)
@@ -603,61 +555,6 @@ func _quick_move(slots: Array, i: int, area: SlotArea) -> void:
 	if stack.count <= 0: slots[i] = null
 
 var craft_output = null   # {"id":..., "count":...} or null
-func _grid_ids(grid: Array) -> Array:
-	var out := []
-	for s in grid:
-		out.append(s.id if s != null else &"")
-	return out
-
-func _pattern_ids(pattern: Array) -> Array:
-	var out := []
-	for e in pattern:
-		out.append(e.keys()[0] if e != null else &"")
-	return out
-
-## Crops an id grid to its filled area, so shapes match wherever they sit in the grid.
-@warning_ignore("integer_division")
-func _trimmed(ids: Array, width: int) -> Dictionary:
-	var height := ids.size() / width
-	var min_x := width
-	var max_x := -1
-	var min_y := height
-	var max_y := -1
-	for i in ids.size():
-		if ids[i] == &"": continue
-		min_x = mini(min_x, i % width)
-		max_x = maxi(max_x, i % width)
-		min_y = mini(min_y, i / width)
-		max_y = maxi(max_y, i / width)
-	if max_x < 0: return {}
-	var out := []
-	for y in range(min_y, max_y + 1):
-		for x in range(min_x, max_x + 1):
-			out.append(ids[y * width + x])
-	return {"w": max_x - min_x + 1, "h": max_y - min_y + 1, "ids": out}
-
-func _find_recipe() -> Dictionary:
-	var ids := _grid_ids(player.inv.craft_grid)
-	var shape := _trimmed(ids, player.inv.craft_width)
-	if shape.is_empty(): return {}
-	var have := {}
-	for id in ids:
-		if id != &"": have[id] = have.get(id, 0) + 1
-	for r in Registry.RECIPES:
-		if r.ingredients is Dictionary:                 # shapeless
-			var need: Dictionary = r.ingredients
-			if need.size() != have.size(): continue
-			var ok := true
-			for id in need:
-				if have.get(id, 0) != need[id]:
-					ok = false
-					break
-			if ok: return r
-		else:                                           # shaped (3x3 pattern)
-			var pat := _trimmed(_pattern_ids(r.ingredients), 3)
-			if pat.w == shape.w and pat.h == shape.h and pat.ids == shape.ids:
-				return r
-	return {}
 
 func _take_result() -> void:
 	match ui_state:
@@ -699,13 +596,9 @@ func _return_cursor_item() -> void:
 	refresh_slots()
 
 func _update_craft_result() -> void:
-	var r := _find_recipe()
+	var r := Crafting.find_recipe(player.inv.craft_grid, player.inv.craft_width)
 	var ok := not r.is_empty() and Registry.get_item(r.result) != null
 	craft_output = {"id": r.result, "count": r.count} if ok else null
-
-
-
-
 
 func _process(delta: float) -> void:
 	var menu_open := ui_state == UIState.INVENTORY or ui_state == UIState.CONTAINER or ui_state == UIState.FURNACE or ui_state == UIState.CHEST or ui_state == UIState.CREATIVE
@@ -725,6 +618,14 @@ func _process(delta: float) -> void:
 		var limit := get_viewport().get_visible_rect().size - tooltip.size
 		tooltip.position = Vector2(minf(pos.x, limit.x), clampf(pos.y, 0.0, limit.y))
 
+func _is_clipped_out(node: Control, point: Vector2) -> bool:
+	var p := node.get_parent()
+	while p != null:
+		if p is ScrollContainer and not (p as Control).get_global_rect().has_point(point):
+			return true
+		p = p.get_parent()
+	return false
+
 func _update_virtual_cursor(delta: float) -> void:
 	var rect := get_viewport().get_visible_rect()
 	var move := Input.get_vector("cursor left", "cursor right", "cursor up", "cursor down")
@@ -732,12 +633,15 @@ func _update_virtual_cursor(delta: float) -> void:
 	cursor_dot.position = vcursor - cursor_dot.size * cursor_dot.scale / 2.0
 
 	if ui_state == UIState.CREATIVE:   # right stick scrolls the item list
-		var sc := $CreativeInventory/VBoxContainer/ScrollContainer as ScrollContainer
+		var sc := %CreativeInventory/VBoxContainer/ScrollContainer as ScrollContainer
+		sc.set_vertical_scroll_mode(ScrollContainer.SCROLL_MODE_SHOW_NEVER)
 		sc.scroll_vertical += int(Input.get_axis("look up", "look down") * 900 * delta)
+		sc.get_global_rect().has_point(vcursor)
 
 	hover_area = -1
 	for s in slot_registry:
-		if s.node.is_visible_in_tree() and s.node.get_global_rect().has_point(vcursor):
+		var n: Control = s.node
+		if n.is_visible_in_tree() and n.get_global_rect().has_point(vcursor) and not _is_clipped_out(n, vcursor):
 			hover_area = s.area
 			hover_index = s.index
 			break
@@ -755,7 +659,7 @@ func refresh_slots() -> void:
 	for child in cursor_icon.get_children():
 		child.queue_free()
 	if cursor_item != null:
-		cursor_icon.texture = _icon_for(cursor_item.id)
+		_set_icon(cursor_icon, cursor_item.id)
 		if cursor_item.count > 1:
 			cursor_icon.add_child(_make_count_label(cursor_item.count))
 
@@ -768,7 +672,7 @@ func _fill_slot(slot: Control, stack) -> void:
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	icon.size = Vector2i(16, 16)
 	icon.position = Vector2.ONE
-	icon.texture = _icon_for(stack.id)
+	_set_icon(icon, stack.id)
 	slot.add_child(icon)
 	if stack.count > 1:
 		slot.add_child(_make_count_label(stack.count))
@@ -823,9 +727,23 @@ func update_inventory() -> void:
 	for i in chest_hotbar.get_child_count():
 		_fill_slot(chest_hotbar.get_child(i), player.inv.hotbar[i])
 
-func _icon_for(stack: StringName) -> Texture2D:
-	return Registry.get_item(stack).icon
+func _icon_for(id: StringName) -> Texture2D:
+	var def := Registry.get_item(id)
+	if def is BlockItemDef and def.id == def.block_id:
+		var tex := block_icons.get_icon(id)   # null until rendered, then the flat sprite shows
+		if tex != null: return tex
+	return def.icon
 
+## The renders are 64px, so they must be allowed to shrink to the slot size and use smooth filtering.
+func _set_icon(rect: TextureRect, id: StringName) -> void:
+	var tex := _icon_for(id)
+	var rendered := tex != null and tex.has_meta(&"block_render")
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_SCALE
+	rect.texture = tex
+	rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if rendered else CanvasItem.TEXTURE_FILTER_NEAREST
+	rect.modulate = Color.WHITE if rendered else BlockIcons.tint_for(id)
+	
 # ---------------------------------------------------------------------------------------------
 # UI state
 # ---------------------------------------------------------------------------------------------
@@ -838,6 +756,7 @@ func set_ui_state(new_state: UIState) -> void:
 	ui_state = new_state
 	player.inv.craft_grid = player.inv.table_craft_grid if new_state == UIState.CONTAINER else player.inv.inv_craft_grid
 	player.inv.craft_width = 3 if new_state == UIState.CONTAINER else 2
+	if new_state != UIState.CHAT and is_typing: is_typing = false
 	_refresh_ui()
 	var was_crafting := old_state == UIState.INVENTORY or old_state == UIState.CONTAINER or old_state == UIState.FURNACE or old_state == UIState.CREATIVE or old_state == UIState.CHEST
 	var is_crafting := new_state == UIState.INVENTORY or new_state == UIState.CONTAINER or new_state == UIState.FURNACE or new_state == UIState.CREATIVE or new_state == UIState.CHEST
@@ -870,6 +789,8 @@ func _refresh_ui() -> void:
 	debug_info.visible = player.is_debug_enabled and (s == UIState.PLAYING or s == UIState.CHAT or s == UIState.DEAD)
 	table_menu.visible = s == UIState.CONTAINER
 	furnace_menu.visible = s == UIState.FURNACE
+	for layout in vkbs:
+		vkbs[layout].visible = is_typing and s == UIState.CHAT and layout == vkb_layout
 
 ## Inventory key. Opens the inventory while playing, closes it again, and does nothing anywhere else.
 func _on_open_inventory() -> void:
@@ -931,35 +852,30 @@ func _chat_print(line: String) -> void:
 func _on_player_is_dead_changed(is_true: bool) -> void:
 	set_ui_state(UIState.DEAD if is_true else UIState.PLAYING)
 
+## Each slot in the bar holds one icon. Full / half / empty is just a texture swap (null = empty),
+## so nothing is ever freed or re-created.
+func _set_icons(bar: Control, points: int, full_tex: Texture2D, half_tex: Texture2D, from_right := false) -> void:
+	var n := bar.get_child_count()
+	for i in n:
+		var slot := (n - 1 - i) if from_right else i
+		var container := bar.get_child(i)
+		var icon: TextureRect
+		if container.get_child_count() > 0:
+			icon = container.get_child(0)
+		else:
+			icon = TextureRect.new()
+			icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			container.add_child(icon)
+		if points >= slot * 2 + 2: icon.texture = full_tex
+		elif points == slot * 2 + 1: icon.texture = half_tex
+		else: icon.texture = null
+
 func _on_player_health_changed(hp: int) -> void:
-	var full_bar : float = player.FULL_HEALTH / 2.0
-	var hearts : float = hp / 2.0
-	for i in int(full_bar):
-		var container := health_bar.get_child(i)
-		if container.get_child_count() < 1:
-			container.add_child(TextureRect.new())
-		var icon := container.get_child(0)
-		if hearts < 1.0 and hearts > 0.0: icon.texture = HALF
-		elif hearts <= 0.0: icon.queue_free()
-		elif hearts >= 1.0: icon.texture = FULL
-		hearts -= 1.0
-
-
+	_set_icons(health_bar, hp, FULL, HALF)
 
 func _on_player_hunger_changed(hunger: int) -> void:
-	var full_bar : float = player.FULL_HEALTH / 2.0
-	var shanks : float = hunger / 2.0
-	var difference := full_bar - shanks
-	for i in int(full_bar):
-		var container := hunger_bar.get_child(i)
-		if container.get_child_count() > 0 and difference >= 1.0: container.get_child(0).queue_free()
-		elif container.get_child_count() < 1: container.add_child(TextureRect.new())
-		var icon := container.get_child(0)
-		if icon != null:
-			if difference < 1.0 and difference > 0.0: icon.texture = FOOD_HALF
-			elif difference <= 0.0: icon.texture = FOOD_FULL
-			elif difference >= 1.0: icon.queue_free()
-		difference -= 1.0
+	# Hunger drains from the left, like Minecraft, so count the slots from the right
+	_set_icons(hunger_bar, hunger, FOOD_FULL, FOOD_HALF, true)
 
 func _on_player_current_gamemode_changed(Gamemode: Variant) -> void:
 	health_bar.visible = false if Gamemode == player.Gamemode.CREATIVE else true

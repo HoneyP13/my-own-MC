@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bwruou6xeak7u"]
+
+[ext_resource type="Texture2D" uid="uid://cb4ip31iyqd5c" path="res://assets/textures/block/farmland.png" id="1_h60rf"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_58nh6"]
+
+[resource]
+script = ExtResource("2_58nh6")
+block_id = &"farmland"
+id = &"farmland"
+display_name = "Farmland"
+icon = ExtResource("1_h60rf")

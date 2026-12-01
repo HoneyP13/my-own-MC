@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dfh3nta5l3mmy"]
+
+[ext_resource type="Texture2D" uid="uid://cu5fetvhn334x" path="res://assets/textures/block/light_gray_bed_head_up.png" id="1_sauwo"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_tjisr"]
+
+[resource]
+script = ExtResource("1_tjisr")
+block_id = &"light_gray_bed"
+id = &"light_gray_bed"
+display_name = "Light Gray Bed"
+icon = ExtResource("1_sauwo")
+max_stack = 1
+tags = Array[int]([10])

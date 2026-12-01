@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://3c667dv3sibc"]
+
+[ext_resource type="Texture2D" uid="uid://ftf40gw5gj63" path="res://assets/textures/item/jungle_chest_boat.png" id="1_j4dyf"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_o18fq"]
+
+[resource]
+script = ExtResource("2_o18fq")
+id = &"jungle_chest_boat"
+display_name = "Jungle Chest Boat"
+icon = ExtResource("1_j4dyf")

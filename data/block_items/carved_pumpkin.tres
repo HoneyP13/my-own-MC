@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bal038pv52ytj"]
+
+[ext_resource type="Texture2D" uid="uid://kky60idjuxwr" path="res://assets/textures/block/carved_pumpkin.png" id="1_xoigs"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4au1y"]
+
+[resource]
+script = ExtResource("2_4au1y")
+block_id = &"carved_pumpkin"
+id = &"carved_pumpkin"
+display_name = "Carved Pumpkin"
+icon = ExtResource("1_xoigs")

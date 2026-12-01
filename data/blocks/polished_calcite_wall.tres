@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b13v2cvsbfxxt"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_6gdtw"]
+
+[resource]
+script = ExtResource("1_6gdtw")
+id = &"polished_calcite_wall"
+mesh_name = "polished_calcite_wall"
+drop_id = &"polished_calcite_wall"
+hardness = 2.0
+tool_kind = &"pickaxe"
+req_tier = &"wooden"
+blast_resistance = 6.0
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

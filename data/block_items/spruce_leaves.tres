@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bepuxiqcfml6t"]
+
+[ext_resource type="Texture2D" uid="uid://c8h53qtffbiep" path="res://assets/textures/block/spruce_leaves.png" id="1_0n0gj"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_a75jw"]
+
+[resource]
+script = ExtResource("2_a75jw")
+block_id = &"spruce_leaves"
+id = &"spruce_leaves"
+display_name = "Spruce Leaves"
+icon = ExtResource("1_0n0gj")

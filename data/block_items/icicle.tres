@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://7ce171hobat7"]
+
+[ext_resource type="Texture2D" uid="uid://bw312c87mk4y1" path="res://assets/textures/item/icicle.png" id="1_4mboa"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_juxx4"]
+
+[resource]
+script = ExtResource("1_juxx4")
+block_id = &"icicle"
+id = &"icicle"
+display_name = "Icicle"
+icon = ExtResource("1_4mboa")

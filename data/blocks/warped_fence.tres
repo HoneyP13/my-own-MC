@@ -12,4 +12,5 @@ tool_kind = &"axe"
 blast_resistance = 3.0
 transparent = true
 waterloggable = true
+sound = &"nether_wood_fence"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

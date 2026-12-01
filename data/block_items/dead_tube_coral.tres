@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://x0n8b2gi2jhv"]
+
+[ext_resource type="Texture2D" uid="uid://d0uxlv7qko3d0" path="res://assets/textures/block/dead_tube_coral.png" id="1_ptmgr"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_3fi6o"]
+
+[resource]
+script = ExtResource("2_3fi6o")
+block_id = &"dead_tube_coral"
+id = &"dead_tube_coral"
+display_name = "Dead Tube Coral"
+icon = ExtResource("1_ptmgr")

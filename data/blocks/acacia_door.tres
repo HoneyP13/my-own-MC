@@ -11,4 +11,5 @@ hardness = 3.0
 tool_kind = &"axe"
 blast_resistance = 3.0
 transparent = true
+sound = &"wood"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

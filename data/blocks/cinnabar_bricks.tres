@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b7axr4lxgcirl"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ur67a"]
+
+[resource]
+script = ExtResource("1_ur67a")
+id = &"cinnabar_bricks"
+mesh_name = "cinnabar_bricks"
+hardness = 2.0

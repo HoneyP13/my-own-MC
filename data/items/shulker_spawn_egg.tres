@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cancnf7dnon76"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_l1los"]
+[ext_resource type="Texture2D" uid="uid://dh5wwkw4pxnyb" path="res://assets/textures/item/shulker_spawn_egg.png" id="1_tpmcv"]
+
+[resource]
+script = ExtResource("1_l1los")
+id = &"shulker_spawn_egg"
+display_name = "shulker_spawn_egg"
+icon = ExtResource("1_tpmcv")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

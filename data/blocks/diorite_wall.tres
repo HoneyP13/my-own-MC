@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dwu0jqe7bq2ux"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_cvnuu"]
+
+[resource]
+script = ExtResource("1_cvnuu")
+id = &"diorite_wall"
+mesh_name = "diorite_wall"
+drop_id = &"diorite_wall"
+hardness = 2.0
+tool_kind = &"pickaxe"
+req_tier = &"wooden"
+blast_resistance = 6.0
+metadata/_custom_type_script = "uid://hei6tbfej2j6"

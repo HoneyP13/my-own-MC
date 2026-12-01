@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://do0wrv78cw7vg"]
+
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_dk7sf"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_llk7n"]
+
+[resource]
+script = ExtResource("1_dk7sf")
+block_id = &"oxidized_copper_chest_right"
+id = &"oxidized_copper_chest_right"
+display_name = "Oxidized Copper Chest Right"
+icon = ExtResource("1_llk7n")

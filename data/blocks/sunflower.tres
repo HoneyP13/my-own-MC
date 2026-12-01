@@ -12,4 +12,5 @@ transparent = true
 flammable = true
 ignite_odds = 60
 burn_odds = 100
+sound = &"grass"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

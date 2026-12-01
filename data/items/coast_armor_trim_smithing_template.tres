@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfm5musjm2dh6"]
+
+[ext_resource type="Texture2D" uid="uid://dgxc0i58gf7no" path="res://assets/textures/item/coast_armor_trim_smithing_template.png" id="1_cnind"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_nxuxr"]
+
+[resource]
+script = ExtResource("2_nxuxr")
+id = &"coast_armor_trim_smithing_template"
+display_name = "Coast Armor Trim Smithing Template"
+icon = ExtResource("1_cnind")

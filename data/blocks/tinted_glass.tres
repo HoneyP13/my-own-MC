@@ -9,4 +9,5 @@ mesh_name = "tinted_glass"
 drop_id = &"tinted_glass"
 tool_kind = &"pickaxe"
 needs_silk_touch = true
+sound = &"glass"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

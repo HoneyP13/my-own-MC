@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dwmd8m31pwd37"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_gq21v"]
+[ext_resource type="Texture2D" uid="uid://b6bcovuhniqa6" path="res://assets/textures/item/panda_spawn_egg.png" id="1_ntm1d"]
+
+[resource]
+script = ExtResource("1_gq21v")
+id = &"panda_spawn_egg"
+display_name = "panda_spawn_egg"
+icon = ExtResource("1_ntm1d")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

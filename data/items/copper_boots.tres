@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://yv61kkm1rrlx"]
+
+[ext_resource type="Texture2D" uid="uid://bdw8ofgipvrvq" path="res://assets/textures/item/copper_boots.png" id="1_oj6yd"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_ytj1x"]
+
+[resource]
+script = ExtResource("1_ytj1x")
+id = &"copper_boots"
+display_name = "copper_boots"
+icon = ExtResource("1_oj6yd")
+max_stack = 1
+tags = Array[int]([70])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

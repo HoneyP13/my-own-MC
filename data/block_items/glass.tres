@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://d0ao6n166xcu8"]
+
+[ext_resource type="Texture2D" uid="uid://cfnueafb5ja3y" path="res://assets/textures/block/glass.png" id="1_4j31w"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ic71q"]
+
+[resource]
+script = ExtResource("2_ic71q")
+block_id = &"glass"
+id = &"glass"
+display_name = "Glass"
+icon = ExtResource("1_4j31w")

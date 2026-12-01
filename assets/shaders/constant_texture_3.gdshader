@@ -7,6 +7,7 @@ uniform sampler2D texture_top: source_color, repeat_enable, filter_nearest;
 uniform sampler2D texture_side: source_color, repeat_enable, filter_nearest;
 uniform sampler2D texture_bottom: source_color, repeat_enable, filter_nearest;
 uniform float grow_amount: hint_range(0.0, 2.0) = 0.0;
+uniform vec3 corner_offset = vec3(0.5);
 uniform bool enable_aplha = false;
 instance uniform float as_item = 0.0;
 
@@ -15,7 +16,7 @@ varying vec3 world_normal;
 
 void vertex() {
 	VERTEX.xz -= NORMAL.xz * grow_amount;
-	world_pos = as_item > 0.5 ? VERTEX + vec3(0.5) : (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	world_pos = as_item > 0.5 ? VERTEX + corner_offset : (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = as_item > 0.5 ? NORMAL : normalize(mat3(MODEL_MATRIX) * NORMAL);
 }
 

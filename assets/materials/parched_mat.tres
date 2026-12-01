@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://nt72wgbruhfo"]
+
+[ext_resource type="Texture2D" uid="uid://c4mvohiubucj" path="res://assets/textures/entity/skeleton/parched.png" id="1_5t13q"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_5t13q")
+uv1_scale = Vector3(1, 0.5, 1)
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0

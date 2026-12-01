@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ccr2supjcu8tq"]
+
+[ext_resource type="Texture2D" uid="uid://d1yrfs0ue3rc1" path="res://assets/textures/block/crimson_roots.png" id="1_xobhh"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_q3ivs"]
+
+[resource]
+script = ExtResource("2_q3ivs")
+block_id = &"crimson_roots"
+id = &"crimson_roots"
+display_name = "Crimson Roots"
+icon = ExtResource("1_xobhh")

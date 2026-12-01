@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b65j2clmpy54m"]
+
+[ext_resource type="Texture2D" uid="uid://cp4n35y0xdiow" path="res://assets/textures/block/tnt_side.png" id="1_0t5xn"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_g5w5m"]
+
+[resource]
+script = ExtResource("1_g5w5m")
+block_id = &"tnt"
+id = &"tnt"
+display_name = "Tnt"
+icon = ExtResource("1_0t5xn")

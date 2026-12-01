@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfm07ccb5jese"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_8ev5l"]
+[ext_resource type="Texture2D" uid="uid://bboi6pfs1snb1" path="res://assets/textures/item/netherite_scrap.png" id="1_e7ekk"]
+
+[resource]
+script = ExtResource("1_8ev5l")
+id = &"netherite_scrap"
+display_name = "netherite_scrap"
+icon = ExtResource("1_e7ekk")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

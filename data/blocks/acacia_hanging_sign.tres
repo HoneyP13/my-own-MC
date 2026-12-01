@@ -11,4 +11,5 @@ tool_kind = &"axe"
 blast_resistance = 1.0
 transparent = true
 waterloggable = true
+sound = &"wood"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

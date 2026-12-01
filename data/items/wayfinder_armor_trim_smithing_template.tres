@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://duvkdbhrw0tt2"]
+
+[ext_resource type="Texture2D" uid="uid://bjobdv2kntqen" path="res://assets/textures/item/wayfinder_armor_trim_smithing_template.png" id="1_lla5d"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_55xti"]
+
+[resource]
+script = ExtResource("2_55xti")
+id = &"wayfinder_armor_trim_smithing_template"
+display_name = "Wayfinder Armor Trim Smithing Template"
+icon = ExtResource("1_lla5d")

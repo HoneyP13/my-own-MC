@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://3ew2au6aecru"]
+
+[ext_resource type="Texture2D" uid="uid://bd0pssj8mettp" path="res://assets/textures/entity/cat/cat_tabby_baby.png" id="1_hmdqf"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_hmdqf")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

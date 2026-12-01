@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dy8m6o7k00k7y"]
+
+[ext_resource type="Texture2D" uid="uid://c708pdkvss0is" path="res://assets/textures/item/music_disc_lava_chicken.png" id="1_u2epn"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_ikh7y"]
+
+[resource]
+script = ExtResource("2_ikh7y")
+id = &"music_disc_lava_chicken"
+display_name = "Music Disc Lava Chicken"
+icon = ExtResource("1_u2epn")

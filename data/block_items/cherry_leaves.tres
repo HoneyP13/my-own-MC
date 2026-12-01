@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c2ms21aww6kd5"]
+
+[ext_resource type="Texture2D" uid="uid://bqropfpqspwgo" path="res://assets/textures/block/cherry_leaves.png" id="1_rsu5t"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_dj845"]
+
+[resource]
+script = ExtResource("2_dj845")
+block_id = &"cherry_leaves"
+id = &"cherry_leaves"
+display_name = "Cherry Leaves"
+icon = ExtResource("1_rsu5t")

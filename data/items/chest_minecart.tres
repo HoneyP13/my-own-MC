@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d0ogco7nev3re"]
+
+[ext_resource type="Texture2D" uid="uid://dpb0h6uq42uss" path="res://assets/textures/item/chest_minecart.png" id="1_kqf0c"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_uim8o"]
+
+[resource]
+script = ExtResource("2_uim8o")
+id = &"chest_minecart"
+display_name = "Chest Minecart"
+icon = ExtResource("1_kqf0c")

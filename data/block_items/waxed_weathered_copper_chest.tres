@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bklvqw2yw4u3i"]
+
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_1a14d"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_c0er0"]
+
+[resource]
+script = ExtResource("1_1a14d")
+block_id = &"waxed_weathered_copper_chest"
+id = &"waxed_weathered_copper_chest"
+display_name = "Waxed Weathered Copper Chest"
+icon = ExtResource("1_c0er0")

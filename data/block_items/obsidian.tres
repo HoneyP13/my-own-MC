@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://i6h0ohoawjqo"]
+
+[ext_resource type="Texture2D" uid="uid://dk85qcjixfl1y" path="res://assets/textures/block/obsidian.png" id="1_bttt1"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_7ljo0"]
+
+[resource]
+script = ExtResource("2_7ljo0")
+block_id = &"obsidian"
+id = &"obsidian"
+display_name = "obsidian"
+icon = ExtResource("1_bttt1")

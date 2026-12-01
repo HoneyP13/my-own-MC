@@ -18,7 +18,7 @@ uniform float grow_amount: hint_range(0.0, 2.0) = 0.0;
 instance uniform float as_item = 0.0;
 
 uniform sampler2D colormap: source_color, filter_linear, repeat_disable;
-uniform sampler2D climate_map: filter_linear, repeat_disable, hint_default_white;
+uniform sampler2D climate_map: filter_linear, repeat_enable, hint_default_white;
 uniform vec2 climate_origin = vec2(-48.0, -48.0);
 uniform vec2 climate_size = vec2(96.0, 96.0);
 uniform vec2 item_climate = vec2(0.8, 0.4); // temperature, rainfall used when drawn as an item (in hand, dropped): plains
@@ -39,9 +39,11 @@ void vertex() {
 	bool item = as_item > 0.5;
 	world_pos = item ? VERTEX + vec3(0.5) : (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	world_normal = item ? NORMAL : normalize(mat3(MODEL_MATRIX) * NORMAL);
-	// MODEL_MATRIX[3] is where this block sits, so the whole block gets one colour.
+	// Where this block sits: on a chunk mesh the cell centre is in UV2 (MODEL_MATRIX[3] would be the whole
+	// chunk's origin); for items and GridMap it is still MODEL_MATRIX[3].
+	vec2 cell_xz = (CUSTOM0.w > 0.5) ? UV2 : MODEL_MATRIX[3].xz;
 	vec2 climate = item ? item_climate
-			: textureLod(climate_map, (MODEL_MATRIX[3].xz - climate_origin) / climate_size, 0.0).rg;
+			: textureLod(climate_map, (cell_xz - climate_origin) / climate_size, 0.0).rg;
 	tint = biome_color(climate);
 }
 

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cyvs2rls638ac"]
+
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_3ut6n"]
+[ext_resource type="Texture2D" uid="uid://cfuhub0h7g2i2" path="res://assets/textures/block/pumpkin_side.png" id="1_hr6n7"]
+
+[resource]
+script = ExtResource("1_3ut6n")
+block_id = &"pumpkin"
+id = &"pumpkin"
+display_name = "Pumpkin"
+icon = ExtResource("1_hr6n7")

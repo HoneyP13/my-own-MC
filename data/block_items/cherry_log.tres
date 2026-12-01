@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://mm8jvkot5em2"]
+
+[ext_resource type="Texture2D" uid="uid://51k67i6lut07" path="res://assets/textures/block/cherry_log.png" id="1_gv2fx"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_wbmga"]
+
+[resource]
+script = ExtResource("2_wbmga")
+block_id = &"cherry_log"
+id = &"cherry_log"
+display_name = "Cherry Log"
+icon = ExtResource("1_gv2fx")

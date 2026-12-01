@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dyln3874v24g"]
+
+[ext_resource type="Texture2D" uid="uid://c1g6p61oy8fpf" path="res://assets/textures/entity/axolotl/axolotl_wild_baby.png" id="1_qhnfy"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_qhnfy")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

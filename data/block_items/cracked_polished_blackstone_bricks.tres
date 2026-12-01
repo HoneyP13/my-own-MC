@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://sm10kyg5aml0"]
+
+[ext_resource type="Texture2D" uid="uid://croul6rp8awhj" path="res://assets/textures/block/cracked_polished_blackstone_bricks.png" id="1_naw68"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_c8jmj"]
+
+[resource]
+script = ExtResource("2_c8jmj")
+block_id = &"cracked_polished_blackstone_bricks"
+id = &"cracked_polished_blackstone_bricks"
+display_name = "Cracked Polished Blackstone Bricks"
+icon = ExtResource("1_naw68")

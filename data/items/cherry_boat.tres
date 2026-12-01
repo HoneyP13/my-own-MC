@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cmg4xc03gxrxy"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_3fkis"]
+[ext_resource type="Texture2D" uid="uid://56p7f82hi5ad" path="res://assets/textures/item/cherry_boat.png" id="1_y8qtc"]
+
+[resource]
+script = ExtResource("1_3fkis")
+id = &"cherry_boat"
+display_name = "cherry_boat"
+icon = ExtResource("1_y8qtc")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

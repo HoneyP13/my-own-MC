@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bq5l2sv6my8w3"]
+
+[ext_resource type="Texture2D" uid="uid://c373jt315kcwr" path="res://assets/textures/item/firework_star_overlay.png" id="1_ksem8"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_d5qwv"]
+
+[resource]
+script = ExtResource("2_d5qwv")
+id = &"firework_star_overlay"
+display_name = "Firework Star Overlay"
+icon = ExtResource("1_ksem8")

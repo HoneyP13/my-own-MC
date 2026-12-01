@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://u6t8sa7o1ss5"]
+
+[ext_resource type="Texture2D" uid="uid://cmhgp6wdd5fy5" path="res://assets/textures/item/light_blue_harness.png" id="1_lrxc0"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_qjxoc"]
+
+[resource]
+script = ExtResource("1_qjxoc")
+id = &"light_blue_harness"
+display_name = "light_blue_harness"
+icon = ExtResource("1_lrxc0")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

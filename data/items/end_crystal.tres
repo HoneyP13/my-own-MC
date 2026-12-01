@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bknrmg7567mj"]
+
+[ext_resource type="Texture2D" uid="uid://dhc3k1dslv2ek" path="res://assets/textures/item/end_crystal.png" id="1_hnpq8"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_xoebi"]
+
+[resource]
+script = ExtResource("1_xoebi")
+id = &"end_crystal"
+display_name = "end_crystal"
+icon = ExtResource("1_hnpq8")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

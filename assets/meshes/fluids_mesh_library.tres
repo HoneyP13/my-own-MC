@@ -1,7 +1,7 @@
 [gd_resource type="MeshLibrary" format=3 uid="uid://bt86017oxii2w"]
 
-[ext_resource type="BoxMesh" uid="uid://dj3a7v44cvdfs" path="res://assets/meshes/fluids/lava.tres" id="1_jf3x7"]
-[ext_resource type="BoxMesh" uid="uid://g6mnpdc6h38i" path="res://assets/meshes/fluids/water.tres" id="2_8efps"]
+[ext_resource type="BoxMesh" uid="uid://dj3a7v44cvdfs" path="res://assets/meshes/fluids/lava_still.tres" id="1_jf3x7"]
+[ext_resource type="BoxMesh" uid="uid://g6mnpdc6h38i" path="res://assets/meshes/fluids/water_still.tres" id="2_8efps"]
 
 [resource]
 item/1/name = "lava"

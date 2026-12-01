@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://3yu64a66ygvh"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_kob6a"]
+[ext_resource type="Texture2D" uid="uid://b1ec8y86awt6y" path="res://assets/textures/item/wind_charge.png" id="1_mume7"]
+
+[resource]
+script = ExtResource("1_kob6a")
+id = &"wind_charge"
+display_name = "wind_charge"
+icon = ExtResource("1_mume7")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

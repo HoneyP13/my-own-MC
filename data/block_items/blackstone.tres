@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cj187eitd7byw"]
+
+[ext_resource type="Texture2D" uid="uid://dr8k0ntbe6wh7" path="res://assets/textures/block/blackstone.png" id="1_owbop"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_gtojy"]
+
+[resource]
+script = ExtResource("2_gtojy")
+block_id = &"blackstone"
+id = &"blackstone"
+display_name = "Blackstone"
+icon = ExtResource("1_owbop")

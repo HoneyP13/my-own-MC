@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ggo6axorp8r3"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_i0sbc"]
+[ext_resource type="Texture2D" uid="uid://c4vlp44s5owxb" path="res://assets/textures/item/mutton.png" id="1_mnhkr"]
+
+[resource]
+script = ExtResource("1_i0sbc")
+id = &"mutton"
+display_name = "mutton"
+icon = ExtResource("1_mnhkr")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

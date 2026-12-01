@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ckotrudsn41wt"]
+
+[ext_resource type="Texture2D" uid="uid://cffk8xo0ybh5k" path="res://assets/textures/block/dead_bubble_coral_block.png" id="1_26t6j"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_76ckq"]
+
+[resource]
+script = ExtResource("2_76ckq")
+block_id = &"dead_bubble_coral_block"
+id = &"dead_bubble_coral_block"
+display_name = "Dead Bubble Coral Block"
+icon = ExtResource("1_26t6j")

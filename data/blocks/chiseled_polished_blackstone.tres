@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cwgf5m7obg8l2"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_c7rbi"]
+
+[resource]
+script = ExtResource("1_c7rbi")
+id = &"chiseled_polished_blackstone"
+mesh_name = "chiseled_polished_blackstone"
+hardness = 1.5

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://wjtialyly0r0"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_g5ydc"]
+[ext_resource type="Texture2D" uid="uid://b1px04vtt1hqg" path="res://assets/textures/item/black_cushion.png" id="1_rqrk0"]
+
+[resource]
+script = ExtResource("1_g5ydc")
+id = &"black_cushion"
+display_name = "black_cushion"
+icon = ExtResource("1_rqrk0")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

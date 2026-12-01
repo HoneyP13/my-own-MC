@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cnuivfaj3xrl"]
+
+[ext_resource type="Texture2D" uid="uid://dr8f2hhqs14lo" path="res://assets/textures/block/deepslate_lapis_ore.png" id="1_a7rjx"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_bcdot"]
+
+[resource]
+script = ExtResource("2_bcdot")
+block_id = &"deepslate_lapis_ore"
+id = &"deepslate_lapis_ore"
+display_name = "Deepslate Lapis Ore"
+icon = ExtResource("1_a7rjx")

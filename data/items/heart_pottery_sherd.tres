@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://pie7rolf4o15"]
+
+[ext_resource type="Texture2D" uid="uid://c07vdqrvryidq" path="res://assets/textures/item/heart_pottery_sherd.png" id="1_i3n6j"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_pm3jo"]
+
+[resource]
+script = ExtResource("1_pm3jo")
+id = &"heart_pottery_sherd"
+display_name = "heart_pottery_sherd"
+icon = ExtResource("1_i3n6j")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

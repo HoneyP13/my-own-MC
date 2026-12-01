@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bsegkm3yyxx62"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_4y3tq"]
+[ext_resource type="Texture2D" uid="uid://coscyt3tchm8y" path="res://assets/textures/item/mule_spawn_egg.png" id="1_6bsg5"]
+
+[resource]
+script = ExtResource("1_4y3tq")
+id = &"mule_spawn_egg"
+display_name = "mule_spawn_egg"
+icon = ExtResource("1_6bsg5")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

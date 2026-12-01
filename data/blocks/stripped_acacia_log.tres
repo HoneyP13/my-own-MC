@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://d14aimekvprgf"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_85hml"]
+
+[resource]
+script = ExtResource("1_85hml")
+id = &"stripped_acacia_log"
+mesh_name = "stripped_acacia_log"
+hardness = 2.0

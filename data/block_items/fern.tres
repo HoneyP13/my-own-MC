@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://crk8oiqqy5fea"]
+
+[ext_resource type="Texture2D" uid="uid://c8ahofk61y2ev" path="res://assets/textures/block/fern.png" id="1_g4s6y"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_flai1"]
+
+[resource]
+script = ExtResource("2_flai1")
+block_id = &"fern"
+id = &"fern"
+display_name = "Fern"
+icon = ExtResource("1_g4s6y")

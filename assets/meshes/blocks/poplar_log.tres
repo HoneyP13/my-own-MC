@@ -10,6 +10,8 @@ shader = ExtResource("1_yt8mg")
 shader_parameter/texture_top = ExtResource("3_kaksc")
 shader_parameter/texture_side = ExtResource("2_bd7up")
 shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
+shader_parameter/fps = 10.0
+shader_parameter/interpolate = false
 
 [resource]
 material = SubResource("ShaderMaterial_urm4s")

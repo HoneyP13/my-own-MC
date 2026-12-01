@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bcs5873o11ork"]
+
+[ext_resource type="Texture2D" uid="uid://6qjqypsdeb5e" path="res://assets/textures/block/poplar_sapling.png" id="1_jhjqf"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_p7nha"]
+
+[resource]
+script = ExtResource("2_p7nha")
+block_id = &"poplar_sapling"
+id = &"poplar_sapling"
+display_name = "poplar_sapling"
+icon = ExtResource("1_jhjqf")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bqevfig0iciis"]
+
+[ext_resource type="Texture2D" uid="uid://cb5u83ud4oya0" path="res://assets/textures/item/goat_horn.png" id="1_fvo4s"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_sed40"]
+
+[resource]
+script = ExtResource("1_sed40")
+id = &"goat_horn"
+display_name = "goat_horn"
+icon = ExtResource("1_fvo4s")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

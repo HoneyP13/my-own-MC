@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bg7vkn1ui0ivt"]
+
+[ext_resource type="Texture2D" uid="uid://dhpkrnkja7sdb" path="res://assets/textures/item/cod_bucket.png" id="1_85hki"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_jcs4h"]
+
+[resource]
+script = ExtResource("2_jcs4h")
+id = &"cod_bucket"
+display_name = "Cod Bucket"
+icon = ExtResource("1_85hki")
+max_stack = 1

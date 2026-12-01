@@ -10,4 +10,5 @@ drop_id = &"warped_stem"
 hardness = 2.0
 tool_kind = &"axe"
 blast_resistance = 2.0
+sound = &"wood"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

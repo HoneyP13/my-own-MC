@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://deswrka2w5ofk"]
+
+[ext_resource type="Texture2D" uid="uid://gbut8vkegl8c" path="res://assets/textures/item/acacia_chest_boat.png" id="1_ahsoc"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_s74qk"]
+
+[resource]
+script = ExtResource("2_s74qk")
+id = &"acacia_chest_boat"
+display_name = "Acacia Chest Boat"
+icon = ExtResource("1_ahsoc")
+tags = Array[int]([13])

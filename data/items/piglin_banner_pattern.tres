@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d3puht1qa6d07"]
+
+[ext_resource type="Texture2D" uid="uid://dc2nrp63hdld7" path="res://assets/textures/item/piglin_banner_pattern.png" id="1_6fu7m"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_goovq"]
+
+[resource]
+script = ExtResource("2_goovq")
+id = &"piglin_banner_pattern"
+display_name = "Piglin Banner Pattern"
+icon = ExtResource("1_6fu7m")

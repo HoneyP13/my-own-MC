@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ci26mvfmhnp0b"]
+
+[ext_resource type="Texture2D" uid="uid://4i3equwt7hib" path="res://assets/textures/item/popped_chorus_fruit.png" id="1_h503s"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_o2jqs"]
+
+[resource]
+script = ExtResource("1_o2jqs")
+id = &"popped_chorus_fruit"
+display_name = "popped_chorus_fruit"
+icon = ExtResource("1_h503s")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

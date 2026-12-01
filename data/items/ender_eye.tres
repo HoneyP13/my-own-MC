@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bhrvglmo4v0bb"]
+
+[ext_resource type="Texture2D" uid="uid://dnbtr3nv05slm" path="res://assets/textures/item/ender_eye.png" id="1_qnn84"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_xldtg"]
+
+[resource]
+script = ExtResource("2_xldtg")
+id = &"ender_eye"
+display_name = "Ender Eye"
+icon = ExtResource("1_qnn84")

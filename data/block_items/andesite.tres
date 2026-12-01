@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://6d37opj3mr2a"]
+
+[ext_resource type="Texture2D" uid="uid://ca0j361nvggj8" path="res://assets/textures/block/andesite.png" id="1_2faem"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_urci4"]
+
+[resource]
+script = ExtResource("2_urci4")
+block_id = &"andesite"
+id = &"andesite"
+display_name = "Andesite"
+icon = ExtResource("1_2faem")

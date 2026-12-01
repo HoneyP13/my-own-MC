@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c56rna46makar"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_lo14q"]
+[ext_resource type="Texture2D" uid="uid://dicjaf673rswx" path="res://assets/textures/item/gray_bundle.png" id="1_siiwe"]
+
+[resource]
+script = ExtResource("1_lo14q")
+id = &"gray_bundle"
+display_name = "gray_bundle"
+icon = ExtResource("1_siiwe")
+tags = Array[int]([18])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cxwc0ga08lr4q"]
+
+[ext_resource type="Texture2D" uid="uid://cnpiu1tifrcsl" path="res://assets/textures/block/cinnabar_bricks.png" id="1_oylox"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_gwxjx"]
+
+[resource]
+script = ExtResource("2_gwxjx")
+block_id = &"cinnabar_bricks"
+id = &"cinnabar_bricks"
+display_name = "Cinnabar Bricks"
+icon = ExtResource("1_oylox")

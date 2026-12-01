@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://vr38ab31470a"]
+
+[ext_resource type="Texture2D" uid="uid://c72hsnpk7e714" path="res://assets/textures/entity/cat/cat_jellie_baby.png" id="1_t37wy"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_t37wy")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

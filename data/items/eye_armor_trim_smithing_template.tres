@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c7xebqxqo35ei"]
+
+[ext_resource type="Texture2D" uid="uid://c35xgnwogexwv" path="res://assets/textures/item/eye_armor_trim_smithing_template.png" id="1_3hblp"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_ceyk1"]
+
+[resource]
+script = ExtResource("2_ceyk1")
+id = &"eye_armor_trim_smithing_template"
+display_name = "Eye Armor Trim Smithing Template"
+icon = ExtResource("1_3hblp")

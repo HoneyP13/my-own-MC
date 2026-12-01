@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cbf2cay262oro"]
+
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_fucpg"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_me5db"]
+
+[resource]
+script = ExtResource("1_me5db")
+block_id = &"dirt_path"
+id = &"dirt_path"
+display_name = "Dirt Path"
+icon = ExtResource("1_fucpg")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cdhpswy6dx77v"]
+
+[ext_resource type="Texture2D" uid="uid://bsik2k6d05y3w" path="res://assets/textures/block/fire_coral.png" id="1_8lf1j"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ciogt"]
+
+[resource]
+script = ExtResource("2_ciogt")
+block_id = &"fire_coral"
+id = &"fire_coral"
+display_name = "Fire Coral"
+icon = ExtResource("1_8lf1j")

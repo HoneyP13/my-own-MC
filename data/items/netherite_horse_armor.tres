@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://lh7m5haqnmi8"]
+
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_5np70"]
+[ext_resource type="Texture2D" uid="uid://ca0n5ldxworaf" path="res://assets/textures/item/netherite_horse_armor.png" id="1_plgmu"]
+
+[resource]
+script = ExtResource("1_5np70")
+id = &"netherite_horse_armor"
+display_name = "netherite_horse_armor"
+icon = ExtResource("1_plgmu")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

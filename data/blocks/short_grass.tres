@@ -11,4 +11,5 @@ drop_chance = 0
 drop_id_2 = &"wheat_seeds"
 drop_chance_2 = 20
 hardness = 0.0
+sound = &"grass"
 metadata/_custom_type_script = "uid://hei6tbfej2j6"

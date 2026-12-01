@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c2ft62jmr5mmr"]
+
+[ext_resource type="Texture2D" uid="uid://c40207nt4gl24" path="res://assets/textures/block/redstone_block.png" id="1_haef1"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_c38qj"]
+
+[resource]
+script = ExtResource("2_c38qj")
+block_id = &"redstone_block"
+id = &"redstone_block"
+display_name = "Redstone Block"
+icon = ExtResource("1_haef1")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c2vqv5msuy1mi"]
+
+[ext_resource type="Texture2D" uid="uid://dd2sbiwjdqydn" path="res://assets/textures/block/furnace_front.png" id="1_bld3x"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_xd0l5"]
+
+[resource]
+script = ExtResource("1_xd0l5")
+block_id = &"furnace"
+id = &"furnace"
+display_name = "Furnace"
+icon = ExtResource("1_bld3x")

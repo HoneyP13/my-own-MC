@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cg2at6sp8dirg"]
+
+[ext_resource type="Texture2D" uid="uid://bfgsea3c660to" path="res://assets/textures/item/copper_hoe.png" id="1_ikwgr"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_kdrvs"]
+
+[resource]
+script = ExtResource("1_kdrvs")
+id = &"copper_hoe"
+display_name = "copper_hoe"
+icon = ExtResource("1_ikwgr")
+max_stack = 1
+tags = Array[int]([88])
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

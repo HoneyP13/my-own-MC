@@ -10,6 +10,8 @@ shader = ExtResource("1_p355x")
 shader_parameter/texture_top = ExtResource("3_4f71m")
 shader_parameter/texture_side = ExtResource("2_p355x")
 shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
+shader_parameter/fps = 10.0
+shader_parameter/interpolate = false
 
 [resource]
 material = SubResource("ShaderMaterial_vi8ds")

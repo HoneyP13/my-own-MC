@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://y4jdeuh875ut"]
+
+[ext_resource type="Texture2D" uid="uid://doclqbsu7f7bq" path="res://assets/textures/entity/wolf/wolf_tame.png" id="1_my5hk"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_my5hk")
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dan1o8nvl3ys1"]
+
+[ext_resource type="Texture2D" uid="uid://brf04tflkjnm8" path="res://assets/textures/block/redstone_dust_dot.png" id="1_pygok"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4kiac"]
+
+[resource]
+script = ExtResource("2_4kiac")
+block_id = &"redstone_dust"
+id = &"redstone_dust"
+display_name = "redstone_dust"
+icon = ExtResource("1_pygok")

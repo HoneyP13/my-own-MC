@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bc25swc21wnyd"]
+
+[ext_resource type="Texture2D" uid="uid://c3vw4u365ds15" path="res://assets/textures/block/cut_copper.png" id="1_s18os"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_3053g"]
+
+[resource]
+script = ExtResource("2_3053g")
+block_id = &"cut_copper"
+id = &"cut_copper"
+display_name = "Cut Copper"
+icon = ExtResource("1_s18os")

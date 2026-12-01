@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dliqb1nbfcs5p"]
+
+[ext_resource type="Texture2D" uid="uid://bgf65e8mjjivf" path="res://assets/textures/item/field_masoned_banner_pattern.png" id="1_r5mor"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_i7lj3"]
+
+[resource]
+script = ExtResource("2_i7lj3")
+id = &"field_masoned_banner_pattern"
+display_name = "Field Masoned Banner Pattern"
+icon = ExtResource("1_r5mor")

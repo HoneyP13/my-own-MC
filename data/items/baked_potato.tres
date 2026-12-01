@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dy632ip0nikdf"]
+
+[ext_resource type="Texture2D" uid="uid://ch75b5f7f8rl7" path="res://assets/textures/item/baked_potato.png" id="1_a6712"]
+[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_r6jfx"]
+
+[resource]
+script = ExtResource("1_r6jfx")
+id = &"baked_potato"
+display_name = "baked_potato"
+icon = ExtResource("1_a6712")
+metadata/_custom_type_script = "uid://cu3dgxq723uac"

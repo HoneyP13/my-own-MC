@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://kolsa3ws582a"]
+
+[ext_resource type="Texture2D" uid="uid://0brycsyy6jkq" path="res://assets/textures/entity/pig/pig_temperate.png" id="1_1jtfe"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_1jtfe")
+texture_filter = 0
+texture_repeat = false

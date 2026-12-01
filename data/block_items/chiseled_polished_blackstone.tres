@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dxkoan23waqx6"]
+
+[ext_resource type="Texture2D" uid="uid://dvuda2mux855i" path="res://assets/textures/block/chiseled_polished_blackstone.png" id="1_w7wjo"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_iwp3t"]
+
+[resource]
+script = ExtResource("2_iwp3t")
+block_id = &"chiseled_polished_blackstone"
+id = &"chiseled_polished_blackstone"
+display_name = "Chiseled Polished Blackstone"
+icon = ExtResource("1_w7wjo")
