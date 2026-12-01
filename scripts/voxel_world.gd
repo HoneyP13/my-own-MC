@@ -1,0 +1,354 @@
+class_name VoxelWorld
+extends Node3D
+## Replaces ChunkManager. The world is now REAL data: every chunk is a ChunkData holding every block,
+## and what you see and collide with is built from it by ChunkMesher, one 16x16x16 section at a time.
+##
+## It keeps ChunkManager's streaming API (setup / load_around / is_loaded / chunk_loaded / chunk_unloading
+## / pack / unpack) so world.gd changes little, and adds what GridMap used to do for you:
+##
+##     get_cell(Vector3i) -> int          the packed cell (see Cell); 0 = air
+##     set_cell(Vector3i, int)            changes it, schedules the re-mesh, also for the neighbouring chunk
+##                                        when the cell is on a chunk edge
+##
+## Add it as a child of the world node, which must sit at the origin with no rotation or scale.
+##
+## What is saved: only chunks the player changed (ChunkData.modified), exactly like before, but as the
+## real cells, zstd-compressed, next to a block-name table so adding blocks never scrambles old worlds.
+
+signal chunk_loaded(chunk: Vector2i, fresh: bool)   ## fresh = generated from the seed (not restored from a save)
+signal chunk_unloading(chunk: Vector2i)             ## emitted while the chunk's cells are still readable
+
+const SAVE_FORMAT := 1
+const SIZE := ChunkData.SIZE
+const LOAD_RADIUS := 7        ## chunks loaded around each player. A chunk is only DRAWN once its four
+							  ## neighbours are loaded too (so border faces are right), so 7 draws like 6 used to.
+const UNLOAD_RADIUS := 9
+const LOADS_PER_FRAME := 1
+const UNLOADS_PER_FRAME := 1
+const MESH_BUDGET_USEC := 4000   ## most time per frame spent building meshes (it always builds at least one section)
+const NONE := Vector2i(2147483647, 2147483647)
+const _SIDES: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
+
+var gen: TerrainGenerator
+var models: BlockModels
+var runtime_blocks: Array = [null]
+var runtime_of := {}          # block id -> runtime id (Registry.runtime_of)
+
+var loaded := {}    # Vector2i -> ChunkData
+var saved := {}     # Vector2i -> Dictionary   changed chunks that are unloaded right now (ChunkData.to_save())
+
+var _views := {}    # Vector3i(chunk.x, section, chunk.y) -> SectionView
+var _pending := {}  # Vector2i -> true   loaded chunks that have sections waiting to be re-meshed
+var stats := {"sections_meshed": 0, "triangles": 0}
+
+
+## Call whenever a new world starts or a save is loaded. Drops everything that was loaded.
+func setup(p_gen: TerrainGenerator, p_models: BlockModels, p_runtime_blocks: Array, p_runtime_of: Dictionary) -> void:
+	gen = p_gen
+	models = p_models
+	runtime_blocks = p_runtime_blocks
+	runtime_of = p_runtime_of
+	for v: SectionView in _views.values():
+		v.queue_free()
+	_views.clear()
+	_pending.clear()
+	loaded.clear()
+	saved.clear()
+
+
+# --- Coordinates ------------------------------------------------------------------------------------------
+
+static func chunk_of_xz(x: int, z: int) -> Vector2i:
+	return Vector2i(floori(float(x) / SIZE), floori(float(z) / SIZE))
+
+static func chunk_of_cell(cell: Vector3i) -> Vector2i:
+	return chunk_of_xz(cell.x, cell.z)
+
+## The cell a world position is in (the world node sits at the origin, so this is just floor()).
+static func cell_of_pos(p: Vector3) -> Vector3i:
+	return Vector3i(floori(p.x), floori(p.y), floori(p.z))
+
+static func chunk_of_pos(world_pos: Vector3) -> Vector2i:
+	return chunk_of_cell(cell_of_pos(world_pos))
+
+func is_loaded(chunk: Vector2i) -> bool:
+	return loaded.has(chunk)
+
+func is_loaded_at(x: int, z: int) -> bool:
+	return loaded.has(chunk_of_xz(x, z))
+
+
+# --- Cells ------------------------------------------------------------------------------------------------
+
+## The packed cell at `cell` (see Cell). Air for anything not loaded or outside the height range.
+func get_cell(cell: Vector3i) -> int:
+	var cd: ChunkData = loaded.get(chunk_of_xz(cell.x, cell.z))
+	if cd == null:
+		return 0
+	return cd.get_cell(posmod(cell.x, SIZE), cell.y, posmod(cell.z, SIZE))
+
+
+## Returns true if something changed. Cells in chunks that aren't loaded are ignored.
+## Pass player_edit = false for changes the seed would also have made (so the chunk isn't saved needlessly).
+func set_cell(cell: Vector3i, value: int, player_edit := true) -> bool:
+	var ck := chunk_of_xz(cell.x, cell.z)
+	var cd: ChunkData = loaded.get(ck)
+	if cd == null:
+		return false
+	var lx := posmod(cell.x, SIZE)
+	var lz := posmod(cell.z, SIZE)
+	if not cd.set_cell(lx, cell.y, lz, value, player_edit):
+		return false
+	_pending[ck] = true
+	# On a chunk edge the neighbouring chunk's faces next to this cell change too.
+	if lx == 0: _touch(ck + Vector2i(-1, 0), cell.y)
+	elif lx == SIZE - 1: _touch(ck + Vector2i(1, 0), cell.y)
+	if lz == 0: _touch(ck + Vector2i(0, -1), cell.y)
+	elif lz == SIZE - 1: _touch(ck + Vector2i(0, 1), cell.y)
+	return true
+
+
+func _touch(ck: Vector2i, y: int) -> void:
+	var cd: ChunkData = loaded.get(ck)
+	var yy := y - ChunkData.MIN_Y
+	if cd == null or yy < 0 or yy >= ChunkData.HEIGHT:
+		return
+	cd.dirty_mask |= 1 << (yy >> 4)
+	_pending[ck] = true
+
+
+func block_at(cell: Vector3i) -> BlockDef:
+	return BlockLookup.block_of(get_cell(cell), runtime_blocks)
+
+
+## Kept so code written for ChunkManager still runs. set_cell() already tracks changes.
+func mark_dirty(cell: Vector3i) -> void:
+	var cd: ChunkData = loaded.get(chunk_of_cell(cell))
+	if cd != null:
+		cd.modified = true
+
+
+# --- Streaming --------------------------------------------------------------------------------------------
+
+func _process(_delta: float) -> void:
+	if gen == null:
+		return
+	var centers: Array[Vector2i] = []
+	for p: Node3D in get_tree().get_nodes_in_group(&"players"):
+		centers.append(chunk_of_pos(p.global_position))
+	if centers.is_empty():
+		return
+	# A player standing in an unloaded chunk would fall through the world: load it right now, and draw it.
+	var emergency := false
+	for c in centers:
+		if not loaded.has(c):
+			load_around_chunk(c, 1)
+			emergency = true
+	for _i in LOADS_PER_FRAME:
+		var next := _next_to_load(centers)
+		if next == NONE:
+			break
+		load_chunk(next)
+	var unloaded := 0
+	for chunk: Vector2i in loaded.keys():
+		if unloaded >= UNLOADS_PER_FRAME:
+			break
+		if _far_from_everyone(chunk, centers):
+			unload_chunk(chunk)
+			unloaded += 1
+	if emergency:
+		flush_meshes()
+	else:
+		_mesh_pending(centers, MESH_BUDGET_USEC)
+
+
+func _next_to_load(centers: Array[Vector2i]) -> Vector2i:
+	var best := NONE
+	var best_d := LOAD_RADIUS * LOAD_RADIUS + 1
+	for c in centers:
+		for dx in range(-LOAD_RADIUS, LOAD_RADIUS + 1):
+			for dz in range(-LOAD_RADIUS, LOAD_RADIUS + 1):
+				var d := dx * dx + dz * dz
+				if d >= best_d:
+					continue
+				var chunk := c + Vector2i(dx, dz)
+				if not loaded.has(chunk):
+					best = chunk
+					best_d = d
+	return best
+
+
+func _far_from_everyone(chunk: Vector2i, centers: Array[Vector2i]) -> bool:
+	for c in centers:
+		if (chunk - c).length_squared() <= UNLOAD_RADIUS * UNLOAD_RADIUS:
+			return false
+	return true
+
+
+## Load everything within `radius` chunks of a world position right now, and draw what can be drawn.
+func load_around(world_pos: Vector3, radius := 2) -> void:
+	if gen == null:
+		return
+	load_around_chunk(chunk_of_pos(world_pos), radius)
+	flush_meshes()
+
+
+func load_around_chunk(center: Vector2i, radius: int) -> void:
+	for dx in range(-radius, radius + 1):
+		for dz in range(-radius, radius + 1):
+			load_chunk(center + Vector2i(dx, dz))
+
+
+func load_chunk(chunk: Vector2i) -> void:
+	if loaded.has(chunk):
+		return
+	var fresh := true
+	var cd: ChunkData
+	if saved.has(chunk):
+		cd = ChunkData.from_save(chunk, saved[chunk])
+		saved.erase(chunk)
+		fresh = false
+	else:
+		cd = ChunkData.new(chunk)
+		gen.fill_chunk(cd, runtime_of)
+	loaded[chunk] = cd   # before the signal, so anything reacting to it sees the chunk as loaded
+	_pending[chunk] = true
+	# The four neighbours drew their border faces assuming nothing was here; now something may be.
+	for off in _SIDES:
+		var n: ChunkData = loaded.get(chunk + off)
+		if n == null:
+			continue
+		for si in ChunkData.SECTION_COUNT:
+			if not n.is_section_empty(si):
+				n.dirty_mask |= 1 << si
+		_pending[chunk + off] = true
+	chunk_loaded.emit(chunk, fresh)
+
+
+func unload_chunk(chunk: Vector2i) -> void:
+	var cd: ChunkData = loaded.get(chunk)
+	if cd == null:
+		return
+	chunk_unloading.emit(chunk)
+	if cd.modified:
+		saved[chunk] = cd.to_save()
+	for si in ChunkData.SECTION_COUNT:
+		_free_view(Vector3i(chunk.x, si, chunk.y))
+	loaded.erase(chunk)
+	_pending.erase(chunk)
+	gen.forget_chunk(chunk)
+
+
+# --- Meshing ----------------------------------------------------------------------------------------------
+
+## A chunk is only drawn once the four chunks around it are loaded, so border faces are decided correctly.
+func _meshable(chunk: Vector2i) -> bool:
+	for off in _SIDES:
+		if not loaded.has(chunk + off):
+			return false
+	return true
+
+
+func _mesh_pending(centers: Array[Vector2i], budget_usec: int) -> void:
+	if _pending.is_empty():
+		return
+	var t0 := Time.get_ticks_usec()
+	var todo: Array = []   # [distance, chunk, section]
+	for ck: Vector2i in _pending.keys():
+		var cd: ChunkData = loaded.get(ck)
+		if cd == null or cd.dirty_mask == 0:
+			_pending.erase(ck)
+			continue
+		if not _meshable(ck):
+			continue
+		var d := 1 << 30
+		for c in centers:
+			d = mini(d, (ck - c).length_squared())
+		for si in ChunkData.SECTION_COUNT:
+			if (cd.dirty_mask >> si) & 1 == 1:
+				todo.append([d, ck, si])
+	todo.sort_custom(func(a, b): return a[0] < b[0])
+	for t in todo:
+		_mesh_section(t[1], t[2])
+		if Time.get_ticks_usec() - t0 > budget_usec:
+			break
+
+
+## Build every section that is waiting and can be built, no matter how long it takes.
+func flush_meshes() -> void:
+	_mesh_pending([], 1 << 60)
+
+
+func _mesh_section(ck: Vector2i, si: int) -> void:
+	var cd: ChunkData = loaded.get(ck)
+	if cd == null:
+		return
+	cd.dirty_mask &= ~(1 << si)
+	var key := Vector3i(ck.x, si, ck.y)
+	if cd.is_section_empty(si):
+		_free_view(key)
+		return
+	var origin := Vector3i(ck.x * SIZE, ChunkData.MIN_Y + si * ChunkData.SECTION_HEIGHT, ck.y * SIZE)
+	var snap := ChunkMesher.snapshot(cd, si, loaded.get(ck + Vector2i(-1, 0)), loaded.get(ck + Vector2i(1, 0)),
+			loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
+	var res := ChunkMesher.build_section(snap, origin, models)
+	stats["sections_meshed"] += 1
+	stats["triangles"] += res.triangles
+	var view: SectionView = _views.get(key)
+	if res.is_empty():
+		if view != null:
+			_free_view(key)
+		return
+	if view == null:
+		view = SectionView.new()
+		view.name = "Section_%d_%d_%d" % [key.x, key.y, key.z]
+		add_child(view)
+		_views[key] = view
+	view.position = Vector3(origin)
+	view.apply(res)
+
+
+func _free_view(key: Vector3i) -> void:
+	var view: SectionView = _views.get(key)
+	if view != null:
+		_views.erase(key)
+		view.queue_free()
+
+
+func view_count() -> int:
+	return _views.size()
+
+
+# --- Saving -----------------------------------------------------------------------------------------------
+
+## Everything that has to go in the save file: unloaded changed chunks plus a snapshot of loaded changed ones.
+func pack() -> Dictionary:
+	var out := {}
+	for c: Vector2i in saved:
+		out[c] = saved[c]
+	for c: Vector2i in loaded:
+		var cd: ChunkData = loaded[c]
+		if cd.modified:
+			out[c] = cd.to_save()
+	return {"format": SAVE_FORMAT, "names": ChunkData.name_table(runtime_blocks), "chunks": out}
+
+
+## Call right after setup(). Chunks load when a player gets near them.
+func unpack(data: Dictionary) -> void:
+	var remap := ChunkData.make_remap(data.get("names", []), runtime_of)
+	var chunks: Dictionary = data.get("chunks", {})
+	saved = {}
+	for c: Vector2i in chunks:
+		if remap.is_empty():
+			saved[c] = chunks[c]
+		else:
+			# Block ids moved since this was saved: rewrite them now so everything in `saved` uses today's ids.
+			saved[c] = ChunkData.from_save(c, chunks[c], remap).to_save()
+
+
+## Old saves (versions 3 to 5) kept GridMap cells and a list of dug-out cells. See LegacyImport.
+func import_legacy(snapshots: Dictionary, broken: PackedInt32Array, terrain_lib: MeshLibrary, fluid_lib: MeshLibrary,
+		cell_for_mesh: Callable) -> void:
+	var converted := LegacyImport.convert(snapshots, broken, gen, runtime_of, cell_for_mesh, terrain_lib, fluid_lib)
+	for c: Vector2i in converted:
+		saved[c] = converted[c]
