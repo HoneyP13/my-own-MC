@@ -8,4 +8,5 @@ script = ExtResource("1_6myrj")
 id = &"netherite_pickaxe"
 display_name = "netherite_pickaxe"
 icon = ExtResource("1_cia2u")
+tags = Array[int]([131])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

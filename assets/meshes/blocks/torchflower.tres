@@ -1,11 +1,13 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://gwhhn3hoe44w"]
 
 [ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_mdbxi"]
+[ext_resource type="Texture2D" uid="uid://dskuroj88l8k7" path="res://assets/textures/block/torchflower.png" id="2_y78jt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
 render_priority = 0
 shader = ExtResource("1_mdbxi")
-shader_parameter/grow_amount = 0.0
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_y78jt")
 
 [resource]
 material = SubResource("ShaderMaterial_qxlbd")

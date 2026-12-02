@@ -9,4 +9,5 @@ id = &"golden_horse_armor"
 display_name = "golden_horse_armor"
 icon = ExtResource("1_wm1w8")
 max_stack = 1
+tags = null
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

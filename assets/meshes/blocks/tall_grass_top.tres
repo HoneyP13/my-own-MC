@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://qfdsodlcjqmb"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_331k1"]
+[ext_resource type="Texture2D" uid="uid://cs8jifglckvlu" path="res://assets/textures/block/tall_grass_top.png" id="2_331k1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_331k1")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_331k1")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

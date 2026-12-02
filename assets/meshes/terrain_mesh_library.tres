@@ -173,21 +173,25 @@
 [ext_resource type="BoxMesh" uid="uid://bosijxcm3b4ty" path="res://assets/meshes/blocks/bamboo_slab.tres" id="134_5q7b7"]
 [ext_resource type="BoxMesh" uid="uid://bl0kscuqyihh0" path="res://assets/meshes/blocks/birch_slab.tres" id="136_msgts"]
 [ext_resource type="BoxMesh" uid="uid://3wwy1k8ogf5e" path="res://assets/meshes/blocks/black_concrete_slab.tres" id="137_iy1ir"]
-[ext_resource type="Texture2D" uid="uid://l4hgxn0clg37" path="res://assets/models/bed_model_0.png" id="137_rxmqv"]
+[ext_resource type="Material" uid="uid://btv6gynbskdj6" path="res://assets/materials/bed_red_mat.tres" id="137_mb8l3"]
 [ext_resource type="ArrayMesh" uid="uid://5mvt4i6s8dbi" path="res://assets/meshes/blocks/red_bed_foot.tres" id="138_p26bm"]
 [ext_resource type="ArrayMesh" uid="uid://dpey6o63f1k1a" path="res://assets/meshes/blocks/red_bed_head.tres" id="139_o4ytf"]
 [ext_resource type="ArrayMesh" uid="uid://btb806u6jrahk" path="res://assets/meshes/blocks/orange_bed_foot.tres" id="140_dtqod"]
+[ext_resource type="Material" uid="uid://bjv2nmtkq4mc6" path="res://assets/materials/bed_orange_mat.tres" id="140_j6txg"]
 [ext_resource type="ArrayMesh" uid="uid://bs5budr6xd06e" path="res://assets/meshes/blocks/orange_bed_head.tres" id="141_57i5d"]
 [ext_resource type="ArrayMesh" uid="uid://b54wmdp82qhsn" path="res://assets/meshes/blocks/yellow_bed_foot.tres" id="142_inkcp"]
+[ext_resource type="Material" uid="uid://c23d3ew4pjegv" path="res://assets/materials/bed_yellow_mat.tres" id="143_kyooi"]
 [ext_resource type="Texture2D" uid="uid://cqotkmk2s4216" path="res://assets/models/chest_left_model_0.png" id="143_oatdj"]
 [ext_resource type="ArrayMesh" uid="uid://tqfsp7lbo70w" path="res://assets/meshes/blocks/yellow_bed_head.tres" id="144_f07et"]
 [ext_resource type="Texture2D" uid="uid://d03yaos66wpq2" path="res://assets/models/chest_right_model_0.png" id="145_5q7b7"]
 [ext_resource type="ArrayMesh" uid="uid://k25uyi1o3xi7" path="res://assets/meshes/blocks/lime_bed_foot.tres" id="145_nutr1"]
 [ext_resource type="ArrayMesh" uid="uid://dtjwqug7nj4l0" path="res://assets/meshes/blocks/lime_bed_head.tres" id="146_nesr2"]
 [ext_resource type="ArrayMesh" uid="uid://bmgetiytoa2ni" path="res://assets/meshes/blocks/green_bed_foot.tres" id="147_krueb"]
+[ext_resource type="Material" uid="uid://ddbcysbjtcxk6" path="res://assets/materials/bed_lime_mat.tres" id="147_trs4t"]
 [ext_resource type="ArrayMesh" uid="uid://bac3sw1pfrlsb" path="res://assets/meshes/blocks/green_bed_head.tres" id="148_wn5uo"]
 [ext_resource type="ArrayMesh" uid="uid://bfr5hieb7g0nn" path="res://assets/meshes/blocks/cyan_bed_foot.tres" id="149_hij8j"]
 [ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="149_wd1qx"]
+[ext_resource type="Material" uid="uid://c6ixwqna1ns5y" path="res://assets/materials/bed_green_mat.tres" id="150_2rcif"]
 [ext_resource type="Texture2D" uid="uid://c2pjnbudr6r08" path="res://assets/textures/block/ice.png" id="150_agawf"]
 [ext_resource type="Texture2D" uid="uid://dxa3gfgy23c5w" path="res://assets/models/armor_stand_model_0.png" id="150_msgts"]
 [ext_resource type="ArrayMesh" uid="uid://bv3yphhhklqv0" path="res://assets/meshes/blocks/cyan_bed_head.tres" id="150_wib8s"]
@@ -195,28 +199,33 @@
 [ext_resource type="BoxMesh" uid="uid://ctyg3b44tu6h4" path="res://assets/meshes/blocks/acacia_door_bottom.tres" id="152_msgts"]
 [ext_resource type="BoxMesh" uid="uid://dxwakdg5qe3m6" path="res://assets/meshes/blocks/acacia_door_top.tres" id="153_iy1ir"]
 [ext_resource type="ArrayMesh" uid="uid://dhlxbtdepbyq" path="res://assets/meshes/blocks/light_blue_bed_head.tres" id="153_sliua"]
+[ext_resource type="Material" uid="uid://ujw4vw77akyn" path="res://assets/materials/bed_cyan_mat.tres" id="153_uho2r"]
 [ext_resource type="ArrayMesh" uid="uid://ck66im1qag0ct" path="res://assets/meshes/blocks/blue_bed_foot.tres" id="154_bpxtt"]
 [ext_resource type="BoxMesh" uid="uid://b2qk7sw8mw2e5" path="res://assets/meshes/blocks/oak_door_top.tres" id="154_tuocd"]
 [ext_resource type="ArrayMesh" uid="uid://c3i6cwtshf8pu" path="res://assets/meshes/blocks/blue_bed_head.tres" id="155_d54lc"]
 [ext_resource type="BoxMesh" uid="uid://ccy1212wa5li6" path="res://assets/meshes/blocks/oak_door_bottom.tres" id="155_lplxp"]
 [ext_resource type="ArrayMesh" uid="uid://dyemyqo6kdgi4" path="res://assets/meshes/blocks/purple_bed_foot.tres" id="156_06sjq"]
 [ext_resource type="BoxMesh" uid="uid://r2xi1s6bq55c" path="res://assets/meshes/blocks/bamboo_door_bottom.tres" id="156_nfeq0"]
+[ext_resource type="Material" uid="uid://ca6of3r8cwbk0" path="res://assets/materials/bed_light_blue_mat.tres" id="157_b8cg1"]
 [ext_resource type="ArrayMesh" uid="uid://cybj7bs5gd383" path="res://assets/meshes/blocks/purple_bed_head.tres" id="157_j814x"]
 [ext_resource type="BoxMesh" uid="uid://b04moi1xy1ukl" path="res://assets/meshes/blocks/bamboo_door_top.tres" id="157_wdfkq"]
 [ext_resource type="BoxMesh" uid="uid://ddn7phcs7cg5k" path="res://assets/meshes/blocks/birch_door_bottom.tres" id="158_d16qe"]
 [ext_resource type="BoxMesh" uid="uid://sn4umgwxejjb" path="res://assets/meshes/blocks/birch_door_top.tres" id="159_3p0s7"]
 [ext_resource type="ArrayMesh" uid="uid://dtutvb5ef1ye2" path="res://assets/meshes/blocks/magenta_bed_foot.tres" id="159_11rm4"]
 [ext_resource type="ArrayMesh" uid="uid://bkppn3t4igrro" path="res://assets/meshes/blocks/magenta_bed_head.tres" id="160_aft7v"]
+[ext_resource type="Material" uid="uid://psm33htjfxwi" path="res://assets/materials/bed_blue_mat.tres" id="160_efpmj"]
 [ext_resource type="BoxMesh" uid="uid://d1i6er21y3j1f" path="res://assets/meshes/blocks/cherry_door_bottom.tres" id="161_g6f41"]
 [ext_resource type="ArrayMesh" uid="uid://wup4ma4socwa" path="res://assets/meshes/blocks/pink_bed_foot.tres" id="161_poop2"]
 [ext_resource type="BoxMesh" uid="uid://q46yvkql1xot" path="res://assets/meshes/blocks/cherry_door_top.tres" id="162_4k5ga"]
 [ext_resource type="ArrayMesh" uid="uid://bywqq75io8nif" path="res://assets/meshes/blocks/pink_bed_head.tres" id="162_c8edk"]
 [ext_resource type="BoxMesh" uid="uid://hfgna07634tj" path="res://assets/meshes/blocks/copper_door_bottom.tres" id="163_amuv6"]
+[ext_resource type="Material" uid="uid://ceptwhc2rjnwc" path="res://assets/materials/bed_purple_mat.tres" id="163_g40tr"]
 [ext_resource type="ArrayMesh" uid="uid://mxxnerxmr4l5" path="res://assets/meshes/blocks/brown_bed_foot.tres" id="163_ywqc2"]
 [ext_resource type="BoxMesh" uid="uid://b7o2t855ifdba" path="res://assets/meshes/blocks/copper_door_top.tres" id="164_fl4ff"]
 [ext_resource type="ArrayMesh" uid="uid://d16lpqgxo8gq8" path="res://assets/meshes/blocks/brown_bed_head.tres" id="164_k2o7n"]
 [ext_resource type="ArrayMesh" uid="uid://1wlta17dknne" path="res://assets/meshes/blocks/black_bed_foot.tres" id="165_n1gtq"]
 [ext_resource type="BoxMesh" uid="uid://dtwogr31htsi" path="res://assets/meshes/blocks/crimson_door_bottom.tres" id="165_xt3l6"]
+[ext_resource type="Material" uid="uid://ci7bkk0mpod21" path="res://assets/materials/bed_magenta_mat.tres" id="166_m0qdb"]
 [ext_resource type="BoxMesh" uid="uid://cqkljg6jl04kw" path="res://assets/meshes/blocks/crimson_door_top.tres" id="166_u5hgo"]
 [ext_resource type="BoxMesh" uid="uid://nudprqefhjqx" path="res://assets/meshes/blocks/dark_oak_door_bottom.tres" id="167_l2cv7"]
 [ext_resource type="ArrayMesh" uid="uid://cckty6qmq0q7r" path="res://assets/meshes/blocks/black_bed_head.tres" id="167_ndl6t"]
@@ -227,12 +236,14 @@
 [ext_resource type="ArrayMesh" uid="uid://da7tm0hvpe63c" path="res://assets/meshes/blocks/gray_bed_head.tres" id="169_jutgc"]
 [ext_resource type="ArrayMesh" uid="uid://bui4tengs8pxk" path="res://assets/meshes/blocks/light_gray_bed_foot.tres" id="170_g5gvk"]
 [ext_resource type="BoxMesh" uid="uid://c36hgrnmt582k" path="res://assets/meshes/blocks/exposed_copper_door_top.tres" id="170_nn7r6"]
+[ext_resource type="Material" uid="uid://c17gfyxyw7nmx" path="res://assets/materials/bed_pink_mat.tres" id="170_xsgg7"]
 [ext_resource type="BoxMesh" uid="uid://ownrisngrf3l" path="res://assets/meshes/blocks/acacia_log.tres" id="171_5026y"]
 [ext_resource type="ArrayMesh" uid="uid://bqxxth0fy6hgs" path="res://assets/meshes/blocks/light_gray_bed_head.tres" id="171_bnfp6"]
 [ext_resource type="ArrayMesh" uid="uid://cdiuxu8evdvdg" path="res://assets/meshes/blocks/chest.tres" id="172_euhdi"]
 [ext_resource type="BoxMesh" uid="uid://ddulwfijxrq1i" path="res://assets/meshes/blocks/acacia_planks.tres" id="172_q84fp"]
 [ext_resource type="BoxMesh" uid="uid://brlfv2ifuagvf" path="res://assets/meshes/blocks/iron_door_bottom.tres" id="172_un1ky"]
 [ext_resource type="ArrayMesh" uid="uid://dvdnydlxl2c6k" path="res://assets/meshes/blocks/chest_left.tres" id="173_1mlan"]
+[ext_resource type="Material" uid="uid://bd4j2arxtngx2" path="res://assets/materials/bed_brown_mat.tres" id="173_1vdr6"]
 [ext_resource type="BoxMesh" uid="uid://dkwri7vk34enq" path="res://assets/meshes/blocks/acacia_sapling.tres" id="173_jay0d"]
 [ext_resource type="BoxMesh" uid="uid://bwprcowwl8iw1" path="res://assets/meshes/blocks/iron_door_top.tres" id="173_y3tdk"]
 [ext_resource type="BoxMesh" uid="uid://cpmhvgtpb6sf7" path="res://assets/meshes/blocks/acacia_wood.tres" id="174_48cmi"]
@@ -241,6 +252,7 @@
 [ext_resource type="BoxMesh" uid="uid://cgblkhwp0bjr4" path="res://assets/meshes/blocks/amethyst_block.tres" id="175_7a53g"]
 [ext_resource type="BoxMesh" uid="uid://cndwcbej3dimo" path="res://assets/meshes/blocks/jungle_door_top.tres" id="175_h2glt"]
 [ext_resource type="BoxMesh" uid="uid://bjos3xhqugcy8" path="res://assets/meshes/blocks/mangrove_door_bottom.tres" id="176_3fqx7"]
+[ext_resource type="Material" uid="uid://cxy2cqd35ym7m" path="res://assets/materials/bed_black_mat.tres" id="176_4wbij"]
 [ext_resource type="ArrayMesh" uid="uid://0f3jn3uxxrbc" path="res://assets/meshes/blocks/copper_chest.tres" id="176_nqwgl"]
 [ext_resource type="BoxMesh" uid="uid://bw6p3wahv6wme" path="res://assets/meshes/blocks/amethyst_cluster.tres" id="176_yl2sd"]
 [ext_resource type="BoxMesh" uid="uid://d1fxgtlue4p2k" path="res://assets/meshes/blocks/azalea_leaves.tres" id="177_18ine"]
@@ -255,11 +267,13 @@
 [ext_resource type="BoxMesh" uid="uid://nahqqly0qrs3" path="res://assets/meshes/blocks/pale_oak_door_bottom.tres" id="180_54inr"]
 [ext_resource type="ArrayMesh" uid="uid://7wsdiasut40x" path="res://assets/meshes/blocks/exposed_copper_chest_left.tres" id="180_a43r8"]
 [ext_resource type="BoxMesh" uid="uid://dwf8b7wsymlw7" path="res://assets/meshes/blocks/bamboo_planks.tres" id="180_fg8tn"]
+[ext_resource type="Material" uid="uid://c65xoi2pmue8d" path="res://assets/materials/bed_gray_mat.tres" id="180_hiatd"]
 [ext_resource type="BoxMesh" uid="uid://xl0u3rriq442" path="res://assets/meshes/blocks/bamboo_shoot.tres" id="181_4xhha"]
 [ext_resource type="ArrayMesh" uid="uid://jf0hgajcx3ht" path="res://assets/meshes/blocks/exposed_copper_chest_right.tres" id="181_fo822"]
 [ext_resource type="BoxMesh" uid="uid://wq4nb5hvdu7r" path="res://assets/meshes/blocks/pale_oak_door_top.tres" id="181_x7mh5"]
 [ext_resource type="BoxMesh" uid="uid://255dyc6x8imq" path="res://assets/meshes/blocks/birch_leaves.tres" id="182_o8dyv"]
 [ext_resource type="ArrayMesh" uid="uid://cp4tndafh6stn" path="res://assets/meshes/blocks/weathered_copper_chest.tres" id="182_vp4jl"]
+[ext_resource type="Material" uid="uid://c46s4dnrckcon" path="res://assets/materials/bed_light_gray_mat.tres" id="183_6culx"]
 [ext_resource type="ArrayMesh" uid="uid://conns548clnc" path="res://assets/meshes/blocks/weathered_copper_chest_left.tres" id="183_csty1"]
 [ext_resource type="BoxMesh" uid="uid://ccu6ecgeaawme" path="res://assets/meshes/blocks/bubble_coral.tres" id="183_rwa41"]
 [ext_resource type="BoxMesh" uid="uid://cd02rbnvknh37" path="res://assets/meshes/blocks/bush.tres" id="184_65bx1"]
@@ -268,6 +282,7 @@
 [ext_resource type="BoxMesh" uid="uid://d0w4meqwyvpsf" path="res://assets/meshes/blocks/poplar_door_top.tres" id="185_86als"]
 [ext_resource type="BoxMesh" uid="uid://dqppgd28b6rkv" path="res://assets/meshes/blocks/cherry_log.tres" id="185_nnxui"]
 [ext_resource type="BoxMesh" uid="uid://bhwf6k5bin1ns" path="res://assets/meshes/blocks/spruce_door_bottom.tres" id="186_1yagi"]
+[ext_resource type="Material" uid="uid://ce641ikcjd3l0" path="res://assets/materials/bed_white_mat.tres" id="186_37oas"]
 [ext_resource type="BoxMesh" uid="uid://r15gxqns5hct" path="res://assets/meshes/blocks/cherry_planks.tres" id="186_fjy6r"]
 [ext_resource type="ArrayMesh" uid="uid://2becp67xjyp8" path="res://assets/meshes/blocks/oxidized_copper_chest.tres" id="186_i8lky"]
 [ext_resource type="BoxMesh" uid="uid://b3kcaiy1cmsww" path="res://assets/meshes/blocks/spruce_door_top.tres" id="187_fpyi3"]
@@ -308,17 +323,29 @@
 [ext_resource type="BoxMesh" uid="uid://bq85kbd8gky74" path="res://assets/meshes/blocks/brown_stained_glass.tres" id="202_sliua"]
 [ext_resource type="BoxMesh" uid="uid://dgm6usrytlls5" path="res://assets/meshes/blocks/stripped_birch_wood.tres" id="203_q80nq"]
 [ext_resource type="BoxMesh" uid="uid://btd75v34focw7" path="res://assets/meshes/blocks/cave_vines.tres" id="204_d54lc"]
+[ext_resource type="Material" uid="uid://b8sf8hdovoaxu" path="res://assets/materials/copper_chest_mat.tres" id="204_ovnfo"]
 [ext_resource type="BoxMesh" uid="uid://dtcrja3bueyku" path="res://assets/meshes/blocks/carrots_stage3.tres" id="204_wd638"]
+[ext_resource type="Material" uid="uid://bx70qbjducjn4" path="res://assets/materials/copper_chest_left_mat.tres" id="205_0gh05"]
 [ext_resource type="BoxMesh" uid="uid://gwyphu38tw0" path="res://assets/meshes/blocks/stripped_cherry_log.tres" id="205_pitcd"]
+[ext_resource type="Material" uid="uid://bb475obfcqte7" path="res://assets/materials/copper_chest_right_mat.tres" id="206_pmqi2"]
 [ext_resource type="BoxMesh" uid="uid://cef7gbyi88vc7" path="res://assets/meshes/blocks/stripped_cherry_wood.tres" id="206_rlvt2"]
+[ext_resource type="Material" uid="uid://dvvfcs83ooj24" path="res://assets/materials/exposed_copper_chest_mat.tres" id="207_5p0so"]
 [ext_resource type="BoxMesh" uid="uid://bxpflory2ry8b" path="res://assets/meshes/blocks/stripped_crimson_hyphae.tres" id="207_057se"]
 [ext_resource type="BoxMesh" uid="uid://c0x3auchptul2" path="res://assets/meshes/blocks/stripped_dark_oak_log.tres" id="208_5hbk3"]
+[ext_resource type="Material" uid="uid://dqj0pmd80is3t" path="res://assets/materials/exposed_copper_chest_left_mat.tres" id="208_6nmha"]
 [ext_resource type="BoxMesh" uid="uid://b6e2glb0uf2ha" path="res://assets/meshes/blocks/stripped_dark_oak_wood.tres" id="209_u240s"]
+[ext_resource type="Material" uid="uid://cssrsmwqp4nyb" path="res://assets/materials/exposed_copper_chest_right_mat.tres" id="209_xcl5a"]
 [ext_resource type="BoxMesh" uid="uid://c6tp551sl7oxb" path="res://assets/meshes/blocks/stripped_jungle_log.tres" id="210_456df"]
+[ext_resource type="Material" uid="uid://cexcuv74jd5yp" path="res://assets/materials/weathered_copper_chest_mat.tres" id="210_yryko"]
 [ext_resource type="BoxMesh" uid="uid://cjjvwnibhucoc" path="res://assets/meshes/blocks/stripped_jungle_wood.tres" id="211_gjh40"]
 [ext_resource type="BoxMesh" uid="uid://dqugq1bfehgep" path="res://assets/meshes/blocks/stripped_mangrove_log.tres" id="212_f32r0"]
+[ext_resource type="Material" uid="uid://bibn5j07rc8ii" path="res://assets/materials/weathered_copper_chest_left_mat.tres" id="212_pvbts"]
 [ext_resource type="BoxMesh" uid="uid://c575im10fwjv4" path="res://assets/meshes/blocks/stripped_mangrove_wood.tres" id="213_30qin"]
+[ext_resource type="Material" uid="uid://cumtaled12ugn" path="res://assets/materials/weathered_copper_chest_right_mat.tres" id="213_jyop2"]
+[ext_resource type="Material" uid="uid://dnvrp7lkp74ir" path="res://assets/materials/oxidized_copper_chest_mat.tres" id="214_xsqop"]
+[ext_resource type="Material" uid="uid://d2y27d5uhpufu" path="res://assets/materials/oxidized_copper_chest_left_mat.tres" id="215_7l4od"]
 [ext_resource type="BoxMesh" uid="uid://3kj4hkrosi3l" path="res://assets/meshes/blocks/stripped_oak_log.tres" id="215_ol07j"]
+[ext_resource type="Material" uid="uid://cly18a3nm0fev" path="res://assets/materials/oxidized_copper_chest_right_mat.tres" id="216_4ijvq"]
 [ext_resource type="BoxMesh" uid="uid://csh2uo40gflvd" path="res://assets/meshes/blocks/stripped_oak_wood.tres" id="216_ep3sa"]
 [ext_resource type="BoxMesh" uid="uid://bixymep8vppg" path="res://assets/meshes/blocks/stripped_pale_oak_log.tres" id="217_lk42y"]
 [ext_resource type="BoxMesh" uid="uid://dl1fiw4ofrw0g" path="res://assets/meshes/blocks/stripped_pale_oak_wood.tres" id="218_5mqr7"]
@@ -623,17 +650,6 @@ material = SubResource("ShaderMaterial_4o2ah")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_bb3hq"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x7btf"]
-resource_name = "material_0"
-transparency = 2
-alpha_scissor_threshold = 0.05
-alpha_antialiasing_mode = 0
-cull_mode = 2
-albedo_texture = ExtResource("137_rxmqv")
-texture_filter = 0
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_5026y"]
 _surfaces = [{
 "aabb": AABB(-0.5, 0, -0.5625, 1, 1, 0.375),
@@ -641,7 +657,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("137_mb8l3"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -664,7 +680,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("140_j6txg"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -687,7 +703,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("143_kyooi"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -712,7 +728,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("147_trs4t"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -735,7 +751,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("150_2rcif"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -758,7 +774,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("153_uho2r"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -783,7 +799,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("157_b8cg1"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -806,7 +822,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("160_efpmj"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -829,7 +845,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("163_g40tr"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -852,7 +868,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("166_m0qdb"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -877,7 +893,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("170_xsgg7"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -900,7 +916,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("173_1vdr6"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -923,7 +939,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("176_4wbij"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -948,7 +964,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("180_hiatd"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -971,7 +987,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("183_6culx"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -994,7 +1010,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_x7btf"),
+"material": ExtResource("186_37oas"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -1053,16 +1069,6 @@ size = Vector3(1, 0.875, 0.9375)
 [sub_resource type="BoxShape3D" id="BoxShape3D_i5q2g"]
 size = Vector3(1, 0.875, 0.9375)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dxu1r"]
-resource_name = "material_0"
-transparency = 2
-alpha_scissor_threshold = 0.05
-alpha_antialiasing_mode = 0
-cull_mode = 2
-texture_filter = 0
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_ngr6g"]
 _surfaces = [{
 "aabb": AABB(-0.4375, 0, -0.4375, 0.875, 0.875, 0.9375),
@@ -1070,7 +1076,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_dxu1r"),
+"material": ExtResource("204_ovnfo"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1080,17 +1086,6 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_omuy5"]
 size = Vector3(0.875, 0.875, 0.9375)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jalw0"]
-resource_name = "material_0"
-transparency = 2
-alpha_scissor_threshold = 0.05
-alpha_antialiasing_mode = 0
-cull_mode = 2
-albedo_texture = ExtResource("143_oatdj")
-texture_filter = 0
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_oy6n7"]
 _surfaces = [{
 "aabb": AABB(-0.5625, 0, -0.4375, 1, 0.875, 0.9375),
@@ -1098,7 +1093,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_jalw0"),
+"material": ExtResource("205_0gh05"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1108,17 +1103,6 @@ _surfaces = [{
 [sub_resource type="BoxShape3D" id="BoxShape3D_ihtle"]
 size = Vector3(1, 0.875, 0.9375)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gwe2"]
-resource_name = "material_0"
-transparency = 2
-alpha_scissor_threshold = 0.05
-alpha_antialiasing_mode = 0
-cull_mode = 2
-albedo_texture = ExtResource("145_5q7b7")
-texture_filter = 0
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
-
 [sub_resource type="ArrayMesh" id="ArrayMesh_oltmm"]
 _surfaces = [{
 "aabb": AABB(-0.4375, 0, -0.4375, 1, 0.875, 0.9375),
@@ -1126,7 +1110,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_7gwe2"),
+"material": ExtResource("206_pmqi2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1143,7 +1127,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_dxu1r"),
+"material": ExtResource("207_5p0so"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1160,7 +1144,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_jalw0"),
+"material": ExtResource("208_6nmha"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1177,7 +1161,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_7gwe2"),
+"material": ExtResource("209_xcl5a"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1194,7 +1178,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_dxu1r"),
+"material": ExtResource("210_yryko"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1213,7 +1197,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_jalw0"),
+"material": ExtResource("212_pvbts"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1230,7 +1214,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_7gwe2"),
+"material": ExtResource("213_jyop2"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1247,7 +1231,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_dxu1r"),
+"material": ExtResource("214_xsqop"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1264,7 +1248,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_jalw0"),
+"material": ExtResource("215_7l4od"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1281,7 +1265,7 @@ _surfaces = [{
 "format": 34359742487,
 "index_count": 108,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcAGAAZABoAGgAZABsAHAAdAB4AHgAdAB8AIAAhACIAIgAhACMAJAAlACYAJgAlACcAKAApACoAKgApACsALAAtAC4ALgAtAC8AMAAxADIAMgAxADMANAA1ADYANgA1ADcAOAA5ADoAOgA5ADsAPAA9AD4APgA9AD8AQABBAEIAQgBBAEMARABFAEYARgBFAEcA"),
-"material": SubResource("StandardMaterial3D_7gwe2"),
+"material": ExtResource("216_4ijvq"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 72,
@@ -1300,6 +1284,16 @@ size = Vector3(1, 0.875, 0.9375)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mrmkh"]
 size = Vector3(1, 0.875, 0.9375)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dxu1r"]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_hc2b0"]
 _surfaces = [{
 "aabb": AABB(-0.4375, 0, -0.4375, 0.875, 0.875, 0.9375),
@@ -1316,6 +1310,17 @@ _surfaces = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gn3yn"]
 size = Vector3(0.875, 0.875, 0.9375)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jalw0"]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("143_oatdj")
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qcq03"]
 _surfaces = [{
@@ -1337,6 +1342,17 @@ size = Vector3(1, 0.875, 0.9375)
 [sub_resource type="BoxShape3D" id="BoxShape3D_umdqk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jg5lf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gwe2"]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("145_5q7b7")
+texture_filter = 0
+texture_repeat = false
+metadata/_gltf_primary_texture_coord = 0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_7purb"]
 _surfaces = [{

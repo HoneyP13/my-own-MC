@@ -1,10 +1,12 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://bcrkeys1rslet"]
 
 [ext_resource type="Shader" uid="uid://b6x7if1lk4qn2" path="res://assets/shaders/single_texture.gdshader" id="1_qr850"]
+[ext_resource type="Texture2D" uid="uid://bgr36n1f2ia2a" path="res://assets/textures/block/purple_concrete_powder.png" id="2_c5oj2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6ga24"]
 render_priority = 0
 shader = ExtResource("1_qr850")
+shader_parameter/texture_2d = ExtResource("2_c5oj2")
 
 [resource]
 material = SubResource("ShaderMaterial_6ga24")

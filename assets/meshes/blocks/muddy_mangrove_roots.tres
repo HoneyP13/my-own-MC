@@ -1,3 +1,18 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://b14q8kloc480j"]
 
+[ext_resource type="Shader" uid="uid://b4ge0cueitoa4" path="res://assets/shaders/constant_texture_3.gdshader" id="1_y1ou5"]
+[ext_resource type="Texture2D" uid="uid://c04f1d7thfao2" path="res://assets/textures/block/muddy_mangrove_roots_top.png" id="2_f0v2r"]
+[ext_resource type="Texture2D" uid="uid://sd0i4l6f7cxg" path="res://assets/textures/block/muddy_mangrove_roots_side.png" id="3_wxnhc"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4wqs2"]
+render_priority = 0
+shader = ExtResource("1_y1ou5")
+shader_parameter/texture_top = ExtResource("2_f0v2r")
+shader_parameter/texture_side = ExtResource("3_wxnhc")
+shader_parameter/texture_bottom = ExtResource("2_f0v2r")
+shader_parameter/grow_amount = 0.0
+shader_parameter/corner_offset = Vector3(0.5, 0.5, 0.5)
+shader_parameter/enable_aplha = false
+
 [resource]
+material = SubResource("ShaderMaterial_4wqs2")

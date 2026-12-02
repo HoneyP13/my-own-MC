@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back, vertex_lighting;
+render_mode cull_back, vertex_lighting, shadows_disabled, depth_prepass_alpha;
 
 // One texture on every face of the block.
 

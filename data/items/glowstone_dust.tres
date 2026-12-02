@@ -8,3 +8,4 @@ script = ExtResource("2_8il22")
 id = &"glowstone_dust"
 display_name = "Glowstone Dust"
 icon = ExtResource("1_hywp0")
+tags = Array[int]([17])

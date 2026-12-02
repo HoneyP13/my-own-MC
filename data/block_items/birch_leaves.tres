@@ -9,3 +9,4 @@ block_id = &"birch_leaves"
 id = &"birch_leaves"
 display_name = "Birch Leaves"
 icon = ExtResource("1_hrttc")
+tags = Array[int]([100])

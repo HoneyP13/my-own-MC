@@ -8,6 +8,7 @@ render_priority = 0
 shader = ExtResource("1_mp45s")
 shader_parameter/grow_amount = 0.50000002375
 shader_parameter/albedo_texture = ExtResource("2_i35s8")
+shader_parameter/diagonal = false
 
 [resource]
 lightmap_size_hint = Vector2i(14, 21)

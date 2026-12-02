@@ -94,6 +94,11 @@ static func with_fluid(c: int, level: int, lava := false) -> int:
 	return c | ((mini(level, FLUID_MASK) & FLUID_MASK) << FLUID_SHIFT) | (LAVA_BIT if lava else 0)
 
 
+## Only the fluid of a cell: what is left when the block in it is removed (a waterlogged fence breaks, the water stays).
+static func fluid_only(c: int) -> int:
+	return c & ((FLUID_MASK << FLUID_SHIFT) | LAVA_BIT)
+
+
 static func with_lit(c: int, on: bool) -> int:
 	return (c | LIT_BIT) if on else (c & ~LIT_BIT)
 

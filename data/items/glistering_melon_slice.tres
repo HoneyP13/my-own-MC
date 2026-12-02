@@ -8,3 +8,4 @@ script = ExtResource("2_h6kad")
 id = &"glistering_melon_slice"
 display_name = "Glistering Melon Slice"
 icon = ExtResource("1_31i85")
+tags = Array[int]([17])

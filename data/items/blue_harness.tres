@@ -8,3 +8,4 @@ script = ExtResource("2_nqbgc")
 id = &"blue_harness"
 display_name = "Blue Harness"
 icon = ExtResource("1_6uytr")
+tags = Array[int]([86])

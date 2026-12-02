@@ -9,4 +9,5 @@ id = &"copper_pickaxe"
 display_name = "copper_pickaxe"
 icon = ExtResource("1_8a3jm")
 max_stack = 1
+tags = Array[int]([131])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

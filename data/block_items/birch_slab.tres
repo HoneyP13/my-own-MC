@@ -9,3 +9,4 @@ block_id = &"birch_slab"
 id = &"birch_slab"
 display_name = "Birch Slab"
 icon = ExtResource("1_tix07")
+tags = Array[int]([198, 163])

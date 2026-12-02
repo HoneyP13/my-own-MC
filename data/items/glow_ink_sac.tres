@@ -8,4 +8,5 @@ script = ExtResource("1_unrte")
 id = &"glow_ink_sac"
 display_name = "glow_ink_sac"
 icon = ExtResource("1_ra5d1")
+tags = null
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

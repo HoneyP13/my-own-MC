@@ -8,4 +8,5 @@ script = ExtResource("1_yka01")
 id = &"globe_banner_pattern"
 display_name = "globe_banner_pattern"
 icon = ExtResource("1_dtj1d")
+tags = Array[int]([109])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

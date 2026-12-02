@@ -1,0 +1,17 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://ccwkgy4yojnqh"]
+
+[ext_resource type="Shader" uid="uid://bfw6xl8p6g5fs" path="res://assets/shaders/animated.gdshader" id="1_sxnej"]
+[ext_resource type="Texture2D" uid="uid://0qar0phnckxe" path="res://assets/textures/block/kelp_plant.png" id="2_sxnej"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qcnlg"]
+render_priority = 0
+shader = ExtResource("1_sxnej")
+shader_parameter/strip = ExtResource("2_sxnej")
+shader_parameter/frame_count = 20
+shader_parameter/fps = 10.0
+shader_parameter/interpolate = false
+shader_parameter/emission_strength = 0.0
+shader_parameter/alpha = 1.0
+
+[resource]
+material = SubResource("ShaderMaterial_qcnlg")

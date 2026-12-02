@@ -1,0 +1,13 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://keut8g2hlr0i"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_3p7hb"]
+[ext_resource type="Texture2D" uid="uid://bdtrjwhluqt4m" path="res://assets/textures/block/sweet_berry_bush_stage3.png" id="2_3p7hb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_3p7hb")
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("2_3p7hb")
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

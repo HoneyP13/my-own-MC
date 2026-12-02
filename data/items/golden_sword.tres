@@ -9,9 +9,9 @@ id = &"golden_sword"
 display_name = "golden sword"
 icon = ExtResource("1_qawts")
 max_stack = 1
-item_type = 2
 attributes = Dictionary[int, float]({
 0: 32.0,
 1: 4.0
 })
+tags = Array[int]([179])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

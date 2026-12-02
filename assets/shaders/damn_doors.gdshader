@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back, vertex_lighting;
+render_mode cull_back, vertex_lighting, shadows_disabled, depth_prepass_alpha;
 
 uniform sampler2D texture_front: source_color, hint_default_black, repeat_enable, filter_nearest; // local +Z
 uniform bool is_top = false;

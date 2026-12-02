@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back, vertex_lighting;
+render_mode cull_back, vertex_lighting, shadows_disabled, depth_prepass_alpha;
 
 uniform sampler2D texture_top: source_color, repeat_enable, filter_nearest;
 uniform sampler2D texture_side: source_color, repeat_enable, filter_nearest;

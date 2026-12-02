@@ -8,4 +8,5 @@ script = ExtResource("1_7o3sx")
 id = &"cyan_harness"
 display_name = "cyan_harness"
 icon = ExtResource("1_o6s8q")
+tags = Array[int]([86])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

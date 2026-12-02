@@ -9,7 +9,6 @@ id = &"golden_chestplate"
 display_name = "golden chestplate"
 icon = ExtResource("1_un44b")
 max_stack = 1
-item_type = 3
 attributes = Dictionary[int, float]({
 0: 112.0,
 2: 5.0,

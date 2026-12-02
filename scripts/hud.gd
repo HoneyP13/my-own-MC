@@ -485,10 +485,10 @@ func _slot_click(button: int, area: int, index: int) -> void:
 	if cursor_item != null:
 		if area == SlotArea.INPUT and not Registry.lookup(RecipeData.SMELTING, cursor_item.id): return
 		if area == SlotArea.FUEL and not Registry.lookup(RecipeData.SMELTING_INFO, cursor_item.id): return
-		if area == SlotArea.ARMOR and index == 0 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.HEAD_ARMOR): return
-		if area == SlotArea.ARMOR and index == 1 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.CHEST_ARMOR): return
-		if area == SlotArea.ARMOR and index == 2 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.LEG_ARMOR): return
-		if area == SlotArea.ARMOR and index == 3 and not Registry.get_item(cursor_item.id).Tag.has(ItemDef.Tag.FOOT_ARMOR): return
+		if area == SlotArea.ARMOR and index == 0 and not Registry.get_item(cursor_item.id).has_tag(ItemDef.Tag.HEAD_ARMOR): return
+		if area == SlotArea.ARMOR and index == 1 and not Registry.get_item(cursor_item.id).has_tag(ItemDef.Tag.CHEST_ARMOR): return
+		if area == SlotArea.ARMOR and index == 2 and not Registry.get_item(cursor_item.id).has_tag(ItemDef.Tag.LEG_ARMOR): return
+		if area == SlotArea.ARMOR and index == 3 and not Registry.get_item(cursor_item.id).has_tag(ItemDef.Tag.FOOT_ARMOR): return
 	match button:
 		MOUSE_BUTTON_LEFT: _left_click(slots, index, area)
 		MOUSE_BUTTON_RIGHT: _right_click(slots, index)

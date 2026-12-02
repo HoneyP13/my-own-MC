@@ -8,5 +8,5 @@ script = ExtResource("1_t1wrr")
 id = &"glass_bottle"
 display_name = "glass bottle"
 icon = ExtResource("1_c5sdd")
-item_type = 8
+tags = null
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -11,4 +11,5 @@ cull_mode = 2
 albedo_texture = ExtResource("1_xds4i")
 texture_filter = 0
 texture_repeat = false
+disable_receive_shadows = true
 metadata/_gltf_primary_texture_coord = 0

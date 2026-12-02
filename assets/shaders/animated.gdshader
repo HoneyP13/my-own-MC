@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back;
+render_mode cull_back, vertex_lighting, shadows_disabled, depth_prepass_alpha;
 
 uniform sampler2D strip : source_color, filter_nearest, repeat_enable;
 uniform int frame_count = 20;

@@ -9,9 +9,9 @@ id = &"golden_shovel"
 display_name = "golden shovel"
 icon = ExtResource("1_ewrt2")
 max_stack = 1
-item_type = 1
 attributes = Dictionary[int, float]({
 0: 32.0,
 1: 2.5
 })
+tags = Array[int]([158])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

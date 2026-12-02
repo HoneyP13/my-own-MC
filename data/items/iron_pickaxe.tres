@@ -9,9 +9,9 @@ id = &"iron_pickaxe"
 display_name = "iron pickaxe"
 icon = ExtResource("1_n1qyv")
 max_stack = 1
-item_type = 1
 attributes = Dictionary[int, float]({
 0: 250.0,
 1: 4.0
 })
+tags = Array[int]([131])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

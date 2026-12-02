@@ -9,3 +9,4 @@ block_id = &"stripped_birch_wood"
 id = &"stripped_birch_wood"
 display_name = "Stripped Birch Wood"
 icon = ExtResource("1_wjj34")
+tags = Array[int]([12, 107])

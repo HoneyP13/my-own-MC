@@ -9,6 +9,7 @@ render_priority = 0
 shader = ExtResource("1_tecoj")
 shader_parameter/grow_amount = 0.0
 shader_parameter/albedo_texture = ExtResource("2_mxfas")
+shader_parameter/diagonal = false
 shader_parameter/colormap = ExtResource("3_br2ul")
 shader_parameter/climate_origin = Vector2(-48, -48)
 shader_parameter/climate_size = Vector2(96, 96)

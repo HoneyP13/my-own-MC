@@ -8,6 +8,7 @@ render_priority = 0
 shader = ExtResource("1_41von")
 shader_parameter/grow_amount = 0.50000002375
 shader_parameter/albedo_texture = ExtResource("2_dico0")
+shader_parameter/diagonal = false
 
 [resource]
 material = SubResource("ShaderMaterial_qxlbd")

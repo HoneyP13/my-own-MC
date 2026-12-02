@@ -1,0 +1,14 @@
+[gd_resource type="BoxMesh" format=3 uid="uid://dwoc8hfkplhpr"]
+
+[ext_resource type="Shader" uid="uid://q3bjjfvx87vp" path="res://assets/shaders/greenery.gdshader" id="1_x8g2o"]
+[ext_resource type="Texture2D" uid="uid://uj4fgnq5rvnm" path="res://assets/textures/block/rose_bush_top.png" id="2_v6rp5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qxlbd"]
+render_priority = 0
+shader = ExtResource("1_x8g2o")
+shader_parameter/grow_amount = 0.5
+shader_parameter/albedo_texture = ExtResource("2_v6rp5")
+shader_parameter/diagonal = true
+
+[resource]
+material = SubResource("ShaderMaterial_qxlbd")

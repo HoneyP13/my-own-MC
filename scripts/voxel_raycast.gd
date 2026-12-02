@@ -1,28 +1,33 @@
 class_name VoxelRaycast
 extends RefCounted
-## Walks a ray through a GridMap one cell at a time and reports the first filled cell it enters
+## Walks a ray through the voxel world one cell at a time and reports the first filled cell it enters
 ## (the "voxel DDA" / Amanatides-Woo algorithm).
 ##
 ## Unlike a physics RayCast3D it doesn't need collision shapes, so it can target flowers, short
-## grass, glass, water... anything that has a cell item. It also knows which face the ray came in
+## grass, glass, water... anything that is in a cell. It also knows which face the ray came in
 ## through, so there's no need to nudge the hit point to work out which side of the block it's on.
 ##
 ## Usage:
-##     var hit := VoxelRaycast.cast_ray(grid_map, origin, direction, reach)
+##     var hit := VoxelRaycast.cast_ray(chunks, origin, direction, reach)          # first BLOCK
+##     var fh  := VoxelRaycast.cast_ray(chunks, origin, direction, reach, true)    # first FLUID
 ##     if hit:
 ##         print(hit.cell, " ", hit.normal, " ", hit.place_cell)
 
 
 ## What a successful cast found.
 class Hit:
-	## The cell that was hit, in GridMap cell coordinates.
+	## The cell that was hit.
 	var cell: Vector3i
 	## The face of that cell the ray came in through, as a unit step pointing AWAY from the block:
 	## (0, 1, 0) is the top face, (-1, 0, 0) is the face on the -X side, and so on.
 	## It's (0, 0, 0) in the rare case where the ray starts inside the block.
 	var normal: Vector3i
-	## The MeshLibrary item id of the block that was hit.
-	var item: int
+	## The packed cell that was hit (see Cell): block id, orientation, fluid...
+	var value: int
+	## The BlockDef of what was hit. Filled in by world.gd (the raycast itself knows nothing about the Registry).
+	var block: BlockDef
+	## Old code compatibility: the terrain MeshLibrary item id of the block that was hit. Also filled in by world.gd.
+	var item: int = -1
 	## Where the ray touched the block, in world space.
 	var point: Vector3
 	## World-space distance from the ray's origin to `point`.
@@ -35,19 +40,21 @@ class Hit:
 
 
 ## Casts a ray from `origin` along `direction` (both in world space) and returns a Hit for the
-## first filled cell of `grid` within `max_distance` world units, or null if there isn't one.
-static func cast_ray(grid: GridMap, origin: Vector3, direction: Vector3, max_distance: float) -> Hit:
+## first cell within `max_distance` that holds a block (or, with `fluids = true`, any fluid), or null.
+## Cells in chunks that aren't loaded count as empty.
+static func cast_ray(world: VoxelWorld, origin: Vector3, direction: Vector3, max_distance: float, fluids := false) -> Hit:
+	if world == null:
+		return null
 	if not origin.is_finite() or not direction.is_finite() or direction.is_zero_approx():
 		return null
 	if not is_finite(max_distance) or max_distance < 0.0:
 		return null
 	direction = direction.normalized()
 
-	# Work in "cell space": 1 unit = 1 cell, and cell (i, j, k) covers [i, i+1) x [j, j+1) x [k, k+1).
-	# That's exactly how GridMap.local_to_map() turns positions into cells, and converting like this
-	# takes care of cell_size and the GridMap's own transform.
-	var o := grid.to_local(origin) / grid.cell_size
-	var d := (grid.global_transform.basis.inverse() * direction) / grid.cell_size
+	# Cell (i, j, k) covers [i, i+1) x [j, j+1) x [k, k+1), and the world node sits at the origin,
+	# so world space and cell space are the same thing.
+	var o := origin
+	var d := direction
 
 	var cell := Vector3i(o.floor())
 	var step := Vector3i.ZERO
@@ -70,12 +77,13 @@ static func cast_ray(grid: GridMap, origin: Vector3, direction: Vector3, max_dis
 	# A ray can only cross so many cell boundaries in max_distance, so this also acts as a safety net.
 	var max_steps := int(ceil((absf(d.x) + absf(d.y) + absf(d.z)) * max_distance)) + 3
 	for _i in max_steps:
-		var item := grid.get_cell_item(cell)
-		if item != GridMap.INVALID_CELL_ITEM:
+		var v := world.get_cell(cell)
+		var filled := Cell.has_fluid(v) if fluids else (v & Cell.ID_MASK) != 0
+		if filled:
 			var hit := Hit.new()
 			hit.cell = cell
 			hit.normal = normal
-			hit.item = item
+			hit.value = v
 			hit.point = origin + direction * t
 			hit.distance = t
 			return hit

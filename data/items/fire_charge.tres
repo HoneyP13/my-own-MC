@@ -8,4 +8,5 @@ script = ExtResource("1_xrsa8")
 id = &"fire_charge"
 display_name = "fire_charge"
 icon = ExtResource("1_esue4")
+tags = null
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -8,4 +8,6 @@ script = ExtResource("1_sed40")
 id = &"goat_horn"
 display_name = "goat_horn"
 icon = ExtResource("1_fvo4s")
+max_stack = 1
+tags = null
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

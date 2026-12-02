@@ -9,3 +9,4 @@ block_id = &"birch_log"
 id = &"birch_log"
 display_name = "Birch Log"
 icon = ExtResource("1_xp45t")
+tags = Array[int]([12, 107])

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode depth_draw_always, vertex_lighting;
+render_mode depth_draw_always, vertex_lighting, shadows_disabled, depth_prepass_alpha;
 
 // Top / side / bottom textures (grass block, etc.).
 

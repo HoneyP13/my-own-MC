@@ -17,6 +17,7 @@ extends Node3D
 
 signal chunk_loaded(chunk: Vector2i, fresh: bool)   ## fresh = generated from the seed (not restored from a save)
 signal chunk_unloading(chunk: Vector2i)             ## emitted while the chunk's cells are still readable
+signal chunk_ready(chunk: Vector2i)                 ## once per load: every section is drawn and has collision, so things can stand on it
 
 const SAVE_FORMAT := 1
 const SIZE := ChunkData.SIZE
@@ -33,12 +34,15 @@ var gen: TerrainGenerator
 var models: BlockModels
 var runtime_blocks: Array = [null]
 var runtime_of := {}          # block id -> runtime id (Registry.runtime_of)
+var gen_ids := {}             # name the TerrainGenerator uses -> runtime id. That is the block's MESH name (it used to look
+							  # blocks up in the MeshLibrary), with block ids as a fallback.
 
 var loaded := {}    # Vector2i -> ChunkData
 var saved := {}     # Vector2i -> Dictionary   changed chunks that are unloaded right now (ChunkData.to_save())
 
 var _views := {}    # Vector3i(chunk.x, section, chunk.y) -> SectionView
 var _pending := {}  # Vector2i -> true   loaded chunks that have sections waiting to be re-meshed
+var _ready_chunks := {}   # Vector2i -> true   chunks that have emitted chunk_ready
 var stats := {"sections_meshed": 0, "triangles": 0}
 
 
@@ -48,6 +52,15 @@ func setup(p_gen: TerrainGenerator, p_models: BlockModels, p_runtime_blocks: Arr
 	models = p_models
 	runtime_blocks = p_runtime_blocks
 	runtime_of = p_runtime_of
+	gen_ids = {}
+	for rid in range(1, runtime_blocks.size()):
+		var def: BlockDef = runtime_blocks[rid]
+		if def != null:
+			gen_ids[StringName(def.mesh_name)] = rid
+	for id: StringName in runtime_of:
+		if not gen_ids.has(id):
+			gen_ids[id] = runtime_of[id]
+	_ready_chunks.clear()
 	for v: SectionView in _views.values():
 		v.queue_free()
 	_views.clear()
@@ -76,6 +89,13 @@ func is_loaded(chunk: Vector2i) -> bool:
 
 func is_loaded_at(x: int, z: int) -> bool:
 	return loaded.has(chunk_of_xz(x, z))
+
+## Loaded AND drawn with collision. Use this for "can something stand here", is_loaded() for "can I read its cells".
+func is_ready(chunk: Vector2i) -> bool:
+	return _ready_chunks.has(chunk)
+
+func is_ready_at(x: int, z: int) -> bool:
+	return _ready_chunks.has(chunk_of_xz(x, z))
 
 
 # --- Cells ------------------------------------------------------------------------------------------------
@@ -210,7 +230,7 @@ func load_chunk(chunk: Vector2i) -> void:
 		fresh = false
 	else:
 		cd = ChunkData.new(chunk)
-		gen.fill_chunk(cd, runtime_of)
+		gen.fill_chunk(cd, gen_ids)
 	loaded[chunk] = cd   # before the signal, so anything reacting to it sees the chunk as loaded
 	_pending[chunk] = true
 	# The four neighbours drew their border faces assuming nothing was here; now something may be.
@@ -236,6 +256,7 @@ func unload_chunk(chunk: Vector2i) -> void:
 		_free_view(Vector3i(chunk.x, si, chunk.y))
 	loaded.erase(chunk)
 	_pending.erase(chunk)
+	_ready_chunks.erase(chunk)
 	gen.forget_chunk(chunk)
 
 
@@ -270,6 +291,7 @@ func _mesh_pending(centers: Array[Vector2i], budget_usec: int) -> void:
 	todo.sort_custom(func(a, b): return a[0] < b[0])
 	for t in todo:
 		_mesh_section(t[1], t[2])
+		_check_ready(t[1])
 		if Time.get_ticks_usec() - t0 > budget_usec:
 			break
 
@@ -306,6 +328,13 @@ func _mesh_section(ck: Vector2i, si: int) -> void:
 		_views[key] = view
 	view.position = Vector3(origin)
 	view.apply(res)
+
+
+func _check_ready(ck: Vector2i) -> void:
+	var cd: ChunkData = loaded.get(ck)
+	if cd != null and cd.dirty_mask == 0 and not _ready_chunks.has(ck):
+		_ready_chunks[ck] = true
+		chunk_ready.emit(ck)
 
 
 func _free_view(key: Vector3i) -> void:
@@ -349,6 +378,6 @@ func unpack(data: Dictionary) -> void:
 ## Old saves (versions 3 to 5) kept GridMap cells and a list of dug-out cells. See LegacyImport.
 func import_legacy(snapshots: Dictionary, broken: PackedInt32Array, terrain_lib: MeshLibrary, fluid_lib: MeshLibrary,
 		cell_for_mesh: Callable) -> void:
-	var converted := LegacyImport.convert(snapshots, broken, gen, runtime_of, cell_for_mesh, terrain_lib, fluid_lib)
+	var converted := LegacyImport.convert(snapshots, broken, gen, gen_ids, cell_for_mesh, terrain_lib, fluid_lib)
 	for c: Vector2i in converted:
 		saved[c] = converted[c]

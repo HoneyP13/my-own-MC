@@ -10,3 +10,4 @@ cull_mode = 2
 albedo_texture = ExtResource("1_jigcp")
 texture_filter = 0
 texture_repeat = false
+disable_receive_shadows = true

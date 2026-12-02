@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ca6of3r8cwbk0"]
+
+[ext_resource type="Texture2D" uid="uid://d3171fbxts2x4" path="res://assets/textures/light_blue_bed.png" id="1_ohojf"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_ohojf")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true
+metadata/_gltf_primary_texture_coord = 0

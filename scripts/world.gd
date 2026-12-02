@@ -1,6 +1,6 @@
 extends Node3D
 
-const SAVE_VERSION := 5   # 5: the world is saved as changed chunks (see ChunkManager) instead of one big list
+const SAVE_VERSION := 6   # 6: chunks are saved as real cells (see VoxelWorld). 5 saved GridMap snapshots, 3 and 4 one big list; all three still load
 const VOID_Y := -20       # falling below this hurts, wherever you are (the world has no edge any more)
 const INITIAL_CHUNK_RADIUS := 2   # chunks loaded around the spawn before the game starts; the rest stream in
 const NEIGHBORS: Array[Vector3i] = [
@@ -11,14 +11,14 @@ const NEEDS_SUPPORT := [&"short_grass", &"poppy", &"cornflower", &"torch",
 enum World { OVERWORLD, THE_NETHER, THE_END, THE_SIFT }
 var generator: TerrainGenerator
 var world_seed := 0
-var _broken := {}   # cells the player has dug out, so we never "refill" them
-var _broken_by_chunk := {}   # Vector2i -> {cell: true}, the same cells sorted by chunk (see _reveal_from_neighbors)
-var chunks: ChunkManager     # loads and unloads the world around the players
+var chunks: VoxelWorld       # the world itself: every block of every loaded chunk, and the meshes and collision made from them
+var models: BlockModels      # the terrain MeshLibrary, baked once for the chunk mesher
 const MIN_BUILD_HEIGHT := 0
 const MAX_BUILD_HEIGHT := 64
 const SEA_LEVEL := 10
 
 
+# The two GridMap nodes stay in the scene only as holders of the MeshLibraries: nothing is placed in them any more.
 @onready var grid_map: GridMap = $Terrain
 @onready var fluids_map: GridMap = $Fluids
 
@@ -30,7 +30,7 @@ const PLAYER_SCENE := preload("uid://dljbtsjb2dre6")
 const PIG_SCENE := preload("uid://cklif0t5p80ej")
 const CHICKEN_SCENE := preload("uid://cp4gvss1tri6i")
 const COW_SCENE = preload("uid://y4kxawccfa18")
-const SHEEP_SCENE = preload("uid://cu00mooctc7b5")
+const SHEEP_SCENE = preload("uid://r3pfy4dfhvjo")
 const CREEPER_SCENE = preload("uid://bbnqxxkrt56m0")
 const ZOMBIE_SCENE = preload("uid://b76qcri4gl1we")
 ## mob id -> scene, for spawn_mob() (the /summon command and the hostile spawner use it)
@@ -66,9 +66,10 @@ func _ready() -> void:
 	spawner = MobSpawner.new()
 	add_child(spawner)
 	spawner.setup(self)
-	chunks = ChunkManager.new()
+	chunks = VoxelWorld.new()
 	add_child(chunks)
 	chunks.chunk_loaded.connect(_on_chunk_loaded)
+	chunks.chunk_ready.connect(_on_chunk_ready)
 	chunks.chunk_unloading.connect(_on_chunk_unloading)
 	_setup_outline()   # shared meshes/textures; each player gets their own copies in _create_fx()
 	_setup_crack()
@@ -77,10 +78,10 @@ func _ready() -> void:
 	Global.settings_changed.connect(_on_setting_changed)
 	if fluids_map.mesh_library == null:
 		fluids_map.mesh_library = preload("uid://bt86017oxii2w")
-	var models = BlockModels.from_library(grid_map.mesh_library)
+	_setup_water_surface()
+	models = BlockModels.from_library(grid_map.mesh_library)
 	models.attach(Registry.runtime_blocks)
 	models.set_fluid_materials(fluids_map.mesh_library)
-	_setup_water_surface()
 	if not load_game():
 		_init_generator(randi())
 		generate_world()
@@ -93,7 +94,7 @@ func _ready() -> void:
 			push_warning("Bucket item '%s' isn't in data/items, so buckets won't fully work" % item_id)
 	Pathfinder.is_solid = func(c: Vector3i) -> bool:
 		if not in_world_bounds(c.x, c.z): return true    # keeps mobs from pathing off the map
-		return Registry.get_block_by_mesh_name(grid_map.mesh_library.get_item_name(grid_map.get_cell_item(c))).transparent    # e.g. a BlockDef "solid" flag, not just "a cell exists"
+		return is_solid_at(c)
 	Pathfinder.fluid_at = func(c: Vector3i) -> StringName:
 		return fluid_at(Vector3(c) + Vector3(0.5, 0.5, 0.5))
 
@@ -159,19 +160,13 @@ func spawn_break_particles(cell: Vector3i, block: BlockDef) -> void:
 	p.scale_amount_max = 0.14
 	p.finished.connect(p.queue_free)
 	add_child(p)
-	p.global_position = grid_map.to_global(grid_map.map_to_local(cell))
+	p.global_position = cell_center(cell)
 	p.emitting = true
 
 
-## Which sound set a cell uses. Falls back to the generator for buried natural terrain,
-## since only exposed blocks are actually in the GridMap.
+## Which sound set a cell uses.
 func sound_at_cell(cell: Vector3i) -> String:
-	var item := grid_map.get_cell_item(cell)
-	var b: BlockDef
-	if item != GridMap.INVALID_CELL_ITEM:
-		b = _block_for_item(item)
-	else:
-		b = Registry.get_block(generator.block_at(cell.x, cell.y, cell.z))
+	var b := block_at_cell(cell)
 	return String(b.sound) if b != null else "stone"
 
 ## A generic burst of square "smoke" bits: mob deaths, explosions, splashes.
@@ -319,16 +314,14 @@ func _setup_water_surface() -> void:
 @onready var env: Environment = $Environment.environment
 
 func fluid_at(pos: Vector3) -> StringName:
-	var local := fluids_map.to_local(pos)
-	var cell := fluids_map.local_to_map(local)
-	var item := fluids_map.get_cell_item(cell)
-	if item == GridMap.INVALID_CELL_ITEM: return &""
-	match fluids_map.mesh_library.get_item_name(item):
-		"lava": return &"lava"
-		"water": return &"water"
-		"water_surface":
-			return &"water" if local.y - cell.y < 0.9 else &""   # above the plane = out of the water
-	return &""
+	var cell := world_to_cell(pos)
+	var v := chunks.get_cell(cell)
+	if not Cell.has_fluid(v): return &""
+	if Cell.fluid_is_lava(v): return &"lava"
+	# Water: the top cell of a column only fills up to its surface, so above that you're out of the water.
+	if not Cell.has_fluid(chunks.get_cell(cell + Vector3i.UP)) and pos.y - cell.y >= ChunkMesher.FLUID_TOP:
+		return &""
+	return &"water"
 
 
 const ATTACK_DAMAGE := 2
@@ -417,7 +410,7 @@ func _process(delta: float) -> void:
 		var t := get_targeted_block(player)
 		f.outline.visible = t != null and player.hud.ui_state == player.hud.UIState.PLAYING
 		if f.outline.visible:
-			f.outline.global_position = grid_map.to_global(grid_map.map_to_local(t.cell))
+			f.outline.global_position = cell_center(t.cell)
 		_update_breaking(delta, player)
 		if player.is_debug_enabled:
 			var pos := player.global_position
@@ -449,8 +442,17 @@ func _on_player_is_dead_changed(is_true: bool, player: Player) -> void:
 # --- Targeting blocks -------------------------------------------------------
 
 func get_targeted_block(player: Player) -> VoxelRaycast.Hit:
-	return VoxelRaycast.cast_ray(grid_map, player.get_eye_position(), player.get_look_direction(), player.reach)
-	
+	var hit := VoxelRaycast.cast_ray(chunks, player.get_eye_position(), player.get_look_direction(), player.reach)
+	if hit != null:
+		_resolve_hit(hit)
+	return hit
+
+## Fills in what the raycast can't know: the BlockDef of the cell it hit, and the old-style MeshLibrary item id.
+func _resolve_hit(hit: VoxelRaycast.Hit) -> void:
+	hit.block = BlockLookup.block_of(hit.value, Registry.runtime_blocks)
+	hit.item = grid_map.mesh_library.find_item_by_name(BlockLookup.mesh_name_of(hit.value, Registry.runtime_blocks))
+
+
 func _on_player_hit_pressed(player: Player) -> void:
 	var target := get_targeted_block(player)
 	var mob := _mob_in_front(target, player)
@@ -462,7 +464,7 @@ func _held_attack_damage(player: Player) -> int:
 	var held = player.held_item
 	if held == null: return 1
 	var def := Registry.get_item(held.id)
-	return def.attributes.get(ItemDef.Attr.ATTACK_DAMAGE) if def != null and def.attributes.has(ItemDef.Attr.ATTACK_DAMAGE) else 1
+	return roundi(def.attack_damage()) if def != null else 1
 
 var furnaces := {}  # Vector3i -> {slots=[input,fuel,output], burn, burn_max, cook}
 func _tick_furnaces(delta: float) -> void:   # call from _process
@@ -501,7 +503,7 @@ func _new_chest() -> Dictionary:
 func _on_player_use_pressed(player: Player) -> void:
 	var target := get_targeted_block(player)
 	var hit_block : BlockDef
-	if target != null: hit_block = _block_for_item(target.item)
+	if target != null: hit_block = target.block
 	if hit_block != null and hit_block.id == &"crafting_table" and not player.is_crouching:
 		player.hud.set_ui_state(player.hud.UIState.CONTAINER)
 		return
@@ -533,7 +535,7 @@ func _on_player_use_pressed(player: Player) -> void:
 	var def := Registry.get_item(player.held_item.id)
 	if def == null: return
 	if target == null:
-		if def.item_type != ItemDef.Type.FOOD:
+		if not def.is_food():
 			return
 	# use_on_block() used to be called up to three times per click (the second `if` repeated the
 	# first, and its body was a third call). Once is enough, and blocks are consumed on success.
@@ -555,20 +557,23 @@ func place_block(block_id: StringName, hit: VoxelRaycast.Hit, player: Player) ->
 		var turns := _facing_turns(player)
 		if not states.can_place_multi(block_id, hit.place_cell, turns, player): return false
 		states.place_multi(block_id, hit.place_cell, turns)
-		Sfx.play_at("block/%s/place" % block.sound, grid_map.to_global(grid_map.map_to_local(hit.place_cell)), self)
+		Sfx.play_at("block/%s/place" % block.sound, cell_center(hit.place_cell), self)
 		return true
-	var item_id := grid_map.mesh_library.find_item_by_name(block.mesh_name)
+	var rid: int = Registry.runtime_of.get(block_id, 0)
 	var cell := hit.place_cell
-	if item_id == GridMap.INVALID_CELL_ITEM: return false
-	if grid_map.get_cell_item(cell) != GridMap.INVALID_CELL_ITEM: return false
+	if rid == 0: return false
+	var existing := chunks.get_cell(cell)
+	if existing & Cell.ID_MASK != 0: return false
 	if _cell_overlaps_player(cell, player): return false
 	var orientation := 0
 	match BlockRules.placement_of(block_id):
 		BlockRules.Placement.AXIS: orientation = _log_orientation(hit.normal)
 		BlockRules.Placement.FACING: orientation = _facing_orientation(player)
-	grid_map.set_cell_item(cell, item_id, orientation)
-	chunks.mark_dirty(cell)
-	Sfx.play_at("block/%s/place" % block.sound, grid_map.to_global(grid_map.map_to_local(cell)), self)
+	var value := Cell.make(rid, orientation)
+	if Cell.has_fluid(existing) and BlockRules.is_waterloggable(block) and not Cell.fluid_is_lava(existing):
+		value = Cell.with_fluid(value, Cell.fluid_level(existing), false)   # a fence keeps the water around it; anything else pushes it out
+	chunks.set_cell(cell, value)
+	Sfx.play_at("block/%s/place" % block.sound, cell_center(cell), self)
 	states.refresh(cell)               # e.g. a new fence looks around for neighbours
 	states.refresh_neighbors(cell)     # ...and the neighbours look at it
 	return true
@@ -579,7 +584,7 @@ func _facing_turns(player: Player) -> int:
 
 func _facing_orientation(player: Player) -> int:
 	var yaw := roundf(player.look_rotation.y / (PI / 2.0)) * (PI / 2.0)
-	return grid_map.get_orthogonal_index_from_basis(Basis(Vector3.UP, yaw))
+	return Orient.from_basis(Basis(Vector3.UP, yaw))
 
 ## Orientation index that points a log's end caps along the clicked face.
 ## Both caps use the same texture, so we only care about the axis, not the sign.
@@ -589,14 +594,14 @@ func _log_orientation(normal: Vector3i) -> int:
 		b = Basis(Vector3.BACK, PI / 2.0)         # clicked an X face: lay it along X
 	elif normal.z != 0:
 		b = Basis(Vector3.RIGHT, PI / 2.0)        # clicked a Z face: lay it along Z
-	return grid_map.get_orthogonal_index_from_basis(b)
+	return Orient.from_basis(b)
 
 func _on_player_select_pressed(player: Player) -> void:
 	if player.current_gamemode != player.Gamemode.CREATIVE: return
 	var target := get_targeted_block(player)
 	if target == null: return
 	player.hud.object_info.set_text(str(target.cell, " ", target.normal, " ", target.place_cell))
-	var block: BlockDef = _block_for_item(target.item)
+	var block: BlockDef = target.block
 	if block == null: return
 	var def := Registry.get_item(block.id)
 	if def == null: return
@@ -613,20 +618,42 @@ func _on_player_drop_item_pressed(player: Player) -> void:
 	#_consume_held_item()
 
 func _cell_overlaps_player(cell: Vector3i, player: Player) -> bool:
-	var center := grid_map.to_global(grid_map.map_to_local(cell))
-	var cell_box := AABB(center - Vector3.ONE * 0.5, Vector3.ONE)
+	var cell_box := AABB(Vector3(cell), Vector3.ONE)
 	var player_box := AABB(player.global_position - Vector3(0.4, 0.9, 0.4), Vector3(0.8, 1.8, 0.8))
 	return cell_box.intersects(player_box)
 
+## The cell a world position is in. (The world node sits at the origin, so this is just floor().)
 func world_to_cell(world_pos: Vector3) -> Vector3i:
-	return grid_map.local_to_map(grid_map.to_local(world_pos))
+	return VoxelWorld.cell_of_pos(world_pos)
+
+## The middle of a cell in world space.
+func cell_center(cell: Vector3i) -> Vector3:
+	return Vector3(cell) + Vector3(0.5, 0.5, 0.5)
+
+## The packed cell value (see Cell) at a cell: block, orientation, fluid. 0 = air.
+func cell_at(cell: Vector3i) -> int:
+	return chunks.get_cell(cell)
+
+## The block in a cell, or null for air.
+func block_at_cell(cell: Vector3i) -> BlockDef:
+	return BlockLookup.block_of(chunks.get_cell(cell), Registry.runtime_blocks)
+
+## Replace the block in a cell with another one, keeping its orientation (unless `orientation` >= 0) and any
+## fluid in it. For things like a hoe turning dirt into farmland. Returns false if the block doesn't exist.
+func set_block(cell: Vector3i, block_id: StringName, orientation := -1) -> bool:
+	var rid: int = Registry.runtime_of.get(block_id, 0)
+	if rid == 0: return false
+	var old := chunks.get_cell(cell)
+	var o := orientation if orientation >= 0 else Cell.orientation(old)
+	chunks.set_cell(cell, Cell.make(rid, o) | Cell.fluid_only(old))
+	states.refresh(cell)
+	states.refresh_neighbors(cell)
+	return true
 
 func stuck_factor_at(pos: Vector3, height: float) -> Vector3:
 	var f := Vector3.ONE
 	for y in [0.1, height * 0.5, height - 0.1]:
-		var item := grid_map.get_cell_item(grid_map.local_to_map(grid_map.to_local(pos + Vector3(0, y, 0))))
-		if item == GridMap.INVALID_CELL_ITEM: continue
-		var b: BlockDef = _block_for_item(item)
+		var b := block_at_cell(world_to_cell(pos + Vector3(0, y, 0)))
 		if b != null:
 			f = Vector3(minf(f.x, b.move_factor.x), minf(f.y, b.move_factor.y), minf(f.z, b.move_factor.z))
 	return f
@@ -724,7 +751,7 @@ func _update_breaking(delta: float, player: Player) -> void:
 	if t == null or _mob_in_front(t, player) != null:
 		_stop_breaking(player)
 		return
-	var block := _block_for_item(t.item)
+	var block := t.block
 	if block == null or block.hardness < 0.0:
 		_stop_breaking(player)
 		return
@@ -752,7 +779,7 @@ func _update_breaking(delta: float, player: Player) -> void:
 		_stop_breaking(player)
 		f.break_cooldown = 0.25
 		return
-	f.crack.global_position = grid_map.to_global(grid_map.map_to_local(t.cell))
+	f.crack.global_position = cell_center(t.cell)
 	var stage := clampi(int(f.break_progress / needed * CRACK_STAGES), 0, CRACK_STAGES - 1)
 	f.crack_mat.set_shader_parameter("crack_tex", _crack_textures[stage])
 	f.crack.visible = true
@@ -767,43 +794,42 @@ func _tool_tier(block: BlockDef, player: Player) -> int:   # -1 = no matching to
 	return 0 if parts[0] == "golden" else TIERS.find(StringName(parts[0]))
 
 
-## `drop` is false for explosions that destroy a block without leaving anything behind.
-func _break_block(cell: Vector3i, block: BlockDef, player: Variant, drop := true) -> void:
+## `drop` is false for explosions that destroy a block without leaving anything behind; `quiet` skips the sound.
+func _break_block(cell: Vector3i, block: BlockDef, player: Variant, drop := true, quiet := false) -> void:
 	# A multi-cell block (a bed) goes as a whole. Only the cell that was mined drops anything.
-	Sfx.play_at("block/%s/break" % block.sound, grid_map.to_global(grid_map.map_to_local(cell)), self)
+	var center := cell_center(cell)
+	if not quiet: Sfx.play_at("block/%s/break" % block.sound, center, self)
 	for other in states.cells_of(cell):
 		if other == cell: continue
 		states.erase(other)
-		grid_map.set_cell_item(other, GridMap.INVALID_CELL_ITEM)
-		_mark_broken(other)
-		_reveal_neighbors(other)
+		_remove_block(other)
 		states.refresh_neighbors(other)
 	states.erase(cell)
-	grid_map.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
-	_mark_broken(cell)
-	_reveal_neighbors(cell)
+	_remove_block(cell)
 	states.refresh_neighbors(cell)     # fences next to it lose their arm
-	var up := grid_map.get_cell_item(cell + Vector3i.UP)
-	if up != GridMap.INVALID_CELL_ITEM:
-		var up_def := _block_for_item(up)
-		if up_def != null and up_def.id in NEEDS_SUPPORT:
-			_break_block(cell + Vector3i.UP, up_def, player, drop)
+	var up_def := block_at_cell(cell + Vector3i.UP)
+	if up_def != null and up_def.id in NEEDS_SUPPORT:
+		_break_block(cell + Vector3i.UP, up_def, player, drop, quiet)
 	if block.id == &"furnace" and furnaces.has(cell):
 		for stack in furnaces[cell].slots:
-			if stack != null: spawn_drop(stack.id, stack.count, grid_map.to_global(grid_map.map_to_local(cell)), Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
+			if stack != null: spawn_drop(stack.id, stack.count, center, Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
 		furnaces.erase(cell)
 	if block.id == &"chest" and chests.has(cell):
 		for stack in chests[cell].slots:
-			if stack != null: spawn_drop(stack.id, stack.count, grid_map.to_global(grid_map.map_to_local(cell)), Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
+			if stack != null: spawn_drop(stack.id, stack.count, center, Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
 		chests.erase(cell)
 	if player == null: return
 	var can_harvest := player == null or block.req_tier == &"" or _tool_tier(block, player) >= TIERS.find(block.req_tier)
 	if drop and can_harvest and block.drop_id != &"" and player.current_gamemode != Player.Gamemode.CREATIVE:
-		spawn_drop(block.drop_id, randi_range(block.drop_min, block.drop_max), grid_map.to_global(grid_map.map_to_local(cell)), Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
+		spawn_drop(block.drop_id, randi_range(block.drop_min, block.drop_max), center, Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
 		#if block.drop_id != &"" and randi() % 100 < block.drop_chance:
 			#spawn_drop(block.drop_id, 1, grid_map.to_global(grid_map.map_to_local(cell)), Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
 		#if block.drop_id_2 != &"" and randi() % 100 < block.drop_chance_2:
 			#spawn_drop(block.drop_id_2, 1, grid_map.to_global(grid_map.map_to_local(cell)), Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
+
+## Take the block out of a cell. Fluid that was in the cell (a waterlogged fence) stays.
+func _remove_block(cell: Vector3i) -> void:
+	chunks.set_cell(cell, Cell.fluid_only(chunks.get_cell(cell)))
 
 # --- Save / load ------------------------------------------------------------
 func _pack_player(p: Player) -> Dictionary:
@@ -832,7 +858,6 @@ func save_game() -> void:
 		"version": SAVE_VERSION,
 		"chunks": chunks.pack(),
 		"seed": world_seed,
-		"broken": _pack_broken(),
 		"furnaces": furnaces,
 		"chests": chests,
 		"block_states": states.pack(),
@@ -850,16 +875,15 @@ func load_game() -> bool:
 	var f := FileAccess.open(Global.save_path, FileAccess.READ)
 	if f == null: return false
 	var data = f.get_var()
-	if typeof(data) != TYPE_DICTIONARY or not data.get("version", 0) in [3, 4, SAVE_VERSION]:   # older saves just lack the new fields
+	if typeof(data) != TYPE_DICTIONARY or not data.get("version", 0) in [3, 4, 5, SAVE_VERSION]:   # older saves just lack the new fields
 		push_warning("Save file missing or from another version, ignoring it.")
 		return false
 
 	_init_generator(data["seed"])
-	_unpack_broken(data["broken"])
-	if data.has("chunks"):
+	if data["version"] >= 6:
 		chunks.unpack(data["chunks"])
-	else:   # version 3 and 4 saves kept the whole 96x96 world in two lists
-		chunks.import_legacy(data["terrain"], data["fluids"])
+	else:
+		_import_old_save(data)
 	states.unpack(data.get("block_states", {}))
 	day_night.from_dict(data.get("clock", {}))
 
@@ -873,6 +897,19 @@ func load_game() -> bool:
 	for p: Player in players:
 		_restore_saved_player(p)
 	return true
+
+## Versions 3 to 5 stored GridMap cells plus a list of dug-out cells. LegacyImport rebuilds real chunks from them:
+## it regenerates each changed chunk from the seed, then applies the dug-out cells and the stored blocks and fluids.
+## (Version 3 and 4 kept the whole world in two lists; version 5 kept per-chunk snapshots.)
+func _import_old_save(data: Dictionary) -> void:
+	var snapshots: Dictionary
+	if data.has("chunks"):
+		snapshots = data["chunks"]
+	else:
+		snapshots = LegacyImport.snapshots_from_lists(data["terrain"], data["fluids"])
+	var cell_for_mesh := func(mesh_name: String, orientation: int) -> int:
+		return BlockLookup.cell_for_mesh(mesh_name, orientation, Registry.blocks_by_mesh, Registry.runtime_of)
+	chunks.import_legacy(snapshots, data.get("broken", PackedInt32Array()), grid_map.mesh_library, fluids_map.mesh_library, cell_for_mesh)
 
 ## Puts a player at the world spawn, then applies their saved data if this slot has any.
 ## Used for loading a save and for players who join later.
@@ -900,12 +937,10 @@ func _restore_saved_player(p: Player) -> void:
 func _init_generator(p_seed: int) -> void:
 	world_seed = p_seed
 	generator = TerrainGenerator.new(world_seed, SEA_LEVEL)
-	chunks.setup(self, generator, grid_map, fluids_map)             # empties the GridMaps
+	chunks.setup(generator, models, Registry.runtime_blocks, Registry.runtime_of)   # drops every loaded chunk
 	BiomeTint.setup(generator, [grid_map.mesh_library])             # before any chunk loads: they fill its texture in
 
 func generate_world() -> void:
-	_broken.clear()
-	_broken_by_chunk.clear()
 	furnaces.clear()
 	chests.clear()
 	states.clear()
@@ -916,71 +951,27 @@ func generate_world() -> void:
 		player.global_position = world_spawn
 		player.bed_spawn = NO_CELL
 
-func _pack_broken() -> PackedInt32Array:
-	var out := PackedInt32Array()
-	for c: Vector3i in _broken:
-		out.append(c.x); out.append(c.y); out.append(c.z)
-	return out
-
-func _unpack_broken(packed: PackedInt32Array) -> void:
-	_broken.clear()
-	_broken_by_chunk.clear()
-	for i in range(0, packed.size(), 3):
-		_index_broken(Vector3i(packed[i], packed[i + 1], packed[i + 2]))
-
-func _index_broken(cell: Vector3i) -> void:
-	_broken[cell] = true
-	var c := ChunkManager.chunk_of_cell(cell)
-	if not _broken_by_chunk.has(c):
-		_broken_by_chunk[c] = {}
-	_broken_by_chunk[c][cell] = true
-
-## A cell the player dug out. Remembered so natural terrain never grows back into it, and the chunk is
-## marked changed so it gets saved.
-func _mark_broken(cell: Vector3i) -> void:
-	_index_broken(cell)
-	chunks.mark_dirty(cell)
-
-## Digging exposes cells we skipped when generating. Put the natural terrain back around the hole.
-## `only_chunk` limits it to one chunk (used when a chunk loads next to an old hole).
-func _reveal_neighbors(cell: Vector3i, only_chunk := ChunkManager.NONE) -> void:
-	for n in NEIGHBORS:
-		var c := cell + n
-		if c.y < MIN_BUILD_HEIGHT or _broken.has(c): continue
-		var c_chunk := ChunkManager.chunk_of_cell(c)
-		if not chunks.is_loaded(c_chunk): continue            # not here right now: it reveals itself when it loads
-		if only_chunk != ChunkManager.NONE and c_chunk != only_chunk: continue
-		if grid_map.get_cell_item(c) != GridMap.INVALID_CELL_ITEM: continue
-		var block_name := generator.block_at(c.x, c.y, c.z)
-		if block_name == &"": continue
-		var item := grid_map.mesh_library.find_item_by_name(String(block_name))
-		if item != GridMap.INVALID_CELL_ITEM:
-			grid_map.set_cell_item(c, item)
-
-## A freshly loaded chunk doesn't know about holes the player dug in the chunks next to it while it was away.
-func _reveal_from_neighbors(chunk: Vector2i) -> void:
-	for off: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
-		var holes: Dictionary = _broken_by_chunk.get(chunk + off, {})
-		for cell: Vector3i in holes:
-			_reveal_neighbors(cell, chunk)
-
-
 # --- Chunks coming and going ----------------------------------------------------------------------------------
+
+var _fresh_chunks := {}   # chunks generated from the seed that haven't had their animals yet (they spawn once the ground exists)
 
 func _on_chunk_loaded(chunk: Vector2i, fresh: bool) -> void:
 	BiomeTint.bake_chunk(chunk)
-	_reveal_from_neighbors(chunk)
-	for cell: Vector3i in states.data.keys():      # lit furnaces, door poses, fence arms
-		if ChunkManager.chunk_of_cell(cell) == chunk:
-			states.refresh(cell)
+	states.refresh_chunk(chunk, not fresh)         # lit furnaces, door poses and fence arms (a fresh chunk can't have fences)
+	if fresh:
+		_fresh_chunks[chunk] = true
+
+## The chunk is drawn and has collision: now things can safely stand on it.
+func _on_chunk_ready(chunk: Vector2i) -> void:
 	for d in get_children():                       # items that were waiting here can fall again
 		if d is DroppedItem and d.has_meta(&"chunk_frozen") and chunks.chunk_of_pos(d.global_position) == chunk:
 			d.freeze = false
 			d.remove_meta(&"chunk_frozen")
-	if fresh:
+	if _fresh_chunks.erase(chunk):
 		_spawn_animals(chunk)
 
 func _on_chunk_unloading(chunk: Vector2i) -> void:
+	_fresh_chunks.erase(chunk)
 	for m: Node3D in get_tree().get_nodes_in_group("mobs"):
 		if chunks.chunk_of_pos(m.global_position) == chunk:
 			m.queue_free()
@@ -988,39 +979,33 @@ func _on_chunk_unloading(chunk: Vector2i) -> void:
 		if d is DroppedItem and chunks.chunk_of_pos(d.global_position) == chunk:
 			d.freeze = true
 			d.set_meta(&"chunk_frozen", true)
-	for cell: Vector3i in states.data.keys():      # overlays (fence arms) are nodes, not cells, so they need removing
-		if ChunkManager.chunk_of_cell(cell) == chunk:
-			states._remove_overlay(cell)
+	states.remove_overlays_in_chunk(chunk)         # overlays (fence arms) are nodes, not cells, so they need removing
 
 
 # --- Looking at the world (used by mobs and the spawner) -----------------------------------------------
-# The terrain GridMap leaves out buried blocks, so "empty cell" does NOT mean "air". These helpers
-# answer properly by also asking the generator what natural terrain would be there.
+# Every block of a loaded chunk is stored, so these just read the cells.
 
 const NO_Y := -999999
 ## Solid blocks that still let light through (so the sky counts as "visible" through them).
 const SEE_THROUGH := [&"glass", &"ice"]
 
-## The world has no edge now. "In bounds" means "its chunk is loaded", so mobs treat the unloaded distance
-## as a wall and the spawner only picks spots that exist.
+## The world has no edge now. "In bounds" means "its chunk is loaded and drawn", so mobs treat the unloaded distance
+## (and chunks that are still being built, which have no collision yet) as a wall, and the spawner only picks spots
+## that exist.
 func in_world_bounds(x: int, z: int) -> bool:
-	return chunks != null and chunks.is_loaded_at(x, z)
+	return chunks != null and chunks.is_ready_at(x, z)
 
 ## Would this cell stop a walking body? Plants and torches don't; stone, logs and leaves do.
 func is_solid_at(cell: Vector3i) -> bool:
-	var item := grid_map.get_cell_item(cell)
-	if item != GridMap.INVALID_CELL_ITEM:
-		var b := _block_for_item(item)
+	var v := chunks.get_cell(cell)
+	if v & Cell.ID_MASK != 0:
+		var b := BlockLookup.block_of(v, Registry.runtime_blocks)
 		return b == null or not b.id in NEEDS_SUPPORT
-	if cell.y < MIN_BUILD_HEIGHT: return true
-	if _broken.has(cell) or not in_world_bounds(cell.x, cell.z): return false
-	return generator.block_at(cell.x, cell.y, cell.z) != &""
+	return cell.y < MIN_BUILD_HEIGHT     # below the world is solid; anything unloaded is open
 
 func is_opaque_at(cell: Vector3i) -> bool:
 	if not is_solid_at(cell): return false
-	var item := grid_map.get_cell_item(cell)
-	if item == GridMap.INVALID_CELL_ITEM: return true    # buried natural terrain
-	var b := _block_for_item(item)
+	var b := block_at_cell(cell)
 	return b == null or not b.id in SEE_THROUGH
 
 ## How many opaque blocks sit above `cell` (counting stops at `limit`, since that's all callers need).
@@ -1071,31 +1056,26 @@ func spawn_mob(id: StringName, pos: Vector3) -> Mob:
 
 # --- Explosions ---------------------------------------------------------------------------------------------
 
-## Blow a round hole. Bedrock (hardness < 0) survives. About a third of destroyed blocks drop.
+## Blow a round hole. Bedrock (hardness < 0) survives. About a third of destroyed blocks drop, up to a dozen items,
+## and only one sound plays instead of one per block.
 func explode(center: Vector3, radius := 3.0) -> void:
 	Sfx.play_at("random/explode", center, self, 6.0, 0.15)
 	spawn_puff(center, 40, Color(0.6, 0.6, 0.6, 0.9), 4.0, 0.6)
 	var c := world_to_cell(center)
 	var r := ceili(radius)
+	var drops_left := 12
 	for dx in range(-r, r + 1):
 		for dy in range(-r, r + 1):
 			for dz in range(-r, r + 1):
 				if Vector3(dx, dy, dz).length() > radius: continue
 				var cell := c + Vector3i(dx, dy, dz)
 				if cell.y < MIN_BUILD_HEIGHT or cell.y > MAX_BUILD_HEIGHT: continue
-				var item := grid_map.get_cell_item(cell)
-				if item != GridMap.INVALID_CELL_ITEM:
-					var b := _block_for_item(item)
-					if b != null and b.hardness >= 0.0:
-						_break_block(cell, b, null, randf() < 0.3)
-				elif not _broken.has(cell) and in_world_bounds(cell.x, cell.z):
-					# Buried natural terrain isn't in the GridMap; dig it out "virtually" and
-					# let _reveal_neighbors draw the new crater wall.
-					var natural := generator.block_at(cell.x, cell.y, cell.z)
-					var nb := Registry.get_block(natural)
-					if natural != &"" and (nb == null or nb.hardness >= 0.0):
-						_mark_broken(cell)
-						_reveal_neighbors(cell)
+				if not chunks.is_loaded_at(cell.x, cell.z): continue
+				var b := block_at_cell(cell)
+				if b != null and b.hardness >= 0.0:
+					var drop := drops_left > 0 and randf() < 0.3
+					if drop: drops_left -= 1
+					_break_block(cell, b, null, drop, true)
 				set_fluid_if(cell, &"")    # water and lava in the way are blown away too
 	# Whoever is nearby gets hurt, less the further they are.
 	var reach := radius * 2.0
@@ -1122,37 +1102,23 @@ func set_fluid_if(cell: Vector3i, kind: StringName) -> void:
 const BUCKET_FILLED := {&"water_bucket": &"water", &"lava_bucket": &"lava"}
 
 func fluid_kind_at_cell(cell: Vector3i) -> StringName:
-	var item := fluids_map.get_cell_item(cell)
-	if item == GridMap.INVALID_CELL_ITEM: return &""
-	match fluids_map.mesh_library.get_item_name(item):
-		"water", "water_surface": return &"water"
-		"lava": return &"lava"
-	return &""
+	var v := chunks.get_cell(cell)
+	if not Cell.has_fluid(v): return &""
+	return &"lava" if Cell.fluid_is_lava(v) else &"water"
 
-## Put `kind` (&"water", &"lava", or &"" to empty it) in a cell and keep the column's surface correct:
-## only the TOP water cell is drawn (as the thin surface plane), so the cell below must change when
-## something is added or removed above it.
+## Put `kind` (&"water", &"lava", or &"" to empty it) in a cell. Whether it's drawn as a full block or a thin
+## surface is decided by the mesher from what is above it, so nothing else needs fixing up.
 func set_fluid(cell: Vector3i, kind: StringName) -> void:
-	chunks.mark_dirty(cell)
-	var lib := fluids_map.mesh_library
-	var water_id := lib.find_item_by_name("water")
-	var surface_id := lib.find_item_by_name("water_surface")
+	var v := chunks.get_cell(cell)
 	match kind:
-		&"":
-			fluids_map.set_cell_item(cell, GridMap.INVALID_CELL_ITEM)
-		&"lava":
-			fluids_map.set_cell_item(cell, lib.find_item_by_name("lava"))
-		&"water":
-			var covered := fluid_kind_at_cell(cell + Vector3i.UP) == &"water"
-			fluids_map.set_cell_item(cell, water_id if covered else surface_id)
-	var below := cell + Vector3i.DOWN
-	if fluid_kind_at_cell(below) == &"water":
-		var capped := fluid_kind_at_cell(cell) == &"water"
-		fluids_map.set_cell_item(below, water_id if capped else surface_id)
+		&"": v = Cell.with_fluid(v, 0)
+		&"water": v = Cell.with_fluid(v, Cell.FLUID_FULL, false)
+		&"lava": v = Cell.with_fluid(v, Cell.FLUID_FULL, true)
+	chunks.set_cell(cell, v)
 
 ## The fluid cell the player is pointing at, unless solid terrain is in the way.
 func _targeted_fluid(player: Player) -> VoxelRaycast.Hit:
-	var fh := VoxelRaycast.cast_ray(fluids_map, player.get_eye_position(), player.get_look_direction(), player.reach)
+	var fh := VoxelRaycast.cast_ray(chunks, player.get_eye_position(), player.get_look_direction(), player.reach, true)
 	if fh == null: return null
 	var t := get_targeted_block(player)
 	if t != null and t.distance <= fh.distance: return null
@@ -1195,16 +1161,16 @@ func _use_bucket(player: Player) -> bool:
 		cell = fh.cell                # pouring into/onto a fluid: replace it
 	elif target != null:
 		cell = target.place_cell
-		var hit_block := _block_for_item(target.item)
+		var hit_block := target.block
 		if kind == &"water" and hit_block != null and BlockRules.is_waterloggable(hit_block):
 			cell = target.cell        # waterlog the fence you're pointing at instead of the air beside it
 	else:
 		return true                   # nothing to pour onto
 	if not _in_build_limits(cell, player): return true
 
-	var occupant := grid_map.get_cell_item(cell)
-	if occupant != GridMap.INVALID_CELL_ITEM:
-		var ob := _block_for_item(occupant)
+	var occupant := chunks.get_cell(cell)
+	if occupant & Cell.ID_MASK != 0:
+		var ob := block_at_cell(cell)
 		if kind != &"water" or ob == null or not BlockRules.is_waterloggable(ob):
 			return true               # a solid block is there (only water can share a cell, and only with a fence-like block)
 	var existing := fluid_kind_at_cell(cell)
@@ -1212,10 +1178,9 @@ func _use_bucket(player: Player) -> bool:
 	if existing != &"":               # water meets lava: the cell turns to stone
 		set_fluid(cell, &"")
 		var stone := &"obsidian" if kind == &"water" else &"cobblestone"
-		var stone_id := grid_map.mesh_library.find_item_by_name(String(stone))
-		if stone_id != GridMap.INVALID_CELL_ITEM:
-			grid_map.set_cell_item(cell, stone_id)
-			chunks.mark_dirty(cell)
+		var stone_rid: int = Registry.runtime_of.get(stone, 0)
+		if stone_rid != 0:
+			chunks.set_cell(cell, Cell.make(stone_rid))
 	else:
 		set_fluid(cell, kind)
 	if not creative: _swap_held(&"bucket", player)
@@ -1259,7 +1224,7 @@ func _is_bed(cell: Vector3i) -> bool:
 func _respawn_point(player: Player) -> Vector3:
 	if player.bed_spawn != NO_CELL:
 		if _is_bed(player.bed_spawn):
-			return grid_map.to_global(grid_map.map_to_local(player.bed_spawn)) + Vector3.UP * 1.0
+			return cell_center(player.bed_spawn) + Vector3.UP * 1.0
 		player.hud._chat_print("Your home bed was missing or obstructed.")
 		player.bed_spawn = NO_CELL
 	return world_spawn

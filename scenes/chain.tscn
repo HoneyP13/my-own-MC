@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ce7cm6dg8o736"]
+
+[ext_resource type="Texture2D" uid="uid://bbt0w8lippa80" path="res://assets/textures/block/iron_chain.png" id="1_kju67"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eg0p3"]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_kju67")
+uv1_scale = Vector3(0.188, 1, 1)
+uv1_offset = Vector3(0.188, 0, 0)
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_ogq8d"]
+material = SubResource("StandardMaterial3D_eg0p3")
+size = Vector2(0.188, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r1vlr"]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_kju67")
+uv1_scale = Vector3(0.188, 1, 1)
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_i8vwp"]
+material = SubResource("StandardMaterial3D_r1vlr")
+size = Vector2(0.188, 1)
+
+[node name="Chain" type="Node3D" unique_id=1366882045]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=837713739]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.5, 0)
+mesh = SubResource("QuadMesh_ogq8d")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=92413805]
+transform = Transform3D(0.7071067, 0, 0.70710677, 0, 1, 0, -0.7071067, 0, 0.70710677, 0, 0.5, 0)
+mesh = SubResource("QuadMesh_i8vwp")

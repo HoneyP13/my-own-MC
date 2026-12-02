@@ -2,13 +2,17 @@
 extends Node
 
 
-var runtime_blocks: Array = [null]   # runtime id -> BlockDef (0 = air)
-var runtime_of := {}                 # block id -> runtime id
 var items := {}            # StringName -> ItemDef
 var blocks := {}           # StringName -> BlockDef
 var blocks_by_mesh := {}   # mesh name -> BlockDef (to go from a hit cell back to its def)
 
-var items_by_tag := {}     # ItemDef.Tag -> Array[StringName]: every item that carries that tag
+## What a chunk stores for a block: a small integer, 0 = air. Index = runtime id.
+## These numbers are NOT stable between versions of the game (adding a block shifts them), so saves
+## store a table of names next to the chunks and remap on load; never save a runtime id anywhere else.
+var runtime_blocks: Array = [null]   # runtime id -> BlockDef
+var runtime_of := {}                 # block id -> runtime id
+
+var items_by_tag := {}     # tag name (&"#planks") -> Array[StringName]: every item that carries that tag
 
 func _ready() -> void:
 	_load_dir("res://data/items", items)
@@ -22,25 +26,28 @@ func _build_indexes() -> void:
 	blocks_by_mesh.clear()
 	for b in blocks.values():
 		blocks_by_mesh[b.mesh_name] = b
+	runtime_blocks = [null]
+	runtime_of.clear()
+	var ids := blocks.keys()
+	ids.sort()
+	for id in ids:
+		runtime_of[id] = runtime_blocks.size()
+		runtime_blocks.append(blocks[id])
 	items_by_tag.clear()
 	for def: ItemDef in items.values():
 		for t in def.tags:
-			if not items_by_tag.has(t):
-				items_by_tag[t] = []
-			items_by_tag[t].append(def.id)
-	runtime_blocks = [null]
-	runtime_of.clear()
-	var keys := blocks.keys()
-	keys.sort()
-	for id in keys:
-		runtime_of[id] = runtime_blocks.size()
-		runtime_blocks.append(blocks[id])
+			var key := StringName(t)
+			if not items_by_tag.has(key):
+				items_by_tag[key] = []
+			items_by_tag[key].append(def.id)
 
 func _load_dir(path: String, into: Dictionary) -> void:
 	for f in DirAccess.get_files_at(path):
 		f = f.trim_suffix(".remap")          # exported builds rename resources
 		if not f.ends_with(".tres"): continue
 		var res = load(path + "/" + f)
+		if res is ItemDef and res.display_name == "":
+			res.display_name = String(res.id).capitalize()    # a blank name means "make it from the id"
 		into[res.id] = res
 
 
@@ -58,17 +65,16 @@ func get_block_by_mesh_name(mesh_name: String) -> BlockDef:
 
 # --- Tags ------------------------------------------------------------------------------------------------
 # A recipe slot, a SMELTING entry or a FUEL entry is keyed EITHER by an item id (&"stick": exactly that item)
-# OR by an ItemDef.Tag (ItemDef.Tag.PLANKS: any item that carries that tag). A tag is an enum, which is an
-# int, so both kinds of key can sit in one dictionary: typeof(key) tells them apart.
-# Never write `if key:` on a key. The first tag in the enum is 0, and 0 is falsy.
+# OR by a tag (ItemDef.Tag.PLANKS, which is &"#planks": any item that carries that tag). Tags always start with
+# "#" and item ids never do, so both kinds of key can sit in one dictionary and is_tag() tells them apart.
 
 func is_tag(key: Variant) -> bool:
-	return typeof(key) == TYPE_INT
+	return (key is StringName or key is String) and String(key).begins_with("#")
 
 
-func has_tag(item_id: StringName, tag: int) -> bool:
+func has_tag(item_id: StringName, tag: StringName) -> bool:
 	var def: ItemDef = items.get(item_id)
-	return def != null and tag in def.tags
+	return def != null and def.has_tag(tag)
 
 
 ## Does this item satisfy a recipe/table key (an item id or a tag)?
@@ -140,7 +146,7 @@ func _check_key(key: Variant, where: String, warned: Dictionary, problems: Array
 	if is_tag(key):
 		if not items_by_tag.has(key):
 			warned[key] = true
-			problems.append("%s uses the tag %s, but no item carries that tag" % [where, ItemDef.Tag.find_key(key)])
+			problems.append("%s uses the tag %s, but no item carries that tag" % [where, key])
 	elif not items.has(key):
 		warned[key] = true
 		problems.append("%s uses '%s', which is not an item" % [where, key])

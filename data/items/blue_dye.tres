@@ -8,4 +8,5 @@ script = ExtResource("1_qgm0k")
 id = &"blue_dye"
 display_name = "blue dye"
 icon = ExtResource("1_b1vjo")
+tags = Array[int]([62, 23, 157, 108, 191, 0])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

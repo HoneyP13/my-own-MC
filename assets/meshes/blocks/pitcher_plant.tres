@@ -6,6 +6,7 @@
 render_priority = 0
 shader = ExtResource("1_lolrd")
 shader_parameter/grow_amount = 0.0
+shader_parameter/diagonal = false
 
 [resource]
 material = SubResource("ShaderMaterial_qxlbd")
