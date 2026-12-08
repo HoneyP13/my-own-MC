@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cgbxjcj8jhh2s"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_n25of"]
+
+[resource]
+script = ExtResource("1_n25of")
+id = &"beacon"
+mesh_name = "beacon"
+drop_min = 0
+drop_id = &"beacon"
+tool_kind = &"pickaxe"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

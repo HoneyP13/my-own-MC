@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://dif8tx88iqh7k"]
 
 [ext_resource type="Material" uid="uid://dwkw170qanvtg" path="res://assets/materials/skeleton_mat.tres" id="1_ceu7g"]
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_m1fgu"]
 [ext_resource type="Texture2D" uid="uid://dmc2t1f347i6k" path="res://assets/models/skeleton_model_0.png" id="1_nhj3x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u8qvx"]
@@ -238,7 +239,32 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_dk7x0")
 
-[node name="blockbench_export" type="Node3D" unique_id=2103076798]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ogq8d"]
+size = Vector3(0.6, 1.9499999, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3082"]
+size = Vector3(0.6, 0.025, 0.6)
+
+[node name="skeleton" type="CharacterBody3D" unique_id=375280111 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_m1fgu")
+mob_id = &"skeleton"
+max_health = 10
+walking_speed = 2.0
+drop_id_1 = &"bone"
+drop_chance_1 = 0.8
+drop_id_2 = &"bow"
+drop_chance_2 = 0.05
+drop_id_3 = &"arrow"
+drop_chance_3 = 0.1
+behavior = 2
+model_node = NodePath(".")
+head_pivot = NodePath("Head2")
+FL_pivot = NodePath("LeftArm2")
+FR_pivot = NodePath("RightArm2")
+BL_pivot = NodePath("LeftLeg2")
+BR_pivot = NodePath("RightLeg2")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyelvl")
 
 [node name="waist" type="Node3D" parent="." unique_id=389289184]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -261,7 +287,6 @@ mesh = SubResource("ArrayMesh_4612v")
 
 [node name="Head Layer" type="MeshInstance3D" parent="Head2" unique_id=258979438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
-visible = false
 material_override = ExtResource("1_ceu7g")
 mesh = SubResource("ArrayMesh_8db27")
 
@@ -299,3 +324,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0.75, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.75, 0)
 material_override = ExtResource("1_ceu7g")
 mesh = SubResource("ArrayMesh_q6ivx")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=1212464764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97499996, 0)
+shape = SubResource("BoxShape3D_ogq8d")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyelvl" type="CollisionShape3D" parent="." unique_id=369579395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.72, 0)
+shape = SubResource("BoxShape3D_r3082")
+debug_color = Color(1, 0, 0, 1)

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bnx0c2qaomgft"]
 
-[ext_resource type="Texture2D" uid="uid://bo2sr3a0u8sw" path="res://assets/textures/block/stripped_pale_oak_log_top.png" id="1_p30wy"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ky74g"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ky74g"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_ky74g")
 block_id = &"stripped_pale_oak_log"
 id = &"stripped_pale_oak_log"
 display_name = "Stripped Pale Oak Log"
-icon = ExtResource("1_p30wy")
-tags = Array[int]([126])
+tags = Array[String](["#pale_oak_logs", "#logs_that_burn", "#logs"])

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cl03qq7v3l7p4"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_f5ru1"]
+
+[resource]
+script = ExtResource("1_f5ru1")
+id = &"basalt"
+mesh_name = "basalt"
+drop_id = &"basalt"
+tool_kind = &"pickaxe"
+req_tier = &"0"
+break_sound = "dig/stone"
+use_sound = "basalt"

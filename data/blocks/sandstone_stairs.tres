@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dox87k55rjkqy"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_l4odb"]
+
+[resource]
+script = ExtResource("1_l4odb")
+id = &"sandstone_stairs"
+mesh_name = "sandstone_stairs"
+drop_id = &"sandstone_stairs"
+hardness = 1.5
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 6.0
+waterloggable = true
+kind = &"stairs"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

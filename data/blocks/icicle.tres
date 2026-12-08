@@ -6,3 +6,7 @@
 script = ExtResource("1_fnq1q")
 id = &"icicle"
 mesh_name = "icicle"
+drop_id = &"icicle"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

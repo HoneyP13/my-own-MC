@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bowa56gbr1e3c"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_e84l6"]
+
+[resource]
+script = ExtResource("1_e84l6")
+id = &"honey_block"
+mesh_name = "honey_block"
+drop_id = &"honey_block"
+transparent = true
+break_sound = "dig/stone"

@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dnwvvcyrwmuyg"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_0wws0"]
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_e3gji"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_e3gji"]
 
 [resource]
 script = ExtResource("1_0wws0")
 block_id = &"light_gray_carpet"
 id = &"light_gray_carpet"
 display_name = "light_gray_carpet"
-icon = ExtResource("1_e3gji")
-tags = Array[int]([203])
+tags = Array[String](["#wool_carpets", "#dampens_vibrations"])

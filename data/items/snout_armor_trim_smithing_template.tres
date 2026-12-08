@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dnifdk0deuq1p"]
 
 [ext_resource type="Texture2D" uid="uid://ewe6imvwavmy" path="res://assets/textures/item/snout_armor_trim_smithing_template.png" id="1_6paah"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_r7nqd"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_r7nqd"]
 
 [resource]
 script = ExtResource("2_r7nqd")

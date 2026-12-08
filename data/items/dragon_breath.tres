@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bjua7pahb0l7n"]
 
 [ext_resource type="Texture2D" uid="uid://bty8iyu7jw07j" path="res://assets/textures/item/dragon_breath.png" id="1_wmuyo"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_75c7l"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_75c7l"]
 
 [resource]
 script = ExtResource("2_75c7l")

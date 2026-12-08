@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://h0dy5np5just"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_hd5a0"]
+
+[resource]
+script = ExtResource("1_hd5a0")
+id = &"nether_portal"
+mesh_name = "nether_portal"
+drop_id = &"nether_portal"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

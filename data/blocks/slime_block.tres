@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c7rcagxdfu2gv"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_kejmc"]
+
+[resource]
+script = ExtResource("1_kejmc")
+id = &"slime_block"
+mesh_name = "slime_block"
+drop_id = &"slime_block"
+transparent = true
+break_sound = "dig/stone"

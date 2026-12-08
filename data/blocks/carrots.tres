@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c378k7g5j6ypd"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ylh0a"]
+
+[resource]
+script = ExtResource("1_ylh0a")
+id = &"carrots"
+mesh_name = "carrots"
+drop_id = &"carrots"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

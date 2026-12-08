@@ -6,3 +6,5 @@
 script = ExtResource("1_fhvxp")
 id = &"granite"
 mesh_name = "granite"
+drop_id = &"granite"
+break_sound = "dig/stone"

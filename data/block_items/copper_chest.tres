@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dih0n2tmkg8ik"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_4ab8l"]
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_asy8h"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_vyldy"]
 
 [resource]
 script = ExtResource("1_4ab8l")
 block_id = &"copper_chest"
 id = &"copper_chest"
 display_name = "Copper Chest"
-icon = ExtResource("1_asy8h")
+tags = Array[String](["#copper_chests"])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cnqvxus7fpgsh"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_dmria"]
+
+[resource]
+script = ExtResource("1_dmria")
+id = &"potted_crimson_fungus"
+mesh_name = "potted_crimson_fungus"
+drop_id = &"potted_crimson_fungus"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

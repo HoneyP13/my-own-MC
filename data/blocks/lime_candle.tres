@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://yrdgi1wom7h0"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_2t5l4"]
+
+[resource]
+script = ExtResource("1_2t5l4")
+id = &"lime_candle"
+mesh_name = "lime_candle"
+drop_id = &"lime_candle"
+hardness = 0.1
+tool_kind = &"any"
+blast_resistance = 0.1
+transparent = true
+waterloggable = true
+kind = &"candles"
+full_cube = false
+break_sound = "dig/stone"

@@ -6,4 +6,5 @@
 script = ExtResource("1_c7rbi")
 id = &"chiseled_polished_blackstone"
 mesh_name = "chiseled_polished_blackstone"
-hardness = 1.5
+drop_id = &"chiseled_polished_blackstone"
+break_sound = "dig/stone"

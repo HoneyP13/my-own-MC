@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cnx3eix08re5u"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_iu0dr"]
+
+[resource]
+script = ExtResource("1_iu0dr")
+id = &"glow_lichen"
+mesh_name = "glow_lichen"
+drop_id = &"glow_lichen"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

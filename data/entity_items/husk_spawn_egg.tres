@@ -1,7 +1,11 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b6jrwx3jfo4ei"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_muddc"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_05o4f"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_muddc"]
+[ext_resource type="Texture2D" uid="uid://bt88c2dfhmw3q" path="res://assets/textures/item/husk_spawn_egg.png" id="2_cw1s6"]
 
 [resource]
 script = ExtResource("1_muddc")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+id = &"husk_spawn_egg"
+display_name = "husk_spawn_egg"
+icon = ExtResource("2_cw1s6")

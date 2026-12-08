@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bhijtvo1ithr0"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_mkp4f"]
 [ext_resource type="Texture2D" uid="uid://bdspw24ce3tyg" path="res://assets/textures/item/music_disc_precipice.png" id="1_ybd2e"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_mkp4f"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_mkp4f"]
 
 [resource]
 script = ExtResource("2_mkp4f")
 id = &"music_disc_precipice"
 display_name = "Music Disc Precipice"
 icon = ExtResource("1_ybd2e")
+max_stack = 1

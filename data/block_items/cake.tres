@@ -1,7 +1,13 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cch3kuu6pref4"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_avx1j"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_h3q6n"]
+[ext_resource type="Texture2D" uid="uid://djcpx31jins0b" path="res://assets/textures/item/cake.png" id="2_e7xgw"]
 
 [resource]
 script = ExtResource("1_h3q6n")
+block_id = &"cake"
+id = &"cake"
+display_name = "cake"
+icon = ExtResource("2_e7xgw")
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

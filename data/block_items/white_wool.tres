@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dqlk2s0xs2mmu"]
 
-[ext_resource type="Texture2D" uid="uid://1hjmwoo3kwck" path="res://assets/textures/block/white_wool.png" id="1_20k4b"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_fb0oc"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_fb0oc"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_qhki5"]
 
 [resource]
 script = ExtResource("2_fb0oc")
 block_id = &"white_wool"
 id = &"white_wool"
 display_name = "White Wool"
-icon = ExtResource("1_20k4b")
-tags = Array[int]([202])
+icon = ExtResource("2_qhki5")
+tags = Array[String](["#wool", "#dampens_vibrations"])

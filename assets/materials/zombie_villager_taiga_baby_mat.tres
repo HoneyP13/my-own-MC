@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bkxemogxk85td"]
+
+[ext_resource type="Texture2D" uid="uid://ccbdfl1rrwu4h" path="res://assets/textures/entity/villager/baby/taiga.png" id="1_p8dd5"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_p8dd5")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

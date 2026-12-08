@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b3la8ux2qdkux"]
 
-[ext_resource type="Texture2D" uid="uid://mhgl4bee3dhu" path="res://assets/textures/block/bedrock.png" id="1_3lj84"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_3lj84"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_j47pa"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_j47pa")
 block_id = &"bedrock"
 id = &"bedrock"
 display_name = "Bedrock"
-icon = ExtResource("1_3lj84")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://drrvwngno3qj1"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_cpu4s"]
+
+[resource]
+script = ExtResource("1_cpu4s")
+id = &"powered_rail"
+mesh_name = "powered_rail"
+drop_id = &"powered_rail"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

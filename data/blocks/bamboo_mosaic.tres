@@ -6,3 +6,8 @@
 script = ExtResource("1_q7eop")
 id = &"bamboo_mosaic"
 mesh_name = "bamboo_mosaic"
+drop_id = &"bamboo_mosaic"
+step_sound = "block/bamboo_wood/step"
+place_sound = "block/bamboo/place"
+hit_sound = "block/bamboo/hit"
+break_sound = "block/bamboo_wood/break"

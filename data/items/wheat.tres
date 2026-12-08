@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bdyjtitr8x2dn"]
 
 [ext_resource type="Texture2D" uid="uid://m6o1iteev78i" path="res://assets/textures/item/wheat.png" id="1_5hqkh"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_11lrc"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_11lrc"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_503lh"]
 
 [resource]
 script = ExtResource("1_11lrc")
 id = &"wheat"
 display_name = "wheat"
 icon = ExtResource("1_5hqkh")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#cow_food", "#sheep_food"])

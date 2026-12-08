@@ -6,3 +6,11 @@
 script = ExtResource("1_u6k6u")
 id = &"fern"
 mesh_name = "fern"
+drop_id = &"fern"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

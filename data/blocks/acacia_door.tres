@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bl3jd1mfnc2c3"]
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dsew1kncixc2k"]
 
-[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_khxno"]
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_lwiuv"]
 
 [resource]
-script = ExtResource("1_khxno")
+script = ExtResource("1_lwiuv")
 id = &"acacia_door"
 mesh_name = "acacia_door"
 drop_id = &"acacia_door"
@@ -11,5 +11,10 @@ hardness = 3.0
 tool_kind = &"axe"
 blast_resistance = 3.0
 transparent = true
-sound = &"wood"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+kind = &"door"
+full_cube = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"
+use_sound = "block/wooden_door"

@@ -1,12 +1,17 @@
-[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://jpe0dmvphl5m"]
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bce0tnuihexhd"]
 
-[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_sm6cd"]
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_pxtrm"]
 
 [resource]
-script = ExtResource("1_sm6cd")
+script = ExtResource("1_pxtrm")
 id = &"red_stained_glass"
 mesh_name = "red_stained_glass"
+drop_min = 0
 drop_id = &"red_stained_glass"
-tool_kind = &"pickaxe"
+hardness = 0.3
+tool_kind = &"any"
+blast_resistance = 0.3
+transparent = true
+waterloggable = true
 needs_silk_touch = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+break_sound = "random/glass"

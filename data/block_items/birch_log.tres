@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dr7lvkmdaanp3"]
 
-[ext_resource type="Texture2D" uid="uid://ce3o08v4obdc5" path="res://assets/textures/block/birch_log.png" id="1_xp45t"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4771g"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4771g"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_4771g")
 block_id = &"birch_log"
 id = &"birch_log"
 display_name = "Birch Log"
-icon = ExtResource("1_xp45t")
-tags = Array[int]([12, 107])
+tags = Array[String](["#birch_logs", "#logs_that_burn", "#logs"])

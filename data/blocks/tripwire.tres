@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://xrrutmnl0luf"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ttk3o"]
+
+[resource]
+script = ExtResource("1_ttk3o")
+id = &"tripwire"
+mesh_name = "tripwire"
+drop_id = &"tripwire"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

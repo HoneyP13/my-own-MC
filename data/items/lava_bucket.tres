@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://23rld2ei1hxj"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_g2nmf"]
 [ext_resource type="Texture2D" uid="uid://df6w8r6imyqrv" path="res://assets/textures/item/lava_bucket.png" id="1_m8ii8"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_g2nmf"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_g2nmf"]
 
 [resource]
 script = ExtResource("2_g2nmf")
@@ -9,5 +10,3 @@ id = &"lava_bucket"
 display_name = "lava bucket"
 icon = ExtResource("1_m8ii8")
 max_stack = 1
-item_type = 8
-metadata/_custom_type_script = "uid://cu3dgxq723uac"

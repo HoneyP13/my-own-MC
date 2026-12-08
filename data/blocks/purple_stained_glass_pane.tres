@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cgphmbca4i11x"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_fithe"]
+
+[resource]
+script = ExtResource("1_fithe")
+id = &"purple_stained_glass_pane"
+mesh_name = "purple_stained_glass_pane"
+drop_min = 0
+drop_id = &"purple_stained_glass_pane"
+hardness = 0.3
+tool_kind = &"any"
+blast_resistance = 0.3
+transparent = true
+waterloggable = true
+needs_silk_touch = true
+kind = &"pane"
+full_cube = false
+break_sound = "random/glass"

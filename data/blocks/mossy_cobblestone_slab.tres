@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://00f61dyq8e42"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_141kq"]
+
+[resource]
+script = ExtResource("1_141kq")
+id = &"mossy_cobblestone_slab"
+mesh_name = "mossy_cobblestone_slab"
+drop_id = &"mossy_cobblestone_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

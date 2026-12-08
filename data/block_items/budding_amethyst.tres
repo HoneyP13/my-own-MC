@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dku7s4cl43gyf"]
 
-[ext_resource type="Texture2D" uid="uid://cot6x5no4oad6" path="res://assets/textures/block/budding_amethyst.png" id="1_g5fy4"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_g5fy4"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_86iin"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_86iin")
 block_id = &"budding_amethyst"
 id = &"budding_amethyst"
 display_name = "Budding Amethyst"
-icon = ExtResource("1_g5fy4")

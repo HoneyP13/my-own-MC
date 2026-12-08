@@ -6,3 +6,8 @@
 script = ExtResource("1_qj5wk")
 id = &"stripped_crimson_stem"
 mesh_name = "stripped_crimson_stem"
+drop_id = &"stripped_crimson_stem"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

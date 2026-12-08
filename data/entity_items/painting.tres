@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bp3f1h56wmngr"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_5xikn"]
 [ext_resource type="Texture2D" uid="uid://muwwditmwmrq" path="res://assets/textures/item/painting.png" id="1_8bhip"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_ymw1g"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_ymw1g"]
 
 [resource]
 script = ExtResource("1_ymw1g")
 id = &"painting"
 display_name = "painting"
 icon = ExtResource("1_8bhip")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 16

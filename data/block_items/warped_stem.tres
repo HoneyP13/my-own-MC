@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://mdk0kbh3do73"]
 
 [ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_78i0d"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_l0dec"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_l0dec"]
 
 [resource]
@@ -9,3 +10,4 @@ block_id = &"warped_stem"
 id = &"warped_stem"
 display_name = "Warped Stem"
 icon = ExtResource("1_78i0d")
+tags = Array[String](["#warped_stems"])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bfmg3yluds2ee"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_r483v"]
+
+[resource]
+script = ExtResource("1_r483v")
+id = &"potted_orange_tulip"
+mesh_name = "potted_orange_tulip"
+drop_id = &"potted_orange_tulip"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

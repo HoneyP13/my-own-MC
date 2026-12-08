@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cmsytttrsl3fq"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_cdyvp"]
+[ext_resource type="Texture2D" uid="uid://dbre6x5s33sne" path="res://assets/textures/item/hopper.png" id="2_ny0s5"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_pce24"]
+
+[resource]
+script = ExtResource("3_pce24")
+block_id = &"hopper"
+id = &"hopper"
+display_name = "hopper"
+icon = ExtResource("2_ny0s5")
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

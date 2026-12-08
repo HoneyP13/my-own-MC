@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b3b70udbf452a"]
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cyammu6m25kmi"]
 
-[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_v2gcr"]
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_bl4yf"]
 
 [resource]
-script = ExtResource("1_v2gcr")
-id = &"ice_block"
-mesh_name = "ice_block"
-drop_id = &"ice_block"
-hardness = 1.5
-tool_kind = &"pickaxe"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+script = ExtResource("1_bl4yf")
+id = &"ice"
+mesh_name = "ice"
+drop_id = &"ice"
+transparent = true
+break_sound = "dig/stone"

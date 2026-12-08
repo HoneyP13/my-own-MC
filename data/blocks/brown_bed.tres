@@ -4,10 +4,17 @@
 
 [resource]
 script = ExtResource("1_mfcan")
-id = &"whitebrown_bed_bed"
+id = &"brown_bed"
 mesh_name = "brown_bed"
 drop_id = &"brown_bed"
 hardness = 0.2
+tool_kind = &"any"
 blast_resistance = 0.2
 transparent = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+kind = &"bed"
+full_cube = false
+climbable = true
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

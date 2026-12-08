@@ -6,6 +6,11 @@
 script = ExtResource("1_8qjqa")
 id = &"bamboo_shoot"
 mesh_name = "bamboo_shoot"
-drop_id = &"cherry_sapling"
+drop_id = &"bamboo_shoot"
 transparent = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+full_cube = false
+collides = false
+step_sound = "block/bamboo_wood/step"
+place_sound = "block/bamboo/place"
+hit_sound = "block/bamboo/hit"
+break_sound = "block/bamboo_wood/break"

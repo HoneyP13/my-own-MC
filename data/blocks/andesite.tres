@@ -6,3 +6,7 @@
 script = ExtResource("1_imr8m")
 id = &"andesite"
 mesh_name = "andesite"
+drop_id = &"andesite"
+tool_kind = &"pickaxe"
+req_tier = &"0"
+break_sound = "dig/stone"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bmv4t2tfueiu"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_1r7to"]
+
+[resource]
+script = ExtResource("1_1r7to")
+id = &"jungle_wall_sign"
+mesh_name = "jungle_wall_sign"
+drop_id = &"jungle_sign"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+kind = &"sign"
+full_cube = false
+collides = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

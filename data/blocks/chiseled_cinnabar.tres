@@ -6,3 +6,5 @@
 script = ExtResource("1_cmr5f")
 id = &"chiseled_cinnabar"
 mesh_name = "chiseled_cinnabar"
+drop_id = &"chiseled_cinnabar"
+break_sound = "dig/stone"

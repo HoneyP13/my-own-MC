@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://ctybc06gsi78v"]
 
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_sc03o"]
+[ext_resource type="Texture2D" uid="uid://c58kk510uxygb" path="res://assets/textures/entity/villager/villager_baby.png" id="1_sc03o"]
 
 [resource]
 transparency = 2

@@ -4,14 +4,16 @@
 
 [resource]
 script = ExtResource("1_1nk1w")
-id = &"_planks"
-mesh_name = "_planks"
-drop_id = &"_planks"
+id = &"spruce_planks"
+mesh_name = "spruce_planks"
+drop_id = &"spruce_planks"
 hardness = 2.0
 tool_kind = &"axe"
 blast_resistance = 3.0
 flammable = true
 ignite_odds = 5
 burn_odds = 20
-sound = &"wood"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

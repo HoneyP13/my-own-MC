@@ -6,3 +6,7 @@
 script = ExtResource("1_5vrif")
 id = &"ice_crystal"
 mesh_name = "ice_crystal"
+drop_id = &"ice_crystal"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

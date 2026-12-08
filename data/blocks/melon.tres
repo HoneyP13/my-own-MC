@@ -7,5 +7,4 @@ script = ExtResource("1_51d18")
 id = &"melon"
 mesh_name = "melon"
 drop_id = &"melon_slice"
-tool_kind = &"axe"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+break_sound = "dig/stone"

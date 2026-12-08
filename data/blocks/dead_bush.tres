@@ -6,3 +6,8 @@
 script = ExtResource("1_k0ibs")
 id = &"dead_bush"
 mesh_name = "dead_bush"
+drop_id = &"dead_bush"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

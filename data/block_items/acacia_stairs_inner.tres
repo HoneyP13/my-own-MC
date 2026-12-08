@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cxsld5i12wxuw"]
 
-[ext_resource type="Texture2D" uid="uid://bc1j1h8a4a5tr" path="res://assets/textures/block/debug.png" id="1_hjiy8"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hjiy8"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_6m7iy"]
 
 [resource]
@@ -8,6 +8,4 @@ script = ExtResource("2_6m7iy")
 block_id = &"acacia_stairs_inner"
 id = &"acacia_stairs_inner"
 display_name = "acacia_stairs_inner"
-icon = ExtResource("1_hjiy8")
-tags = Array[int]([199])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

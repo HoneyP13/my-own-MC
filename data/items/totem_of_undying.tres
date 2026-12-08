@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://btnge2i55f51d"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_gbx5n"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_6idpj"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_gbx5n"]
 [ext_resource type="Texture2D" uid="uid://btar4st22la21" path="res://assets/textures/item/totem_of_undying.png" id="1_mdbef"]
 
 [resource]
@@ -9,4 +10,4 @@ id = &"totem_of_undying"
 display_name = "totem_of_undying"
 icon = ExtResource("1_mdbef")
 max_stack = 1
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+rarity = "rare"

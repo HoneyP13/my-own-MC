@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cgmo7omreb0rs"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_lwdgo"]
+
+[resource]
+script = ExtResource("1_lwdgo")
+id = &"damaged_anvil"
+mesh_name = "damaged_anvil"
+drop_id = &"damaged_anvil"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

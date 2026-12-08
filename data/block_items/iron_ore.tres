@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://odiaai6scdxg"]
 
-[ext_resource type="Texture2D" uid="uid://vbbejrgtum11" path="res://assets/textures/block/iron_ore.png" id="1_2wyga"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_detgl"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_detgl"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_detgl")
 block_id = &"iron_ore"
 id = &"iron_ore"
 display_name = "Iron Ore"
-icon = ExtResource("1_2wyga")
+tags = Array[String](["#ores", "#iron_ores"])

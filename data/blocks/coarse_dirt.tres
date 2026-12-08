@@ -6,5 +6,5 @@
 script = ExtResource("1_usq51")
 id = &"coarse_dirt"
 mesh_name = "coarse_dirt"
-hardness = 0.5
-sound = &"gravel"
+drop_id = &"coarse_dirt"
+break_sound = "dig/stone"

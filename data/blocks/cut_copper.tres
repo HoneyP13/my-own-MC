@@ -6,3 +6,5 @@
 script = ExtResource("1_kxpu2")
 id = &"cut_copper"
 mesh_name = "cut_copper"
+drop_id = &"cut_copper"
+break_sound = "dig/stone"

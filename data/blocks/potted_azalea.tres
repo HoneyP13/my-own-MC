@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://h65s2sm4u7q"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_hpob4"]
+
+[resource]
+script = ExtResource("1_hpob4")
+id = &"potted_azalea"
+mesh_name = "potted_azalea"
+drop_id = &"potted_azalea"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

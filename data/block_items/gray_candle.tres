@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bwq2c6pm8nftj"]
 
 [ext_resource type="Texture2D" uid="uid://dw350aqnguic7" path="res://assets/textures/item/gray_candle.png" id="1_fwhv0"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hqie0"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_hqie0"]
 
 [resource]
@@ -9,4 +10,5 @@ block_id = &"gray_candle"
 id = &"gray_candle"
 display_name = "gray_candle"
 icon = ExtResource("1_fwhv0")
-tags = Array[int]([22])
+max_stack = 16
+tags = Array[String](["#candles"])

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cvch043mhtwis"]
 
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_0y70b"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0y70b"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_xlvch"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_xlvch")
 block_id = &"birch_fence_gate"
 id = &"birch_fence_gate"
 display_name = "birch_fence_gate"
-icon = ExtResource("1_0y70b")
-tags = Array[int]([66])
+tags = Array[String](["#fence_gates"])

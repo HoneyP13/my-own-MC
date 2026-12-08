@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://coaivje4vxyha"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3s5pj"]
+
+[resource]
+script = ExtResource("1_3s5pj")
+id = &"grindstone"
+mesh_name = "grindstone"
+drop_id = &"grindstone"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

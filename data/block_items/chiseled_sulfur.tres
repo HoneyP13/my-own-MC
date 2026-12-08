@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dbdluixqkjb18"]
 
-[ext_resource type="Texture2D" uid="uid://dojq2hv3si0r5" path="res://assets/textures/block/chiseled_sulfur.png" id="1_txkn5"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_txkn5"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_mqecb"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_mqecb")
 block_id = &"chiseled_sulfur"
 id = &"chiseled_sulfur"
 display_name = "Chiseled Sulfur"
-icon = ExtResource("1_txkn5")

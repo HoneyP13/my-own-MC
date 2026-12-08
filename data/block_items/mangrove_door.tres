@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bkqlw5d6jp4u5"]
 
 [ext_resource type="Texture2D" uid="uid://bjttft070oll3" path="res://assets/textures/item/mangrove_door.png" id="1_crwhg"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_km6m5"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_km6m5"]
 
 [resource]
@@ -9,4 +10,4 @@ block_id = &"mangrove_door"
 id = &"mangrove_door"
 display_name = "Mangrove Door"
 icon = ExtResource("1_crwhg")
-tags = Array[int]([194, 58])
+tags = Array[String](["#wooden_doors", "#doors"])

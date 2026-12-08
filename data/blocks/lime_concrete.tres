@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cgs3s0ctnbum7"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3mauc"]
+
+[resource]
+script = ExtResource("1_3mauc")
+id = &"lime_concrete"
+mesh_name = "lime_concrete"
+drop_id = &"lime_concrete"
+hardness = 1.8
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 1.8
+break_sound = "dig/stone"

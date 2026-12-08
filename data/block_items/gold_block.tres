@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cx07kdqh2f0ik"]
 
-[ext_resource type="Texture2D" uid="uid://8bicstchhdhq" path="res://assets/textures/block/gold_block.png" id="1_oqswo"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_oqswo"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ns4kh"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_ns4kh")
 block_id = &"gold_block"
 id = &"gold_block"
 display_name = "Gold Block"
-icon = ExtResource("1_oqswo")

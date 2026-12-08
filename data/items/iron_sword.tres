@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dt3066hmx2gkg"]
 
 [ext_resource type="Texture2D" uid="uid://b2fdsumbiihay" path="res://assets/textures/item/iron_sword.png" id="1_d3ohw"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_jkm3y"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_fe1x0"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_jkm3y"]
 
 [resource]
 script = ExtResource("2_jkm3y")
@@ -9,9 +10,4 @@ id = &"iron_sword"
 display_name = "iron sword"
 icon = ExtResource("1_d3ohw")
 max_stack = 1
-item_type = 2
-attributes = Dictionary[int, float]({
-0: 250.0,
-1: 6.0
-})
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#swords"])

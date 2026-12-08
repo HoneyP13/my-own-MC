@@ -6,4 +6,15 @@
 script = ExtResource("1_lor68")
 id = &"light_blue_bed"
 mesh_name = "light_blue_bed"
+drop_id = &"light_blue_bed"
 hardness = 0.2
+tool_kind = &"any"
+blast_resistance = 0.2
+transparent = true
+kind = &"bed"
+full_cube = false
+climbable = true
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

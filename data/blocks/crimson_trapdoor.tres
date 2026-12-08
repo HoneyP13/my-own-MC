@@ -4,12 +4,18 @@
 
 [resource]
 script = ExtResource("1_epge7")
-id = &"_tracrimson_trapdoorpdoor"
+id = &"crimson_trapdoor"
 mesh_name = "crimson_trapdoor"
 drop_id = &"crimson_trapdoor"
-hardness = 3.0
+hardness = 2.0
 tool_kind = &"axe"
 blast_resistance = 3.0
 transparent = true
 waterloggable = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+kind = &"trapdoors"
+full_cube = false
+climbable = true
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

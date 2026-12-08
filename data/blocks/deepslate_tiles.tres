@@ -6,4 +6,5 @@
 script = ExtResource("1_yks0p")
 id = &"deepslate_tiles"
 mesh_name = "deepslate_tiles"
-hardness = 3.0
+drop_id = &"deepslate_tiles"
+break_sound = "dig/stone"

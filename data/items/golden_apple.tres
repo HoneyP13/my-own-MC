@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dlqahgk2eoag0"]
 
 [ext_resource type="Texture2D" uid="uid://din3v3fa5cow5" path="res://assets/textures/item/golden_apple.png" id="1_rir0n"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_hplwy"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_hplwy"]
 
 [resource]
 script = ExtResource("2_hplwy")

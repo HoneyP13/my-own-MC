@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://xmwkjgo73hyf"]
 
-[ext_resource type="Texture2D" uid="uid://b5fqmcgfabat4" path="res://assets/textures/block/acacia_leaves.png" id="1_jxv2l"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_jxv2l"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_pon5h"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_pon5h")
 block_id = &"acacia_leaves"
 id = &"acacia_leaves"
 display_name = "Acacia Leaves"
-icon = ExtResource("1_jxv2l")
-tags = Array[int]([100])
+tags = Array[String](["#leaves"])

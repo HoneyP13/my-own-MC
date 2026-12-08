@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://btxxmu2d0imxv"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_7keec"]
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_oj6q5"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_oj6q5"]
 
 [resource]
 script = ExtResource("1_7keec")
 block_id = &"brown_wool_slab"
 id = &"brown_wool_slab"
 display_name = "brown_wool_slab"
-icon = ExtResource("1_oj6q5")
-tags = Array[int]([204])
+tags = Array[String](["#wool_slabs", "#dampens_vibrations"])

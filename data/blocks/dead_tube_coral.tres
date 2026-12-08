@@ -6,3 +6,11 @@
 script = ExtResource("1_ieona")
 id = &"dead_tube_coral"
 mesh_name = "dead_tube_coral"
+drop_id = &"dead_tube_coral"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://2xfo3h50co4l"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_jqh4j"]
 [ext_resource type="Texture2D" uid="uid://bxr0k5a8sg3e8" path="res://assets/textures/block/deepslate_gold_ore.png" id="1_mmbqn"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_jqh4j"]
 
@@ -9,3 +10,4 @@ block_id = &"deepslate_gold_ore"
 id = &"deepslate_gold_ore"
 display_name = "Deepslate Gold Ore"
 icon = ExtResource("1_mmbqn")
+tags = Array[String](["#gold_ores", "#ores"])

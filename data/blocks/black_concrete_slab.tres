@@ -6,3 +6,13 @@
 script = ExtResource("1_op3l2")
 id = &"black_concrete_slab"
 mesh_name = "black_concrete_slab"
+drop_id = &"black_concrete_slab"
+hardness = 1.5
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 6.0
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_rpryj"]
+
+[resource]
+script = ExtResource("1_rpryj")
+id = &"hero_of_the_village"
+display_name = "Hero Of The Village"
+category = "beneficial"
+instant = false
+color = Color(1, 1, 1, 1)

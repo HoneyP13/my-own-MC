@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bqoef8yi3tqx1"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_0qyij"]
-[ext_resource type="Texture2D" uid="uid://ca0j361nvggj8" path="res://assets/textures/block/andesite.png" id="1_xjbmw"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_xjbmw"]
 
 [resource]
 script = ExtResource("1_0qyij")
 block_id = &"andesite_slab"
 id = &"andesite_slab"
 display_name = "Andesite Slab"
-icon = ExtResource("1_xjbmw")
+tags = Array[String](["#slabs"])

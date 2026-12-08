@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cgg7hgu1dfusb"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_kdy1b"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_eedft"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_kdy1b"]
 [ext_resource type="Texture2D" uid="uid://clnj3ys2l1rhw" path="res://assets/textures/item/diamond_spear.png" id="1_m5skb"]
 
 [resource]
@@ -9,5 +10,4 @@ id = &"diamond_spear"
 display_name = "diamond_spear"
 icon = ExtResource("1_m5skb")
 max_stack = 1
-tags = Array[int]([168])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#spears"])

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bmji5qluwkx3f"]
 
 [ext_resource type="Texture2D" uid="uid://cp7j4t1xfxhc7" path="res://assets/textures/item/spruce_door.png" id="1_je36g"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_y71ur"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_y71ur"]
 
 [resource]
@@ -9,4 +10,4 @@ block_id = &"spruce_door"
 id = &"spruce_door"
 display_name = "Spruce Door"
 icon = ExtResource("1_je36g")
-tags = Array[int]([194, 58])
+tags = Array[String](["#wooden_doors", "#doors"])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dmgoechprugt7"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_kp1qt"]
+
+[resource]
+script = ExtResource("1_kp1qt")
+id = &"enchanting_table"
+mesh_name = "enchanting_table"
+drop_id = &"enchanting_table"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

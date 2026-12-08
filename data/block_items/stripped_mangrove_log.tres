@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://di57stvr55qv"]
 
-[ext_resource type="Texture2D" uid="uid://bohutumlv4ehi" path="res://assets/textures/block/stripped_mangrove_log.png" id="1_rj5gr"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_f23fe"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_f23fe"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_f23fe")
 block_id = &"stripped_mangrove_log"
 id = &"stripped_mangrove_log"
 display_name = "Stripped Mangrove Log"
-icon = ExtResource("1_rj5gr")
+tags = Array[String](["#mangrove_logs", "#logs_that_burn", "#logs"])

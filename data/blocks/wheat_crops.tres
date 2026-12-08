@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cocmp2ne84301"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_h4hmr"]
+
+[resource]
+script = ExtResource("1_h4hmr")
+id = &"wheat_crops"
+mesh_name = "wheat_crops"
+drop_id = &"wheat_crops"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/wet_grass"
+place_sound = "dig/wet_grass"
+hit_sound = "dig/wet_grass"
+break_sound = "dig/wet_grass"

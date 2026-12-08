@@ -6,4 +6,5 @@
 script = ExtResource("1_6hd7v")
 id = &"deepslate_iron_ore"
 mesh_name = "deepslate_iron_ore"
-hardness = 3.0
+drop_id = &"deepslate_iron_ore"
+break_sound = "dig/stone"

@@ -133,7 +133,7 @@ func _find_mc_root(p: String) -> String:
 
 
 func _load_game_tags() -> void:
-	for k in ItemDef.Tag.keys():
+	for k in ItemDef.Tag: #TODO: fix the tag system
 		_game_tags[String(k).to_lower()] = true
 
 

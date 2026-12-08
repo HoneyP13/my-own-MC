@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dd7n34uao8bqv"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_w2q83"]
+
+[resource]
+script = ExtResource("1_w2q83")
+id = &"sculk_vein"
+mesh_name = "sculk_vein"
+drop_id = &"sculk_vein"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

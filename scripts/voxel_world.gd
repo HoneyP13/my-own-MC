@@ -28,6 +28,8 @@ const LOADS_PER_FRAME := 1
 const UNLOADS_PER_FRAME := 1
 const MESH_BUDGET_USEC := 4000   ## most time per frame spent building meshes (it always builds at least one section)
 const NONE := Vector2i(2147483647, 2147483647)
+const MAX_JOBS := 4                ## sections being built on worker threads at the same time
+const APPLY_BUDGET_USEC := 3000    ## most time per frame spent turning finished sections into meshes
 const _SIDES: Array[Vector2i] = [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]
 
 var gen: TerrainGenerator
@@ -45,9 +47,26 @@ var _pending := {}  # Vector2i -> true   loaded chunks that have sections waitin
 var _ready_chunks := {}   # Vector2i -> true   chunks that have emitted chunk_ready
 var stats := {"sections_meshed": 0, "triangles": 0}
 
+var _jobs := {}   # Vector3i(chunk.x, section, chunk.y) -> Job   sections being built on worker threads right now
+var _busy := {}   # Vector2i -> int   how many sections of that chunk are being built right now
+
+
+## One section being built on a worker thread. The worker only touches this object, never the scene tree.
+class Job extends RefCounted:
+	var key: Vector3i
+	var ck: Vector2i
+	var cd: ChunkData
+	var origin: Vector3i
+	var snap: PackedInt32Array
+	var models: BlockModels
+	var task_id := -1
+	var result: ChunkMesher.Result
+
 
 ## Call whenever a new world starts or a save is loaded. Drops everything that was loaded.
 func setup(p_gen: TerrainGenerator, p_models: BlockModels, p_runtime_blocks: Array, p_runtime_of: Dictionary) -> void:
+	_cancel_jobs()
+	ChunkMesher._tables()   # fill its lookup tables once, here, before any worker thread reads them
 	gen = p_gen
 	models = p_models
 	runtime_blocks = p_runtime_blocks
@@ -153,6 +172,7 @@ func mark_dirty(cell: Vector3i) -> void:
 func _process(_delta: float) -> void:
 	if gen == null:
 		return
+	_collect_jobs(APPLY_BUDGET_USEC)
 	var centers: Array[Vector2i] = []
 	for p: Node3D in get_tree().get_nodes_in_group(&"players"):
 		centers.append(chunk_of_pos(p.global_position))
@@ -270,7 +290,7 @@ func _meshable(chunk: Vector2i) -> bool:
 	return true
 
 
-func _mesh_pending(centers: Array[Vector2i], budget_usec: int) -> void:
+func _mesh_pending_sync(centers: Array[Vector2i], budget_usec: int) -> void:
 	if _pending.is_empty():
 		return
 	var t0 := Time.get_ticks_usec()
@@ -298,7 +318,126 @@ func _mesh_pending(centers: Array[Vector2i], budget_usec: int) -> void:
 
 ## Build every section that is waiting and can be built, no matter how long it takes.
 func flush_meshes() -> void:
-	_mesh_pending([], 1 << 60)
+	_drain_jobs()
+	_mesh_pending_sync([], 1 << 60)
+
+
+## Hands dirty sections to worker threads, nearest first, up to MAX_JOBS at a time.
+func _mesh_pending(centers: Array[Vector2i], _budget_usec: int) -> void:
+	if _pending.is_empty():
+		return
+	var free_slots := MAX_JOBS - _jobs.size()
+	var todo: Array = []   # [distance, chunk, section]
+	for ck: Vector2i in _pending.keys():
+		var cd: ChunkData = loaded.get(ck)
+		if cd == null or cd.dirty_mask == 0:
+			_pending.erase(ck)
+			continue
+		if not _meshable(ck):
+			continue
+		var d := 1 << 30
+		for c in centers:
+			d = mini(d, (ck - c).length_squared())
+		for si in ChunkData.SECTION_COUNT:
+			if (cd.dirty_mask >> si) & 1 == 1 and not _jobs.has(Vector3i(ck.x, si, ck.y)):
+				todo.append([d, ck, si])
+	todo.sort_custom(func(a, b): return a[0] < b[0])
+	for t in todo:
+		if free_slots <= 0:
+			break
+		if _start_job(t[1], t[2]):
+			free_slots -= 1
+		_check_ready(t[1])
+
+
+## Copies the section's cells (cheap) and sends the slow part, ChunkMesher.build_section, to a worker thread.
+## Returns false if there was nothing to build (an empty section).
+func _start_job(ck: Vector2i, si: int) -> bool:
+	var cd: ChunkData = loaded.get(ck)
+	if cd == null:
+		return false
+	var key := Vector3i(ck.x, si, ck.y)
+	cd.dirty_mask &= ~(1 << si)
+	if cd.is_section_empty(si):
+		_free_view(key)
+		return false
+	var job := Job.new()
+	job.key = key
+	job.ck = ck
+	job.cd = cd
+	job.origin = Vector3i(ck.x * SIZE, ChunkData.MIN_Y + si * ChunkData.SECTION_HEIGHT, ck.y * SIZE)
+	job.models = models
+	job.snap = ChunkMesher.snapshot(cd, si, loaded.get(ck + Vector2i(-1, 0)), loaded.get(ck + Vector2i(1, 0)),
+			loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
+	job.task_id = WorkerThreadPool.add_task(_build_job.bind(job), false, "Mesh section")
+	_jobs[key] = job
+	_busy[ck] = int(_busy.get(ck, 0)) + 1
+	return true
+
+
+## Runs on a worker thread. Touches nothing but the job.
+func _build_job(job: Job) -> void:
+	job.result = ChunkMesher.build_section(job.snap, job.origin, job.models)
+
+
+## Picks up sections the workers have finished and turns them into meshes. Only a few ms per frame.
+func _collect_jobs(budget_usec: int) -> void:
+	if _jobs.is_empty():
+		return
+	var t0 := Time.get_ticks_usec()
+	for key in _jobs.keys():
+		var job: Job = _jobs[key]
+		if not WorkerThreadPool.is_task_completed(job.task_id):
+			continue
+		_finish_job(job)
+		if Time.get_ticks_usec() - t0 > budget_usec:
+			break
+
+
+func _finish_job(job: Job) -> void:
+	WorkerThreadPool.wait_for_task_completion(job.task_id)
+	_jobs.erase(job.key)
+	var left := int(_busy.get(job.ck, 0)) - 1
+	if left <= 0:
+		_busy.erase(job.ck)
+	else:
+		_busy[job.ck] = left
+	var res: ChunkMesher.Result = job.result
+	if res == null or loaded.get(job.ck) != job.cd:
+		return   # failed, or the chunk was unloaded while this was building: throw the result away
+	stats["sections_meshed"] += 1
+	stats["triangles"] += res.triangles
+	var view: SectionView = _views.get(job.key)
+	if res.is_empty():
+		if view != null:
+			_free_view(job.key)
+	else:
+		if view == null:
+			view = SectionView.new()
+			view.name = "Section_%d_%d_%d" % [job.key.x, job.key.y, job.key.z]
+			add_child(view)
+			_views[job.key] = view
+		view.position = Vector3(job.origin)
+		view.apply(res)
+	_check_ready(job.ck)
+
+
+## Wait for every section being built and apply it. Used before a synchronous flush.
+func _drain_jobs() -> void:
+	for key in _jobs.keys():
+		_finish_job(_jobs[key])
+
+
+## Wait for the workers and drop their results (a new world is starting, or the game is closing).
+func _cancel_jobs() -> void:
+	for key in _jobs.keys():
+		WorkerThreadPool.wait_for_task_completion(_jobs[key].task_id)
+	_jobs.clear()
+	_busy.clear()
+
+
+func _exit_tree() -> void:
+	_cancel_jobs()
 
 
 func _mesh_section(ck: Vector2i, si: int) -> void:
@@ -332,7 +471,7 @@ func _mesh_section(ck: Vector2i, si: int) -> void:
 
 func _check_ready(ck: Vector2i) -> void:
 	var cd: ChunkData = loaded.get(ck)
-	if cd != null and cd.dirty_mask == 0 and not _ready_chunks.has(ck):
+	if cd != null and cd.dirty_mask == 0 and not _busy.has(ck) and not _ready_chunks.has(ck):
 		_ready_chunks[ck] = true
 		chunk_ready.emit(ck)
 

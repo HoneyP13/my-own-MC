@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cvt86g1o83vnl"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_64k1s"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_64k1s"]
 [ext_resource type="Texture2D" uid="uid://din3v3fa5cow5" path="res://assets/textures/item/golden_apple.png" id="1_bvqx4"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_p28s5"]
 
 [resource]
 script = ExtResource("1_64k1s")
 id = &"enchanted_golden_apple"
 display_name = "enchanted_golden_apple"
 icon = ExtResource("1_bvqx4")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+rarity = "epic"

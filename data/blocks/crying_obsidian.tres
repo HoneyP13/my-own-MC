@@ -6,4 +6,5 @@
 script = ExtResource("1_5ffhe")
 id = &"crying_obsidian"
 mesh_name = "crying_obsidian"
-hardness = 50.0
+drop_id = &"crying_obsidian"
+break_sound = "dig/stone"

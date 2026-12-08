@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bsow2anmchho6"]
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bgniqpxhtn052"]
 
 [ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_hhbaq"]
 
@@ -8,7 +8,11 @@ id = &"stone_button"
 mesh_name = "stone_button"
 drop_id = &"stone_button"
 hardness = 0.5
-tool_kind = &"axe"
+tool_kind = &"pickaxe"
+req_tier = &"0"
 blast_resistance = 0.5
 transparent = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+kind = &"button"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

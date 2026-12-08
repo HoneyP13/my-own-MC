@@ -6,4 +6,5 @@
 script = ExtResource("1_om8d4")
 id = &"cracked_polished_blackstone_bricks"
 mesh_name = "cracked_polished_blackstone_bricks"
-hardness = 2.0
+drop_id = &"cracked_polished_blackstone_bricks"
+break_sound = "dig/stone"

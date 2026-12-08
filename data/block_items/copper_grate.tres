@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dli83ki2vwto2"]
 
-[ext_resource type="Texture2D" uid="uid://cka427nbmfy4" path="res://assets/textures/block/copper_grate.png" id="1_ag0av"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ag0av"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_vh1ra"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_vh1ra")
 block_id = &"copper_grate"
 id = &"copper_grate"
 display_name = "Copper Grate"
-icon = ExtResource("1_ag0av")
+tags = Array[String](["#copper"])

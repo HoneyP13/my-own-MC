@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bua7ynn5l1yrp"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0vcgs"]
 [ext_resource type="Texture2D" uid="uid://dbxfuojo2yxrg" path="res://assets/textures/block/diamond_ore.png" id="1_wydq3"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_0vcgs"]
 
@@ -9,3 +10,4 @@ block_id = &"diamond_ore"
 id = &"diamond_ore"
 display_name = "Diamond Ore"
 icon = ExtResource("1_wydq3")
+tags = Array[String](["#ores", "#diamond_ores"])

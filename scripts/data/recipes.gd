@@ -1617,3 +1617,18 @@ const SMELTING_INFO := {
 	&"white_terracotta": {"time": 10.0, "xp": 0.1},
 	&"yellow_terracotta": {"time": 10.0, "xp": 0.1},
 }
+
+## Seconds of burning per item. An entry for an exact id wins over a tag entry. 80 s smelts 8 items.
+const FUEL := {
+	&"coal": 80.0,
+	&"charcoal": 80.0,
+	&"coal_block": 800.0,
+	&"blaze_rod": 120.0,
+	&"lava_bucket": 1000.0,
+	&"dried_kelp_block": 200.0,
+	&"stick": 5.0,
+	&"bamboo": 2.5,
+	ItemDef.Tag.PLANKS: 15.0,
+	ItemDef.Tag.LOGS_THAT_BURN: 15.0,
+	ItemDef.Tag.WOODEN_SLABS: 7.5,
+}

@@ -6,10 +6,5 @@
 script = ExtResource("1_u8oxl")
 id = &"clay"
 mesh_name = "clay"
-drop_min = 4
-drop_max = 4
-drop_id = &"clay_ball"
-hardness = 0.6
-tool_kind = &"shovel"
-blast_resistance = 0.6
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"clay"
+break_sound = "dig/stone"

@@ -6,3 +6,11 @@
 script = ExtResource("1_8btuw")
 id = &"hanging_roots"
 mesh_name = "hanging_roots"
+drop_id = &"hanging_roots"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

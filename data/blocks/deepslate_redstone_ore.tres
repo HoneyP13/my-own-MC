@@ -6,4 +6,5 @@
 script = ExtResource("1_wftdb")
 id = &"deepslate_redstone_ore"
 mesh_name = "deepslate_redstone_ore"
-hardness = 3.0
+drop_id = &"deepslate_redstone_ore"
+break_sound = "dig/stone"

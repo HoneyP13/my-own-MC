@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_atc8n"]
+
+[resource]
+script = ExtResource("1_atc8n")
+id = &"dolphins_grace"
+display_name = "Dolphins Grace"
+category = "beneficial"
+instant = false
+color = Color(1, 1, 1, 1)

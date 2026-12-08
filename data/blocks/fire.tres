@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cn8a67i2fm6l5"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_evh5u"]
+
+[resource]
+script = ExtResource("1_evh5u")
+id = &"fire"
+mesh_name = "fire"
+drop_min = 0
+drop_max = 0
+transparent = true
+full_cube = false
+break_sound = "block/fire"
+ambient_sound = "block/fire"

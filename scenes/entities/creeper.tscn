@@ -207,17 +207,20 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_dny3d")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ogq8d"]
-radius = 0.35
-height = 1.5
+[sub_resource type="BoxShape3D" id="BoxShape3D_qg2oy"]
+size = Vector3(0.6, 1.65, 0.6)
 
-[node name="creeper" type="CharacterBody3D" unique_id=1747681719 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_vi4ui"]
+size = Vector3(0.6, 0.025, 0.6)
+
+[node name="creeper" type="CharacterBody3D" unique_id=1747681719 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot", "hit_box", "eye_level")]
 script = ExtResource("1_ywitv")
 mob_id = &"creeper"
 max_health = 10
 walking_speed = 2.0
 running_speed = 2.0
-drop_id = &"gunpowder"
+drop_id_1 = &"gunpowder"
+drop_chance_1 = 1.0
 behavior = 2
 model_node = NodePath("creeper_model")
 head_pivot = NodePath("creeper_model/Body2/Head2")
@@ -225,6 +228,8 @@ FL_pivot = NodePath("creeper_model/Body2/leg02")
 FR_pivot = NodePath("creeper_model/Body2/leg12")
 BL_pivot = NodePath("creeper_model/Body2/leg22")
 BR_pivot = NodePath("creeper_model/Body2/leg32")
+hit_box = NodePath("Hitbox")
+eye_level = NodePath("Eyelevel")
 
 [node name="creeper_model" type="Node3D" parent="." unique_id=914864599]
 
@@ -274,6 +279,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.375, 0.25)
 mesh = SubResource("ArrayMesh_ldrcr")
 surface_material_override/0 = ExtResource("3_vi4ui")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1159407894]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74999994, 0)
-shape = SubResource("CapsuleShape3D_ogq8d")
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=1159407894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.825, 0)
+shape = SubResource("BoxShape3D_qg2oy")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="Eyelevel" type="CollisionShape3D" parent="." unique_id=87074252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
+shape = SubResource("BoxShape3D_vi4ui")
+debug_color = Color(1, 0, 0, 1)

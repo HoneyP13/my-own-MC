@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dmao05v0ayx6g"]
 
-[ext_resource type="Texture2D" uid="uid://cqss1x1cuelmc" path="res://assets/textures/block/crimson_planks.png" id="1_hb7bd"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hb7bd"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_lt6ey"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_lt6ey")
 block_id = &"crimson_planks"
 id = &"crimson_planks"
 display_name = "Crimson Planks"
-icon = ExtResource("1_hb7bd")
-tags = Array[int]([139, 200])
+tags = Array[String](["#planks"])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bsgbinkqcxp7v"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_lguhk"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4prva"]
+
+[resource]
+script = ExtResource("2_4prva")
+block_id = &"spruce_wood"
+id = &"spruce_wood"
+display_name = "Spruce Wood"
+tags = Array[String](["#spruce_logs", "#logs", "#logs_that_burn"])

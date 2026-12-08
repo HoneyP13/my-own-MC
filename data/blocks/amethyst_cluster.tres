@@ -6,3 +6,7 @@
 script = ExtResource("1_kk58k")
 id = &"amethyst_cluster"
 mesh_name = "amethyst_cluster"
+drop_id = &"amethyst_cluster"
+tool_kind = &"pickaxe"
+req_tier = &"1"
+break_sound = "dig/stone"

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dvpw8tg2ugp37"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0idvr"]
 [ext_resource type="Texture2D" uid="uid://befef4rjb6egb" path="res://assets/textures/block/golden_dandelion.png" id="1_6vk6c"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_0idvr"]
 

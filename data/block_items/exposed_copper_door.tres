@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://rgryyq6of070"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_kcm7h"]
 [ext_resource type="Texture2D" uid="uid://vkriv2hcrcug" path="res://assets/textures/item/exposed_copper_door.png" id="1_vds7n"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_kcm7h"]
 
@@ -9,4 +10,4 @@ block_id = &"exposed_copper_door"
 id = &"exposed_copper_door"
 display_name = "Exposed Copper Door"
 icon = ExtResource("1_vds7n")
-tags = Array[int]([58])
+tags = Array[String](["#doors"])

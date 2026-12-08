@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cepo2g3gamrhn"]
 
 [ext_resource type="Texture2D" uid="uid://jbvqgqwl3a7g" path="res://assets/textures/item/poplar_chest_boat.png" id="1_33n7p"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_udbje"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_tjc6s"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_udbje"]
 
 [resource]
 script = ExtResource("2_udbje")
 id = &"poplar_chest_boat"
 display_name = "Poplar Chest Boat"
 icon = ExtResource("1_33n7p")
+max_stack = 1
+tags = Array[String](["#chest_boats"])

@@ -82,17 +82,17 @@ func steer(body: Node3D, target: Vector3, delta: float, stop_within := 1.0) -> V
 
 	if _i >= path.size():
 		_wants_move = false
-		return _direct(pos, target)    # no path (or finished it): old behaviour, straight at it
+		return _direct(pos, target, stop_within)    # no path (or finished it): straight at it, but stop in range
 
 	needs_jump = path[_i].y > here.y and flat.length() < 1.3
 	_wants_move = true
 	return flat.normalized()
 
 
-func _direct(pos: Vector3, target: Vector3) -> Vector3:
+func _direct(pos: Vector3, target: Vector3, stop_within: float) -> Vector3:
 	var v := target - pos
 	v.y = 0.0
-	if v.length() < 0.5:
+	if v.length() < stop_within:
 		return Vector3.ZERO
 	_wants_move = true
 	return v.normalized()

@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://nfjywdyjbfj3"]
 
 [ext_resource type="Texture2D" uid="uid://dr833d6gv443i" path="res://assets/textures/item/netherite_hoe.png" id="1_1l63i"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_y42am"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pjf2l"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_y42am"]
 
 [resource]
 script = ExtResource("1_y42am")
 id = &"netherite_hoe"
 display_name = "netherite_hoe"
 icon = ExtResource("1_1l63i")
-tags = Array[int]([88])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+tags = Array[String](["#hoes"])

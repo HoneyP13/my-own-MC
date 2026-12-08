@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://crxjon3w7hl85"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_3stgs"]
 [ext_resource type="Texture2D" uid="uid://csb0f4tykf0h6" path="res://assets/textures/item/music_disc_pigstep.png" id="1_05hdj"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_3stgs"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_3stgs"]
 
 [resource]
 script = ExtResource("2_3stgs")
 id = &"music_disc_pigstep"
 display_name = "Music Disc Pigstep"
 icon = ExtResource("1_05hdj")
+max_stack = 1

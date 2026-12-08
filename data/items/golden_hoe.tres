@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c1g30sjjq2ts"]
 
 [ext_resource type="Texture2D" uid="uid://vwd3g0riodto" path="res://assets/textures/item/golden_hoe.png" id="1_3ksoj"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_ctt0j"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ctt0j"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_ctt0j"]
 
 [resource]
 script = ExtResource("2_ctt0j")
@@ -9,10 +10,4 @@ id = &"golden_hoe"
 display_name = "golden hoe"
 icon = ExtResource("1_3ksoj")
 max_stack = 1
-item_type = 1
-attributes = Dictionary[int, float]({
-0: 32.0,
-1: 1.0
-})
-tags = Array[int]([88])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#hoes"])

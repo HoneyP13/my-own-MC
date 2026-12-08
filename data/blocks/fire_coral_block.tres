@@ -6,3 +6,8 @@
 script = ExtResource("1_n31y5")
 id = &"fire_coral_block"
 mesh_name = "fire_coral_block"
+drop_id = &"fire_coral_block"
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

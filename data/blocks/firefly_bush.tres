@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b5j3gdp2fq6g1"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_hiyob"]
+
+[resource]
+script = ExtResource("1_hiyob")
+id = &"firefly_bush"
+mesh_name = "firefly_bush"
+drop_id = &"firefly_bush"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

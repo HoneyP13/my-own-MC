@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://1jl3egnyij8w"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_8n8wo"]
 [ext_resource type="Texture2D" uid="uid://bbaoecrt2nnfb" path="res://assets/textures/item/fishing_rod.png" id="1_s0s3t"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_t8x6q"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_t8x6q"]
 
 [resource]
 script = ExtResource("1_t8x6q")
@@ -9,8 +10,3 @@ id = &"fishing_rod"
 display_name = "fishing rod"
 icon = ExtResource("1_s0s3t")
 max_stack = 1
-item_type = 1
-attributes = Dictionary[int, float]({
-0: 64.0
-})
-metadata/_custom_type_script = "uid://cu3dgxq723uac"

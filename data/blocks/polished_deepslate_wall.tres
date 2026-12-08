@@ -6,9 +6,10 @@
 script = ExtResource("1_xqpod")
 id = &"polished_deepslate_wall"
 mesh_name = "polished_deepslate_wall"
-drop_id = &"cobblestone"
-hardness = 2.0
-tool_kind = &"pickaxe"
-req_tier = &"wooden"
-blast_resistance = 6.0
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"polished_deepslate_wall"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+kind = &"walls"
+full_cube = false
+break_sound = "dig/stone"

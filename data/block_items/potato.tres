@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://yttn6mkvas5y" path="res://assets/textures/item/potato.png" id="1_83jvd"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_dbxy3"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_g3lvo"]
 
 [resource]
 script = ExtResource("1_dbxy3")
@@ -9,4 +10,5 @@ block_id = &"potatos_stage0"
 id = &"potato"
 display_name = "potato"
 icon = ExtResource("1_83jvd")
+tags = Array[String](["#villager_picks_up", "#villager_plantable_seeds"])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

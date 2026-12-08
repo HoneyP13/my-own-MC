@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bvc5t0yk0bso"]
 
 [ext_resource type="Texture2D" uid="uid://k24og56wp5fv" path="res://assets/textures/item/music_disc_stal.png" id="1_7dqn1"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_pggtx"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pggtx"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_pggtx"]
 
 [resource]
 script = ExtResource("2_pggtx")
 id = &"music_disc_stal"
 display_name = "Music Disc Stal"
 icon = ExtResource("1_7dqn1")
+max_stack = 1

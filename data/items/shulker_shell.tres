@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bpja7ehqt033j"]
 
 [ext_resource type="Texture2D" uid="uid://6n6fevpk2wbh" path="res://assets/textures/item/shulker_shell.png" id="1_1id1s"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_5q534"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_5q534"]
 
 [resource]
 script = ExtResource("1_5q534")

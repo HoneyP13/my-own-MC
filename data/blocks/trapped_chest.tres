@@ -6,4 +6,7 @@
 script = ExtResource("1_amieh")
 id = &"trapped_chest"
 mesh_name = "trapped_chest"
-sound = &"wood"
+drop_id = &"trapped_chest"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

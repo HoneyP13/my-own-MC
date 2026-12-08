@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b58t8hnnrhtj"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_ap4y0"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_ap4y0"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_e5qoa"]
 [ext_resource type="Texture2D" uid="uid://ro0ms7jrf2rw" path="res://assets/textures/item/beetroot_soup.png" id="1_h383j"]
 
 [resource]
@@ -9,4 +10,4 @@ id = &"beetroot_soup"
 display_name = "beetroot_soup"
 icon = ExtResource("1_h383j")
 max_stack = 1
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String]([""])

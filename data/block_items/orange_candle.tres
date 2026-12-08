@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b4vlfltg6btnx"]
 
 [ext_resource type="Texture2D" uid="uid://dfgs3oxkcuhe3" path="res://assets/textures/item/orange_candle.png" id="1_cw77b"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_y7f4o"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_y7f4o"]
 
 [resource]
@@ -9,4 +10,5 @@ block_id = &"orange_candle"
 id = &"orange_candle"
 display_name = "orange_candle"
 icon = ExtResource("1_cw77b")
-tags = Array[int]([22])
+max_stack = 16
+tags = Array[String](["#candles"])

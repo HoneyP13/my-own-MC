@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://c0c6rfn2u8hj5"]
 
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_pe4ny"]
+[ext_resource type="Texture2D" uid="uid://cdkuw7xj31e4t" path="res://assets/textures/entity/zombie_villager/zombie_villager.png" id="1_pe4ny"]
 
 [resource]
 transparency = 2

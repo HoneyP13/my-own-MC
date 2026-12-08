@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bpc5xywdiog6e"]
 
-[ext_resource type="Texture2D" uid="uid://7kl1upyy7kdt" path="res://assets/textures/block/blue_stained_glass.png" id="1_w6spb"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_w6spb"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_3pix7"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_3pix7")
 block_id = &"blue_stained_glass"
 id = &"blue_stained_glass"
 display_name = "Blue Stained Glass"
-icon = ExtResource("1_w6spb")

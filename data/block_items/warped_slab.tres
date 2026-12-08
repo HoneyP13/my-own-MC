@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c1sbi1iwi15rg"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_75oob"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_i3m6e"]
+
+[resource]
+script = ExtResource("2_i3m6e")
+block_id = &"warped_slab"
+id = &"warped_slab"
+display_name = "warped_slab"
+tags = Array[String](["#wooden_slabs", "#slabs"])

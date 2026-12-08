@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dkvxng8rb5rho"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_4deij"]
+
+[resource]
+script = ExtResource("1_4deij")
+id = &"birch_pressure_plate"
+mesh_name = "birch_pressure_plate"
+drop_id = &"birch_pressure_plate"
+tool_kind = &"axe"
+blast_resistance = 1.0
+transparent = true
+kind = &"pressure_plates"
+full_cube = false
+collides = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

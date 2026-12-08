@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bb0ywl4xd8esf"]
 
 [ext_resource type="Texture2D" uid="uid://cdb0qurg4uc8l" path="res://assets/textures/item/enchanted_book.png" id="1_ah4hu"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_vhtpd"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ib4mo"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_vhtpd"]
 
 [resource]
 script = ExtResource("1_vhtpd")
 id = &"enchanted_book"
 display_name = "enchanted_book"
 icon = ExtResource("1_ah4hu")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+rarity = "rare"

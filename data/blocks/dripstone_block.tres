@@ -6,4 +6,5 @@
 script = ExtResource("1_2xvtb")
 id = &"dripstone_block"
 mesh_name = "dripstone_block"
-hardness = 1.5
+drop_id = &"dripstone_block"
+break_sound = "dig/stone"

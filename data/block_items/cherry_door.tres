@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dcr5kpnji1h8w"]
 
 [ext_resource type="Texture2D" uid="uid://bdnxtkb4b3tp2" path="res://assets/textures/item/cherry_door.png" id="1_24u6y"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_j5q1k"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_j5q1k"]
 
 [resource]
@@ -9,4 +10,4 @@ block_id = &"cherry_door"
 id = &"cherry_door"
 display_name = "Cherry Door"
 icon = ExtResource("1_24u6y")
-tags = Array[int]([194, 58])
+tags = Array[String](["#wooden_doors", "#doors"])

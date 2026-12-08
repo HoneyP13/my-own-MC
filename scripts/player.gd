@@ -77,11 +77,14 @@ const FULL_HUNGER := 20
 var health = FULL_HEALTH
 var hunger = FULL_HUNGER
 var player_id: StringName
+var effects = null # {"id": &"", "strength": int, "duration": float}
+
 
 var mouse_captured : bool = false
 var look_rotation : Vector2
 var move_speed : float = 0.0
 var freeflying : bool = false
+var sprint_toggled : bool = false
 
 var is_moving : bool
 ## True while any screen (inventory, chat, pause menu, death screen...) is up.
@@ -112,6 +115,7 @@ signal go_back()
 signal scrolled(is_up: bool)
 enum Gamemode { SURVIVAL, CREATIVE, SPECTATOR, HARDCORE }
 signal current_gamemode_changed(Gamemode)
+signal input_changed()
 var current_gamemode = Gamemode.SURVIVAL:
 	set(value):
 		current_gamemode = value
@@ -288,7 +292,7 @@ func _physics_process(delta: float) -> void:
 			velocity.y = swim_speed
 	if in_fluid and not was_in_fluid:
 		world.spawn_puff(global_position + Vector3.UP * 0.5, 10, Color(0.6, 0.75, 1, 0.9), 2.0, 0.15)
-	was_in_fluid = in_fluid	
+	was_in_fluid = in_fluid
 
 	# Apply jumping
 	if can_jump and not is_menu_open:
@@ -306,9 +310,14 @@ func _physics_process(delta: float) -> void:
 	# Modify speed based on sprinting
 	# Crouch is checked first so it beats sprint
 	if is_crouching:
+		sprint_toggled = false
 		move_speed = crouch_speed
-	elif can_sprint and Input.is_action_pressed(input_sprint):
+	if Input.get_action_strength(input_forward) < 0.1: # Deadzone
+		sprint_toggled = false
+	elif can_sprint and sprint_toggled:
 		move_speed = sprint_speed
+	elif Input.is_action_pressed(input_sprint):
+		sprint_toggled = true
 	else:
 		move_speed = base_speed
 	if in_fluid: move_speed = swim_speed if fluid == &"water" else swim_speed * 0.5
@@ -341,14 +350,14 @@ func _physics_process(delta: float) -> void:
 
 	if is_on_floor() and not in_fluid:
 		if not _was_on_floor and _fall_speed < -6.0:   # just landed from a real fall
-			Sfx.play_at("block/%s/step" % world.sound_at_cell(world.world_to_cell(global_position + Vector3.DOWN * 0.1)),
+			Sfx.play_at("%s" % world.sound_at_cell(world.world_to_cell(global_position + Vector3.DOWN * 0.1)),
 					global_position, world, -2.0)
 		_step_dist += Vector2(velocity.x, velocity.z).length() * delta
 		var stride := 2.2 if move_speed >= sprint_speed else 1.6
 		if _step_dist >= stride:
 			_step_dist = 0.0
 			if not is_crouching:    # sneaking is silent, like Minecraft
-				Sfx.play_at("block/%s/step" % world.sound_at_cell(world.world_to_cell(global_position + Vector3.DOWN * 0.1)),
+				Sfx.play_at("%s" % world.sound_at_cell(world.world_to_cell(global_position + Vector3.DOWN * 0.1)),
 						global_position, world, -8.0, 0.15)
 	_was_on_floor = is_on_floor()
 	_fall_speed = velocity.y
@@ -545,8 +554,8 @@ func _on_is_dead_changed(is_true: bool) -> void:
 	if is_true: hud._chat_print(username+" died.")
 
 func _on_current_gamemode_changed(gamemode: Variant) -> void:
-	can_be_hurt = false if gamemode == Gamemode.CREATIVE else true
-	can_freefly = true if current_gamemode == Gamemode.CREATIVE else false 
+	can_be_hurt = false if gamemode == Gamemode.CREATIVE or gamemode == Gamemode.SPECTATOR else true
+	can_freefly = true if current_gamemode == Gamemode.CREATIVE or gamemode == Gamemode.SPECTATOR else false 
 
 
 func _on_hud_current_hotbar_slot_changed(slot: int) -> void:

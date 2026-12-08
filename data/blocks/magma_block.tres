@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://baqu6miofmwyt"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_8huw3"]
+
+[resource]
+script = ExtResource("1_8huw3")
+id = &"magma_block"
+mesh_name = "magma_block"
+drop_id = &"magma_block"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

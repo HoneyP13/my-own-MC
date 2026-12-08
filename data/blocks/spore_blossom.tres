@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cc4d0qwykdbbb"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ivnwk"]
+
+[resource]
+script = ExtResource("1_ivnwk")
+id = &"spore_blossom"
+mesh_name = "spore_blossom"
+drop_id = &"spore_blossom"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

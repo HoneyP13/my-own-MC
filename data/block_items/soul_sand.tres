@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cxsf6hs0wrnwh"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_r1gyd"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_w3bg8"]
+
+[resource]
+script = ExtResource("3_w3bg8")
+block_id = &"soul_sand"
+id = &"soul_sand"
+display_name = "soul_sand"
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

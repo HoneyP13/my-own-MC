@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bc0xp4ypcvxyc"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_e40rp"]
+
+[resource]
+script = ExtResource("1_e40rp")
+id = &"light_weighted_pressure_plate"
+mesh_name = "light_weighted_pressure_plate"
+drop_id = &"light_weighted_pressure_plate"
+tool_kind = &"pickaxe"
+blast_resistance = 1.0
+transparent = true
+kind = &"pressure_plates"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

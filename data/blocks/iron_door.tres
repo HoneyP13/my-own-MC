@@ -5,6 +5,14 @@
 [resource]
 script = ExtResource("1_5ctab")
 id = &"iron_door"
-mesh_name = "iron_door_bottom"
-hardness = 3.0
+mesh_name = "iron_door"
+drop_id = &"iron_door"
+hardness = 5.0
+tool_kind = &"pickaxe"
+blast_resistance = 5.0
 transparent = true
+kind = &"door"
+full_cube = false
+step_sound = "block/iron/step"
+break_sound = "block/iron/break"
+use_sound = "block/iron_door"

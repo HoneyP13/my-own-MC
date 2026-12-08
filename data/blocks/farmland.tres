@@ -6,9 +6,10 @@
 script = ExtResource("1_k7cps")
 id = &"farmland"
 mesh_name = "farmland"
-drop_id = &"dirt"
-hardness = 0.6
-tool_kind = &"shovel"
-blast_resistance = 0.6
+drop_id = &"farmland"
 transparent = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+full_cube = false
+step_sound = "step/gravel"
+place_sound = "dig/gravel"
+hit_sound = "dig/gravel"
+break_sound = "dig/gravel"

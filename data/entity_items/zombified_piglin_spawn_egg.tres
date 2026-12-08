@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d8cgdnmd7ued"]
 
 [ext_resource type="Texture2D" uid="uid://dg6yengouen5y" path="res://assets/textures/item/zombified_piglin_spawn_egg.png" id="1_e32e5"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_t6h43"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_t6h43"]
 
 [resource]
 script = ExtResource("1_t6h43")

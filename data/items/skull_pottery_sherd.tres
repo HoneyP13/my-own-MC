@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bwjxx82glthxg"]
 
 [ext_resource type="Texture2D" uid="uid://ft4wk0135cka" path="res://assets/textures/item/skull_pottery_sherd.png" id="1_dbc8e"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_inbxf"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_inbxf"]
 
 [resource]
 script = ExtResource("1_inbxf")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cdwvl26iwdopm"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_23opc"]
+
+[resource]
+script = ExtResource("1_23opc")
+id = &"magenta_banner"
+mesh_name = "magenta_banner"
+drop_id = &"magenta_banner"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

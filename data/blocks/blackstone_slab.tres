@@ -6,4 +6,9 @@
 script = ExtResource("1_ph0qy")
 id = &"blackstone_slab"
 mesh_name = "blackstone_slab"
-hardness = 1.5
+drop_id = &"blackstone_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

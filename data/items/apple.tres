@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bia6kg14bh6vc"]
 
 [ext_resource type="Texture2D" uid="uid://cxx3kx317eoxw" path="res://assets/textures/item/apple.png" id="1_j163c"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_hwi2a"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_wivnd"]
+[ext_resource type="Script" uid="uid://2s7vj1q4a4p0" path="res://items/scripts/data/components/food_component.gd" id="2_eily8"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_hwi2a"]
+
+[sub_resource type="Resource" id="Resource_2lf6f"]
+script = ExtResource("2_eily8")
+metadata/_custom_type_script = "uid://2s7vj1q4a4p0"
 
 [resource]
 script = ExtResource("2_hwi2a")
 id = &"apple"
 display_name = "apple"
 icon = ExtResource("1_j163c")
-item_type = 4
-attributes = Dictionary[int, float]({
-3: 4.0,
-4: 2.4,
-5: 1.6
-})
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#horse_food"])
+components = Array[ExtResource("1_wivnd")]([SubResource("Resource_2lf6f")])

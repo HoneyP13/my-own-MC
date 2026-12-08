@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c4huo3syu2bfw"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_5sm13"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_5sm13"]
 [ext_resource type="Texture2D" uid="uid://c4lh4us4k48ft" path="res://assets/textures/item/zombie_horse_spawn_egg.png" id="1_fmgi5"]
 
 [resource]

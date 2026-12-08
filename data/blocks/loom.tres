@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cewyf476lcv6f"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_lsnet"]
+
+[resource]
+script = ExtResource("1_lsnet")
+id = &"loom"
+mesh_name = "loom"
+drop_id = &"loom"
+full_cube = false
+collides = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

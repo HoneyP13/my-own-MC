@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cmqqty7y3tpql"]
+
+[ext_resource type="Texture2D" uid="uid://d3v563vyn6vdv" path="res://assets/textures/entity/wolf/wolf_collar.png" id="1_thein"]
+
+[resource]
+resource_name = "material_0"
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_thein")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true
+metadata/_gltf_primary_texture_coord = 0

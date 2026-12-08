@@ -6,4 +6,8 @@
 script = ExtResource("1_o2qcp")
 id = &"stripped_warped_stem"
 mesh_name = "stripped_warped_stem"
-sound = &"wood"
+drop_id = &"stripped_warped_stem"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

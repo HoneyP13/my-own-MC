@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b8reve5sirhmg"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_edx4n"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_edx4n"]
 [ext_resource type="Texture2D" uid="uid://5w15wbqg637y" path="res://assets/textures/item/iron_horse_armor.png" id="1_r2qft"]
 
 [resource]

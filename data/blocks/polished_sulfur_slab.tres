@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://yjeflptyg7nf"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_w6baf"]
+
+[resource]
+script = ExtResource("1_w6baf")
+id = &"polished_sulfur_slab"
+mesh_name = "polished_sulfur_slab"
+drop_id = &"polished_sulfur_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b7askknw4svq0"]
 
-[ext_resource type="Texture2D" uid="uid://cdp83xnjhiibe" path="res://assets/textures/block/smooth_stone.png" id="1_3d767"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_3d767"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_d0ahf"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_d0ahf")
 block_id = &"smooth_stone"
 id = &"smooth_stone"
 display_name = "smooth_stone"
-icon = ExtResource("1_3d767")

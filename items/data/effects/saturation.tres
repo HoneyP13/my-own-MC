@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_16cur"]
+
+[resource]
+script = ExtResource("1_16cur")
+id = &"saturation"
+display_name = "Saturation"
+category = "beneficial"
+instant = true
+color = Color(1, 1, 1, 1)

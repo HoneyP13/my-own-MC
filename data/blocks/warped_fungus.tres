@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dhqds6helvwwh"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_vdbml"]
+
+[resource]
+script = ExtResource("1_vdbml")
+id = &"warped_fungus"
+mesh_name = "warped_fungus"
+drop_id = &"warped_fungus"
+full_cube = false
+collides = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

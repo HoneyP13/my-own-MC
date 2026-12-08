@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://byvxhlt2l8ryq"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_dpg4a"]
+
+[resource]
+script = ExtResource("1_dpg4a")
+id = &"cyan_glazed_terracotta"
+mesh_name = "cyan_glazed_terracotta"
+drop_id = &"cyan_glazed_terracotta"
+hardness = 1.4
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 1.4
+break_sound = "dig/stone"

@@ -6,4 +6,5 @@
 script = ExtResource("1_cuf2d")
 id = &"end_stone"
 mesh_name = "end_stone"
-hardness = 1.5
+drop_id = &"end_stone"
+break_sound = "dig/stone"

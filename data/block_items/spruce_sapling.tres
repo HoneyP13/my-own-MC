@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c6ifupk8yjy35"]
 
 [ext_resource type="Texture2D" uid="uid://dmnoublgt1i3e" path="res://assets/textures/block/spruce_sapling.png" id="1_pbpe5"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_xy4q1"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_xy4q1"]
 
 [resource]
@@ -9,3 +10,4 @@ block_id = &"spruce_sapling"
 id = &"spruce_sapling"
 display_name = "spruce_sapling"
 icon = ExtResource("1_pbpe5")
+tags = Array[String](["#saplings"])

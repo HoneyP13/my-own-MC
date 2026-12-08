@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cacdlpw0pbudg"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_uiiaq"]
+
+[resource]
+script = ExtResource("1_uiiaq")
+id = &"repeating_command_block"
+mesh_name = "repeating_command_block"
+drop_id = &"repeating_command_block"
+break_sound = "dig/stone"

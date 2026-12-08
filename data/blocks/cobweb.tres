@@ -6,3 +6,7 @@
 script = ExtResource("1_nhpi0")
 id = &"cobweb"
 mesh_name = "cobweb"
+drop_id = &"cobweb"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

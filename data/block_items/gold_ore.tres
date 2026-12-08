@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c7e3lxqc4sgm7"]
 
-[ext_resource type="Texture2D" uid="uid://bxicihal5xh4g" path="res://assets/textures/block/gold_ore.png" id="1_3dfr0"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_qo4mo"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_qo4mo"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_qo4mo")
 block_id = &"gold_ore"
 id = &"gold_ore"
 display_name = "Gold Ore"
-icon = ExtResource("1_3dfr0")
+tags = Array[String](["#gold_ores", "#ores"])

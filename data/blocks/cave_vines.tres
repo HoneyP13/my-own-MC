@@ -6,3 +6,10 @@
 script = ExtResource("1_7on3i")
 id = &"cave_vines"
 mesh_name = "cave_vines"
+drop_id = &"cave_vines"
+transparent = true
+full_cube = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

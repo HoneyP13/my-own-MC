@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ctvngepgdn6bg"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4fkvx"]
+[ext_resource type="Texture2D" uid="uid://dcpr3qg1r244d" path="res://assets/textures/block/brown_mushroom.png" id="2_w43t7"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_18axp"]
+
+[resource]
+script = ExtResource("3_18axp")
+block_id = &"brown_mushroom"
+id = &"brown_mushroom"
+display_name = "brown_mushroom"
+icon = ExtResource("2_w43t7")
+tags = Array[String](["#mushrooms"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

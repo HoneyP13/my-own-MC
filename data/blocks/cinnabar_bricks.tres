@@ -6,4 +6,5 @@
 script = ExtResource("1_ur67a")
 id = &"cinnabar_bricks"
 mesh_name = "cinnabar_bricks"
-hardness = 2.0
+drop_id = &"cinnabar_bricks"
+break_sound = "dig/stone"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://54wnwujfa7bk"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_0vfm1"]
+
+[resource]
+script = ExtResource("1_0vfm1")
+id = &"sculk_shrieker"
+mesh_name = "sculk_shrieker"
+drop_id = &"sculk_shrieker"
+full_cube = false
+break_sound = "dig/stone"

@@ -3,8 +3,11 @@
 [ext_resource type="FontFile" uid="uid://dyldf58p43j5a" path="res://assets/fonts/MinecraftRegular-Bmg3.otf" id="1_17yrf"]
 
 [resource]
+Button/fonts/font = ExtResource("1_17yrf")
 Label/colors/font_outline_color = Color(0, 0, 0, 0)
 Label/colors/font_shadow_color = Color(0, 0, 0, 1)
 Label/constants/shadow_outline_size = 0
 Label/font_sizes/font_size = 10
 Label/fonts/font = ExtResource("1_17yrf")
+LineEdit/fonts/font = ExtResource("1_17yrf")
+simple/colors/font_outline_color = Color(0, 0, 0, 1)

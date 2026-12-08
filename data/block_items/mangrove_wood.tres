@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cu0f0s8uvrurd"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_r1jxq"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_k7ewp"]
+
+[resource]
+script = ExtResource("2_k7ewp")
+block_id = &"mangrove_wood"
+id = &"mangrove_wood"
+display_name = "Mangrove Wood"
+tags = Array[String](["#mangrove_logs", "#logs", "#logs_that_burn"])

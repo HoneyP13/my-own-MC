@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dbfxjs1k00m"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_pdval"]
+
+[resource]
+script = ExtResource("1_pdval")
+id = &"chorus_flower"
+mesh_name = "chorus_flower"
+drop_id = &"chorus_flower"
+full_cube = false
+break_sound = "dig/stone"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b855kwouolu26"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_82gmc"]
+
+[resource]
+script = ExtResource("1_82gmc")
+id = &"big_dripleaf"
+mesh_name = "big_dripleaf"
+drop_id = &"big_dripleaf"
+transparent = true
+full_cube = false
+step_sound = "step/wet_grass"
+place_sound = "dig/wet_grass"
+hit_sound = "dig/wet_grass"
+break_sound = "dig/wet_grass"

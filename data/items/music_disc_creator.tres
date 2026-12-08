@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://xkr271wapfyw"]
 
 [ext_resource type="Texture2D" uid="uid://bx4qkch4dic0p" path="res://assets/textures/item/music_disc_creator.png" id="1_1df55"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_wdr0m"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_wdr0m"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_wdr0m"]
 
 [resource]
 script = ExtResource("2_wdr0m")
 id = &"music_disc_creator"
 display_name = "Music Disc Creator"
 icon = ExtResource("1_1df55")
+max_stack = 1

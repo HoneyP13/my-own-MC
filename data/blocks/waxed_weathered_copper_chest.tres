@@ -6,3 +6,8 @@
 script = ExtResource("1_mo3n5")
 id = &"waxed_weathered_copper_chest"
 mesh_name = "waxed_weathered_copper_chest"
+drop_id = &"waxed_weathered_copper_chest"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

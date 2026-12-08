@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://p5f7b15v7dwg"]
 
-[ext_resource type="Texture2D" uid="uid://bnq84iuu4pbtw" path="res://assets/textures/block/stripped_acacia_log.png" id="1_g4cm8"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_g4cm8"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_s5lef"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("1_s5lef")
 block_id = &"stripped_acacia_wood"
 id = &"stripped_acacia_wood"
 display_name = "Stripped Acacia Wood"
-icon = ExtResource("1_g4cm8")
-tags = Array[int]([0])
+tags = Array[String](["#acacia_logs", "#logs", "#logs_that_burn"])

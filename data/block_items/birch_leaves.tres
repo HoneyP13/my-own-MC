@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c5nkugpkqu228"]
 
-[ext_resource type="Texture2D" uid="uid://cnwutonr7loxu" path="res://assets/textures/block/birch_leaves.png" id="1_hrttc"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hrttc"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_dpcyi"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_dpcyi")
 block_id = &"birch_leaves"
 id = &"birch_leaves"
 display_name = "Birch Leaves"
-icon = ExtResource("1_hrttc")
-tags = Array[int]([100])
+tags = Array[String](["#leaves"])

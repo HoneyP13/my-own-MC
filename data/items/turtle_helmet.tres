@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d4mjda75u3dy1"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_41nyi"]
 [ext_resource type="Texture2D" uid="uid://chyaktuhijcdp" path="res://assets/textures/item/turtle_helmet.png" id="1_p1xsy"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_41nyi"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_41nyi"]
 
 [resource]
 script = ExtResource("2_41nyi")
@@ -9,4 +10,4 @@ id = &"turtle_helmet"
 display_name = "Turtle Helmet"
 icon = ExtResource("1_p1xsy")
 max_stack = 1
-tags = Array[int]([87])
+tags = Array[String](["#head_armor"])

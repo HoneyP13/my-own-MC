@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dx1ouyq65r8bh"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_s8efa"]
+
+[resource]
+script = ExtResource("1_s8efa")
+id = &"poplar_wall_sign"
+mesh_name = "poplar_wall_sign"
+drop_id = &"poplar_sign"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+kind = &"sign"
+full_cube = false
+collides = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

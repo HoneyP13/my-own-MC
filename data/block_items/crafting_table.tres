@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c3kvilxnq41k3"]
 
-[ext_resource type="Texture2D" uid="uid://bn7cxu586r2pa" path="res://assets/textures/block/crafting_table_front.png" id="1_hec4u"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hec4u"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_iwjro"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("1_iwjro")
 block_id = &"crafting_table"
 id = &"crafting_table"
 display_name = "Crafting Table"
-icon = ExtResource("1_hec4u")

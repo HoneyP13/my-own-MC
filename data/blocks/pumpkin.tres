@@ -7,5 +7,4 @@ script = ExtResource("1_crrsu")
 id = &"pumpkin"
 mesh_name = "pumpkin"
 drop_id = &"pumpkin"
-tool_kind = &"axe"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+break_sound = "dig/stone"

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b75jejbo2g0vw"]
 
 [ext_resource type="Texture2D" uid="uid://dnju7f77fxyah" path="res://assets/textures/item/wooden_shovel.png" id="1_0euqc"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_b4p7i"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_b4p7i"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_b4p7i"]
 
 [resource]
 script = ExtResource("2_b4p7i")
@@ -9,4 +10,4 @@ id = &"wooden_shovel"
 display_name = "wooden shovel"
 icon = ExtResource("1_0euqc")
 max_stack = 1
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#shovels"])

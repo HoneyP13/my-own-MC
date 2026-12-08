@@ -5,5 +5,12 @@
 [resource]
 script = ExtResource("1_prhdt")
 id = &"weathered_copper_door"
-mesh_name = "weathered_copper_door_bottom"
+mesh_name = "weathered_copper_door"
+drop_id = &"weathered_copper_door"
 hardness = 3.0
+tool_kind = &"pickaxe"
+blast_resistance = 6.0
+transparent = true
+kind = &"door"
+full_cube = false
+break_sound = "dig/stone"

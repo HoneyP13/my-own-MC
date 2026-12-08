@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_go1xx"]
 [ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_j2u1g"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rdv6j"]
 
 [resource]
 script = ExtResource("1_go1xx")
@@ -9,3 +10,4 @@ block_id = &"waxed_exposed_copper_chest"
 id = &"waxed_exposed_copper_chest"
 display_name = "Waxed Exposed Copper Chest"
 icon = ExtResource("1_j2u1g")
+tags = Array[String](["#copper_chests"])

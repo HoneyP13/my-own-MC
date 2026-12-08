@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dskvucqqy0gfc"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_b2re6"]
+
+[resource]
+script = ExtResource("1_b2re6")
+id = &"waxed_copper_trapdoor"
+mesh_name = "waxed_copper_trapdoor"
+drop_id = &"waxed_copper_trapdoor"
+hardness = 3.0
+tool_kind = &"pickaxe"
+blast_resistance = 6.0
+transparent = true
+waterloggable = true
+kind = &"trapdoors"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://s4ftorjnjv1d"]
 
-[ext_resource type="Texture2D" uid="uid://cv7xgt66qr0ro" path="res://assets/textures/block/black_wool.png" id="1_yrc5w"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_yrc5w"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_w34dl"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_w34dl")
 block_id = &"black_wool"
 id = &"black_wool"
 display_name = "Black Wool"
-icon = ExtResource("1_yrc5w")
-tags = Array[int]([202])
+tags = Array[String](["#wool", "#dampens_vibrations"])

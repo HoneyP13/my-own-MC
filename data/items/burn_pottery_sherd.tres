@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b3swonanuo5ox"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_3dvyf"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_3dvyf"]
 [ext_resource type="Texture2D" uid="uid://c2bab0anc0sdq" path="res://assets/textures/item/burn_pottery_sherd.png" id="1_slciq"]
 
 [resource]

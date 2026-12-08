@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://kwg1xm8hjgym"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_i6gip"]
+
+[resource]
+script = ExtResource("1_i6gip")
+id = &"gray_shulker_box"
+mesh_name = "gray_shulker_box"
+drop_id = &"gray_shulker_box"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

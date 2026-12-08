@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://da8vpo5uaxxhi"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3o6dt"]
+
+[resource]
+script = ExtResource("1_3o6dt")
+id = &"quartz_slab"
+mesh_name = "quartz_slab"
+drop_id = &"quartz_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

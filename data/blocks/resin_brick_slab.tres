@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cc88sk5a0qrer"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_dqew7"]
+
+[resource]
+script = ExtResource("1_dqew7")
+id = &"resin_brick_slab"
+mesh_name = "resin_brick_slab"
+drop_id = &"resin_brick_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

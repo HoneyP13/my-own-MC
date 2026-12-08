@@ -1,11 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cykgtmv3h8pxa"]
 
 [ext_resource type="Texture2D" uid="uid://bs325mhlbiqbp" path="res://assets/textures/item/fermented_spider_eye.png" id="1_ia1na"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_yjsrq"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_md3f0"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_yjsrq"]
 
 [resource]
 script = ExtResource("1_yjsrq")
 id = &"fermented_spider_eye"
 display_name = "fermented_spider_eye"
 icon = ExtResource("1_ia1na")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#brewing_potion_inputs"])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://crh204qnc52pq"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3spns"]
+
+[resource]
+script = ExtResource("1_3spns")
+id = &"potted_dead_bush"
+mesh_name = "potted_dead_bush"
+drop_id = &"potted_dead_bush"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

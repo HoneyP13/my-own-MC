@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b180f7htiid7s"]
 
-[ext_resource type="Texture2D" uid="uid://xxpt4ccqbcjf" path="res://assets/textures/block/cracked_deepslate_tiles.png" id="1_5414i"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_5414i"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_q6f3j"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_q6f3j")
 block_id = &"cracked_deepslate_tiles"
 id = &"cracked_deepslate_tiles"
 display_name = "Cracked Deepslate Tiles"
-icon = ExtResource("1_5414i")

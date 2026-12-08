@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bqtl6qr22x5lw"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_bv6vh"]
+
+[resource]
+script = ExtResource("1_bv6vh")
+id = &"bee_nest"
+mesh_name = "bee_nest"
+drop_id = &"bee_nest"
+tool_kind = &"axe"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

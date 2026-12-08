@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://3dygt065iclb"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_h37tk"]
+
+[resource]
+script = ExtResource("1_h37tk")
+id = &"sugar_cane"
+mesh_name = "sugar_cane"
+drop_id = &"sugar_cane"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

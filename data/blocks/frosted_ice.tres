@@ -6,3 +6,6 @@
 script = ExtResource("1_llxwg")
 id = &"frosted_ice"
 mesh_name = "frosted_ice"
+drop_id = &"frosted_ice"
+transparent = true
+break_sound = "dig/stone"

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bwkwp3v3vnk38"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_gvpug"]
+
+[resource]
+script = ExtResource("1_gvpug")
+id = &"crimson_wall_hanging_sign"
+mesh_name = "crimson_wall_hanging_sign"
+drop_id = &"crimson_hanging_sign"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+kind = &"hanging_sign"
+full_cube = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

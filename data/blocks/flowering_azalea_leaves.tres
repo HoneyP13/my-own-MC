@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dmx222lg2q5bc"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_yi88y"]
+
+[resource]
+script = ExtResource("1_yi88y")
+id = &"flowering_azalea_leaves"
+mesh_name = "flowering_azalea_leaves"
+drop_id = &"flowering_azalea_leaves"
+transparent = true
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

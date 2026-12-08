@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cvwu7lcrkrjhb"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_8lt1t"]
+
+[resource]
+script = ExtResource("1_8lt1t")
+id = &"large_fern"
+mesh_name = "large_fern"
+drop_id = &"large_fern"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/grass"
+place_sound = "dig/grass"
+hit_sound = "dig/grass"
+break_sound = "dig/grass"

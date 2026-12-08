@@ -6,3 +6,5 @@
 script = ExtResource("1_tcrff")
 id = &"copper_block"
 mesh_name = "copper_block"
+drop_id = &"copper_block"
+break_sound = "dig/stone"

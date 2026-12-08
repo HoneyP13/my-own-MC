@@ -6,3 +6,5 @@
 script = ExtResource("1_whr7w")
 id = &"chiseled_quartz_block"
 mesh_name = "chiseled_quartz_block"
+drop_id = &"chiseled_quartz_block"
+break_sound = "dig/stone"

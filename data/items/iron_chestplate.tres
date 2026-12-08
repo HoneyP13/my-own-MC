@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dpm6cdh0x1bt2"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_jlnwu"]
 [ext_resource type="Texture2D" uid="uid://mimie4foodjk" path="res://assets/textures/item/iron_chestplate.png" id="1_l0co4"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_jlnwu"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_jlnwu"]
 
 [resource]
 script = ExtResource("2_jlnwu")
@@ -9,11 +10,4 @@ id = &"iron_chestplate"
 display_name = "iron chestplate"
 icon = ExtResource("1_l0co4")
 max_stack = 1
-item_type = 3
-attributes = Dictionary[int, float]({
-0: 240.0,
-2: 6.0,
-6: 0.0
-})
-tags = Array[int]([28])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#chest_armor"])

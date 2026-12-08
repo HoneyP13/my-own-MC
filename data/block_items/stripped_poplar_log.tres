@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cgbmvtut3aacn"]
 
-[ext_resource type="Texture2D" uid="uid://bn78k2k76tq3n" path="res://assets/textures/block/stripped_poplar_log.png" id="1_iye5g"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_8ehq5"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_8ehq5"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_8ehq5")
 block_id = &"stripped_poplar_log"
 id = &"stripped_poplar_log"
 display_name = "Stripped Poplar Log"
-icon = ExtResource("1_iye5g")
+tags = Array[String](["#poplar_logs", "#logs_that_burn", "#logs"])

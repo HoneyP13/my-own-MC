@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cww5hmwyovrww"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hswcy"]
+[ext_resource type="Texture2D" uid="uid://d4n0cqs41funa" path="res://assets/textures/item/cocoa_beans.png" id="2_6ou85"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_mgpyg"]
+
+[resource]
+script = ExtResource("3_mgpyg")
+block_id = &"cocoa_beans"
+id = &"cocoa_beans"
+display_name = "cocoa_beans"
+icon = ExtResource("2_6ou85")
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

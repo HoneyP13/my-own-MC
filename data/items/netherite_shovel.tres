@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bwaoml3e6umq2"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_68j1x"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_68j1x"]
 [ext_resource type="Texture2D" uid="uid://cb6a7h7ym8y52" path="res://assets/textures/item/netherite_shovel.png" id="1_dw0qk"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_uw524"]
 
 [resource]
 script = ExtResource("1_68j1x")
 id = &"netherite_shovel"
 display_name = "netherite_shovel"
 icon = ExtResource("1_dw0qk")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+tags = Array[String](["#shovels"])

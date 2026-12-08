@@ -1,13 +1,10 @@
-[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bngvhm2tpeiej"]
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://d4dq26gvvn7qx"]
 
-[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_feixv"]
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_tv46o"]
 
 [resource]
-script = ExtResource("1_feixv")
+script = ExtResource("1_tv46o")
 id = &"lapis_block"
 mesh_name = "lapis_block"
-drop_id = &"lapis_lazuli_block"
-hardness = 3.0
-tool_kind = &"pickaxe"
-req_tier = &"wooden"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"lapis_block"
+break_sound = "dig/stone"

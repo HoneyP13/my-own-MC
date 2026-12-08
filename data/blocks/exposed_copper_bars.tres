@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://ulv8n7mox050"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_fx3u3"]
+
+[resource]
+script = ExtResource("1_fx3u3")
+id = &"exposed_copper_bars"
+mesh_name = "exposed_copper_bars"
+drop_id = &"exposed_copper_bars"
+hardness = 5.0
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 6.0
+transparent = true
+waterloggable = true
+kind = &"bars"
+full_cube = false
+break_sound = "dig/stone"

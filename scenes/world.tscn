@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://6i6fy8jul0ak"]
 
-[ext_resource type="Script" uid="uid://b1nuorjurjkn5" path="res://scripts/world.gd" id="1_0nbtd"]
-[ext_resource type="MeshLibrary" uid="uid://dgqqtmwpwy6eu" path="res://assets/meshes/terrain_mesh_library.tres" id="2_71j4m"]
-[ext_resource type="PhysicsMaterial" uid="uid://b2m1pv5xyyvit" path="res://assets/materials/standard_physics_material.tres" id="3_i7141"]
+[ext_resource type="Script" uid="uid://v7uvkj5e8ale" path="res://port/world.gd" id="1_0nbtd"]
+[ext_resource type="MeshLibrary" uid="uid://dixhtowoa87s7" path="res://assets/meshes/terrain.tres" id="2_71j4m"]
+[ext_resource type="PhysicsMaterial" uid="uid://b2m1pv5xyyvit" path="res://assets/materials/standard_physics_material.tres" id="3_qfnet"]
 [ext_resource type="MeshLibrary" uid="uid://bt86017oxii2w" path="res://assets/meshes/fluids_mesh_library.tres" id="4_i7141"]
 [ext_resource type="PhysicsMaterial" uid="uid://bh7ynjpdbdik5" path="res://assets/materials/liquid_physics_material.tres" id="5_4mrxx"]
 
@@ -28,7 +28,7 @@ environment = SubResource("Environment_hup21")
 
 [node name="Terrain" type="GridMap" parent="." unique_id=1028123366]
 mesh_library = ExtResource("2_71j4m")
-physics_material = ExtResource("3_i7141")
+physics_material = ExtResource("3_qfnet")
 cell_size = Vector3(1, 1, 1)
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 

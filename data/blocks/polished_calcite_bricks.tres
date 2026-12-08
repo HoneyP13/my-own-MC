@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dqa8s6dir0d5o"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_xy7wv"]
+
+[resource]
+script = ExtResource("1_xy7wv")
+id = &"polished_calcite_bricks"
+mesh_name = "polished_calcite_bricks"
+drop_id = &"polished_calcite_bricks"
+break_sound = "dig/stone"

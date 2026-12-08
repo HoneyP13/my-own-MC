@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dtbe3yjh2je2"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_g4xbo"]
+
+[resource]
+script = ExtResource("1_g4xbo")
+id = &"end_rod"
+mesh_name = "end_rod"
+drop_id = &"end_rod"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

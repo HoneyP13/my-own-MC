@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dduarhlomogp6"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_e5v8a"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_n4uy1"]
+
+[resource]
+script = ExtResource("3_n4uy1")
+block_id = &"cut_red_sandstone"
+id = &"cut_red_sandstone"
+display_name = "cut_red_sandstone"
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

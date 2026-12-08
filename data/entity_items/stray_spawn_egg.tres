@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cx4x0j7vy2uoo"]
 
 [ext_resource type="Texture2D" uid="uid://t4j07ddu7cii" path="res://assets/textures/item/stray_spawn_egg.png" id="1_4y1v2"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_i1lia"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_i1lia"]
 
 [resource]
 script = ExtResource("1_i1lia")

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dnwd704imcnms"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_23asy"]
+
+[resource]
+script = ExtResource("1_23asy")
+id = &"bone_block"
+mesh_name = "bone_block"
+drop_id = &"bone_block"
+step_sound = "block/bone_block/step"
+break_sound = "block/bone_block/break"

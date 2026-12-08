@@ -6,8 +6,5 @@
 script = ExtResource("1_lm1oc")
 id = &"redstone_ore"
 mesh_name = "redstone_ore"
-drop_id = &"redstone_dust"
-hardness = 2.0
-tool_kind = &"pickaxe"
-req_tier = &"stone"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"redstone_ore"
+break_sound = "dig/stone"

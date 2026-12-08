@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b28oxachkckfm"]
 
 [ext_resource type="Texture2D" uid="uid://coaie6t4thca6" path="res://assets/textures/block/allium.png" id="1_07g5g"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_bhbeu"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_bhbeu"]
 
 [resource]
@@ -9,3 +10,4 @@ block_id = &"allium"
 id = &"allium"
 display_name = "Allium"
 icon = ExtResource("1_07g5g")
+tags = Array[String](["#small_flowers"])

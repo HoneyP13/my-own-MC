@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dd0ea6foiyjky"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_f0kxw"]
+
+[resource]
+script = ExtResource("1_f0kxw")
+id = &"skeleton_wall_skull"
+mesh_name = "skeleton_wall_skull"
+drop_id = &"skeleton_skull"
+blast_resistance = 1.0
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://265r3u2rko6g"]
 
 [ext_resource type="Texture2D" uid="uid://d05e20gqkbnmy" path="res://assets/textures/item/wooden_spear.png" id="1_jff3e"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_tvw5v"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_l8r2q"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_tvw5v"]
 
 [resource]
 script = ExtResource("1_tvw5v")
@@ -9,5 +10,4 @@ id = &"wooden_spear"
 display_name = "wooden_spear"
 icon = ExtResource("1_jff3e")
 max_stack = 1
-tags = Array[int]([168])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#spears"])

@@ -13,20 +13,47 @@ extends RefCounted
 
 
 ## id suffix -> kind. A plain "bed" or "fence" id counts too.
-const KIND_SUFFIXES := {"_bed": &"bed", "_fence": &"fence", "_door": &"door", "_trapdoor": &"trapdoor"}
+const KIND_SUFFIXES := {
+	"_bed": &"bed", "_fence": &"fence", "_fence_gate": &"fence_gate", "_door": &"door",
+	"_trapdoor": &"trapdoor", "_slab": &"slab", "_stairs": &"stairs", "_chest": &"chest",
+}
 
-## How a block is turned when the player places it, decided by id so that every wood and every
-## furnace-like block is covered without listing them one by one:
-##   AXIS   lines up with the face you clicked (logs, hay bales): oak_log, stripped_birch_log, oak_wood...
-##   FACING turns to face the player (chests, furnaces, carved pumpkins)
-## To add one: put the id (or a suffix) in the lists below.
-enum Placement { NONE, AXIS, FACING }
-const AXIS_SUFFIXES: Array[String] = ["_log", "_wood", "_stem", "_hyphae", "_pillar"]
-const AXIS_IDS: Array[StringName] = [&"log", &"hay_bale", &"bone_block", &"basalt"]
-const FACING_SUFFIXES: Array[String] = ["_door"]
-const FACING_IDS: Array[StringName] = [&"chest", &"trapped_chest", &"ender_chest", &"furnace", &"blast_furnace",
-		&"smoker", &"carved_pumpkin", &"jack_o_lantern"]
+## How a block is turned when the player places it. Decided by id so that every wood and every furnace-like
+## block is covered without listing them one by one, and overridable PER BLOCK: set `placement` on the BlockDef
+## (a dropdown in the inspector) to force one of these, or leave it on "auto".
+##
+##   NONE      no rotation
+##   AXIS      lines up with the face you clicked: logs, hay bales, chains                          3 orientations
+##   FACING    turns to face the player, sideways only: chests, furnaces, carved pumpkins           4
+##   FACING_6  faces the player, and straight up/down when you look steeply: dispenser, observer    6
+##   FACE      points straight OUT of the face you clicked: end rod, lightning rod                  6
+##   FREE      points out of the clicked face AND rolls toward the edge of it you clicked           24 (every orientation)
+##   SLAB      bottom / top by where you click, and two slabs stack into a double slab
+##   STAIRS    faces the way you look, upside down on ceilings and upper halves; corners are automatic
+##   TRAPDOOR  hinges on the wall you click (or away from you), top half if you click high
+##   GATE      spans across your view; opens away from whoever opens it
+## To add a new one: add a value here, a name in PLACEMENT_NAMES, and a case in place_info().
+enum Placement { NONE, AXIS, FACING, FACING_6, FACE, FREE, SLAB, STAIRS, TRAPDOOR, GATE }
 
+## The dropdown names on BlockDef.placement.
+const PLACEMENT_NAMES := {
+	"none": Placement.NONE, "axis": Placement.AXIS, "facing": Placement.FACING, "facing_6": Placement.FACING_6,
+	"face": Placement.FACE, "free": Placement.FREE, "slab": Placement.SLAB, "stairs": Placement.STAIRS,
+	"trapdoor": Placement.TRAPDOOR, "gate": Placement.GATE,
+}
+
+const AXIS_SUFFIXES: Array[String] = ["_log", "_wood", "_stem", "_hyphae", "_pillar", "_chain"]
+const AXIS_IDS: Array[StringName] = [&"hay_block", &"bone_block", &"basalt", &"smooth_basalt"]
+const FACING_SUFFIXES: Array[String] = ["_furnace", "_chest", "_sign", "_hanging_sign"]
+const FACING_IDS: Array[StringName] = [&"smoker", &"carved_pumpkin", &"jack_o_lantern"]
+const FACING_6_IDS: Array[StringName] = [&"dispenser", &"dropper", &"observer", &"piston", &"sticky_piston"]
+const FACE_IDS: Array[StringName] = [&"end_rod", &"lightning_rod"]
+const FREE_IDS: Array[StringName] = []
+
+## Which way an UNROTATED model's front faces. Your furnaces and chests are drawn with the front on +Z, so a block
+## placed while you look north (-Z) shows its front to you. If every FACING / FACING_6 block comes out
+## backwards, change this to Vector3i(0, 0, -1) and they all flip at once.
+const FRONT := Vector3i(0, 0, 1)
 
 ## Blocks made of several cells, by kind.
 ## "parts":  part name -> where that part sits relative to the origin cell, for a block facing -Z
@@ -44,14 +71,27 @@ const MULTI := {
 	},
 	&"door": {
 		"parts": {&"bottom": Vector3i(0, 0, 0), &"top": Vector3i(0, 1, 0)},
-		"mesh_turns": 0,
+		# The door models sit on their -X edge, which is the way a door faces EAST. A door faces the way you look,
+		# so facing north (turns 0) needs one extra quarter-turn. (This was 0, which laid doors along your view.)
+		"mesh_turns": 1,
+		# Right-hinged meshes: extra models for the same two cells, picked by the cell's part number (2, 3).
+		"extra_meshes": [&"bottom_right", &"top_right"],
 	},
 }
 
-## Fences connect to any solid block EXCEPT these (and anything that needs support, like torches).
-## Beds and other fences are handled by kind, so they aren't listed.
-const NOT_FULL: Array[StringName] = [&"lever", &"leaves", &"glass", &"chest", &"ice_block"]
+## Single-cell blocks whose model changes with the cell's part number. The index IS the part number:
+## slab 0 bottom / 1 top / 2 double; stairs 0 straight / 1 inner corner / 2 outer corner; trapdoor 0 bottom / 1 top.
+## The mesh is the block's mesh_name plus the suffix ("oak_slab_top").
+const VARIANT_MESHES := {
+	&"slab": ["", "_top", "_double"],
+	&"stairs": ["", "_inner", "_outer"],
+	&"trapdoor": ["", "_top"],
+}
 
+## Mesh-name endings that mark "a variant of another block's mesh" (door hinges, open gates, fence arms...).
+## validate() uses them so these don't get reported as blocks that can't be broken.
+const VARIANT_SUFFIXES: Array[String] = ["_left_open", "_right_open", "_open", "_right", "_wall", "_side",
+		"_top", "_double", "_inner", "_outer", "_powered", "_lit"]
 
 ## What kind of block this is (&"bed", &"fence"), or &"" for an ordinary block.
 static func kind_of(block_id: StringName) -> StringName:
@@ -62,12 +102,37 @@ static func kind_of(block_id: StringName) -> StringName:
 	return &""
 
 
+## The kind of a BlockDef: from its id first (so new slabs / doors / chests need no data), else the data's own `kind`.
+static func kind_for(block: BlockDef) -> StringName:
+	var k := kind_of(block.id)
+	return k if k != &"" else block.kind
+
+
+## How this block is placed: the BlockDef's `placement` if it names one, otherwise worked out from the id.
+static func placement_for(block: BlockDef) -> Placement:
+	var chosen := String(block.placement)
+	if chosen != "" and chosen != "auto":
+		return PLACEMENT_NAMES.get(chosen, Placement.NONE)
+	return placement_of(block.id)
+
+
 static func placement_of(block_id: StringName) -> Placement:
+	match kind_of(block_id):
+		&"stairs": return Placement.STAIRS
+		&"slab": return Placement.SLAB
+		&"trapdoor": return Placement.TRAPDOOR
+		&"fence_gate": return Placement.GATE
 	if block_id in AXIS_IDS:
 		return Placement.AXIS
 	for suffix: String in AXIS_SUFFIXES:
 		if String(block_id).ends_with(suffix):
 			return Placement.AXIS
+	if block_id in FACING_6_IDS:
+		return Placement.FACING_6
+	if block_id in FACE_IDS:
+		return Placement.FACE
+	if block_id in FREE_IDS:
+		return Placement.FREE
 	if block_id in FACING_IDS:
 		return Placement.FACING
 	for suffix: String in FACING_SUFFIXES:
@@ -76,12 +141,112 @@ static func placement_of(block_id: StringName) -> Placement:
 	return Placement.NONE
 
 
+# --- Orientation helpers (pure maths, so they are easy to test and to reuse) ------------------------------------
+
+## The nearest of the six axis directions to `v`.
+static func dominant_axis(v: Vector3) -> Vector3i:
+	var a := v.abs()
+	if a.x >= a.y and a.x >= a.z:
+		return Vector3i(1 if v.x >= 0.0 else -1, 0, 0)
+	if a.y >= a.z:
+		return Vector3i(0, 1 if v.y >= 0.0 else -1, 0)
+	return Vector3i(0, 0, 1 if v.z >= 0.0 else -1)
+
+
+## The nearest of the four sideways directions to `v` (height ignored).
+static func horizontal_axis(v: Vector3) -> Vector3i:
+	return dominant_axis(Vector3(v.x, 0.0, v.z))
+
+
+## Round a rotation made of quarter-turns so floating point noise can't pick the wrong orientation index.
+static func snap_basis(b: Basis) -> Basis:
+	return Basis(b.x.round(), b.y.round(), b.z.round())
+
+
+## A rotation that points the model's front along `dir`, with the model's top toward `up`.
+static func basis_facing(dir: Vector3i, up := Vector3i.UP) -> Basis:
+	var z := Vector3(dir) * (1.0 if FRONT.z > 0 else -1.0)
+	var y := Vector3(up)
+	return snap_basis(Basis(y.cross(z), y, z))
+
+
+## Orientation index that lays a log's end caps along the clicked face. Both caps share a texture, so only the axis matters.
+static func axis_orientation(normal: Vector3i) -> int:
+	var b := Basis.IDENTITY                      # clicked top/bottom: upright
+	if normal.x != 0:
+		b = Basis(Vector3.BACK, PI / 2.0)        # clicked an X face: lay it along X
+	elif normal.z != 0:
+		b = Basis(Vector3.RIGHT, PI / 2.0)       # clicked a Z face: lay it along Z
+	return Orient.from_basis(snap_basis(b))
+
+
+## Everything a placement needs to know about the new cell. Returns
+##   { "orientation": int, "part": int, "state": Dictionary }
+## `normal`  the face that was clicked (points from the block you hit toward the new cell)
+## `look`    the way the player is looking (a direction, any length)
+## `frac`    where in the NEW cell the click landed, 0..1 on each axis (y above 0.5 = the upper half)
+## `state` is stored in BlockStates (stairs facing, trapdoor turns...); BlockStates.refresh turns it into the cell.
+static func place_info(p: Placement, normal: Vector3i, look: Vector3, frac: Vector3) -> Dictionary:
+	var out := {"orientation": 0, "part": 0, "state": {}}
+	var hdir := horizontal_axis(look)                    # the way the player faces, sideways
+	var high := normal.y == -1 or (normal.y == 0 and frac.y > 0.5)    # ceiling, or the upper half of a wall
+	match p:
+		Placement.AXIS:
+			out["orientation"] = axis_orientation(normal)
+		Placement.FACING:
+			out["orientation"] = Orient.from_basis(basis_facing(-hdir))
+		Placement.FACING_6:
+			var dir := -dominant_axis(look)                 # the front looks back at the player
+			out["orientation"] = Orient.from_basis(basis_facing(dir, Vector3i.UP if dir.y == 0 else hdir))
+		Placement.FACE:
+			out["orientation"] = Orient.from_basis(basis_facing(normal, Vector3i.UP if normal.y == 0 else hdir))
+		Placement.FREE:
+			var off := frac - Vector3(0.5, 0.5, 0.5)
+			off -= Vector3(normal) * off.dot(Vector3(normal))
+			var up := dominant_axis(off)
+			if off.length() < 0.05 or Vector3(up).dot(Vector3(normal)) != 0.0:     # clicked the middle: roll upright
+				up = Vector3i.UP if normal.y == 0 else hdir
+			out["orientation"] = Orient.from_basis(basis_facing(normal, up))
+		Placement.SLAB:
+			out["part"] = 1 if high else 0
+		Placement.STAIRS:
+			out["state"] = {"facing": STAIR_DIRS.find(hdir), "half": &"top" if high else &"bottom"}
+		Placement.TRAPDOOR:
+			var wall := -normal if normal.y == 0 else hdir          # the side it hinges on
+			out["part"] = 1 if high else 0
+			out["state"] = {"turns": posmod(roundi(atan2(wall.x, wall.z) / (PI / 2.0)), 4)}
+		Placement.GATE:
+			out["state"] = {"turns": posmod(roundi(atan2(-hdir.x, -hdir.z) / (PI / 2.0)), 4)}
+	return out
+
+
+## The four sideways directions, counter-clockwise from above, starting at +X. A stair's "facing" is an index into
+## this: the direction its tall back is on (the way you walk UP it). Index + 1 is a counter-clockwise quarter-turn.
+const STAIR_DIRS: Array[Vector3i] = [Vector3i(1, 0, 0), Vector3i(0, 0, -1), Vector3i(-1, 0, 0), Vector3i(0, 0, 1)]
+
+
 static func is_multi(block_id: StringName) -> bool:
 	return MULTI.has(kind_of(block_id))
 
 
 static func parts(block_id: StringName) -> Array:
 	return MULTI[kind_of(block_id)]["parts"].keys()
+
+
+## Mesh names of every model a block can show, indexed by the cell's part number. Empty for an ordinary block.
+##   bed / door: "<id>_<part>" (a door also has its right-hinged extras)    slab / stairs / trapdoor: "<mesh_name><suffix>"
+static func model_names(block: BlockDef) -> Array[String]:
+	var out: Array[String] = []
+	var k := kind_for(block)
+	if MULTI.has(k) and is_multi(block.id):
+		for part: StringName in MULTI[k]["parts"]:
+			out.append(part_mesh(block.id, part))
+		for part: StringName in MULTI[k].get("extra_meshes", []):
+			out.append(part_mesh(block.id, part))
+	elif VARIANT_MESHES.has(k):
+		for suffix: String in VARIANT_MESHES[k]:
+			out.append(block.mesh_name + suffix)
+	return out
 
 
 ## Mesh name of one part, e.g. part_mesh(&"white_bed", &"head") = "white_bed_head".
@@ -106,9 +271,16 @@ static func part_offset(block_id: StringName, part: StringName, turns: int) -> V
 ## its BlockDef, so breaking it, right-clicking it and pick-block all keep working.
 static func block_for_mesh(mesh_name: String) -> StringName:
 	for kind: StringName in MULTI:
-		for part: StringName in MULTI[kind]["parts"]:
+		var all_parts: Array = MULTI[kind]["parts"].keys() + MULTI[kind].get("extra_meshes", [])
+		for part: StringName in all_parts:
 			var suffix := "_" + String(part)
 			if mesh_name.ends_with(suffix):
+				var base := mesh_name.trim_suffix(suffix)
+				if kind_of(StringName(base)) == kind:
+					return StringName(base)
+	for kind: StringName in VARIANT_MESHES:
+		for suffix: String in VARIANT_MESHES[kind]:
+			if suffix != "" and mesh_name.ends_with(suffix):
 				var base := mesh_name.trim_suffix(suffix)
 				if kind_of(StringName(base)) == kind:
 					return StringName(base)
@@ -130,14 +302,21 @@ static func mesh_for(block_id: StringName, base_mesh: String, state: Dictionary)
 ## so "waterlogging" just means allowing both to be filled at once.) Fences always can; for anything
 ## else, tick `waterloggable` on its BlockDef.
 static func is_waterloggable(block: BlockDef) -> bool:
-	return block.waterloggable or kind_of(block.id) == &"fence"
+	return block.waterloggable or kind_for(block) in [&"fence", &"slab", &"stairs", &"trapdoor"]
 
 
-static func fence_connects(neighbor_id: StringName, needs_support: Array) -> bool:
-	match kind_of(neighbor_id):
+## Fences join other fences, and any opaque full cube (stone, planks, ...). Leaves, glass, ice, chests,
+## levers, torches and the like don't: that's decided by the block's own flags (BlockModels.occludes_of),
+## so new blocks are right automatically and no id list needs maintaining.
+static func fence_connects(neighbor: BlockDef, needs_support: Array) -> bool:
+	if neighbor == null:
+		return false
+	match kind_of(neighbor.id):
 		&"fence": return true
 		&"bed", &"door", &"trapdoor": return false
-	return not neighbor_id in NOT_FULL and not neighbor_id in needs_support
+	if neighbor.id in needs_support:
+		return false
+	return BlockModels.occludes_of(neighbor) and neighbor.collides
 
 
 ## Startup check. Names three things have to agree on: a block's id, its BlockDef.mesh_name, and the item's
@@ -156,7 +335,7 @@ static func validate(lib: MeshLibrary) -> void:
 	# 1. library item with no BlockDef: when you look at it the game finds no block, so it can't be broken
 	for item in lib.get_item_list():
 		var mesh_name := lib.get_item_name(item)
-		if Registry.blocks_by_mesh.has(mesh_name) or block_for_mesh(mesh_name) != &"":
+		if Registry.blocks_by_mesh.has(mesh_name) or block_for_mesh(mesh_name) != &"" or is_variant_mesh(mesh_name):
 			continue
 		push_warning("BlockRules: the terrain library has an item '%s' but no BlockDef has mesh_name '%s', so blocks made from it CAN'T BE BROKEN" % [mesh_name, mesh_name])
 
@@ -175,3 +354,16 @@ static func validate(lib: MeshLibrary) -> void:
 	if not unbreakable.is_empty():
 		unbreakable.sort()
 		print("BlockRules: unbreakable on purpose? (hardness < 0): ", ", ".join(unbreakable))
+
+
+## Is this library item just a variant of another block's mesh (a door's right-hinged or open model, a fence arm,
+## an open gate...)? Those have no BlockDef of their own and shouldn't be reported as unbreakable.
+static func is_variant_mesh(mesh_name: String, depth := 0) -> bool:
+	if depth > 3:
+		return false
+	for suffix: String in VARIANT_SUFFIXES:
+		if mesh_name.ends_with(suffix):
+			var base := mesh_name.trim_suffix(suffix)
+			if Registry.blocks_by_mesh.has(base) or block_for_mesh(base) != &"" or is_variant_mesh(base, depth + 1):
+				return true
+	return false

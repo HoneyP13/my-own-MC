@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://byjvdgmvj0tiw"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_g5qyf"]
+
+[resource]
+script = ExtResource("1_g5qyf")
+id = &"polished_blackstone_pressure_plate"
+mesh_name = "polished_blackstone_pressure_plate"
+drop_id = &"polished_blackstone_pressure_plate"
+tool_kind = &"axe"
+blast_resistance = 1.0
+transparent = true
+kind = &"pressure_plates"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

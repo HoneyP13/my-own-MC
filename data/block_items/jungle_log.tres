@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://mul0igs63xky"]
 
-[ext_resource type="Texture2D" uid="uid://55fy16jfm7vj" path="res://assets/textures/block/jungle_log.png" id="1_cb0pp"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_b74pj"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_b74pj"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_b74pj")
 block_id = &"jungle_log"
 id = &"jungle_log"
 display_name = "Jungle Log"
-icon = ExtResource("1_cb0pp")
+tags = Array[String](["#jungle_logs", "#logs_that_burn", "#logs"])

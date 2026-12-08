@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfov2xuckl7be"]
 
 [ext_resource type="Texture2D" uid="uid://cqasp8jlxmp1y" path="res://assets/textures/item/glow_item_frame.png" id="1_clgdt"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_qg61o"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_qg61o"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_qlyj2"]
 
 [resource]
 script = ExtResource("1_qg61o")
 id = &"glow_item_frame"
 display_name = "glow_item_frame"
 icon = ExtResource("1_clgdt")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -6,10 +6,5 @@
 script = ExtResource("1_3q6lq")
 id = &"snow_block"
 mesh_name = "snow_block"
-drop_id = &"snowball"
-drop_chance = 250
-hardness = 0.3
-tool_kind = &"shovel"
-req_tier = &"wooden"
-sound = &"snow"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"snow_block"
+break_sound = "dig/stone"

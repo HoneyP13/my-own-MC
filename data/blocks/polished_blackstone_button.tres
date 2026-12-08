@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bopwyg7v6mm2n"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3difm"]
+
+[resource]
+script = ExtResource("1_3difm")
+id = &"polished_blackstone_button"
+mesh_name = "polished_blackstone_button"
+drop_id = &"polished_blackstone_button"
+hardness = 0.5
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 0.5
+transparent = true
+kind = &"button"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

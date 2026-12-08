@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://gpqhe03hhf8r"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_xqf7y"]
+
+[resource]
+script = ExtResource("1_xqf7y")
+id = &"green_banner"
+mesh_name = "green_banner"
+drop_id = &"green_banner"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

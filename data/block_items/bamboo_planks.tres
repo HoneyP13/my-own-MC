@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dvyui8k3cimmg"]
 
-[ext_resource type="Texture2D" uid="uid://deh6up6us8su1" path="res://assets/textures/block/bamboo_planks.png" id="1_naaph"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_naaph"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ibe65"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_ibe65")
 block_id = &"bamboo_planks"
 id = &"bamboo_planks"
 display_name = "Bamboo Planks"
-icon = ExtResource("1_naaph")
-tags = Array[int]([139, 200])
+tags = Array[String](["#planks"])

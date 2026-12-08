@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b01c6cpdg61kh"]
 
 [ext_resource type="Texture2D" uid="uid://bpudpvrxan7us" path="res://assets/textures/item/copper_ingot.png" id="1_ktdty"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_xoo5a"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_xoo5a"]
 
 [resource]
 script = ExtResource("1_xoo5a")

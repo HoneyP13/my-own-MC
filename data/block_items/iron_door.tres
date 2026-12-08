@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://7u4n4khmkl73"]
 
 [ext_resource type="Texture2D" uid="uid://by0ni0nx2i3gp" path="res://assets/textures/item/iron_door.png" id="1_44eqq"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_u2hee"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_u2hee"]
 
 [resource]
@@ -9,4 +10,4 @@ block_id = &"iron_door"
 id = &"iron_door"
 display_name = "Iron Door"
 icon = ExtResource("1_44eqq")
-tags = Array[int]([58])
+tags = Array[String](["#doors"])

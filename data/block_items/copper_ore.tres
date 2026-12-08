@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dtteavhcvx8yt"]
 
-[ext_resource type="Texture2D" uid="uid://7hn0e3hi3dg5" path="res://assets/textures/block/copper_ore.png" id="1_fkcaq"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pgd1n"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_pgd1n"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_pgd1n")
 block_id = &"copper_ore"
 id = &"copper_ore"
 display_name = "Copper Ore"
-icon = ExtResource("1_fkcaq")
+tags = Array[String](["#ores", "#copper_ores"])

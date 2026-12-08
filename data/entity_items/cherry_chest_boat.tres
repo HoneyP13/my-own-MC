@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ddee7kvfagvj2"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ddum7"]
 [ext_resource type="Texture2D" uid="uid://d1shyuh6wxw15" path="res://assets/textures/item/cherry_chest_boat.png" id="1_xl7sc"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_jslpv"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_jslpv"]
 
 [resource]
 script = ExtResource("2_jslpv")
 id = &"cherry_chest_boat"
 display_name = "Cherry Chest Boat"
 icon = ExtResource("1_xl7sc")
+max_stack = 1
+tags = Array[String](["#chest_boats"])

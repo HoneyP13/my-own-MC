@@ -6,4 +6,5 @@
 script = ExtResource("1_7pdrj")
 id = &"blackstone"
 mesh_name = "blackstone"
-hardness = 1.5
+drop_id = &"blackstone"
+break_sound = "dig/stone"

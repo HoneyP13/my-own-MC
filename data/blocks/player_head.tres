@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bn8uhhpwjkp41"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_bo178"]
+
+[resource]
+script = ExtResource("1_bo178")
+id = &"player_head"
+mesh_name = "player_head"
+drop_id = &"player_head"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://crpl1uiific04"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0sa7k"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_formg"]
+
+[resource]
+script = ExtResource("2_formg")
+block_id = &"poplar_wood"
+id = &"poplar_wood"
+display_name = "Poplar Wood"
+tags = Array[String](["#poplar_logs", "#logs", "#logs_that_burn"])

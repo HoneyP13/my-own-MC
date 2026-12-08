@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bx3awnl7764hy"]
+
+[ext_resource type="Texture2D" uid="uid://cop7ok6g7rwf1" path="res://assets/textures/entity/villager/baby/swamp.png" id="1_5n75y"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_5n75y")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

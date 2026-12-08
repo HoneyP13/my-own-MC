@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://d4myg24ljpt41"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_2wqkn"]
+
+[resource]
+script = ExtResource("1_2wqkn")
+id = &"oxidized_copper_grate"
+mesh_name = "oxidized_copper_grate"
+drop_id = &"oxidized_copper_grate"
+transparent = true
+break_sound = "dig/stone"

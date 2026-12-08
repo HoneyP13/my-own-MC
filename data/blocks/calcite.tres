@@ -6,3 +6,5 @@
 script = ExtResource("1_blsc7")
 id = &"calcite"
 mesh_name = "calcite"
+drop_id = &"calcite"
+break_sound = "dig/stone"

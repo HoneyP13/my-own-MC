@@ -8,6 +8,7 @@ enum Ori { X, Y }
 
 var save_path: String
 var main_input_keyboard: bool = true
+var player_settings := {}
 var settings := {
 	"fullscreen": false,
 	"quality": Preset.MEDIUM,

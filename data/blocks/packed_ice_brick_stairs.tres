@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://ddj3vwxsv2twc"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_me8t4"]
+
+[resource]
+script = ExtResource("1_me8t4")
+id = &"packed_ice_brick_stairs"
+mesh_name = "packed_ice_brick_stairs"
+drop_id = &"packed_ice_brick_stairs"
+full_cube = false
+break_sound = "dig/stone"

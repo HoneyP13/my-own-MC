@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d4mi7xoulnpmb"]
 
 [ext_resource type="Texture2D" uid="uid://dkyumuy40xdaa" path="res://assets/textures/item/netherite_axe.png" id="1_7ca7o"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_68itb"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_68itb"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_vjgua"]
 
 [resource]
 script = ExtResource("1_68itb")
@@ -9,5 +10,4 @@ id = &"netherite_axe"
 display_name = "netherite_axe"
 icon = ExtResource("1_7ca7o")
 max_stack = 1
-tags = Array[int]([4])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#axes"])

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c363dymogetwf"]
 
+[ext_resource type="Material" uid="uid://bmkoc3n16u1q5" path="res://assets/materials/general_mat.tres" id="1_1ejae"]
 [ext_resource type="Texture2D" uid="uid://dejyg8w0qul8n" path="res://assets/models/evoker_model_0.png" id="1_agyfi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f4bvh"]
@@ -372,16 +373,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="body" type="MeshInstance3D" parent="body3" unique_id=1969107586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_074h7")
 
 [node name="body2" type="MeshInstance3D" parent="body3" unique_id=1530148359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_x27uc")
 
 [node name="Head2" type="Node3D" parent="body3" unique_id=1864447128]
 
 [node name="Head" type="MeshInstance3D" parent="body3/Head2" unique_id=1665199255]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_bynxq")
 
 [node name="nose2" type="Node3D" parent="body3/Head2" unique_id=1182515997]
@@ -389,6 +393,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 
 [node name="nose" type="MeshInstance3D" parent="body3/Head2/nose2" unique_id=1045438668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.625, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_okumm")
 
 [node name="arms4" type="Node3D" parent="body3" unique_id=1557364313]
@@ -396,14 +401,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
 
 [node name="arms" type="MeshInstance3D" parent="body3/arms4" unique_id=1698913135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.375, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_lfl75")
 
 [node name="arms2" type="MeshInstance3D" parent="body3/arms4" unique_id=2064201878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.375, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_nvq8i")
 
 [node name="arms3" type="MeshInstance3D" parent="body3/arms4" unique_id=1451618163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.375, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_flh1p")
 
 [node name="leg02" type="Node3D" parent="body3" unique_id=641548649]
@@ -411,6 +419,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.75, 0)
 
 [node name="leg0" type="MeshInstance3D" parent="body3/leg02" unique_id=630306630]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.75, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_nm2dt")
 
 [node name="leg12" type="Node3D" parent="body3" unique_id=2136471656]
@@ -418,6 +427,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.75, 0)
 
 [node name="leg1" type="MeshInstance3D" parent="body3/leg12" unique_id=1598541533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.75, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_jofu6")
 
 [node name="RightArm2" type="Node3D" parent="body3" unique_id=429156629]
@@ -425,6 +435,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, -0.125, 0)
 
 [node name="RightArm" type="MeshInstance3D" parent="body3/RightArm2" unique_id=1923667195]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, -1.375, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_68bf1")
 
 [node name="LeftArm2" type="Node3D" parent="body3" unique_id=758275305]
@@ -432,4 +443,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, -0.125, 0)
 
 [node name="LeftArm" type="MeshInstance3D" parent="body3/LeftArm2" unique_id=16428497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, -1.375, 0)
+material_override = ExtResource("1_1ejae")
 mesh = SubResource("ArrayMesh_66u1r")

@@ -6,4 +6,14 @@
 script = ExtResource("1_ctx2l")
 id = &"stripped_pale_oak_log"
 mesh_name = "stripped_pale_oak_log"
+drop_id = &"stripped_pale_oak_log"
 hardness = 2.0
+tool_kind = &"axe"
+blast_resistance = 2.0
+flammable = true
+ignite_odds = 5
+burn_odds = 5
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

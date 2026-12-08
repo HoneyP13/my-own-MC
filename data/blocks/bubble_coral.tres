@@ -6,3 +6,11 @@
 script = ExtResource("1_xxgnw")
 id = &"bubble_coral"
 mesh_name = "bubble_coral"
+drop_id = &"bubble_coral"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

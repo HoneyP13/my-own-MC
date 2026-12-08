@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://d1bwpb2ek1wtp"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_7ybek"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_7ybek"]
 [ext_resource type="Texture2D" uid="uid://dvoocn02faiol" path="res://assets/textures/item/blue_egg.png" id="1_08eo2"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_olh33"]
 
 [resource]
 script = ExtResource("1_7ybek")
 id = &"blue_egg"
 display_name = "blue_egg"
 icon = ExtResource("1_08eo2")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 16
+tags = Array[String](["#eggs"])

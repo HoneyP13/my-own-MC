@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://g5bkotf2fb7i"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_4pudx"]
+
+[resource]
+script = ExtResource("1_4pudx")
+id = &"soul_fire"
+mesh_name = "soul_fire"
+drop_id = &"soul_fire"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c3afrhotaeo7b"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_olheb"]
+
+[resource]
+script = ExtResource("1_olheb")
+id = &"zombie_wall_head"
+mesh_name = "zombie_wall_head"
+drop_id = &"zombie_head"
+blast_resistance = 1.0
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

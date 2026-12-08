@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dnqkt8xxobm6i"]
 
-[ext_resource type="Texture2D" uid="uid://c6nd0unftfyc7" path="res://assets/textures/block/cinnabar.png" id="1_0dr16"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0dr16"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_i3ypn"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_i3ypn")
 block_id = &"cinnabar"
 id = &"cinnabar"
 display_name = "Cinnabar"
-icon = ExtResource("1_0dr16")

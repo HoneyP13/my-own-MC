@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://df77tdu2aiwic"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pxt3q"]
 [ext_resource type="Texture2D" uid="uid://dth8hbbswc4wn" path="res://assets/textures/item/poplar_door.png" id="1_w0ay5"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_pxt3q"]
 
@@ -9,4 +10,4 @@ block_id = &"poplar_door"
 id = &"poplar_door"
 display_name = "Poplar Door"
 icon = ExtResource("1_w0ay5")
-tags = Array[int]([194, 58])
+tags = Array[String](["#wooden_doors", "#doors"])

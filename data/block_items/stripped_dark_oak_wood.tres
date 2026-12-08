@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cvrcvm86stgt4"]
 
-[ext_resource type="Texture2D" uid="uid://ceisjra83bn5f" path="res://assets/textures/block/stripped_dark_oak_log.png" id="1_5oi7f"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_5oi7f"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_lfsda"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("1_lfsda")
 block_id = &"stripped_dark_oak_wood"
 id = &"stripped_dark_oak_wood"
 display_name = "Stripped Dark Oak Wood"
-icon = ExtResource("1_5oi7f")
-tags = Array[int]([52])
+tags = Array[String](["#dark_oak_logs", "#logs", "#logs_that_burn"])

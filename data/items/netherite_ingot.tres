@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dohnx3od81qmv"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_2tlob"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_2tlob"]
 [ext_resource type="Texture2D" uid="uid://h6sgit1hfbo8" path="res://assets/textures/item/netherite_ingot.png" id="1_811s0"]
 
 [resource]

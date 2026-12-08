@@ -1,11 +1,10 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://2nb1elkughu5"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_dm5q4"]
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_g67t7"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_g67t7"]
 
 [resource]
 script = ExtResource("1_dm5q4")
 block_id = &"christmas_chest"
 id = &"christmas_chest"
 display_name = "Christmas Chest"
-icon = ExtResource("1_g67t7")

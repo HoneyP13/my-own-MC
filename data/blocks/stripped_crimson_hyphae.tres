@@ -6,3 +6,8 @@
 script = ExtResource("1_v3xy3")
 id = &"stripped_crimson_hyphae"
 mesh_name = "stripped_crimson_hyphae"
+drop_id = &"stripped_crimson_hyphae"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

@@ -1,7 +1,29 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c3hfsdgy2yqiv"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_7eb0u"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_7eb0u"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_o833h"]
 [ext_resource type="Texture2D" uid="uid://y17qfnxmn213" path="res://assets/textures/item/milk_bucket.png" id="1_oboka"]
+[ext_resource type="Script" uid="uid://c6epxd504l3jq" path="res://items/scripts/data/components/consume_effect.gd" id="2_yna76"]
+[ext_resource type="Script" uid="uid://dlr2h5i8xsmfg" path="res://items/scripts/data/components/clear_effects_consume.gd" id="3_5qhhk"]
+[ext_resource type="Script" uid="uid://cd6xv60yu0fxc" path="res://items/scripts/data/components/consumable_component.gd" id="4_c16jv"]
+[ext_resource type="Script" uid="uid://bp2bwfocrf5l6" path="res://items/scripts/data/components/use_remainder_component.gd" id="5_pc1gf"]
+
+[sub_resource type="Resource" id="Resource_37qwj"]
+script = ExtResource("3_5qhhk")
+metadata/_custom_type_script = "uid://dlr2h5i8xsmfg"
+
+[sub_resource type="Resource" id="Resource_0nbtd"]
+script = ExtResource("4_c16jv")
+animation = "drink"
+sound = &"drink"
+has_consume_particles = false
+on_consume_effects = Array[ExtResource("2_yna76")]([SubResource("Resource_37qwj")])
+metadata/_custom_type_script = "uid://cd6xv60yu0fxc"
+
+[sub_resource type="Resource" id="Resource_ts3gi"]
+script = ExtResource("5_pc1gf")
+item = &"bucket"
+metadata/_custom_type_script = "uid://bp2bwfocrf5l6"
 
 [resource]
 script = ExtResource("1_7eb0u")
@@ -9,10 +31,4 @@ id = &"milk_bucket"
 display_name = "milk bucket"
 icon = ExtResource("1_oboka")
 max_stack = 1
-item_type = 4
-attributes = Dictionary[int, float]({
-3: 0.0,
-4: 0.0,
-5: 0.0
-})
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+components = Array[ExtResource("1_o833h")]([SubResource("Resource_0nbtd"), SubResource("Resource_ts3gi")])

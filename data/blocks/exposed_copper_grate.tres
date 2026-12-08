@@ -6,3 +6,7 @@
 script = ExtResource("1_ml7el")
 id = &"exposed_copper_grate"
 mesh_name = "exposed_copper_grate"
+drop_id = &"exposed_copper_grate"
+transparent = true
+waterloggable = true
+break_sound = "dig/stone"

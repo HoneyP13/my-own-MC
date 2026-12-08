@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://jrbelqgnyoco"]
 
 [ext_resource type="Texture2D" uid="uid://byi0quqtrudbs" path="res://assets/textures/item/stone_hoe.png" id="1_03fli"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_jfgmm"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_k3rih"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_jfgmm"]
 
 [resource]
 script = ExtResource("2_jfgmm")
@@ -9,6 +10,4 @@ id = &"stone_hoe"
 display_name = "stone hoe"
 icon = ExtResource("1_03fli")
 max_stack = 1
-item_type = 1
-tags = Array[int]([88])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#hoes"])

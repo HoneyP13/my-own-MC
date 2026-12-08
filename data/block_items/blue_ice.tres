@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://d0kef1l8fl4v8"]
 
-[ext_resource type="Texture2D" uid="uid://doucx3hsdif00" path="res://assets/textures/block/blue_ice.png" id="1_4pc35"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4pc35"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_cg6o3"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_cg6o3")
 block_id = &"blue_ice"
 id = &"blue_ice"
 display_name = "Blue Ice"
-icon = ExtResource("1_4pc35")

@@ -6,3 +6,11 @@
 script = ExtResource("1_lkbeg")
 id = &"andesite_slab"
 mesh_name = "andesite_slab"
+drop_id = &"andesite_slab"
+tool_kind = &"pickaxe"
+req_tier = &"0"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

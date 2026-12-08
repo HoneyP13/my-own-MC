@@ -6,3 +6,8 @@
 script = ExtResource("1_xjtul")
 id = &"crimson_fungus"
 mesh_name = "crimson_fungus"
+drop_id = &"crimson_fungus"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

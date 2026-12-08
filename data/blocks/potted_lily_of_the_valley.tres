@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bs27gm0082lo4"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_mnr3f"]
+
+[resource]
+script = ExtResource("1_mnr3f")
+id = &"potted_lily_of_the_valley"
+mesh_name = "potted_lily_of_the_valley"
+drop_id = &"potted_lily_of_the_valley"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

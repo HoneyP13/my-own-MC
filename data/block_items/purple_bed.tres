@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cnf6xqmrw5ty3"]
 
-[ext_resource type="Texture2D" uid="uid://rf5xv04bk4yv" path="res://assets/textures/block/purple_bed_head_up.png" id="1_jx8qv"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_jx8qv"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_yurib"]
 
 [resource]
@@ -8,6 +8,5 @@ script = ExtResource("1_yurib")
 block_id = &"purple_bed"
 id = &"purple_bed"
 display_name = "Purple Bed"
-icon = ExtResource("1_jx8qv")
 max_stack = 1
-tags = Array[int]([10])
+tags = Array[String](["#beds"])

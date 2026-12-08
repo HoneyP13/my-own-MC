@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dfgc0ccs17io"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_di1qb"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_di1qb"]
 [ext_resource type="Texture2D" uid="uid://dm7tqiq2s17t5" path="res://assets/textures/item/orange_bundle.png" id="1_v7t7c"]
 
 [resource]

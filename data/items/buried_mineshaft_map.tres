@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ob61v6lq05y6"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_1ed7p"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_1ed7p"]
 [ext_resource type="Texture2D" uid="uid://dedch7tdf87jc" path="res://assets/textures/item/buried_mineshaft_map.png" id="1_5hvku"]
 
 [resource]

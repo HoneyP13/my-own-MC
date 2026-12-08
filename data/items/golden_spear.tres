@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dx2thhtjemstq"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_4dkbi"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_4dkbi"]
 [ext_resource type="Texture2D" uid="uid://eqr5nt7l0a1b" path="res://assets/textures/item/golden_spear.png" id="1_8a7s8"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_xdvo8"]
 
 [resource]
 script = ExtResource("1_4dkbi")
@@ -9,5 +10,4 @@ id = &"golden_spear"
 display_name = "golden_spear"
 icon = ExtResource("1_8a7s8")
 max_stack = 1
-tags = Array[int]([168])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#spears"])

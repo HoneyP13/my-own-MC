@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b1xb10xn4ie0d"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_emall"]
+
+[resource]
+script = ExtResource("1_emall")
+id = &"creeper_wall_head"
+mesh_name = "creeper_wall_head"
+drop_id = &"creeper_head"
+blast_resistance = 1.0
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

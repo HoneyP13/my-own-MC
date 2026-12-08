@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://4f3x7wftq77f"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_fmelv"]
+
+[resource]
+script = ExtResource("1_fmelv")
+id = &"polished_calcite_slab"
+mesh_name = "polished_calcite_slab"
+drop_id = &"polished_calcite_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

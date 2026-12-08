@@ -6,4 +6,10 @@
 script = ExtResource("1_1voq8")
 id = &"azalea_leaves"
 mesh_name = "azalea_leaves"
-hardness = 0.2
+drop_id = &"azalea_leaves"
+transparent = true
+full_cube = false
+step_sound = "step/wet_grass"
+place_sound = "dig/wet_grass"
+hit_sound = "dig/wet_grass"
+break_sound = "dig/wet_grass"

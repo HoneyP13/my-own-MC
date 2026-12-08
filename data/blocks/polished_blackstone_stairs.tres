@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://0xwuft1p05ii"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_j5kde"]
+
+[resource]
+script = ExtResource("1_j5kde")
+id = &"polished_blackstone_stairs"
+mesh_name = "polished_blackstone_stairs"
+drop_id = &"polished_blackstone_stairs"
+hardness = 1.5
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 6.0
+waterloggable = true
+kind = &"stairs"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

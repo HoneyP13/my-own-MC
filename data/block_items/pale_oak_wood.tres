@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bkm2rm0yrt3ia"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_0upgw"]
-[ext_resource type="Texture2D" uid="uid://bugnlp12wda1g" path="res://assets/textures/block/pale_oak_log.png" id="1_jflqm"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_jflqm"]
 
 [resource]
 script = ExtResource("1_0upgw")
 block_id = &"pale_oak_wood"
 id = &"pale_oak_wood"
 display_name = "Pale Oak Wood"
-icon = ExtResource("1_jflqm")
-tags = Array[int]([126])
+tags = Array[String](["#pale_oak_logs", "#logs", "#logs_that_burn"])

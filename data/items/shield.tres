@@ -1,11 +1,20 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bcogqkwjqx5qu"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_1srv3"]
-[ext_resource type="Texture2D" uid="uid://crchhvtkguobh" path="res://assets/textures/gui/sprites/container/slot/shield.png" id="1_ntlcx"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_1j5af"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_1srv3"]
+[ext_resource type="Script" uid="uid://dmwj3gus53q0k" path="res://items/scripts/data/components/equippable_component.gd" id="2_g8qvh"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="3_xcjhr"]
+
+[sub_resource type="Resource" id="Resource_munwf"]
+script = ExtResource("2_g8qvh")
+slot = "offhand"
+asset_id = &"shield"
+metadata/_custom_type_script = "uid://dmwj3gus53q0k"
 
 [resource]
 script = ExtResource("1_1srv3")
 id = &"shield"
 display_name = "shield"
-icon = ExtResource("1_ntlcx")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+icon = ExtResource("3_xcjhr")
+max_stack = 1
+components = Array[ExtResource("1_1j5af")]([SubResource("Resource_munwf")])

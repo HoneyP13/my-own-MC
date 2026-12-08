@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_meid3"]
+
+[resource]
+script = ExtResource("1_meid3")
+id = &"instant_health"
+display_name = "Instant Health"
+category = "beneficial"
+instant = true
+color = Color(1, 1, 1, 1)

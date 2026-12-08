@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bjkj3tn007dx"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ihena"]
+
+[resource]
+script = ExtResource("1_ihena")
+id = &"wet_sponge"
+mesh_name = "wet_sponge"
+drop_id = &"wet_sponge"
+break_sound = "dig/stone"

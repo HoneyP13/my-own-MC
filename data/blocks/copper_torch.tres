@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://duh5pcsunbb4l"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_cvox4"]
+
+[resource]
+script = ExtResource("1_cvox4")
+id = &"copper_torch"
+mesh_name = "copper_torch"
+drop_id = &"copper_torch"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

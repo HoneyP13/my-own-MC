@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bxoap7cn0me4u"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_uxy8s"]
+
+[resource]
+script = ExtResource("1_uxy8s")
+id = &"nether_brick_fence"
+mesh_name = "nether_brick_fence"
+drop_id = &"nether_brick_fence"
+hardness = 2.0
+tool_kind = &"pickaxe"
+req_tier = &"0"
+blast_resistance = 6.0
+transparent = true
+waterloggable = true
+kind = &"fence"
+full_cube = false
+break_sound = "dig/stone"

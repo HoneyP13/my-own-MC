@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://ctln6q8kdodub"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_djrpn"]
+
+[resource]
+script = ExtResource("1_djrpn")
+id = &"waxed_oxidized_copper_lantern"
+mesh_name = "waxed_oxidized_copper_lantern"
+drop_id = &"waxed_oxidized_copper_lantern"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

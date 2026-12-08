@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://5u53xno060ei"]
 
 [ext_resource type="Texture2D" uid="uid://tljvn6v1ml16" path="res://assets/textures/item/golden_axe.png" id="1_kr31b"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_vxn7d"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_vxn7d"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_vxn7d"]
 
 [resource]
 script = ExtResource("2_vxn7d")
@@ -9,9 +10,4 @@ id = &"golden_axe"
 display_name = "golden axe"
 icon = ExtResource("1_kr31b")
 max_stack = 1
-attributes = Dictionary[int, float]({
-0: 32.0,
-1: 7.0
-})
-tags = Array[int]([4])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#axes"])

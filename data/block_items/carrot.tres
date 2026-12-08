@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://eo76dcdmdkly" path="res://assets/textures/item/carrot.png" id="1_1vv8x"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_ie734"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_kx1y4"]
 
 [resource]
 script = ExtResource("1_ie734")
@@ -9,4 +10,5 @@ block_id = &"carrot_stage0"
 id = &"carrot"
 display_name = "carrot"
 icon = ExtResource("1_1vv8x")
+tags = Array[String](["#villager_picks_up", "#villager_plantable_seeds"])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

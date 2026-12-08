@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bec15jf66cuko"]
 
-[ext_resource type="Texture2D" uid="uid://cr38o83unggqg" path="res://assets/textures/block/bamboo_mosaic.png" id="1_suru4"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_suru4"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_bkfnc"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_bkfnc")
 block_id = &"bamboo_mosaic"
 id = &"bamboo_mosaic"
 display_name = "Bamboo Mosaic"
-icon = ExtResource("1_suru4")

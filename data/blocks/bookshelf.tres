@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bb4xcmmov7by7"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ciqrs"]
+
+[resource]
+script = ExtResource("1_ciqrs")
+id = &"bookshelf"
+mesh_name = "bookshelf"
+drop_id = &"bookshelf"
+drop_id_2 = &"book"
+hardness = 1.5
+tool_kind = &"axe"
+blast_resistance = 1.5
+flammable = true
+ignite_odds = 30
+burn_odds = 20
+needs_silk_touch = true
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

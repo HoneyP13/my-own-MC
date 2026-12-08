@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c3144lummsdu5"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_gy4of"]
+
+[resource]
+script = ExtResource("1_gy4of")
+id = &"dragon_head"
+mesh_name = "dragon_head"
+drop_id = &"dragon_head"
+full_cube = false
+break_sound = "dig/stone"

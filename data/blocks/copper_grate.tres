@@ -6,3 +6,6 @@
 script = ExtResource("1_dslxt")
 id = &"copper_grate"
 mesh_name = "copper_grate"
+drop_id = &"copper_grate"
+transparent = true
+break_sound = "dig/stone"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dqxt5sfejxlwe"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_b6rw1"]
+
+[resource]
+script = ExtResource("1_b6rw1")
+id = &"blast_furnace"
+mesh_name = "blast_furnace"
+drop_id = &"blast_furnace"
+break_sound = "dig/stone"

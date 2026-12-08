@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b2r6auvkre51r"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_csl5e"]
+
+[resource]
+script = ExtResource("1_csl5e")
+id = &"target"
+mesh_name = "target"
+drop_id = &"target"
+hardness = 0.5
+tool_kind = &"hoe"
+blast_resistance = 0.5
+flammable = true
+ignite_odds = 15
+burn_odds = 20
+break_sound = "dig/stone"

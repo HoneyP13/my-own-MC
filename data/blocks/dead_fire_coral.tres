@@ -6,3 +6,11 @@
 script = ExtResource("1_l2ni4")
 id = &"dead_fire_coral"
 mesh_name = "dead_fire_coral"
+drop_id = &"dead_fire_coral"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

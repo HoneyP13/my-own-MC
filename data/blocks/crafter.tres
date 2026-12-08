@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c6fs0qs5evcdn"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_pg5s1"]
+
+[resource]
+script = ExtResource("1_pg5s1")
+id = &"crafter"
+mesh_name = "crafter"
+drop_id = &"crafter"
+break_sound = "dig/stone"

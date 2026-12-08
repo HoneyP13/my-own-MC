@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cmlvq5jf1kwng"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_a0fy2"]
 [ext_resource type="Texture2D" uid="uid://ck701wlacgstb" path="res://assets/textures/block/pale_oak_sapling.png" id="1_qrx01"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_a0fy2"]
 
@@ -9,4 +10,4 @@ block_id = &"pale_oak_sapling"
 id = &"pale_oak_sapling"
 display_name = "pale_oak_sapling"
 icon = ExtResource("1_qrx01")
-tags = Array[int]([154])
+tags = Array[String](["#saplings"])

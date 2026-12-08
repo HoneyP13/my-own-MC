@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cglmk34jk3swy"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_rqv5f"]
+
+[resource]
+script = ExtResource("1_rqv5f")
+id = &"green_carpet"
+mesh_name = "green_carpet"
+drop_id = &"green_carpet"
+hardness = 0.1
+tool_kind = &"any"
+blast_resistance = 0.1
+transparent = true
+flammable = true
+ignite_odds = 60
+burn_odds = 20
+kind = &"carpet"
+full_cube = false
+collides = false
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c4bf0tl10ae2"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_a7mr4"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_hnbl6"]
+
+[resource]
+script = ExtResource("3_hnbl6")
+block_id = &"nether_brick_fence"
+id = &"nether_brick_fence"
+display_name = "nether_brick_fence"
+tags = Array[String](["#fences"])

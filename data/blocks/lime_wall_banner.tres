@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cxbtpha44oay2"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_p6h2u"]
+
+[resource]
+script = ExtResource("1_p6h2u")
+id = &"lime_wall_banner"
+mesh_name = "lime_wall_banner"
+drop_id = &"lime_banner"
+blast_resistance = 1.0
+transparent = true
+kind = &"banner"
+full_cube = false
+collides = false
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

@@ -7,9 +7,10 @@ extends Node
 ## the object sits, so every tile gets the same angle). Each tile is then cut out as its own
 ## ImageTexture. ~1000 blocks take about 16 frames and are cached for the rest of the session.
 ##
-## Which items get a 3D icon uses the same rule as dropped_item.gd: a BlockItemDef whose id ==
-## block_id, whose block is not in world.NEEDS_SUPPORT, and whose mesh_name is in the MeshLibrary.
-## Everything else keeps its flat sprite (def.icon).
+## Which items get a 3D icon is decided by ItemDisplay.resolve() (item_display.gd): a per-item `display`
+## setting, then its id lists, then the old rule (a BlockItemDef whose id == block_id and whose block is not
+## in world.NEEDS_SUPPORT). dropped_item.gd and the held item should call the same function.
+## Everything that resolves to SPRITE keeps its flat sprite (def.icon).
 
 ## Emitted once the whole queue has been rendered, so the HUD can redraw its slots one time.
 signal icons_ready
@@ -29,7 +30,7 @@ const AMBIENT := Color(0.55, 0.55, 0.55)
 const GRASS_TINT := Color("79c05a")
 const FOLIAGE_TINT := Color("59ae30")
 const GRASS_TINTED: Array[StringName] = [&"short_grass", &"grass", &"tall_grass", &"fern", &"large_fern", &"sugar_cane"]
-const FOLIAGE_TINTED: Array[StringName] = [&"vine"]
+const FOLIAGE_TINTED: Array[StringName] = [&"vine", &"lily_pad"]
 
 ## Colour to multiply a FLAT icon by (white = leave as is). Not needed for the 3D renders,
 ## which already get their tint from the "as_item" shader parameter.
@@ -50,6 +51,8 @@ var _queued := {}
 var _busy := false
 var _viewport: SubViewport
 var _stage: Node3D
+var _waited := 0.0               # seconds the queue has been stuck waiting for a library
+var _warned := false
 
 
 func setup(world: Node3D) -> void:
@@ -91,13 +94,37 @@ func get_icon(id: StringName) -> Texture2D:
 	return null
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _busy or _queue.is_empty():
 		return
-	var grid = _world.get("grid_map")        # the world sets this up after the HUD, so wait for it
-	if grid == null or grid.mesh_library == null:
+	var lib := _find_library()               # the world sets this up after the HUD, so wait for it
+	if lib == null:
+		_waited += delta
+		if _waited > 3.0 and not _warned:
+			_warned = true
+			push_warning("BlockIcons: no terrain MeshLibrary found on the world (looked for `terrain_library`, " +
+				"`grid_map`, and a GridMap child named \"Terrain\"), so icons can't render. " +
+				"Give world.gd a `terrain_library: MeshLibrary` variable.")
 		return
-	_render_batch(grid.mesh_library)
+	_waited = 0.0
+	_render_batch(lib)
+
+
+## The terrain MeshLibrary, wherever the world keeps it. Tries, in order: a `terrain_library` property,
+## the old `grid_map` property, then a GridMap child named "Terrain" (what world.tscn has).
+func _find_library() -> MeshLibrary:
+	if _world == null:
+		return null
+	var lib = _world.get("terrain_library")
+	if lib is MeshLibrary:
+		return lib
+	var grid = _world.get("grid_map")
+	if grid is GridMap and grid.mesh_library != null:
+		return grid.mesh_library
+	var node := _world.get_node_or_null("Terrain")
+	if node is GridMap and node.mesh_library != null:
+		return node.mesh_library
+	return null
 
 
 func _render_batch(lib: MeshLibrary) -> void:
@@ -118,6 +145,9 @@ func _render_batch(lib: MeshLibrary) -> void:
 	if not tiled.is_empty():
 		_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 		await RenderingServer.frame_post_draw
+		if not is_inside_tree():
+			_busy = false
+			return
 		var img := _viewport.get_texture().get_image()
 		for n in tiled.size():
 			var col := n % COLS
@@ -138,13 +168,14 @@ func _render_batch(lib: MeshLibrary) -> void:
 
 func _block_mesh(id: StringName, lib: MeshLibrary) -> Mesh:
 	var def := Registry.get_item(id)
-	if not (def is BlockItemDef and def.id == def.block_id):
+	if def == null:
 		return null
-	var block: BlockDef = Registry.get_block(def.block_id)
-	if block == null or block.id in _world.NEEDS_SUPPORT:
+	var block: BlockDef = Registry.get_block(def.block_id) if def is BlockItemDef else Registry.get_block(def.id)
+	var needs_support: bool = block != null and block.id in _world.NEEDS_SUPPORT
+	if ItemDisplay.resolve(def, block, needs_support) != ItemDisplay.Mode.MODEL:
 		return null
-	var i := lib.find_item_by_name(block.mesh_name)
-	return lib.get_item_mesh(i) if i != GridMap.INVALID_CELL_ITEM else null
+	# Block mesh, an item mesh ("white_bed_item"), or a multi-part block glued back together (the bed).
+	return ItemDisplay.find_mesh(def, block, [lib])
 
 
 func _add_tile(mesh: Mesh, n: int) -> void:
@@ -161,7 +192,10 @@ func _add_tile(mesh: Mesh, n: int) -> void:
 	# Recentre: x/z on the mesh's own middle, y so the mesh keeps its place inside the cell
 	# (bottom slabs stay low, full blocks end up centred) whether the origin is a corner or the centre.
 	var box := mesh.get_aabb()
-	mi.position = -Vector3(box.get_center().x, box.position.y + 0.5, box.get_center().z)
+	# Things wider than one cell (a bed is 2 long) are shrunk so they still fit the tile.
+	var k := minf(1.0, 1.0 / maxf(maxf(box.size.x, box.size.z), 0.001))
+	mi.scale = Vector3.ONE * k
+	mi.position = -Vector3(box.get_center().x, box.position.y + 0.5, box.get_center().z) * k
 	mi.set_instance_shader_parameter("as_item", 1.0)   # same "item look" the dropped items use
 	spin.add_child(mi)
 	tilt.add_child(spin)

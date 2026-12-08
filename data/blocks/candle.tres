@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://d0ngh07lx3ab5"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_o71oo"]
+
+[resource]
+script = ExtResource("1_o71oo")
+id = &"candle"
+mesh_name = "candle"
+drop_id = &"candle"
+hardness = 0.1
+tool_kind = &"any"
+blast_resistance = 0.1
+transparent = true
+waterloggable = true
+kind = &"candles"
+full_cube = false
+break_sound = "dig/stone"

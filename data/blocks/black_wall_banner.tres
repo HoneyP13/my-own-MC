@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bu82it8fhnomg"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_3hht6"]
+
+[resource]
+script = ExtResource("1_3hht6")
+id = &"black_wall_banner"
+mesh_name = "black_wall_banner"
+drop_id = &"black_banner"
+blast_resistance = 1.0
+transparent = true
+kind = &"banner"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

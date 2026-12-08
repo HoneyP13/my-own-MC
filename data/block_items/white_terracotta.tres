@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://br8xsqf3otlrh"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_q4xtg"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_3mvxi"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_eb5ih"]
+
+[resource]
+script = ExtResource("3_eb5ih")
+block_id = &"white_terracotta"
+id = &"white_terracotta"
+display_name = "white_terracotta"
+icon = ExtResource("2_3mvxi")
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

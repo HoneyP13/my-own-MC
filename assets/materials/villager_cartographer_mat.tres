@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dpxctd13j027i"]
+
+[ext_resource type="Texture2D" uid="uid://dfc5hp6xqjly8" path="res://assets/textures/entity/villager/profession/cartographer.png" id="1_d2fq1"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_d2fq1")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://86dduv1d6h28"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_6myrj"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_6myrj"]
 [ext_resource type="Texture2D" uid="uid://b5j7xb5uhnvu0" path="res://assets/textures/item/netherite_pickaxe.png" id="1_cia2u"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_riryi"]
 
 [resource]
 script = ExtResource("1_6myrj")
 id = &"netherite_pickaxe"
 display_name = "netherite_pickaxe"
 icon = ExtResource("1_cia2u")
-tags = Array[int]([131])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+tags = Array[String](["#pickaxes"])

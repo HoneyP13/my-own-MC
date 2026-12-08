@@ -6,3 +6,5 @@
 script = ExtResource("1_x3p2o")
 id = &"mushroom_stem"
 mesh_name = "mushroom_stem"
+drop_id = &"red_mushroom"
+break_sound = "dig/stone"

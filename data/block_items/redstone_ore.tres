@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bl7u8da57bss"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_lkham"]
 [ext_resource type="Texture2D" uid="uid://dhxxf72i6mti" path="res://assets/textures/block/redstone_ore.png" id="1_nwetn"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_lkham"]
 
@@ -9,4 +10,4 @@ block_id = &"redstone_ore"
 id = &"redstone_ore"
 display_name = "Redstone Ore"
 icon = ExtResource("1_nwetn")
-tags = Array[int]([143])
+tags = Array[String](["#ores", "#redstone_ores"])

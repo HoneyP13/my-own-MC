@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bbmv41gw6tk1k"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_1dohl"]
+[ext_resource type="Texture2D" uid="uid://hulynmo1bltx" path="res://assets/textures/block/emerald_ore.png" id="2_1dohl"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_pq8n2"]
+
+[resource]
+script = ExtResource("3_pq8n2")
+block_id = &"emerald_ore"
+id = &"emerald_ore"
+display_name = "emerald_ore"
+icon = ExtResource("2_1dohl")
+tags = Array[String](["#ores", "#emerald_ores"])

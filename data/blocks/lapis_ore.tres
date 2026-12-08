@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://ct4c7e26d4nnw"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_wtm23"]
+
+[resource]
+script = ExtResource("1_wtm23")
+id = &"lapis_ore"
+mesh_name = "lapis_ore"
+drop_id = &"lapis_ore"
+break_sound = "dig/stone"

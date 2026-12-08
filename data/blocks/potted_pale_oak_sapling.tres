@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://281dlut4w6h8"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_dfwh2"]
+
+[resource]
+script = ExtResource("1_dfwh2")
+id = &"potted_pale_oak_sapling"
+mesh_name = "potted_pale_oak_sapling"
+drop_id = &"potted_pale_oak_sapling"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

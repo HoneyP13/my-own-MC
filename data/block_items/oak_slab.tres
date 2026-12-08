@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c4lxxc0cuy80w"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_d3nqg"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_jh2gk"]
+
+[resource]
+script = ExtResource("2_jh2gk")
+block_id = &"oak_slab"
+id = &"oak_slab"
+display_name = "oak_slab"
+tags = Array[String](["#wooden_slabs", "#slabs"])

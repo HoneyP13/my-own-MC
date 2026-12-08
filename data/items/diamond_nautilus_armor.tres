@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dba4r8i61rmn4"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_aqyag"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_aqyag"]
 [ext_resource type="Texture2D" uid="uid://drf5g01m2n3au" path="res://assets/textures/item/diamond_nautilus_armor.png" id="1_fg8ey"]
 
 [resource]

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bs1sdj0fuadb7"]
 
 [ext_resource type="Texture2D" uid="uid://dqa8aix7fax15" path="res://assets/textures/block/deepslate_coal_ore.png" id="1_aomr7"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_xfg2c"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_xfg2c"]
 
 [resource]
@@ -9,4 +10,4 @@ block_id = &"deepslate_coal_ore"
 id = &"deepslate_coal_ore"
 display_name = "Deepslate Coal Ore"
 icon = ExtResource("1_aomr7")
-tags = Array[int]([33])
+tags = Array[String](["#ores", "#coal_ores"])

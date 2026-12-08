@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://mt4ojatxvg17"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_yneru"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_11nus"]
+
+[resource]
+script = ExtResource("2_11nus")
+block_id = &"jungle_slab"
+id = &"jungle_slab"
+display_name = "jungle_slab"
+tags = Array[String](["#wooden_slabs", "#slabs"])

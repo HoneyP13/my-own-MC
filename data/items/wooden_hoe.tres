@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ca4dojy85qtqs"]
 
 [ext_resource type="Texture2D" uid="uid://c6uwnog14mx86" path="res://assets/textures/item/wooden_hoe.png" id="1_gdyc5"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_rnkj5"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rnkj5"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_rnkj5"]
 
 [resource]
 script = ExtResource("2_rnkj5")
@@ -9,5 +10,4 @@ id = &"wooden_hoe"
 display_name = "wooden hoe"
 icon = ExtResource("1_gdyc5")
 max_stack = 1
-tags = Array[int]([88])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#hoes"])

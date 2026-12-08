@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cldrwifca4eso"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_tc32v"]
+
+[resource]
+script = ExtResource("1_tc32v")
+id = &"waxed_exposed_chiseled_copper"
+mesh_name = "waxed_exposed_chiseled_copper"
+drop_id = &"waxed_exposed_chiseled_copper"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

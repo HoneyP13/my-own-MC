@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ib8yt8okrqph"]
 
 [ext_resource type="Texture2D" uid="uid://41s2tsttqkx1" path="res://assets/textures/block/acacia_sapling.png" id="1_gatd8"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_nddyw"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_nddyw"]
 
 [resource]
@@ -9,4 +10,4 @@ block_id = &"acacia_sapling"
 id = &"acacia_sapling"
 display_name = "Acacia Sapling"
 icon = ExtResource("1_gatd8")
-tags = Array[int]([154])
+tags = Array[String](["#saplings"])

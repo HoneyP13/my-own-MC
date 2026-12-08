@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dlovb5af7h6gj"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_n76b4"]
+
+[resource]
+script = ExtResource("1_n76b4")
+id = &"brown_stained_glass_pane"
+mesh_name = "brown_stained_glass_pane"
+drop_min = 0
+drop_id = &"brown_stained_glass_pane"
+hardness = 0.3
+tool_kind = &"any"
+blast_resistance = 0.3
+transparent = true
+waterloggable = true
+needs_silk_touch = true
+kind = &"pane"
+full_cube = false
+break_sound = "dig/stone"

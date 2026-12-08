@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://7c8ybqqy7a36"]
 
 [ext_resource type="Texture2D" uid="uid://c5r882bhbi3ud" path="res://assets/textures/item/music_disc_chirp.png" id="1_bsc6p"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_rjqv7"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rjqv7"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_rjqv7"]
 
 [resource]
 script = ExtResource("2_rjqv7")
 id = &"music_disc_chirp"
 display_name = "Music Disc Chirp"
 icon = ExtResource("1_bsc6p")
+max_stack = 1

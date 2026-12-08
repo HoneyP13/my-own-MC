@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bu85fd7kgtd8j"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_l1182"]
+
+[resource]
+script = ExtResource("1_l1182")
+id = &"potted_open_eyeblossom"
+mesh_name = "potted_open_eyeblossom"
+drop_id = &"potted_open_eyeblossom"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

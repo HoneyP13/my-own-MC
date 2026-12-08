@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bna3dg8a1g3yp"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_eq7pl"]
 [ext_resource type="Texture2D" uid="uid://cei1yeckmt286" path="res://assets/textures/block/deepslate_emerald_ore.png" id="1_vm30e"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_eq7pl"]
 
@@ -9,3 +10,4 @@ block_id = &"deepslate_emerald_ore"
 id = &"deepslate_emerald_ore"
 display_name = "Deepslate Emerald Ore"
 icon = ExtResource("1_vm30e")
+tags = Array[String](["#ores", "#emerald_ores"])

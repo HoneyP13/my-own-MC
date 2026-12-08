@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfadja3h0vtao"]
 
 [ext_resource type="Texture2D" uid="uid://dhr6ceq3d8wi4" path="res://assets/textures/item/copper_golem_spawn_egg.png" id="1_0x7or"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_5catj"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_5catj"]
 
 [resource]
 script = ExtResource("1_5catj")

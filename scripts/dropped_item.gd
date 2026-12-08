@@ -2,7 +2,7 @@
 class_name DroppedItem
 extends RigidBody3D
 
-const PICKUP_RANGE := 0.7
+const PICKUP_RANGE := 1.0 # was 0.7
 const MAGNET_RANGE := 2.0
 const DESPAWN_TIME := 300.0
 

@@ -6,3 +6,7 @@
 script = ExtResource("1_3rncc")
 id = &"oxidized_copper_chest"
 mesh_name = "oxidized_copper_chest"
+drop_id = &"oxidized_copper_chest"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

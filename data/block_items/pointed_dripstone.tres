@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dpsr2w1fdw6ls"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0qiin"]
+[ext_resource type="Texture2D" uid="uid://nmyeqnfi2cxy" path="res://assets/textures/item/pointed_dripstone.png" id="2_c7r5w"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_ldcms"]
+
+[resource]
+script = ExtResource("3_ldcms")
+block_id = &"pointed_dripstone"
+id = &"pointed_dripstone"
+display_name = "pointed_dripstone"
+icon = ExtResource("2_c7r5w")
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

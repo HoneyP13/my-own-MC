@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://do671kfkd8if5"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_c41xa"]
+
+[resource]
+script = ExtResource("1_c41xa")
+id = &"powder_snow_cauldron"
+mesh_name = "powder_snow_cauldron"
+drop_id = &"powder_snow_cauldron"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

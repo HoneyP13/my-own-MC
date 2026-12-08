@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://c131yr2dxdej7"]
 
 [ext_resource type="Texture2D" uid="uid://dodvyqjb0fe1p" path="res://assets/models/turtle_baby_model_0.png" id="1_4pfxv"]
+[ext_resource type="Material" uid="uid://cjompdgajju57" path="res://assets/materials/turtle_baby_mat.tres" id="1_x6jdd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vuv1h"]
 resource_name = "material_0"
@@ -212,6 +213,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, 0.0625)
 
 [node name="body" type="MeshInstance3D" parent="body2" unique_id=1246447950]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, -0.0625)
+material_override = ExtResource("1_x6jdd")
 mesh = SubResource("ArrayMesh_tt5xc")
 
 [node name="head2" type="Node3D" parent="body2" unique_id=659577547]
@@ -219,6 +221,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.125)
 
 [node name="head" type="MeshInstance3D" parent="body2/head2" unique_id=669194073]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.0625)
+material_override = ExtResource("1_x6jdd")
 mesh = SubResource("ArrayMesh_3f53a")
 
 [node name="leg02" type="Node3D" parent="body2" unique_id=902088731]
@@ -226,6 +229,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.0625, 0.09375)
 
 [node name="leg0" type="MeshInstance3D" parent="body2/leg02" unique_id=1228282927]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, -0.15625)
+material_override = ExtResource("1_x6jdd")
 mesh = SubResource("ArrayMesh_s2neu")
 
 [node name="leg12" type="Node3D" parent="body2" unique_id=1833635500]
@@ -233,6 +237,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.0625, 0.09375)
 
 [node name="leg1" type="MeshInstance3D" parent="body2/leg12" unique_id=1166905610]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, -0.15625)
+material_override = ExtResource("1_x6jdd")
 mesh = SubResource("ArrayMesh_7yo4m")
 
 [node name="leg22" type="Node3D" parent="body2" unique_id=780274134]
@@ -240,6 +245,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.0625, -0.09375)
 
 [node name="leg2" type="MeshInstance3D" parent="body2/leg22" unique_id=1013663903]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 0, 0.03125)
+material_override = ExtResource("1_x6jdd")
 mesh = SubResource("ArrayMesh_nrxjn")
 
 [node name="leg32" type="Node3D" parent="body2" unique_id=999041961]
@@ -247,4 +253,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.0625, -0.09375)
 
 [node name="leg3" type="MeshInstance3D" parent="body2/leg32" unique_id=692719659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0, 0.03125)
+material_override = ExtResource("1_x6jdd")
 mesh = SubResource("ArrayMesh_o154i")

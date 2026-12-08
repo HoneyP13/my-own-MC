@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dlnrrygaaa5i0"]
 
 [ext_resource type="Texture2D" uid="uid://k1686w36ra6u" path="res://assets/textures/item/wooden_axe.png" id="1_tgsm3"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_xsgs7"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_xsgs7"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_xsgs7"]
 
 [resource]
 script = ExtResource("2_xsgs7")
@@ -9,5 +10,4 @@ id = &"wooden_axe"
 display_name = "wooden axe"
 icon = ExtResource("1_tgsm3")
 max_stack = 1
-tags = Array[int]([4])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#axes"])

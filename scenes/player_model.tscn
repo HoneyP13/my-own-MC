@@ -395,6 +395,46 @@ height = 1.8
 [node name="player" type="CharacterBody3D" unique_id=408094235]
 script = ExtResource("1_cggpe")
 username = &"hello"
+can_move = null
+has_gravity = null
+can_jump = null
+can_sprint = null
+can_freefly = null
+look_speed = null
+joy_look_speed = null
+base_speed = null
+jump_velocity = null
+sprint_speed = null
+freefly_speed = null
+crouch_speed = null
+swim_speed = null
+boat_speed = null
+input_left = null
+input_right = null
+input_forward = null
+input_back = null
+input_jump = null
+input_sprint = null
+input_crouch = null
+input_hit = null
+input_use = null
+input_open_inventory = null
+input_drop_item = null
+input_debug_menu = null
+input_open_chat = null
+input_open_command = null
+input_scroll_up = null
+input_scroll_down = null
+input_select = null
+input_hide_ui = null
+input_go_back = null
+input_accept = null
+input_settings = null
+input_look_left = null
+input_look_right = null
+input_look_up = null
+input_look_down = null
+reach = null
 
 [node name="player_model" type="Node3D" parent="." unique_id=1756990693]
 

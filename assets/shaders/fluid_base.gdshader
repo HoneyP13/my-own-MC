@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode vertex_lighting, cull_disabled, shadows_disabled, depth_prepass_alpha;
+render_mode vertex_lighting, cull_disabled, shadows_disabled;
 
 #include "res://assets/shaders/animated_texture.gdshaderinc" // adjust to wherever you put it
 

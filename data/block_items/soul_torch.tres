@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cvlvbh8t8fe3w"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rj8da"]
+[ext_resource type="Texture2D" uid="uid://dim5h7fo3jmsm" path="res://assets/textures/block/soul_torch.png" id="2_rj8da"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_mvaxl"]
+
+[resource]
+script = ExtResource("3_mvaxl")
+block_id = &"soul_torch"
+id = &"soul_torch"
+display_name = "Soul Torch"
+icon = ExtResource("2_rj8da")
+tags = Array[String](["#soul_fire_base_blocks"])

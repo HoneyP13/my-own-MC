@@ -6,3 +6,5 @@
 script = ExtResource("1_j7wtp")
 id = &"diorite"
 mesh_name = "diorite"
+drop_id = &"diorite"
+break_sound = "dig/stone"

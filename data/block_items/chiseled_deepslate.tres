@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://coie4yibcvpc1"]
 
-[ext_resource type="Texture2D" uid="uid://b37ha7pstlwrb" path="res://assets/textures/block/chiseled_deepslate.png" id="1_e6reo"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_e6reo"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_ph5lh"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("2_ph5lh")
 block_id = &"chiseled_deepslate"
 id = &"chiseled_deepslate"
 display_name = "Chiseled Deepslate"
-icon = ExtResource("1_e6reo")

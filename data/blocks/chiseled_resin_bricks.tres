@@ -6,4 +6,5 @@
 script = ExtResource("1_itcc3")
 id = &"chiseled_resin_bricks"
 mesh_name = "chiseled_resin_bricks"
-hardness = 2.0
+drop_id = &"chiseled_resin_bricks"
+break_sound = "dig/stone"

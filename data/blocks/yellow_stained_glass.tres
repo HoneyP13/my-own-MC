@@ -6,7 +6,12 @@
 script = ExtResource("1_45rg0")
 id = &"yellow_stained_glass"
 mesh_name = "yellow_stained_glass"
+drop_min = 0
 drop_id = &"yellow_stained_glass"
-tool_kind = &"pickaxe"
+hardness = 0.3
+tool_kind = &"any"
+blast_resistance = 0.3
+transparent = true
+waterloggable = true
 needs_silk_touch = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+break_sound = "dig/stone"

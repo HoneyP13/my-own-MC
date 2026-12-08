@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://yjngebavpahs"]
 
-[ext_resource type="Texture2D" uid="uid://p73eot0qidt7" path="res://assets/textures/block/azalea_leaves.png" id="1_r03ep"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_r03ep"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_22hkm"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_22hkm")
 block_id = &"azalea_leaves"
 id = &"azalea_leaves"
 display_name = "Azalea Leaves"
-icon = ExtResource("1_r03ep")
+tags = Array[String](["#leaves"])

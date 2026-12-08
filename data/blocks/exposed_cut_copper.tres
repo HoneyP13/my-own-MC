@@ -6,3 +6,5 @@
 script = ExtResource("1_4d7op")
 id = &"exposed_cut_copper"
 mesh_name = "exposed_cut_copper"
+drop_id = &"exposed_cut_copper"
+break_sound = "dig/stone"

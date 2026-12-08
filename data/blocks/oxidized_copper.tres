@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://fu6bg0ld03wg"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_07fbm"]
+
+[resource]
+script = ExtResource("1_07fbm")
+id = &"oxidized_copper"
+mesh_name = "oxidized_copper"
+drop_id = &"oxidized_copper"
+break_sound = "dig/stone"

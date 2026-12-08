@@ -6,11 +6,8 @@
 script = ExtResource("1_hq2gh")
 id = &"blue_ice"
 mesh_name = "blue_ice"
-drop_min = 0
-drop_max = 0
-drop_chance = 0
-hardness = 2.8
-tool_kind = &"pickaxe"
-blast_resistance = 2.8
-needs_silk_touch = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"blue_ice"
+step_sound = "block/blue_ice/step"
+place_sound = "block/blue_ice/place"
+hit_sound = "block/blue_ice/hit"
+break_sound = "block/blue_ice/break"

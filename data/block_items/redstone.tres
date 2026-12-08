@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://jbiqexi5e40r"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_3v7jy"]
+[ext_resource type="Texture2D" uid="uid://dsau2ss6sgmch" path="res://assets/textures/item/redstone.png" id="2_upt5y"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_3f1mo"]
+
+[resource]
+script = ExtResource("3_3f1mo")
+block_id = &"redstone"
+id = &"redstone"
+display_name = "redstone"
+icon = ExtResource("2_upt5y")
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

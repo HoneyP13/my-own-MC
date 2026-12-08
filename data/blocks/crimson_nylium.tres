@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cgg4vbddkjh5i"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_dr7c6"]
+
+[resource]
+script = ExtResource("1_dr7c6")
+id = &"crimson_nylium"
+mesh_name = "crimson_nylium"
+drop_id = &"crimson_nylium"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

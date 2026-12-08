@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bwurwschtmcys"]
 
 [ext_resource type="Texture2D" uid="uid://bisrhaf2o3wpw" path="res://assets/textures/item/command_block_minecart.png" id="1_30v20"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_lxkg7"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_lxkg7"]
 
 [resource]
 script = ExtResource("2_lxkg7")

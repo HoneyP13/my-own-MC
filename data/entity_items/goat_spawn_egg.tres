@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://07qqqa8y6gk5"]
 
 [ext_resource type="Texture2D" uid="uid://ccdnp1nasnggd" path="res://assets/textures/item/goat_spawn_egg.png" id="1_bf0kr"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_kslpu"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_kslpu"]
 
 [resource]
 script = ExtResource("1_kslpu")

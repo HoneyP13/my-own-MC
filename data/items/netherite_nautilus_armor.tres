@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cy4ryc87o6c8i"]
 
 [ext_resource type="Texture2D" uid="uid://dsv8xol1ds5jf" path="res://assets/textures/item/netherite_nautilus_armor.png" id="1_biuc8"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_fieiu"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_fieiu"]
 
 [resource]
 script = ExtResource("1_fieiu")

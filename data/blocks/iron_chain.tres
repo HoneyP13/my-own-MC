@@ -6,6 +6,7 @@
 script = ExtResource("1_y7b1e")
 id = &"iron_chain"
 mesh_name = "iron_chain"
-hardness = 3.0
+drop_id = &"iron_chain"
 transparent = true
-waterloggable = true
+full_cube = false
+break_sound = "dig/stone"

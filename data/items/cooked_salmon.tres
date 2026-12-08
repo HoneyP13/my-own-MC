@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dqaso5b4atent"]
 
 [ext_resource type="Texture2D" uid="uid://di8q6hpc6di01" path="res://assets/textures/item/cooked_salmon.png" id="1_dt2of"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_iihxt"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_iihxt"]
 
 [resource]
 script = ExtResource("1_iihxt")

@@ -30,7 +30,7 @@ func _init() -> void:
 	creative_menu.resize(Registry.items.size())
 
 func add_item(item_id: StringName, amount: int = 1) -> int:
-	var def := Registry.get_item(item_id)
+	var def: ItemDef = Registry.get_item(item_id)
 	if def == null:
 		push_warning("No item defined for '%s'" % item_id)
 		return 0

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://ccwd66hitwqik"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rd6vx"]
+[ext_resource type="Texture2D" uid="uid://bomg1et5wscio" path="res://assets/textures/block/lapis_ore.png" id="2_rd6vx"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_w5omp"]
+
+[resource]
+script = ExtResource("3_w5omp")
+block_id = &"lapis_ore"
+id = &"lapis_ore"
+display_name = "lapis_ore"
+icon = ExtResource("2_rd6vx")
+tags = Array[String](["#ores", "#lapis_ores"])

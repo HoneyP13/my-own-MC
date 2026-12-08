@@ -6,3 +6,11 @@
 script = ExtResource("1_jwixu")
 id = &"bush"
 mesh_name = "bush"
+drop_id = &"bush"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/wet_grass"
+place_sound = "dig/wet_grass"
+hit_sound = "dig/wet_grass"
+break_sound = "dig/wet_grass"

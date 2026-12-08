@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://oujo4obwbp7j"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_2kdbv"]
+
+[resource]
+script = ExtResource("1_2kdbv")
+id = &"smooth_sandstone_slab"
+mesh_name = "smooth_sandstone_slab"
+drop_id = &"smooth_sandstone_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

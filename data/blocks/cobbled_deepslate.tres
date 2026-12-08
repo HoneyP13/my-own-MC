@@ -6,4 +6,5 @@
 script = ExtResource("1_dtw2u")
 id = &"cobbled_deepslate"
 mesh_name = "cobbled_deepslate"
-hardness = 3.0
+drop_id = &"cobbled_deepslate"
+break_sound = "dig/stone"

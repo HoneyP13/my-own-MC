@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://5ukejepiqct"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_4t5ja"]
+
+[resource]
+script = ExtResource("1_4t5ja")
+id = &"pink_carpet"
+mesh_name = "pink_carpet"
+drop_id = &"pink_carpet"
+hardness = 0.1
+tool_kind = &"any"
+blast_resistance = 0.1
+transparent = true
+flammable = true
+ignite_odds = 60
+burn_odds = 20
+kind = &"carpet"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

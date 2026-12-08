@@ -6,4 +6,5 @@
 script = ExtResource("1_fnnrg")
 id = &"chiseled_nether_bricks"
 mesh_name = "chiseled_nether_bricks"
-hardness = 2.0
+drop_id = &"chiseled_nether_bricks"
+break_sound = "dig/stone"

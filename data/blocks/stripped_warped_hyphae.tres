@@ -6,4 +6,8 @@
 script = ExtResource("1_3y7w4")
 id = &"stripped_warped_hyphae"
 mesh_name = "stripped_warped_hyphae"
-sound = &"wood"
+drop_id = &"stripped_warped_hyphae"
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"

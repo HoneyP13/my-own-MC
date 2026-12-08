@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bjhi3exnfg4t"]
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c5rog7ib8ry3u"]
 
 [ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_86nn8"]
 
@@ -7,10 +7,10 @@ script = ExtResource("1_86nn8")
 id = &"cornflower"
 mesh_name = "cornflower"
 drop_id = &"cornflower"
-hardness = 0.0
 transparent = true
-flammable = true
-ignite_odds = 60
-burn_odds = 100
-sound = &"grass"
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+full_cube = false
+collides = false
+step_sound = "step/wet_grass"
+place_sound = "dig/wet_grass"
+hit_sound = "dig/wet_grass"
+break_sound = "dig/wet_grass"

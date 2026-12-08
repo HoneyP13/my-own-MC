@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://jysb182o5yiw"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_jb7h0"]
+
+[resource]
+script = ExtResource("1_jb7h0")
+id = &"dead_horn_coral_wall_fan"
+mesh_name = "dead_horn_coral_wall_fan"
+drop_id = &"dead_horn_coral_fan"
+blast_resistance = 1.0
+transparent = true
+waterloggable = true
+full_cube = false
+collides = false
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

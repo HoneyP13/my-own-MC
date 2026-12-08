@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://nusp38forycl"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_vcn1t"]
+
+[resource]
+script = ExtResource("1_vcn1t")
+id = &"petrified_oak_slab"
+mesh_name = "petrified_oak_slab"
+drop_id = &"petrified_oak_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

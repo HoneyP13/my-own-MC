@@ -6,4 +6,12 @@
 script = ExtResource("1_7x3cw")
 id = &"pink_bed"
 mesh_name = "pink_bed"
+drop_id = &"pink_bed"
 hardness = 0.2
+tool_kind = &"any"
+blast_resistance = 0.2
+transparent = true
+kind = &"bed"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

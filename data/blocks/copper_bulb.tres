@@ -6,3 +6,5 @@
 script = ExtResource("1_udupl")
 id = &"copper_bulb"
 mesh_name = "copper_bulb"
+drop_id = &"copper_bulb"
+break_sound = "dig/stone"

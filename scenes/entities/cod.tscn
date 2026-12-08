@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://cmvgmkjgt1x15"]
 
+[ext_resource type="Material" uid="uid://cokcbfqsl4tgn" path="res://assets/materials/cod_mat.tres" id="1_lysq2"]
 [ext_resource type="Texture2D" uid="uid://drpfnvpcex2rk" path="res://assets/models/cod_model_0.png" id="1_q21ur"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c4fjy"]
@@ -274,12 +275,15 @@ shadow_mesh = SubResource("ArrayMesh_4w14d")
 [node name="body4" type="Node3D" parent="." unique_id=418910075]
 
 [node name="body" type="MeshInstance3D" parent="body4" unique_id=872607691]
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_urgt8")
 
 [node name="body2" type="MeshInstance3D" parent="body4" unique_id=1649085289]
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_m3roa")
 
 [node name="body3" type="MeshInstance3D" parent="body4" unique_id=733547692]
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_sociw")
 
 [node name="head3" type="Node3D" parent="body4" unique_id=112870185]
@@ -287,10 +291,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 
 [node name="head" type="MeshInstance3D" parent="body4/head3" unique_id=955978415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_k73gj")
 
 [node name="head2" type="MeshInstance3D" parent="body4/head3" unique_id=1610182368]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0)
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_kc76t")
 
 [node name="leftFin2" type="Node3D" parent="body4" unique_id=657513584]
@@ -298,6 +304,7 @@ transform = Transform3D(0.81915206, -0.5735764, 0, 0.5735764, 0.81915206, 0, 0, 
 
 [node name="leftFin" type="MeshInstance3D" parent="body4/leftFin2" unique_id=821361589]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0625, -0.0625, 0)
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_mddir")
 
 [node name="rightFin2" type="Node3D" parent="body4" unique_id=1921280485]
@@ -305,6 +312,7 @@ transform = Transform3D(0.81915206, 0.5735764, 0, -0.5735764, 0.81915206, 0, 0, 
 
 [node name="rightFin" type="MeshInstance3D" parent="body4/rightFin2" unique_id=1554891728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0625, -0.0625, 0)
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_l31h5")
 
 [node name="tailfin2" type="Node3D" parent="body4" unique_id=2144240945]
@@ -312,6 +320,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.5)
 
 [node name="tailfin" type="MeshInstance3D" parent="body4/tailfin2" unique_id=1622968220]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+material_override = ExtResource("1_lysq2")
 mesh = SubResource("ArrayMesh_1k7y1")
 
 [node name="waist" type="Node3D" parent="body4" unique_id=1458392337]

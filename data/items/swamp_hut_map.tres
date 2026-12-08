@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://0w8qmh3p4noa"]
 
 [ext_resource type="Texture2D" uid="uid://ce0fcybwmhvjo" path="res://assets/textures/item/swamp_hut_map.png" id="1_17inh"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_bjfjj"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_bjfjj"]
 
 [resource]
 script = ExtResource("1_bjfjj")

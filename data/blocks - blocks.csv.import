@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://blvp7dwgymbhs"
+
+[deps]
+
+files=["res://data/blocks - blocks.id.translation", "res://data/blocks - blocks.mesh.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.min.translation", "res://data/blocks - blocks.max.translation", "res://data/blocks - blocks.hardness.translation", "res://data/blocks - blocks.tool.translation", "res://data/blocks - blocks.req.translation", "res://data/blocks - blocks.blast.translation", "res://data/blocks - blocks.luminous.translation", "res://data/blocks - blocks.transparent.translation", "res://data/blocks - blocks.flammable.translation", "res://data/blocks - blocks.ignite.translation", "res://data/blocks - blocks.burn.translation", "res://data/blocks - blocks.waterloggable.translation", "res://data/blocks - blocks.needs.translation", "res://data/blocks - blocks.kind.translation", "res://data/blocks - blocks.full.translation", "res://data/blocks - blocks.collides.translation", "res://data/blocks - blocks.damage.translation", "res://data/blocks - blocks.climbable.translation", "res://data/blocks - blocks.step.translation", "res://data/blocks - blocks.place.translation", "res://data/blocks - blocks.hit.translation", "res://data/blocks - blocks.break.translation", "res://data/blocks - blocks.use.translation", "res://data/blocks - blocks.ambient.translation", "res://data/blocks - blocks.placement.translation"]
+
+source_file="res://data/blocks - blocks.csv"
+dest_files=["res://data/blocks - blocks.id.translation", "res://data/blocks - blocks.mesh.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.drop.translation", "res://data/blocks - blocks.min.translation", "res://data/blocks - blocks.max.translation", "res://data/blocks - blocks.hardness.translation", "res://data/blocks - blocks.tool.translation", "res://data/blocks - blocks.req.translation", "res://data/blocks - blocks.blast.translation", "res://data/blocks - blocks.luminous.translation", "res://data/blocks - blocks.transparent.translation", "res://data/blocks - blocks.flammable.translation", "res://data/blocks - blocks.ignite.translation", "res://data/blocks - blocks.burn.translation", "res://data/blocks - blocks.waterloggable.translation", "res://data/blocks - blocks.needs.translation", "res://data/blocks - blocks.kind.translation", "res://data/blocks - blocks.full.translation", "res://data/blocks - blocks.collides.translation", "res://data/blocks - blocks.damage.translation", "res://data/blocks - blocks.climbable.translation", "res://data/blocks - blocks.step.translation", "res://data/blocks - blocks.place.translation", "res://data/blocks - blocks.hit.translation", "res://data/blocks - blocks.break.translation", "res://data/blocks - blocks.use.translation", "res://data/blocks - blocks.ambient.translation", "res://data/blocks - blocks.placement.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

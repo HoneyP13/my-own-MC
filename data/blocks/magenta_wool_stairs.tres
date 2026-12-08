@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cp75831du4xx"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_k4q4g"]
+
+[resource]
+script = ExtResource("1_k4q4g")
+id = &"magenta_wool_stairs"
+mesh_name = "magenta_wool_stairs"
+drop_id = &"magenta_wool_stairs"
+hardness = 0.8
+tool_kind = &"shears"
+blast_resistance = 0.8
+flammable = true
+ignite_odds = 30
+burn_odds = 60
+waterloggable = true
+kind = &"stairs"
+full_cube = false
+climbable = true
+step_sound = "step/cloth"
+place_sound = "dig/cloth"
+hit_sound = "dig/cloth"
+break_sound = "dig/cloth"

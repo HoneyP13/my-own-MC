@@ -6,3 +6,5 @@
 script = ExtResource("1_wmk04")
 id = &"honeycomb_block"
 mesh_name = "honeycomb_block"
+drop_id = &"honeycomb_block"
+break_sound = "dig/stone"

@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://k6qec04d0bhh"]
 
+[ext_resource type="Material" uid="uid://bmkoc3n16u1q5" path="res://assets/materials/general_mat.tres" id="1_4yv2s"]
 [ext_resource type="Texture2D" uid="uid://dqk722mx2n8rn" path="res://assets/models/axolotl_baby_model_0.png" id="1_glueq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eiobb"]
@@ -259,7 +260,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_eiobb"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -291,7 +291,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_eiobb"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -323,7 +322,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_eiobb"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -355,7 +353,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_eiobb"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(1.9990234, 0.18652344, 0, 0),
@@ -374,10 +371,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.078125, 0.109375)
 
 [node name="body" type="MeshInstance3D" parent="root/body3" unique_id=1365515759]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.078125, -0.109375)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_b16gq")
 
 [node name="body2" type="MeshInstance3D" parent="root/body3" unique_id=950431587]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.078125, -0.109375)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_bmjsu")
 
 [node name="right_arm2" type="Node3D" parent="root/body3" unique_id=857173318]
@@ -385,6 +384,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.015625, -0.078125)
 
 [node name="right_arm" type="MeshInstance3D" parent="root/body3/right_arm2" unique_id=1180454616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.0625, -0.03125)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_68soj")
 
 [node name="right_leg2" type="Node3D" parent="root/body3" unique_id=1017669769]
@@ -392,6 +392,7 @@ transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0.125, -0.015625, 0.109375)
 
 [node name="right_leg" type="MeshInstance3D" parent="root/body3/right_leg2" unique_id=75987373]
 transform = Transform3D(0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_34lvw")
 
 [node name="left_arm2" type="Node3D" parent="root/body3" unique_id=868528713]
@@ -399,6 +400,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.015625, -0.078125)
 
 [node name="left_arm" type="MeshInstance3D" parent="root/body3/left_arm2" unique_id=2135200474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.0625, -0.03125)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_8tiih")
 
 [node name="left_leg2" type="Node3D" parent="root/body3" unique_id=179846289]
@@ -406,6 +408,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.015625, 0.109375)
 
 [node name="left_leg" type="MeshInstance3D" parent="root/body3/left_leg2" unique_id=1951553574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.0625, -0.21875)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_tiuoy")
 
 [node name="tail2" type="Node3D" parent="root/body3" unique_id=835658665]
@@ -413,6 +416,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015625, 0.203125)
 
 [node name="tail" type="MeshInstance3D" parent="root/body3/tail2" unique_id=546529194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09375, -0.3125)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_3m6ow")
 
 [node name="head2" type="Node3D" parent="root/body3" unique_id=2052551087]
@@ -420,6 +424,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015625, -0.171875)
 
 [node name="head" type="MeshInstance3D" parent="root/body3/head2" unique_id=1197926505]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.0625)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_ijoy4")
 
 [node name="left_gills2" type="Node3D" parent="root/body3/head2" unique_id=642104170]
@@ -427,6 +432,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.03125, -0.125)
 
 [node name="left_gills" type="MeshInstance3D" parent="root/body3/head2/left_gills2" unique_id=222858396]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, -0.09375, 0.1875)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_wcx3h")
 
 [node name="right_gills2" type="Node3D" parent="root/body3/head2" unique_id=1270899411]
@@ -434,6 +440,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.03125, -0.125)
 
 [node name="right_gills" type="MeshInstance3D" parent="root/body3/head2/right_gills2" unique_id=1525955830]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -0.09375, 0.1875)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_lky2w")
 
 [node name="top_gills2" type="Node3D" parent="root/body3/head2" unique_id=189077984]
@@ -441,4 +448,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, -0.125)
 
 [node name="top_gills" type="MeshInstance3D" parent="root/body3/head2/top_gills2" unique_id=2009016343]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0.1875)
+material_override = ExtResource("1_4yv2s")
 mesh = SubResource("ArrayMesh_37k7g")

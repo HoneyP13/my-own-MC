@@ -6,3 +6,8 @@
 script = ExtResource("1_6weyx")
 id = &"dead_tube_coral_block"
 mesh_name = "dead_tube_coral_block"
+drop_id = &"dead_tube_coral_block"
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

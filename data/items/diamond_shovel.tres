@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dre2hn3fsepfm"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_1ahwc"]
 [ext_resource type="Texture2D" uid="uid://duyw8fieq27pt" path="res://assets/textures/item/diamond_shovel.png" id="1_yc35y"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_2onqh"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_2onqh"]
 
 [resource]
 script = ExtResource("2_2onqh")
@@ -9,9 +10,4 @@ id = &"diamond_shovel"
 display_name = "diamond shovel"
 icon = ExtResource("1_yc35y")
 max_stack = 1
-item_type = 1
-attributes = Dictionary[int, float]({
-0: 1561.0,
-1: 5.5
-})
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#shovels"])

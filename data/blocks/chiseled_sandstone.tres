@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cej4g56b4pely"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_pnbh4"]
+
+[resource]
+script = ExtResource("1_pnbh4")
+id = &"chiseled_sandstone"
+mesh_name = "chiseled_sandstone"
+drop_id = &"chiseled_sandstone"
+break_sound = "dig/stone"

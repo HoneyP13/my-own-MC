@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b321j3dpimn48"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_thnxl"]
+
+[resource]
+script = ExtResource("1_thnxl")
+id = &"potted_bamboo"
+mesh_name = "potted_bamboo"
+drop_id = &"potted_bamboo"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b2i7l7a5ojw6v"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_a2aap"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_a2aap"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_bm1ba"]
 [ext_resource type="Texture2D" uid="uid://dfua37u4560fe" path="res://assets/textures/item/orange_cushion.png" id="1_eg8a7"]
 
 [resource]
@@ -8,4 +9,5 @@ script = ExtResource("1_a2aap")
 id = &"orange_cushion"
 display_name = "orange_cushion"
 icon = ExtResource("1_eg8a7")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 16
+tags = Array[String](["#cushions"])

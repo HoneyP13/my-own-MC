@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cia7epb17d4pm"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_evwt5"]
 [ext_resource type="Texture2D" uid="uid://bkb481hsgcmeo" path="res://assets/textures/item/oak_door.png" id="1_ionrv"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_evwt5"]
 
@@ -9,4 +10,4 @@ block_id = &"oak_door"
 id = &"oak_door"
 display_name = "Oak Door"
 icon = ExtResource("1_ionrv")
-tags = Array[int]([194, 58])
+tags = Array[String](["#wooden_doors", "#doors"])

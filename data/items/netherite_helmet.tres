@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://nqm3b50u1opw"]
 
 [ext_resource type="Texture2D" uid="uid://wxt3tc2ymcmp" path="res://assets/textures/item/netherite_helmet.png" id="1_1cb44"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_sdilc"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_sdilc"]
 
 [resource]
 script = ExtResource("1_sdilc")

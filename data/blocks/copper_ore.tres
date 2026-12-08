@@ -6,4 +6,5 @@
 script = ExtResource("1_hbaxn")
 id = &"copper_ore"
 mesh_name = "copper_ore"
-hardness = 3.0
+drop_id = &"copper_ore"
+break_sound = "dig/stone"

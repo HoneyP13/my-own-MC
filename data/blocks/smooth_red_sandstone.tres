@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://brcnd1mfg4dih"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_hycmy"]
+
+[resource]
+script = ExtResource("1_hycmy")
+id = &"smooth_red_sandstone"
+mesh_name = "smooth_red_sandstone"
+drop_id = &"smooth_red_sandstone"
+break_sound = "dig/stone"

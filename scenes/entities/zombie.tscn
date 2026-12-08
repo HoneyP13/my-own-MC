@@ -239,22 +239,25 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l5hph")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_frpv3"]
-radius = 0.25
-height = 1.8
+[sub_resource type="BoxShape3D" id="BoxShape3D_asks5"]
+size = Vector3(0.6, 1.9499999, 0.6)
 
-[node name="zombie" type="CharacterBody3D" unique_id=323702117 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot")]
+[sub_resource type="BoxShape3D" id="BoxShape3D_nh21r"]
+size = Vector3(0.6, 0.025, 0.6)
+
+[node name="zombie" type="CharacterBody3D" unique_id=323702117 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "hit_box", "eye_level")]
 script = ExtResource("1_1vlb3")
 mob_id = &"zombie"
 max_health = 10
 walking_speed = 2.0
 running_speed = 2.0
-drop_id = &"rotten_flesh"
 behavior = 2
 model_node = NodePath("zombie_model")
 head_pivot = NodePath("zombie_model/Head2")
 FL_pivot = NodePath("zombie_model/LeftLeg2")
 FR_pivot = NodePath("zombie_model/RightLeg2")
+hit_box = NodePath("Hitbox")
+eye_level = NodePath("Eyelevel")
 
 [node name="zombie_model" type="Node3D" parent="." unique_id=355645514]
 
@@ -312,6 +315,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11875, -0.75, 0)
 mesh = SubResource("ArrayMesh_gpsn2")
 surface_material_override/0 = ExtResource("3_asks5")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=375239788]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_frpv3")
+[node name="Hitbox" type="CollisionShape3D" parent="." unique_id=375239788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.975, -5.9604645e-08)
+shape = SubResource("BoxShape3D_asks5")
+debug_color = Color(0, 0, 1, 1)
+
+[node name="Eyelevel" type="CollisionShape3D" parent="." unique_id=1212800896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 1.72, -5.9604645e-08)
+shape = SubResource("BoxShape3D_nh21r")
+debug_color = Color(1, 0, 0, 1)

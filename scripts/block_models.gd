@@ -11,8 +11,9 @@ extends RefCounted
 ##     models.attach(Registry.runtime_blocks)
 ##     models.set_fluid_materials(fluid_library)
 ##
-## Which model a cell uses: base mesh, or "<mesh>_lit" when the cell's lit bit is set, or the part mesh
-## ("white_bed_head", "oak_door_top") for multi-part blocks (part index = order of BlockRules.parts()).
+## Which model a cell uses: base mesh, or "<mesh>_lit" when the cell's lit bit is set, "<mesh>_open" when its open bit is
+## set (trapdoors, gates), or the variant picked by the part number: bed head/foot, door halves and hinges, slab
+## bottom/top/double, stairs straight/inner/outer (see BlockRules.model_names).
 
 const NEVER := 6   ## "cull direction" of a triangle that is never hidden by a neighbour
 
@@ -42,7 +43,8 @@ var by_name := {}   # mesh name -> Model
 # Per runtime block id (index 0 = air):
 var base: Array = [null]
 var lit: Array = [null]
-var parts: Array = [[]]                    # Array of Model per id; empty = not a multi-part block
+var open: Array = [null]                   # "<mesh>_open" model per id (trapdoors, fence gates), used when the cell's open bit is set
+var parts: Array = [[]]                    # Array of Model per id, indexed by the cell's part number; empty = a plain block
 var occludes := PackedByteArray([0])       # 1 = hides the faces of neighbours (opaque full cube)
 var full_solid := PackedByteArray([0])     # 1 = full cube you collide with (hides collision faces of neighbours)
 var cull_same := PackedByteArray([0])      # 1 = see-through full cube: hide faces against the same block (glass, leaves)
@@ -68,8 +70,8 @@ static func from_library(lib: MeshLibrary) -> BlockModels:
 ## Connect models to blocks. `runtime_blocks` is Registry.runtime_blocks (index = runtime id, [0] = null).
 func attach(runtime_blocks: Array) -> void:
 	var n := runtime_blocks.size()
-	base = []; lit = []; parts = []
-	base.resize(n); lit.resize(n); parts.resize(n)
+	base = []; lit = []; parts = []; open = []
+	base.resize(n); lit.resize(n); parts.resize(n); open.resize(n)
 	occludes.resize(n); full_solid.resize(n); cull_same.resize(n)
 	var warned := {}
 	for rid in range(1, n):
@@ -81,17 +83,9 @@ func attach(runtime_blocks: Array) -> void:
 		occludes[rid] = 1 if occ else 0
 		full_solid[rid] = 1 if (def.full_cube and def.collides) else 0
 		cull_same[rid] = 1 if (def.full_cube and not occ) else 0
+		var names := BlockRules.model_names(def)
 		if BlockRules.is_multi(def.id):
-			var list := []
-			for part: StringName in BlockRules.parts(def.id):
-				var m: Model = by_name.get(BlockRules.part_mesh(def.id, part))
-				if m == null and not warned.has(def.id):
-					warned[def.id] = true
-					push_warning("BlockModels: no mesh '%s' for %s" % [BlockRules.part_mesh(def.id, part), def.id])
-				m = m if m != null else Model.new()
-				m.cube = false
-				list.append(m)
-			parts[rid] = list
+			parts[rid] = _model_list(def, names, warned)
 			continue
 		var model: Model = by_name.get(def.mesh_name)
 		if model == null:
@@ -105,6 +99,41 @@ func attach(runtime_blocks: Array) -> void:
 		if lit_model != null:
 			lit_model.cube = def.full_cube and lit_model.is_unit
 			lit[rid] = lit_model
+		var open_model: Model = _find_mesh(def.mesh_name + "_open")
+		if open_model != null:
+			open_model.cube = false
+			open[rid] = open_model
+		if not names.is_empty():        # slab / stairs / trapdoor: the model follows the cell's part number
+			parts[rid] = _model_list(def, names, warned)
+
+
+## One Model per mesh name, in part-number order. A missing mesh falls back to a sensible stand-in (below) with a warning.
+func _model_list(def: BlockDef, names: Array[String], warned: Dictionary) -> Array:
+	var list := []
+	for i in names.size():
+		var m: Model = _find_mesh(names[i])
+		if m == null:
+			if i >= 2 and BlockRules.is_multi(def.id):
+				m = list[i - 2]          # a door with no right-hinged model just uses the left-hinged one
+			else:
+				if not warned.has(def.id):
+					warned[def.id] = true
+					push_warning("BlockModels: no mesh '%s' for %s" % [names[i], def.id])
+				m = by_name.get(def.mesh_name)
+				m = m if m != null else Model.new()
+		else:
+			m.cube = false
+		list.append(m)
+	return list
+
+
+## A model by name. The library has no separate waxed copper door hinges / trapdoor models (they look the same as the
+## unwaxed ones), so "waxed_x" falls back to "x".
+func _find_mesh(mesh_name: String) -> Model:
+	var m: Model = by_name.get(mesh_name)
+	if m == null and mesh_name.begins_with("waxed_"):
+		m = by_name.get(mesh_name.substr(6))
+	return m
 
 
 ## Does this block hide the faces of the blocks next to it? Opaque full cubes do. Glass, ice and leaves are
@@ -123,6 +152,10 @@ func model_for(cell: int) -> Model:
 	var rid := cell & Cell.ID_MASK
 	if rid >= base.size():
 		return null
+	if cell & Cell.OPEN_BIT != 0:
+		var o: Model = open[rid]
+		if o != null:
+			return o
 	var p: Array = parts[rid]
 	if not p.is_empty():
 		var i := Cell.part(cell)

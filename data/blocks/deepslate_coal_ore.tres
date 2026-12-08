@@ -6,10 +6,5 @@
 script = ExtResource("1_dw85l")
 id = &"deepslate_coal_ore"
 mesh_name = "deepslate_coal_ore"
-drop_id = &"coal"
-max_exp = 2
-hardness = 4.5
-tool_kind = &"pickaxe"
-req_tier = &"wooden"
-needs_silk_touch = true
-metadata/_custom_type_script = "uid://hei6tbfej2j6"
+drop_id = &"deepslate_coal_ore"
+break_sound = "dig/stone"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://c1verwn374jfe"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_bxl27"]
+
+[resource]
+script = ExtResource("1_bxl27")
+id = &"nether_brick_slab"
+mesh_name = "nether_brick_slab"
+drop_id = &"nether_brick_slab"
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

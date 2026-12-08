@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://drax6xxgiqy5u"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_7ao73"]
 [ext_resource type="Texture2D" uid="uid://b7tuosqobks1c" path="res://assets/textures/item/map.png" id="1_8sre1"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_xew5b"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_xew5b"]
 
 [resource]
 script = ExtResource("1_xew5b")
 id = &"map"
 display_name = "map"
 icon = ExtResource("1_8sre1")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"

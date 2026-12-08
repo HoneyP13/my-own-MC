@@ -1,12 +1,13 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://6ndw6fny02ky"]
 
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_vwgbe"]
+[ext_resource type="Texture2D" uid="uid://ceika1t7ey36r" path="res://assets/textures/entity/villager/profession/fisherman.png" id="1_p1s5r"]
 
 [resource]
 transparency = 2
 alpha_scissor_threshold = 0.05
 alpha_antialiasing_mode = 0
 cull_mode = 2
-albedo_texture = ExtResource("1_vwgbe")
+albedo_texture = ExtResource("1_p1s5r")
 texture_filter = 0
 texture_repeat = false
+disable_receive_shadows = true

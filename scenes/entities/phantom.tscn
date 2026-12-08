@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://c65hxufm5qhug"]
 
+[ext_resource type="Material" uid="uid://4ghfw24d2q3s" path="res://assets/materials/phantom_mat.tres" id="1_eirl8"]
 [ext_resource type="Texture2D" uid="uid://tefcgk5e7hne" path="res://assets/models/phantom_model_0.png" id="1_xaqsr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j4big"]
@@ -276,6 +277,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 
 [node name="body" type="MeshInstance3D" parent="body2" unique_id=487291465]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_14a8t")
 
 [node name="wing02" type="Node3D" parent="body2" unique_id=1741459818]
@@ -283,6 +285,7 @@ transform = Transform3D(0.9961947, -0.087155744, 0, 0.087155744, 0.9961947, 0, 0
 
 [node name="wing0" type="MeshInstance3D" parent="body2/wing02" unique_id=1789111050]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -1.625, 0.5)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_vrfqx")
 
 [node name="wingtip02" type="Node3D" parent="body2/wing02" unique_id=1936923256]
@@ -290,6 +293,7 @@ transform = Transform3D(0.9848077, -0.17364818, 0, 0.17364818, 0.9848077, 0, 0, 
 
 [node name="wingtip0" type="MeshInstance3D" parent="body2/wing02/wingtip02" unique_id=1884049725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -1.625, 0.5)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_pu3lv")
 
 [node name="wing12" type="Node3D" parent="body2" unique_id=904009034]
@@ -297,6 +301,7 @@ transform = Transform3D(0.9961947, 0.087155744, 0, -0.087155744, 0.9961947, 0, 0
 
 [node name="wing1" type="MeshInstance3D" parent="body2/wing12" unique_id=315038895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -1.625, 0.5)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_hson6")
 
 [node name="wingtip12" type="Node3D" parent="body2/wing12" unique_id=158028339]
@@ -304,6 +309,7 @@ transform = Transform3D(0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 
 
 [node name="wingtip1" type="MeshInstance3D" parent="body2/wing12/wingtip12" unique_id=204260212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5625, -1.625, 0.5)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_msyhk")
 
 [node name="head2" type="Node3D" parent="body2" unique_id=688499738]
@@ -311,6 +317,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, -0.4375)
 
 [node name="head" type="MeshInstance3D" parent="body2/head2" unique_id=99592829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.4375, 0.4375)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_8swb5")
 
 [node name="tail2" type="Node3D" parent="body2" unique_id=2084263979]
@@ -318,6 +325,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.087155744, 0, 0.087155744, 0.9
 
 [node name="tail" type="MeshInstance3D" parent="body2/tail2" unique_id=859736661]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.625, -0.0625)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_wxcvt")
 
 [node name="tailtip2" type="Node3D" parent="body2/tail2" unique_id=193613118]
@@ -325,4 +333,5 @@ transform = Transform3D(1, 0, 0, 0, 0.9961947, -0.087155744, 0, 0.087155744, 0.9
 
 [node name="tailtip" type="MeshInstance3D" parent="body2/tail2/tailtip2" unique_id=1758901172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.59375, -0.4375)
+material_override = ExtResource("1_eirl8")
 mesh = SubResource("ArrayMesh_i0g7a")

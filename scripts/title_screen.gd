@@ -20,9 +20,15 @@ var selected_world = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_ui_state(UI.MAIN)
-	if FileAccess.file_exists("user://save_icon.png"):
-		texture_rect.texture = ImageTexture.create_from_image(Image.load_from_file("user://save_icon.png"))
-	texture_rect.size = Vector2i(128, 128)
+	# Same path Global.save_icon() writes to. Global.save_path is only set once a world is picked,
+	# so fall back to the one world this menu lists.
+	var save := Global.save_path if not Global.save_path.is_empty() else "user://world_save.dat"
+	var icon_path := Global.icon_path_for(save)
+	if FileAccess.file_exists(icon_path):
+		var img := Image.load_from_file(icon_path)
+		if img != null:
+			texture_rect.texture = ImageTexture.create_from_image(img)
+	texture_rect.custom_minimum_size = Vector2(128, 128)   # .size gets overwritten by the container
 	view_saves.grab_focus()
 	
 

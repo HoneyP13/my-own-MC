@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dut4q20uxh26p"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_fa7pj"]
+
+[resource]
+script = ExtResource("1_fa7pj")
+id = &"potted_brown_mushroom"
+mesh_name = "potted_brown_mushroom"
+drop_id = &"potted_brown_mushroom"
+transparent = true
+full_cube = false
+break_sound = "dig/stone"

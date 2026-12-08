@@ -6,3 +6,5 @@
 script = ExtResource("1_dkk84")
 id = &"amethyst_block"
 mesh_name = "amethyst_block"
+drop_id = &"amethyst_block"
+break_sound = "dig/stone"

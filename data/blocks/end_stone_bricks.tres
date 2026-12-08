@@ -6,4 +6,5 @@
 script = ExtResource("1_f65wk")
 id = &"end_stone_bricks"
 mesh_name = "end_stone_bricks"
-hardness = 2.0
+drop_id = &"end_stone_bricks"
+break_sound = "dig/stone"

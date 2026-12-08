@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cfb03ykpkrh5i"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_1mgfo"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_eqn1m"]
+
+[resource]
+script = ExtResource("2_eqn1m")
+block_id = &"pale_moss_carpet"
+id = &"pale_moss_carpet"
+display_name = "pale_moss_carpet"

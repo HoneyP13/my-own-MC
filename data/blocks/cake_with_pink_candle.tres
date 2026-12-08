@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://di1rolyxgx8r6"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_o2qy3"]
+
+[resource]
+script = ExtResource("1_o2qy3")
+id = &"cake_with_pink_candle"
+mesh_name = "cake_with_pink_candle"
+drop_id = &"cake_with_pink_candle"
+hardness = 0.1
+tool_kind = &"any"
+blast_resistance = 0.1
+transparent = true
+waterloggable = true
+kind = &"candles"
+full_cube = false
+break_sound = "dig/stone"

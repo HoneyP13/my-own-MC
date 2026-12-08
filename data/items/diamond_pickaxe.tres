@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bop561eqp8wht"]
 
 [ext_resource type="Texture2D" uid="uid://dsu4w6r73lnun" path="res://assets/textures/item/diamond_pickaxe.png" id="1_5y0j8"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_eoje6"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_5833q"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_eoje6"]
 
 [resource]
 script = ExtResource("2_eoje6")
@@ -9,9 +10,4 @@ id = &"diamond_pickaxe"
 display_name = "diamond pickaxe"
 icon = ExtResource("1_5y0j8")
 max_stack = 1
-attributes = Dictionary[int, float]({
-0: 1561.0,
-1: 5.0
-})
-tags = Array[int]([131])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#pickaxes"])

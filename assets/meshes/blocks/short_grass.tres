@@ -1,18 +1,20 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://b35h1klkb40si"]
 
-[ext_resource type="Shader" uid="uid://b8m2h7pmj5ihg" path="res://assets/shaders/tinted_greenery.gdshader" id="1_fvckk"]
+[ext_resource type="Shader" uid="uid://ddh6k763nabwd" path="res://assets/shaders/plant.gdshader" id="1_fvckk"]
 [ext_resource type="Texture2D" uid="uid://morwid0odnds" path="res://assets/textures/block/short_grass.png" id="1_sb7jn"]
 [ext_resource type="Texture2D" uid="uid://dl10nayjksjlg" path="res://assets/textures/colormap/grass.png" id="3_dhvwh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4o2ah"]
 render_priority = 0
 shader = ExtResource("1_fvckk")
-shader_parameter/grow_amount = 0.50000002375
-shader_parameter/albedo_texture = ExtResource("1_sb7jn")
-shader_parameter/diagonal = true
 shader_parameter/colormap = ExtResource("3_dhvwh")
 shader_parameter/climate_origin = Vector2(-48, -48)
 shader_parameter/climate_size = Vector2(96, 96)
+shader_parameter/grow_amount = 0.50000002375
+shader_parameter/albedo_texture = ExtResource("1_sb7jn")
+shader_parameter/diagonal = true
+shader_parameter/pivot = Vector2(0, 0)
+shader_parameter/use_biome_tint = false
 
 [resource]
 lightmap_size_hint = Vector2i(14, 21)

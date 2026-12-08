@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://b5dwn1nyns31u"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_l17s3"]
+
+[resource]
+script = ExtResource("1_l17s3")
+id = &"waxed_oxidized_cut_copper"
+mesh_name = "waxed_oxidized_cut_copper"
+drop_id = &"waxed_oxidized_cut_copper"
+full_cube = false
+collides = false
+break_sound = "dig/stone"

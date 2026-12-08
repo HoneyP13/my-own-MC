@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cffy8r1eu5827"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_itbm6"]
+
+[resource]
+script = ExtResource("1_itbm6")
+id = &"bamboo"
+mesh_name = "bamboo"
+drop_id = &"bamboo"
+transparent = true
+full_cube = false
+step_sound = "block/bamboo_wood/step"
+place_sound = "block/bamboo/place"
+hit_sound = "block/bamboo/hit"
+break_sound = "block/bamboo_wood/break"
+use_sound = "bamboo"

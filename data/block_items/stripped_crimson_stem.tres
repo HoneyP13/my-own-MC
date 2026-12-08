@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://crqlmk0f3g7ll"]
 
-[ext_resource type="Texture2D" uid="uid://ccb30j7wilh8a" path="res://assets/textures/block/stripped_crimson_stem.png" id="1_mv67x"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_t4nqs"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_t4nqs"]
 
 [resource]
@@ -8,4 +8,4 @@ script = ExtResource("2_t4nqs")
 block_id = &"stripped_crimson_stem"
 id = &"stripped_crimson_stem"
 display_name = "Stripped Crimson Stem"
-icon = ExtResource("1_mv67x")
+tags = Array[String](["#crimson_stems", "#non_flammable_wood"])

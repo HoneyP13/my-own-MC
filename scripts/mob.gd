@@ -5,7 +5,12 @@ extends CharacterBody3D
 @export var max_health: int
 @export var walking_speed: float
 @export var running_speed: float = walking_speed
-@export var drop_id: StringName
+@export var drop_id_1: StringName
+@export var drop_chance_1: float = 0
+@export var drop_id_2: StringName
+@export var drop_chance_2: float = 0
+@export var drop_id_3: StringName
+@export var drop_chance_3: float = 0
 @export var behavior: Behavior
 @export var model_node : Node3D
 @export var head_pivot : Node3D
@@ -13,6 +18,8 @@ extends CharacterBody3D
 @export var FR_pivot : Node3D
 @export var BL_pivot : Node3D
 @export var BR_pivot : Node3D
+@export var hit_box : CollisionShape3D
+@export var eye_level : CollisionShape3D
 
 ## These only matter for hostile mobs. Leave them at 0 in the scene and the PRESETS below fill them in.
 @export_group("Hostile")
@@ -388,7 +395,9 @@ func _die() -> void:
 	world.spawn_puff(global_position + Vector3.UP * 0.5, 14)
 	_dead = true
 	_cancel_fuse()
-	if drop_id != &"": world.spawn_drop(drop_id, 1, global_position + Vector3.UP * 0.5)
+	if drop_id_1 != &"" and randf() <= drop_chance_1: world.spawn_drop(drop_id_1, 1, global_position + Vector3.UP * 0.5)
+	if drop_id_2 != &"" and randf() <= drop_chance_2: world.spawn_drop(drop_id_2, 1, global_position + Vector3.UP * 0.5)
+	if drop_id_3 != &"" and randf() <= drop_chance_3: world.spawn_drop(drop_id_3, 1, global_position + Vector3.UP * 0.5)
 	collision_layer = 0                 # can't be hit or blocked while falling over
 	set_physics_process(false)
 	var tw := create_tween()

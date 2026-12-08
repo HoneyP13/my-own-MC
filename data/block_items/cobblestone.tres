@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dawj4ir30tg22"]
 
-[ext_resource type="Texture2D" uid="uid://bxsaexbwrq2vd" path="res://assets/textures/block/cobblestone.png" id="1_l34da"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_l34da"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_phmg4"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_phmg4")
 block_id = &"cobblestone"
 id = &"cobblestone"
 display_name = "Cobblestone"
-icon = ExtResource("1_l34da")
-tags = Array[int]([173, 174])
+tags = Array[String](["#stone_tool_materials", "#stone_crafting_materials"])

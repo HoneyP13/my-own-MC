@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bb1kssd8tidjy"]
 
-[ext_resource type="Texture2D" uid="uid://8n4jvbe883y0" path="res://assets/textures/block/chiseled_packed_ice.png" id="1_62tjg"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_62tjg"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_jayf7"]
 
 [resource]
@@ -8,4 +8,3 @@ script = ExtResource("1_jayf7")
 block_id = &"chiseled_packed_ice"
 id = &"chiseled_packed_ice"
 display_name = "Chiseled Packed Ice"
-icon = ExtResource("1_62tjg")

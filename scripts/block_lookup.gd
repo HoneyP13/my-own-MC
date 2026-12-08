@@ -20,10 +20,13 @@ static func cell_for_mesh(mesh_name: String, orientation: int, blocks_by_mesh: D
 			return 0
 		if mesh_name.ends_with("_lit"):
 			return Cell.with_lit(Cell.make(rid, orientation), true)
-		var parts := BlockRules.parts(owner_id)
-		for i in parts.size():
-			if mesh_name == BlockRules.part_mesh(owner_id, parts[i]):
-				return Cell.make(rid, orientation, i)
+		var owner_def: BlockDef = blocks_by_mesh.get(String(owner_id))
+		if owner_def == null:
+			owner_def = Registry.get_block(owner_id)
+		if owner_def != null:
+			var idx := BlockRules.model_names(owner_def).find(mesh_name)     # bed/door part, slab/stairs variant
+			if idx >= 0:
+				return Cell.make(rid, orientation, idx)
 		return Cell.make(rid, orientation)
 	var def: BlockDef = blocks_by_mesh.get(mesh_name)
 	if def == null:
@@ -45,10 +48,9 @@ static func mesh_name_of(cell: int, runtime_blocks: Array) -> String:
 	var def := block_of(cell, runtime_blocks)
 	if def == null:
 		return ""
-	if BlockRules.is_multi(def.id):
-		var parts := BlockRules.parts(def.id)
-		var i := mini(Cell.part(cell), parts.size() - 1)
-		return BlockRules.part_mesh(def.id, parts[i])
+	var names := BlockRules.model_names(def)
+	if not names.is_empty():
+		return names[mini(Cell.part(cell), names.size() - 1)]
 	if Cell.is_lit(cell):
 		return def.mesh_name + "_lit"
 	return def.mesh_name

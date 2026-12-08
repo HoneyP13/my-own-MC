@@ -6,3 +6,8 @@
 script = ExtResource("1_0mryn")
 id = &"crimson_roots"
 mesh_name = "crimson_roots"
+drop_id = &"crimson_roots"
+transparent = true
+full_cube = false
+collides = false
+break_sound = "dig/stone"

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://38jeaeaom4wj"]
 
-[ext_resource type="Texture2D" uid="uid://kdx4dtbbjymu" path="res://assets/textures/block/black_concrete.png" id="1_ylufv"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ylufv"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_7py3b"]
 
 [resource]
@@ -8,5 +8,4 @@ script = ExtResource("2_7py3b")
 block_id = &"black_concrete"
 id = &"black_concrete"
 display_name = "Black Concrete"
-icon = ExtResource("1_ylufv")
-tags = Array[int]([37])
+tags = Array[String](["#concrete"])

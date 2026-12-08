@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://6k0o2t62ncjj"]
 
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="1_stqad"]
+[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_stqad"]
 [ext_resource type="Texture2D" uid="uid://31s842ldm5b" path="res://assets/textures/item/rabbit_hide.png" id="1_xs1ac"]
 
 [resource]

@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c1v4qoukbsno7"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_gm8a4"]
 [ext_resource type="Texture2D" uid="uid://gaujwpbm0v7a" path="res://assets/textures/item/dark_oak_chest_boat.png" id="1_p8fqa"]
-[ext_resource type="Script" uid="uid://cu3dgxq723uac" path="res://scripts/data/item_def.gd" id="2_xcb1e"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_xcb1e"]
 
 [resource]
 script = ExtResource("2_xcb1e")
 id = &"dark_oak_chest_boat"
 display_name = "Dark Oak Chest Boat"
 icon = ExtResource("1_p8fqa")
+max_stack = 1
+tags = Array[String](["#chest_boats"])

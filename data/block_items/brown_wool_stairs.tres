@@ -1,12 +1,10 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://db0xuw455l0d6"]
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_6r3ns"]
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_hn8rl"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hn8rl"]
 
 [resource]
 script = ExtResource("1_6r3ns")
 block_id = &"brown_wool_stairs"
 id = &"brown_wool_stairs"
 display_name = "brown_wool_stairs"
-icon = ExtResource("1_hn8rl")
-tags = Array[int]([205])

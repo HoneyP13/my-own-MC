@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://b8jfgc3uxdrqd"]
 
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_25rk2"]
+[ext_resource type="Texture2D" uid="uid://bes1jeomw4iqc" path="res://assets/textures/entity/zombie/zombie_baby.png" id="1_25rk2"]
 
 [resource]
 transparency = 2

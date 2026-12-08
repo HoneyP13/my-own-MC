@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://hujryydk6g6h"]
+
+[ext_resource type="Texture2D" uid="uid://t528jnkbotet" path="res://assets/textures/entity/villager/baby/snow.png" id="1_tsifb"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+albedo_texture = ExtResource("1_tsifb")
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

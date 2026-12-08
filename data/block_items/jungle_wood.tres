@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://iwv2g2pis64b"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_270ff"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4x860"]
+
+[resource]
+script = ExtResource("2_4x860")
+block_id = &"jungle_wood"
+id = &"jungle_wood"
+display_name = "Jungle Wood"
+tags = Array[String](["#jungle_logs", "#logs", "#logs_that_burn"])

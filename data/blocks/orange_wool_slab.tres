@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://bj34blnfqoxkq"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_h8o7e"]
+
+[resource]
+script = ExtResource("1_h8o7e")
+id = &"orange_wool_slab"
+mesh_name = "orange_wool_slab"
+drop_id = &"orange_wool_slab"
+hardness = 0.8
+tool_kind = &"shears"
+blast_resistance = 0.8
+flammable = true
+ignite_odds = 30
+burn_odds = 60
+waterloggable = true
+kind = &"slab"
+full_cube = false
+climbable = true
+break_sound = "dig/stone"

@@ -6,3 +6,11 @@
 script = ExtResource("1_b24um")
 id = &"brain_coral"
 mesh_name = "brain_coral"
+drop_id = &"brain_coral"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://dpn1dodd74v2y"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_1t5sd"]
+
+[resource]
+script = ExtResource("1_1t5sd")
+id = &"dead_brain_coral_fan"
+mesh_name = "dead_brain_coral_fan"
+drop_id = &"dead_brain_coral_fan"
+transparent = true
+full_cube = false
+collides = false
+step_sound = "step/coral"
+place_sound = "dig/coral"
+hit_sound = "dig/coral"
+break_sound = "dig/coral"
