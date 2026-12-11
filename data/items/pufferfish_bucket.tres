@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://co5g0w6cejs5r"]
 
 [ext_resource type="Texture2D" uid="uid://d1i7a8e6ctbgi" path="res://assets/textures/item/pufferfish_bucket.png" id="1_dbi0w"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_eumjn"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_eumjn"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_eumjn"]
 
 [resource]
 script = ExtResource("2_eumjn")

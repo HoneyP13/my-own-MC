@@ -1,7 +1,12 @@
 [gd_scene format=4 uid="uid://c7p7rtu0akmii"]
 
-[ext_resource type="Material" uid="uid://bmkoc3n16u1q5" path="res://assets/materials/general_mat.tres" id="1_43mga"]
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_2da7m"]
 [ext_resource type="Texture2D" uid="uid://bfj8sgesb5bkp" path="res://assets/models/axolotl_model_0.png" id="1_vlpex"]
+[ext_resource type="Texture2D" uid="uid://b2m3u0towhr7i" path="res://assets/textures/entity/axolotl/axolotl_wild.png" id="2_ecplg"]
+[ext_resource type="Texture2D" uid="uid://4acypde3v2p7" path="res://assets/textures/entity/axolotl/axolotl_lucy.png" id="3_sqhu5"]
+[ext_resource type="Texture2D" uid="uid://ddohilyn4pe6" path="res://assets/textures/entity/axolotl/axolotl_gold.png" id="4_swoic"]
+[ext_resource type="Texture2D" uid="uid://c0myxwopj074i" path="res://assets/textures/entity/axolotl/axolotl_cyan.png" id="5_mr0wj"]
+[ext_resource type="Texture2D" uid="uid://dalok1c0tp7tm" path="res://assets/textures/entity/axolotl/axolotl_blue.png" id="6_ouvut"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j1re1"]
 resource_name = "material_0"
@@ -366,7 +371,30 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_glv2g")
 
-[node name="blockbench_export" type="Node3D" unique_id=1979172488]
+[sub_resource type="BoxShape3D" id="BoxShape3D_i02i6"]
+size = Vector3(0.6, 0.3, 0.90000004)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y3gxn"]
+size = Vector3(0.6, 0.02, 0.9)
+
+[node name="axolotl" type="CharacterBody3D" unique_id=2002845562 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_2da7m")
+mob_id = &"axolotl"
+model_node = NodePath("root")
+head_pivot = NodePath("root/body3/head2")
+FL_pivot = NodePath("root/body3/left_arm2")
+FR_pivot = NodePath("root/body3/right_arm2")
+BL_pivot = NodePath("root/body3/left_leg2")
+BR_pivot = NodePath("root/body3/right_leg2")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyes")
+variants = Dictionary[StringName, Texture2D]({
+&"blue": ExtResource("6_ouvut"),
+&"cyan": ExtResource("5_mr0wj"),
+&"gold": ExtResource("4_swoic"),
+&"lucy": ExtResource("3_sqhu5"),
+&"wild": ExtResource("2_ecplg")
+})
 
 [node name="root" type="Node3D" parent="." unique_id=418966198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
@@ -376,12 +404,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4375, 0.25)
 
 [node name="body" type="MeshInstance3D" parent="root/body3" unique_id=1242829102]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, -0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_7h5ju")
 
 [node name="body2" type="MeshInstance3D" parent="root/body3" unique_id=1866976820]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, -0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_7lo2m")
 
 [node name="right_arm2" type="Node3D" parent="root/body3" unique_id=397992048]
@@ -389,7 +415,6 @@ transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 0.25, -0.125, -0.5)
 
 [node name="right_arm" type="MeshInstance3D" parent="root/body3/right_arm2" unique_id=1263142384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.0625, 0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_k22aj")
 
 [node name="right_leg2" type="Node3D" parent="root/body3" unique_id=949125257]
@@ -397,7 +422,6 @@ transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 0.25, -0.125, 0)
 
 [node name="right_leg" type="MeshInstance3D" parent="root/body3/right_leg2" unique_id=325845461]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.0625, -0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_4bmht")
 
 [node name="left_arm2" type="Node3D" parent="root/body3" unique_id=1634779848]
@@ -405,7 +429,6 @@ transform = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -0.25, -0.125, -0.5)
 
 [node name="left_arm" type="MeshInstance3D" parent="root/body3/left_arm2" unique_id=1822265574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.0625, 0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_4hwiu")
 
 [node name="left_leg2" type="Node3D" parent="root/body3" unique_id=1657518945]
@@ -413,7 +436,6 @@ transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, -0.25, -0.125, 0)
 
 [node name="left_leg" type="MeshInstance3D" parent="root/body3/left_leg2" unique_id=1247122776]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.0625, -0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_liq3w")
 
 [node name="tail2" type="Node3D" parent="root/body3" unique_id=1720402411]
@@ -421,7 +443,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0)
 
 [node name="tail" type="MeshInstance3D" parent="root/body3/tail2" unique_id=1043216161]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, -0.25)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_8qux5")
 
 [node name="head2" type="Node3D" parent="root/body3" unique_id=131233260]
@@ -429,7 +450,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, -0.5625)
 
 [node name="head" type="MeshInstance3D" parent="root/body3/head2" unique_id=1848673918]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0.3125)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_vqf8v")
 
 [node name="left_gills2" type="Node3D" parent="root/body3/head2" unique_id=1803008367]
@@ -437,7 +457,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0, -0.0625)
 
 [node name="left_gills" type="MeshInstance3D" parent="root/body3/head2/left_gills2" unique_id=789981466]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.125, 0.375)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_owcb5")
 
 [node name="right_gills2" type="Node3D" parent="root/body3/head2" unique_id=331564475]
@@ -445,7 +464,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0, -0.0625)
 
 [node name="right_gills" type="MeshInstance3D" parent="root/body3/head2/right_gills2" unique_id=1238305856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.125, 0.375)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_v8im2")
 
 [node name="top_gills2" type="Node3D" parent="root/body3/head2" unique_id=852147522]
@@ -453,5 +471,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1875, -0.0625)
 
 [node name="top_gills" type="MeshInstance3D" parent="root/body3/head2/top_gills2" unique_id=909134040]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3125, 0.375)
-material_override = ExtResource("1_43mga")
 mesh = SubResource("ArrayMesh_u6ov5")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=1087225547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.14999999)
+shape = SubResource("BoxShape3D_i02i6")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyes" type="CollisionShape3D" parent="." unique_id=1864445002]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, -0.14999999)
+shape = SubResource("BoxShape3D_y3gxn")
+debug_color = Color(1, 0, 0, 1)

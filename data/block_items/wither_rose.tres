@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bhs5vk518jm2m"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_6f8jd"]
 [ext_resource type="Texture2D" uid="uid://w6fhrjdhi2y3" path="res://assets/textures/block/wither_rose.png" id="1_r80p4"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_6f8jd"]
 

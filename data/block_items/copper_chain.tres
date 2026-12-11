@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cbl6lhuq7f1ey"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_nt6gi"]
+[ext_resource type="Texture2D" uid="uid://dki1i084k44ak" path="res://assets/textures/item/copper_chain.png" id="2_nt6gi"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_tkg6o"]
+
+[resource]
+script = ExtResource("3_tkg6o")
+block_id = &"copper_chain"
+id = &"copper_chain"
+display_name = "copper_chain"
+icon = ExtResource("2_nt6gi")
+tags = Array[String](["#chains", "#copper"])

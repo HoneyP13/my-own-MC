@@ -2,11 +2,10 @@
 
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_360ih"]
 [ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_c6fam"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_eoyga"]
 
 [resource]
 script = ExtResource("1_360ih")
 block_id = &"light_blue_wool_stairs"
 id = &"light_blue_wool_stairs"
 display_name = "light_blue_wool_stairs"
-icon = ExtResource("1_c6fam")
-tags = Array[int]([205])

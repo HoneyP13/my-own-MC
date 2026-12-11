@@ -9,5 +9,4 @@ script = ExtResource("1_30kv3")
 block_id = &"exposed_copper_chest"
 id = &"exposed_copper_chest"
 display_name = "Exposed Copper Chest"
-icon = ExtResource("1_x3n7u")
 tags = Array[String](["#copper_chests"])

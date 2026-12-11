@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dlfh3q08nh23"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_5d1yb"]
+[ext_resource type="Texture2D" uid="uid://ca4i3tw232ksk" path="res://assets/textures/item/pale_oak_sign.png" id="2_20vo2"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_i3hlp"]
+
+[resource]
+script = ExtResource("3_i3hlp")
+block_id = &"pale_oak_sign"
+id = &"pale_oak_sign"
+display_name = "pale_oak_sign"
+icon = ExtResource("2_20vo2")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

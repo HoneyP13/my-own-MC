@@ -15,8 +15,8 @@ extends RefCounted
 const SIZE := 16
 const SECTION_HEIGHT := 16
 const SECTION_VOLUME := SIZE * SIZE * SECTION_HEIGHT   # 4096
-const MIN_Y := 0
-const HEIGHT := 128
+const MIN_Y := -64
+const HEIGHT := 384
 const SECTION_COUNT := HEIGHT / SECTION_HEIGHT
 const ALL_SECTIONS_MASK := (1 << SECTION_COUNT) - 1
 
@@ -116,6 +116,18 @@ func set_cell(x: int, y: int, z: int, cell: int, player_edit := true) -> bool:
 		modified = true
 	return true
 
+
+
+## Hand over a column the generator built in one go: `flat` holds the cells of the whole column in section order
+## (y-major, the same layout every section uses), and sections 0..top_section are copied out of it. Sections above
+## top_section stay empty (all air). Much cheaper than calling set_cell() for every block.
+## The per-section counts are set to "full" on purpose: they only decide when a section is freed after digging, and an
+## over-estimate just means a fully-dug-out section keeps its (small) array.
+func adopt_flat(flat: PackedInt32Array, top_section: int) -> void:
+	for si in range(mini(top_section + 1, SECTION_COUNT)):
+		sections[si] = flat.slice(si * SECTION_VOLUME, (si + 1) * SECTION_VOLUME)
+		_counts[si] = SECTION_VOLUME
+	dirty_mask = ALL_SECTIONS_MASK
 
 func is_section_empty(section_index: int) -> bool:
 	return sections[section_index].is_empty()

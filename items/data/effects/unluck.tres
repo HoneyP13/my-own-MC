@@ -1,11 +1,3 @@
-[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_3dc3i"]
+[gd_resource type="Resource" format=3 uid="uid://dxmxdm5coo2k5"]
 
 [resource]
-script = ExtResource("1_3dc3i")
-id = &"unluck"
-display_name = "Unluck"
-category = "harmful"
-instant = false
-color = Color(1, 1, 1, 1)

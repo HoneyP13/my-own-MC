@@ -1,6 +1,9 @@
 [gd_scene format=4 uid="uid://bfgx25pxisdrt"]
 
 [ext_resource type="Texture2D" uid="uid://clwbsjpw34f8" path="res://assets/models/squid_model_0.png" id="1_2kr25"]
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_nh21r"]
+[ext_resource type="Texture2D" uid="uid://dlp1el7hg6gdb" path="res://assets/textures/entity/squid/squid.png" id="2_mvrd0"]
+[ext_resource type="Texture2D" uid="uid://bgkna0akx6fvj" path="res://assets/textures/entity/squid/glow_squid.png" id="3_dueqb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7l0y3"]
 resource_name = "material_0"
@@ -301,7 +304,23 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_l487a")
 
-[node name="blockbench_export" type="Node3D" unique_id=1299815824]
+[sub_resource type="BoxShape3D" id="BoxShape3D_3qknp"]
+size = Vector3(0.8, 1, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qs2ru"]
+size = Vector3(0.8, 0.02, 0.8)
+
+[node name="squid" type="CharacterBody3D" unique_id=2041053128 node_paths=PackedStringArray("model_node", "hit_box", "eye_level")]
+script = ExtResource("1_nh21r")
+mob_id = &"squid"
+max_health = 1
+model_node = NodePath(".")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyebox")
+variants = Dictionary[StringName, Texture2D]({
+&"default": ExtResource("2_mvrd0"),
+&"glow": ExtResource("3_dueqb")
+})
 
 [node name="body2" type="Node3D" parent="." unique_id=197912857]
 
@@ -363,3 +382,14 @@ transform = Transform3D(-0.70710695, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, -0.70
 [node name="tentacle8" type="MeshInstance3D" parent="tentacle82" unique_id=1032260331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21875, 0.4375, 0.21875)
 mesh = SubResource("ArrayMesh_wus82")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=30686381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0, 2.9802322e-08)
+shape = SubResource("BoxShape3D_3qknp")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyebox" type="CollisionShape3D" parent="." unique_id=1846698141]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9802322e-08, 0.1, 2.9802322e-08)
+shape = SubResource("BoxShape3D_qs2ru")
+debug_color = Color(1, 0, 0, 1)

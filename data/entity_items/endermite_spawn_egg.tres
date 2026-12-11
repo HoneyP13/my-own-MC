@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c6838w0pixjb7"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_2uyiu"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_2uyiu"]
 [ext_resource type="Texture2D" uid="uid://865apxmot1xg" path="res://assets/textures/item/endermite_spawn_egg.png" id="1_bv3c1"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ihe48"]
 
 [resource]
 script = ExtResource("1_2uyiu")

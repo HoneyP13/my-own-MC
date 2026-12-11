@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ciplbwa6qohs8"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_dcron"]
 [ext_resource type="Texture2D" uid="uid://b20uwfglxfn61" path="res://assets/textures/item/lime_dye.png" id="1_vq3bj"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_dcron"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_dcron"]
 
 [resource]
 script = ExtResource("2_dcron")
 id = &"lime_dye"
 display_name = "lime dye"
 icon = ExtResource("1_vq3bj")
-tags = Array[int]([62, 23, 157, 108, 191, 0])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

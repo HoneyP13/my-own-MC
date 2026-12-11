@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cdssfapov8ckd"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_33e6r"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_33e6r"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hx7jd"]
 [ext_resource type="Texture2D" uid="uid://bloq1k3ivu7b5" path="res://assets/textures/item/polar_bear_spawn_egg.png" id="1_sinrs"]
 
 [resource]

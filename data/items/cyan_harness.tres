@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://frtbkyw7r8n7"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_7o3sx"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_7o3sx"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ame7s"]
 [ext_resource type="Texture2D" uid="uid://b2lv4hog0y014" path="res://assets/textures/item/cyan_harness.png" id="1_o6s8q"]
 
 [resource]
@@ -8,5 +9,5 @@ script = ExtResource("1_7o3sx")
 id = &"cyan_harness"
 display_name = "cyan_harness"
 icon = ExtResource("1_o6s8q")
-tags = Array[int]([86])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+tags = Array[String](["#harnesses"])

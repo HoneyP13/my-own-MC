@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://nqm3b50u1opw"]
 
 [ext_resource type="Texture2D" uid="uid://wxt3tc2ymcmp" path="res://assets/textures/item/netherite_helmet.png" id="1_1cb44"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_sdilc"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_k4vfi"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_sdilc"]
 
 [resource]
 script = ExtResource("1_sdilc")
@@ -9,5 +10,4 @@ id = &"netherite_helmet"
 display_name = "netherite_helmet"
 icon = ExtResource("1_1cb44")
 max_stack = 1
-tags = Array[int]([87])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

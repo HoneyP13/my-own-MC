@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dcg7363hctrvv"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_kjvqy"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ablv8"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_kjvqy"]
 [ext_resource type="Texture2D" uid="uid://bntn2xdtop6ep" path="res://assets/textures/item/copper_nugget.png" id="1_up7yv"]
 
 [resource]
@@ -8,4 +9,4 @@ script = ExtResource("1_kjvqy")
 id = &"copper_nugget"
 display_name = "copper_nugget"
 icon = ExtResource("1_up7yv")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#metal_nuggets"])

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bs7dffu2gsctl"]
 
 [ext_resource type="Texture2D" uid="uid://b5f54dgqtcbs1" path="res://assets/textures/item/chainmail_helmet.png" id="1_8qyu3"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_xs6py"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_mfmmk"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_xs6py"]
 
 [resource]
 script = ExtResource("1_xs6py")
@@ -9,5 +10,4 @@ id = &"chainmail_helmet"
 display_name = "chainmail_helmet"
 icon = ExtResource("1_8qyu3")
 max_stack = 1
-tags = Array[int]([87])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

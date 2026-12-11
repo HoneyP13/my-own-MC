@@ -9,5 +9,4 @@ script = ExtResource("3_paeo2")
 block_id = &"polished_deepslate"
 id = &"polished_deepslate"
 display_name = "polished_deepslate"
-icon = ExtResource("2_676h5")
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

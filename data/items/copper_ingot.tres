@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b01c6cpdg61kh"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_gl8of"]
 [ext_resource type="Texture2D" uid="uid://bpudpvrxan7us" path="res://assets/textures/item/copper_ingot.png" id="1_ktdty"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_xoo5a"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_xoo5a"]
 
 [resource]
 script = ExtResource("1_xoo5a")
 id = &"copper_ingot"
 display_name = "copper_ingot"
 icon = ExtResource("1_ktdty")
-tags = Array[int]([45, 145])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+tags = Array[String](["#copper_tool_materials", "#repairs_copper_armor"])

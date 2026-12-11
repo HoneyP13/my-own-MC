@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dgk0f7txtdj6w"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_isy5q"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_ue8po"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_byodp"]
+
+[resource]
+script = ExtResource("3_byodp")
+block_id = &"mangrove_stairs"
+id = &"mangrove_stairs"
+display_name = "mangrove_stairs"
+tags = Array[String](["#stairs", "#wooden_stairs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

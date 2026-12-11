@@ -9,5 +9,4 @@ script = ExtResource("2_sxwak")
 block_id = &"warped_fence"
 id = &"warped_fence"
 display_name = "warped_fence"
-icon = ExtResource("1_sy0gv")
 tags = Array[String](["#wooden_fences", "#fences"])

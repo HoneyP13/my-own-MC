@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cjb4xe1366xeq"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_nbu5f"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_hm5cc"]
+[ext_resource type="Texture2D" uid="uid://cwrb5l8afxrq1" path="res://assets/textures/item/soul_lantern.png" id="2_mqkel"]
+
+[resource]
+script = ExtResource("2_hm5cc")
+block_id = &"soul_lantern"
+id = &"soul_lantern"
+display_name = "soul_lantern"
+icon = ExtResource("2_mqkel")
+tags = Array[String](["#soul_fire_base_blocks"])

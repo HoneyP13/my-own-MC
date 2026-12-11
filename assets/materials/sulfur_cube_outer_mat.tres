@@ -1,9 +1,0 @@
-[gd_resource type="StandardMaterial3D" format=3 uid="uid://cxrydoqrsvrci"]
-
-[ext_resource type="Texture2D" uid="uid://cncu5uqf4p7a4" path="res://assets/textures/entity/sulfur_cube/sulfur_cube_outer.png" id="1_tmi1j"]
-
-[resource]
-transparency = 1
-albedo_texture = ExtResource("1_tmi1j")
-texture_filter = 0
-disable_receive_shadows = true

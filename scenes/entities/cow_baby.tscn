@@ -1,6 +1,12 @@
 [gd_scene format=4 uid="uid://ymrxgdlr7ffj"]
 
 [ext_resource type="Texture2D" uid="uid://5gs4umwsi6v7" path="res://assets/models/cow_baby_model_0.png" id="1_imhdy"]
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_pvnor"]
+[ext_resource type="Texture2D" uid="uid://b128if25n0vem" path="res://assets/textures/entity/cow/cow_temperate_baby.png" id="2_me0f7"]
+[ext_resource type="Texture2D" uid="uid://yp0dcmx4a0y0" path="res://assets/textures/entity/cow/cow_cold_baby.png" id="3_nd26x"]
+[ext_resource type="Texture2D" uid="uid://cn6041nlod5w3" path="res://assets/textures/entity/cow/cow_warm_baby.png" id="4_208k2"]
+[ext_resource type="Texture2D" uid="uid://c32o1p1vcufv3" path="res://assets/textures/entity/cow/mooshroom_red_baby.png" id="5_jwjab"]
+[ext_resource type="Texture2D" uid="uid://u6kdweg8jikc" path="res://assets/textures/entity/cow/mooshroom_brown_baby.png" id="6_gupkr"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7f5y3"]
 resource_name = "material_0"
@@ -301,7 +307,33 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_7l0qv")
 
-[node name="blockbench_export" type="Node3D" unique_id=2069830112]
+[sub_resource type="BoxShape3D" id="BoxShape3D_frpv3"]
+size = Vector3(0.4, 0.90000004, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_asks5"]
+size = Vector3(0.4, 0.02, 0.6)
+
+[node name="cow_baby" type="CharacterBody3D" unique_id=679113092 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_pvnor")
+mob_id = &"cow_baby"
+max_health = 1
+walking_speed = 2.0
+running_speed = 4.0
+model_node = NodePath("root")
+head_pivot = NodePath("root/head5")
+FL_pivot = NodePath("root/leg32")
+FR_pivot = NodePath("root/leg22")
+BL_pivot = NodePath("root/leg12")
+BR_pivot = NodePath("root/leg02")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyelevel")
+variants = Dictionary[StringName, Texture2D]({
+&"cold": ExtResource("3_nd26x"),
+&"mooshroom_brown": ExtResource("6_gupkr"),
+&"mooshroom_red": ExtResource("5_jwjab"),
+&"temperate": ExtResource("2_me0f7"),
+&"warm": ExtResource("4_208k2")
+})
 
 [node name="root" type="Node3D" parent="." unique_id=1240500174]
 
@@ -358,3 +390,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1546875, 0.375, -0.21875)
 [node name="leg3" type="MeshInstance3D" parent="root/leg32" unique_id=1034668393]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1546875, -0.375, 0.21875)
 mesh = SubResource("ArrayMesh_cwlrr")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=1325619880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.45000002, 0)
+shape = SubResource("BoxShape3D_frpv3")
+debug_color = Color(1, 1, 1, 0.41960785)
+debug_fill = false
+
+[node name="eyelevel" type="CollisionShape3D" parent="." unique_id=155572347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_asks5")
+debug_color = Color(1, 0, 0, 0.41960785)

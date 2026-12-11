@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dfgc0ccs17io"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_di1qb"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_di1qb"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ofpji"]
 [ext_resource type="Texture2D" uid="uid://dm7tqiq2s17t5" path="res://assets/textures/item/orange_bundle.png" id="1_v7t7c"]
 
 [resource]
@@ -8,5 +9,4 @@ script = ExtResource("1_di1qb")
 id = &"orange_bundle"
 display_name = "orange_bundle"
 icon = ExtResource("1_v7t7c")
-tags = Array[int]([18])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

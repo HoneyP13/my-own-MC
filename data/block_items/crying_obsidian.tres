@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dx7ih61m82pwc"]
 
 [ext_resource type="Texture2D" uid="uid://v0605urpipwa" path="res://assets/textures/block/crying_obsidian.png" id="1_dacpb"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_v62i3"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_v62i3"]
 
 [resource]

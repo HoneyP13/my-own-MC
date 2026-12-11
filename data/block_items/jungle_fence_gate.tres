@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://drsili2im8hym"]
 
 [ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_6dy0w"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_suba3"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_suba3"]
 
 [resource]
@@ -8,5 +9,3 @@ script = ExtResource("2_suba3")
 block_id = &"jungle_fence_gate"
 id = &"jungle_fence_gate"
 display_name = "jungle_fence_gate"
-icon = ExtResource("1_6dy0w")
-tags = Array[int]([66])

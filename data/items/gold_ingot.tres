@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bf3vf7lac2c8d"]
 
 [ext_resource type="Texture2D" uid="uid://cmgny3xgrtbw2" path="res://assets/textures/item/gold_ingot.png" id="1_6mm2j"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_rqgbo"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rqgbo"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_rqgbo"]
 
 [resource]
 script = ExtResource("2_rqgbo")
 id = &"gold_ingot"
 display_name = "gold ingot"
 icon = ExtResource("1_6mm2j")
-tags = Array[int]([81, 147])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://evw4dgg3vmc3"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_k6u84"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_k6u84"]
 [ext_resource type="Texture2D" uid="uid://b8tpurf2l47wp" path="res://assets/textures/item/arms_up_pottery_sherd.png" id="1_rae2s"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_wuir0"]
 
 [resource]
 script = ExtResource("1_k6u84")

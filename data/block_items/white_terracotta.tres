@@ -9,5 +9,4 @@ script = ExtResource("3_eb5ih")
 block_id = &"white_terracotta"
 id = &"white_terracotta"
 display_name = "white_terracotta"
-icon = ExtResource("2_3mvxi")
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

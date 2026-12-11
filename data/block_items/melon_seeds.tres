@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://notn6krwo4de"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_oyibl"]
+[ext_resource type="Texture2D" uid="uid://cy2pvqfgjbchk" path="res://assets/textures/item/melon_seeds.png" id="2_oyibl"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_0dk1a"]
+
+[resource]
+script = ExtResource("3_0dk1a")
+block_id = &"melon_stem"
+id = &"melon_seeds"
+display_name = "melon_seeds"
+icon = ExtResource("2_oyibl")
+tags = Array[String](["#parrot_food", "#chicken_food"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

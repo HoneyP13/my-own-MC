@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dsft0ws4s4rwm"]
 
 [ext_resource type="Texture2D" uid="uid://bbwvcymobi1wa" path="res://assets/textures/block/green_terracotta.png" id="1_p3qih"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pvbgh"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_pvbgh"]
 
 [resource]

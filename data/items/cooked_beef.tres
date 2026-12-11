@@ -1,15 +1,11 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bxiswrqh76wi4"]
 
 [ext_resource type="Texture2D" uid="uid://le3a1uc0vbcc" path="res://assets/textures/item/cooked_beef.png" id="1_w2xkx"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_w8jkf"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_w8jkf"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_w8jkf"]
 
 [resource]
 script = ExtResource("2_w8jkf")
 id = &"cooked_beef"
 display_name = "Cooked Beef"
 icon = ExtResource("1_w2xkx")
-attributes = Dictionary[int, float]({
-3: 8.0,
-4: 12.8,
-5: 8.533
-})

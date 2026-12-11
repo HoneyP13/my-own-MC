@@ -3,10 +3,12 @@
 [ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_42yo1"]
 [ext_resource type="Texture2D" uid="uid://cfseeudp0tsew" path="res://assets/textures/item/leather_horse_armor.png" id="1_q44nx"]
 [ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_qllv7"]
+[ext_resource type="Texture2D" uid="uid://dp6npyv48nbst" path="res://assets/textures/item/leather_horse_armor_overlay.png" id="3_w3q0v"]
 
 [resource]
 script = ExtResource("1_42yo1")
 id = &"leather_horse_armor"
 display_name = "leather_horse_armor"
 icon = ExtResource("1_q44nx")
+overlay = ExtResource("3_w3q0v")
 max_stack = 1

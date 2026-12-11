@@ -15,6 +15,5 @@ metadata/_custom_type_script = "uid://dmwj3gus53q0k"
 script = ExtResource("1_1srv3")
 id = &"shield"
 display_name = "shield"
-icon = ExtResource("3_xcjhr")
 max_stack = 1
 components = Array[ExtResource("1_1j5af")]([SubResource("Resource_munwf")])

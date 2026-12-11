@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bl1cqxxc7e1m5"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_q2qpo"]
+[ext_resource type="Texture2D" uid="uid://dfe8ftgwc0r1n" path="res://assets/textures/item/cherry_sign.png" id="2_n4sfi"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_jqhx2"]
+
+[resource]
+script = ExtResource("3_jqhx2")
+block_id = &"cherry_sign"
+id = &"cherry_sign"
+display_name = "cherry_sign"
+icon = ExtResource("2_n4sfi")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c0t60b0i85dmk"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_prpyb"]
 [ext_resource type="Texture2D" uid="uid://kp4w2hta6ih3" path="res://assets/textures/item/wild_armor_trim_smithing_template.png" id="1_t6uq5"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_prpyb"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_prpyb"]
 
 [resource]
 script = ExtResource("2_prpyb")

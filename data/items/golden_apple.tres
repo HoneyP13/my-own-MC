@@ -1,18 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dlqahgk2eoag0"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hplwy"]
 [ext_resource type="Texture2D" uid="uid://din3v3fa5cow5" path="res://assets/textures/item/golden_apple.png" id="1_rir0n"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_hplwy"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_hplwy"]
 
 [resource]
 script = ExtResource("2_hplwy")
 id = &"golden_apple"
 display_name = "golden apple"
 icon = ExtResource("1_rir0n")
-item_type = 4
-attributes = Dictionary[int, float]({
-3: 4.0,
-4: 9.6,
-5: 6.4
-})
-give_effect = 5
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

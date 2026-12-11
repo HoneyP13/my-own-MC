@@ -18,12 +18,23 @@ extends RefCounted
 enum Mode { AUTO, SPRITE, MODEL }
 
 ## Always flat, even though they are blocks.
-const SPRITE_IDS: Array[StringName] = [&"torch", &"soul_torch", &"redstone_torch", &"lever", &"ladder", &"vine",
-		&"short_grass", &"tall_grass", &"fern", &"large_fern", &"sugar_cane"]
-const SPRITE_SUFFIXES: Array[String] = ["_torch", "_sapling", "_rail", "_door"]
+const SPRITE_IDS: Array[StringName] = [&"torch", &"lever", &"ladder", &"vine", &"allium", &"armor_stand",
+	&"bamboo", &"azure_bluet", &"mangrove_propagule", &"blue_orchid", &"ice_crystal", &"short_grass",
+	&"tall_grass", &"icicle", &"pitcher_plant", &"poppy", &"potato", &"redstone", &"campfire", &"string", &"wither_rose",
+	&"fern", &"large_fern", &"sugar_cane", &"bush", &"cactus_flower", &"cake", &"cobweb", &"cornflower",
+	&"hopper", &"glass_pane", &"amethyst_cluster", &"pointed_dripstone", &"wildflowers", &"fire", &"nether_wart",
+	&"leaf_litter", &"egg", &"ice_cube", &"snowball", &"oxeye_daisy", &"lily_pad", &"lily_of_the_valley",
+	&"candle", &"torchflower", &"carrot", &"dandelion", &"golden_dandelion", &"tripwire_hook", &"spyglass",
+	&"sunflower", &"lilac", &"peony", &"cauldron", &"chorus_fruit", &"cocoa_beans", &"flower_pot", &"kelp",
+	&"powder_snow_bucket", &"red_shrub", &"resin_clump", &"seagrass", &"short_dry_grass", &"tall_dry_grass",
+	&"sulfur_spike", &"sweet_berries", &"tall_seagrass", &"nether_sprouts", &"nether_warts", &"glow_lichen"]
+const SPRITE_SUFFIXES: Array[String] = ["_torch", "_sapling", "_rail", "_door", "_candle", "_cushion",
+"_stained_glass_pane", "_eyeblossom", "_coral", "_coral_fan", "_campfire", "_lantern", "_seeds", "_mushroom",
+"_fungus", "_egg", "_spawn_egg", "_boat", "_chest_boat", "_tulip", "_roots", "_vines", "_chain", "_bars",
+"_amethyst_bud", "_bush"]
 
 ## Always 3D, even though they are normally split into parts or aren't a plain block item.
-const MODEL_IDS: Array[StringName] = []
+const MODEL_IDS: Array[StringName] = [&"shield"]
 const MODEL_SUFFIXES: Array[String] = ["_bed"]
 
 ## id -> library item name, when the item mesh isn't called "<id>_item" or the block's mesh_name.

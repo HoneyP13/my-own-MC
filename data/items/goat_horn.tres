@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bqevfig0iciis"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4ruej"]
 [ext_resource type="Texture2D" uid="uid://cb5u83ud4oya0" path="res://assets/textures/item/goat_horn.png" id="1_fvo4s"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_sed40"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_sed40"]
 
 [resource]
 script = ExtResource("1_sed40")

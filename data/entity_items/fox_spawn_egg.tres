@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dmfnkikv3bw2t"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_150c1"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_150c1"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ciod4"]
 [ext_resource type="Texture2D" uid="uid://oh8kg4kl44js" path="res://assets/textures/item/fox_spawn_egg.png" id="1_u5b6t"]
 
 [resource]

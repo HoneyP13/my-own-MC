@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cbi4fb347dh6r"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ccs7l"]
+[ext_resource type="Texture2D" uid="uid://dtubp70jednmj" path="res://assets/textures/item/spruce_hanging_sign.png" id="2_sr2tn"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_35wwk"]
+
+[resource]
+script = ExtResource("3_35wwk")
+block_id = &"spruce_hanging_sign"
+id = &"spruce_hanging_sign"
+display_name = "spruce_hanging_sign"
+icon = ExtResource("2_sr2tn")
+tags = Array[String](["#hanging_signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

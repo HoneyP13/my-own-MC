@@ -1,24 +1,24 @@
 extends Node3D
 
-const SAVE_VERSION := 6   # 6: chunks are saved as real cells (see VoxelWorld). 5 saved GridMap snapshots, 3 and 4 one big list; all three still load
-const VOID_Y := -20       # falling below this hurts, wherever you are (the world has no edge any more)
+const SAVE_VERSION := 7   # 6: chunks are saved as real cells (see VoxelWorld). 5 saved GridMap snapshots, 3 and 4 one big list; all three still load
+const VOID_Y := -64       # falling below this hurts, wherever you are (the world has no edge any more)
 const INITIAL_CHUNK_RADIUS := 2   # chunks loaded around the spawn before the game starts; the rest stream in
 const NEIGHBORS: Array[Vector3i] = [
 	Vector3i.RIGHT, Vector3i.LEFT, Vector3i.UP, Vector3i.DOWN, Vector3i.BACK, Vector3i.FORWARD]
 const NEEDS_SUPPORT := [&"short_grass", &"poppy", &"cornflower", &"torch",
-	&"redstone_torch", &"snow_layer", &"redstone_dust", &"cactus"]
+	&"redstone_torch", &"snow", &"redstone", &"cactus"]
 ## Blocks that use the furnace screen and ticker, and how fast they cook (blast furnaces and smokers do double).
 const FURNACE_SPEED := {&"furnace": 1.0, &"blast_furnace": 2.0, &"smoker": 2.0}
 const SMELT_TIME := 10.0     # the furnace UI draws its arrow out of 10, so cooking is scaled to that whatever the recipe's own time
 
 enum World { OVERWORLD, THE_NETHER, THE_END, THE_SIFT }
 var generator: TerrainGenerator
-var world_seed := 0
+var world_seed := randi()
 var chunks: VoxelWorld       # the world itself: every block of every loaded chunk, and the meshes and collision made from them
 var models: BlockModels      # the terrain MeshLibrary, baked once for the chunk mesher
-const MIN_BUILD_HEIGHT := 0
-const MAX_BUILD_HEIGHT := 64
-const SEA_LEVEL := 10
+const MIN_BUILD_HEIGHT := -64
+const MAX_BUILD_HEIGHT := 384
+const SEA_LEVEL := 63
 
 
 # The two GridMap nodes stay in the scene only as holders of the MeshLibraries: nothing is placed in them any more.

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://8vrrq7bc4n5b"]
 
 [ext_resource type="Texture2D" uid="uid://djm1upwiconky" path="res://assets/textures/item/golden_helmet.png" id="1_dyy2j"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_h3p20"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_h3p20"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_h3p20"]
 
 [resource]
 script = ExtResource("2_h3p20")
@@ -9,11 +10,4 @@ id = &"golden_helmet"
 display_name = "golden helmet"
 icon = ExtResource("1_dyy2j")
 max_stack = 1
-item_type = 3
-attributes = Dictionary[int, float]({
-0: 77.0,
-2: 2.0,
-6: 0.0
-})
-tags = Array[int]([87])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dohnx3od81qmv"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_2tlob"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_2tlob"]
 [ext_resource type="Texture2D" uid="uid://h6sgit1hfbo8" path="res://assets/textures/item/netherite_ingot.png" id="1_811s0"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_eruxs"]
 
 [resource]
 script = ExtResource("1_2tlob")
 id = &"netherite_ingot"
 display_name = "netherite_ingot"
 icon = ExtResource("1_811s0")
-tags = Array[int]([120, 150])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

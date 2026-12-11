@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://uphmih0umdfl"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ejspj"]
+[ext_resource type="Texture2D" uid="uid://b5n5svtjhikav" path="res://assets/textures/item/mangrove_sign.png" id="2_skhyl"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_8v484"]
+
+[resource]
+script = ExtResource("3_8v484")
+block_id = &"mangrove_sign"
+id = &"mangrove_sign"
+display_name = "mangrove_sign"
+icon = ExtResource("2_skhyl")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

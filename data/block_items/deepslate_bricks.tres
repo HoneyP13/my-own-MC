@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://db7hgg751fms"]
 
 [ext_resource type="Texture2D" uid="uid://bnvqrvjuhrkn" path="res://assets/textures/block/deepslate_bricks.png" id="1_3ddrc"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hqktx"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_hqktx"]
 
 [resource]

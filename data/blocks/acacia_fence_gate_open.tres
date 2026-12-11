@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cqxguv1j5rlme"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_ngupn"]
+
+[resource]
+script = ExtResource("1_ngupn")
+id = &"acacia_fence_gate_open"
+mesh_name = "acacia_fence_gate_open"
+drop_id = &"acacia_fence_gate"
+hardness = 2.0
+tool_kind = &"axe"
+blast_resistance = 3.0
+transparent = true
+flammable = true
+ignite_odds = 5
+burn_odds = 20
+waterloggable = true
+kind = &"fence_gate"
+full_cube = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"
+interaction_boxes = Array[AABB]([AABB(-0.5, -0.172, -0.063, 1, 0.688, 0.125)])

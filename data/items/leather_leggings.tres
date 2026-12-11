@@ -1,19 +1,14 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://be4uke8d3mmp8"]
 
 [ext_resource type="Texture2D" uid="uid://c0qe8q4s7cavd" path="res://assets/textures/item/leather_leggings.png" id="1_mqymi"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_kjrsi"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_tlnnb"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_kjrsi"]
+[ext_resource type="Texture2D" uid="uid://cdr6550703rtq" path="res://assets/textures/item/leather_leggings_overlay.png" id="3_nadtt"]
 
 [resource]
 script = ExtResource("2_kjrsi")
 id = &"leather_leggings"
 display_name = "leather pants"
 icon = ExtResource("1_mqymi")
+overlay = ExtResource("3_nadtt")
 max_stack = 1
-item_type = 3
-attributes = Dictionary[int, float]({
-0: 75.0,
-2: 2.0,
-6: 0.0
-})
-tags = Array[int]([102])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c43x270pptiel"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_bco1v"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_nxwhg"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_raval"]
+
+[resource]
+script = ExtResource("3_raval")
+block_id = &"poplar_trapdoor"
+id = &"poplar_trapdoor"
+display_name = "poplar_trapdoor"
+tags = Array[String](["#trapdoors", "#wooden_trapdoors"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

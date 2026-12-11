@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cbjc4spkh17xx"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_2vrr7"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0rb34"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_2vrr7"]
 [ext_resource type="Texture2D" uid="uid://b1u5p3yma3rs5" path="res://assets/textures/item/lime_harness.png" id="1_tk82l"]
 
 [resource]
@@ -8,5 +9,5 @@ script = ExtResource("1_2vrr7")
 id = &"lime_harness"
 display_name = "lime_harness"
 icon = ExtResource("1_tk82l")
-tags = Array[int]([86])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+tags = Array[String](["#harnesses"])

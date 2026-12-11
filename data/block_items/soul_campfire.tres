@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://baphiqdma2mj0"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_b6vx4"]
+[ext_resource type="Texture2D" uid="uid://cfx6w7ok58dq1" path="res://assets/textures/item/soul_campfire.png" id="2_q6dxw"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_xt065"]
+
+[resource]
+script = ExtResource("2_xt065")
+block_id = &"soul_campfire"
+id = &"soul_campfire"
+display_name = "soul_campfire"
+icon = ExtResource("2_q6dxw")
+tags = Array[String](["#soul_fire_base_blocks"])

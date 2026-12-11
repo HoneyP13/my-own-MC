@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://br88im0vouaba"]
+
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_u15kq"]
+
+[resource]
+script = ExtResource("1_u15kq")
+id = &"acacia_button_pressed"
+mesh_name = "acacia_button_pressed"
+drop_id = &"acacia_button"
+hardness = 0.5
+tool_kind = &"axe"
+blast_resistance = 0.5
+transparent = true
+kind = &"button"
+full_cube = false
+collides = false
+step_sound = "step/wood"
+place_sound = "dig/wood"
+hit_sound = "dig/wood"
+break_sound = "dig/wood"
+interaction_boxes = Array[AABB]([AABB(-0.188, -0.5, -0.125, 0.375, 0.064, 0.25)])

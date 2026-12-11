@@ -1,6 +1,15 @@
 [gd_scene format=4 uid="uid://dcyitmkin2bx7"]
 
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_c2dq2"]
 [ext_resource type="Texture2D" uid="uid://cv5mtdplkk6jf" path="res://assets/models/rabbit_model_0.png" id="1_vqqv7"]
+[ext_resource type="Texture2D" uid="uid://by18al4rk7qup" path="res://assets/textures/entity/rabbit/rabbit_gold.png" id="2_a3qny"]
+[ext_resource type="Texture2D" uid="uid://bw3f7pp26vg6p" path="res://assets/textures/entity/rabbit/rabbit_salt.png" id="3_e1tn3"]
+[ext_resource type="Texture2D" uid="uid://dg7pkaji4jxx2" path="res://assets/textures/entity/rabbit/rabbit_toast.png" id="4_yqdwg"]
+[ext_resource type="Texture2D" uid="uid://2xuut3co6bkl" path="res://assets/textures/entity/rabbit/rabbit_brown.png" id="5_26te5"]
+[ext_resource type="Texture2D" uid="uid://cxncnidywwigl" path="res://assets/textures/entity/rabbit/rabbit_white.png" id="6_g3hb5"]
+[ext_resource type="Texture2D" uid="uid://ch0f81gmheix6" path="res://assets/textures/entity/rabbit/rabbit_black.png" id="7_k0i41"]
+[ext_resource type="Texture2D" uid="uid://cugg8bf7rk4pj" path="res://assets/textures/entity/rabbit/rabbit_white_splotched.png" id="8_ol6jk"]
+[ext_resource type="Texture2D" uid="uid://c60ldg24d2e0f" path="res://assets/textures/entity/rabbit/rabbit_caerbannog.png" id="9_bdqmm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gt6uo"]
 resource_name = "material_0"
@@ -301,7 +310,34 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_fhqpx")
 
-[node name="blockbench_export" type="Node3D" unique_id=789453557]
+[sub_resource type="BoxShape3D" id="BoxShape3D_ibmf1"]
+size = Vector3(0.6, 0.7, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q0vya"]
+size = Vector3(0.6, 0.02, 0.7)
+
+[node name="rabbit" type="CharacterBody3D" unique_id=473311558 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_c2dq2")
+mob_id = &"rabbit"
+max_health = 1
+model_node = NodePath("body2")
+head_pivot = NodePath("body2/head2")
+FL_pivot = NodePath("body2/frontlegs/leftFrontLeg2")
+FR_pivot = NodePath("body2/frontlegs/rightFrontLeg2")
+BL_pivot = NodePath("backlegs/leftBackLeg2")
+BR_pivot = NodePath("backlegs/rightBackLeg2")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyelevel")
+variants = Dictionary[StringName, Texture2D]({
+&"black": ExtResource("7_k0i41"),
+&"brown": ExtResource("5_26te5"),
+&"caerbannog": ExtResource("9_bdqmm"),
+&"gold": ExtResource("2_a3qny"),
+&"salt": ExtResource("3_e1tn3"),
+&"splotched": ExtResource("8_ol6jk"),
+&"toast": ExtResource("4_yqdwg"),
+&"white": ExtResource("6_g3hb5")
+})
 
 [node name="body2" type="Node3D" parent="." unique_id=101946623]
 transform = Transform3D(1, 0, 0, 0, 0.9238795, -0.3826835, 0, 0.3826835, 0.9238795, 0, 0.0625, 0.25)
@@ -371,3 +407,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -0.03125, 0)
 [node name="leftBackLeg" type="MeshInstance3D" parent="backlegs/leftBackLeg2" unique_id=1800793213]
 transform = Transform3D(0.9238795, 0, 0.3826835, 0, 1, 0, -0.3826835, 0, 0.9238795, 0, 0.03125, 0)
 mesh = SubResource("ArrayMesh_j8c48")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=435232097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0.049999982)
+shape = SubResource("BoxShape3D_ibmf1")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyelevel" type="CollisionShape3D" parent="." unique_id=619116626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0.049999982)
+shape = SubResource("BoxShape3D_q0vya")
+debug_color = Color(1, 0, 0, 1)

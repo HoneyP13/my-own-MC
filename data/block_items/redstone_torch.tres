@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("2_gpmlr")
-block_id = &"redstone_torch"
+block_id = &"redstone_torch_lit"
 id = &"redstone_torch"
 display_name = "Redstone Torch"
 icon = ExtResource("1_acr2v")

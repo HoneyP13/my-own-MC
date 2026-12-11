@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://pie7rolf4o15"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_40pmn"]
 [ext_resource type="Texture2D" uid="uid://c07vdqrvryidq" path="res://assets/textures/item/heart_pottery_sherd.png" id="1_i3n6j"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_pm3jo"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_pm3jo"]
 
 [resource]
 script = ExtResource("1_pm3jo")

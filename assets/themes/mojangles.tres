@@ -1,13 +1,182 @@
 [gd_resource type="Theme" format=3 uid="uid://dsm3c4tchqr80"]
 
 [ext_resource type="FontFile" uid="uid://dyldf58p43j5a" path="res://assets/fonts/MinecraftRegular-Bmg3.otf" id="1_17yrf"]
+[ext_resource type="StyleBox" uid="uid://b3ug76of1mckb" path="res://assets/disabled.tres" id="2_d30lh"]
+[ext_resource type="StyleBox" uid="uid://dmcy0aob3arw2" path="res://assets/focus.tres" id="3_mtsw3"]
+[ext_resource type="StyleBox" uid="uid://bsud4jcdt1ko7" path="res://assets/normal.tres" id="4_rgxp2"]
+[ext_resource type="Texture2D" uid="uid://m5jclhwic2wq" path="res://assets/textures/gui/sprites/transferable_list/select_highlighted.png" id="5_mtsw3"]
+[ext_resource type="Texture2D" uid="uid://ckib88571ewcn" path="res://assets/textures/gui/sprites/transferable_list/select.png" id="6_rgxp2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_veseh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_po7wj"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o16kq"]
+bg_color = Color(0.5568628, 0.56078434, 0.5294118, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28g4f"]
+bg_color = Color(0.5568628, 0.56078434, 0.5294118, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rl6ji"]
+bg_color = Color(0.5568628, 0.56078434, 0.5294118, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxam1"]
+bg_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8op1"]
+bg_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_grl6k"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_28g4f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aid8s"]
+bg_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ydcq0"]
+bg_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+corner_detail = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afsnl"]
+texture = ExtResource("5_mtsw3")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ko2c"]
+texture = ExtResource("5_mtsw3")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4uil6"]
+texture = ExtResource("5_mtsw3")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_385a1"]
+texture = ExtResource("5_mtsw3")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1sr2m"]
+texture = ExtResource("5_mtsw3")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2uvax"]
+texture = ExtResource("6_rgxp2")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jvy5m"]
+texture = ExtResource("6_rgxp2")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_401md"]
+texture = ExtResource("6_rgxp2")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6m0lv"]
+texture = ExtResource("6_rgxp2")
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
 
 [resource]
+Button/colors/font_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+Button/colors/font_disabled_color = Color(0.5568628, 0.56078434, 0.5294118, 0.5019608)
+Button/colors/font_focus_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+Button/colors/font_hover_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+Button/colors/font_hover_pressed_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+Button/colors/font_outline_color = Color(0.08627451, 0.08627451, 0.105882354, 1)
+Button/font_sizes/font_size = 10
 Button/fonts/font = ExtResource("1_17yrf")
+Button/styles/disabled = ExtResource("2_d30lh")
+Button/styles/disabled_mirrored = ExtResource("2_d30lh")
+Button/styles/focus = ExtResource("3_mtsw3")
+Button/styles/hover = ExtResource("3_mtsw3")
+Button/styles/hover_mirrored = ExtResource("3_mtsw3")
+Button/styles/hover_pressed = ExtResource("3_mtsw3")
+Button/styles/hover_pressed_mirrored = ExtResource("3_mtsw3")
+Button/styles/normal = ExtResource("4_rgxp2")
+Button/styles/normal_mirrored = ExtResource("4_rgxp2")
+Button/styles/pressed = ExtResource("4_rgxp2")
+Button/styles/pressed_mirrored = ExtResource("4_rgxp2")
 Label/colors/font_outline_color = Color(0, 0, 0, 0)
 Label/colors/font_shadow_color = Color(0, 0, 0, 1)
 Label/constants/shadow_outline_size = 0
 Label/font_sizes/font_size = 10
 Label/fonts/font = ExtResource("1_17yrf")
+LineEdit/colors/caret_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+LineEdit/colors/clear_button_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+LineEdit/colors/clear_button_color_pressed = Color(0.5568628, 0.56078434, 0.5294118, 1)
+LineEdit/colors/font_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+LineEdit/colors/font_outline_color = Color(0.08627451, 0.08627451, 0.105882354, 1)
+LineEdit/colors/font_selected_color = Color(0.91764706, 0.92941177, 0.92941177, 1)
+LineEdit/colors/font_uneditable_color = Color(0.5568628, 0.56078434, 0.5294118, 0.5019608)
+LineEdit/colors/selection_color = Color(0.5568628, 0.56078434, 0.5294118, 1)
+LineEdit/font_sizes/font_size = 10
 LineEdit/fonts/font = ExtResource("1_17yrf")
-simple/colors/font_outline_color = Color(0, 0, 0, 1)
+world_select/base_type = &"Button"
+world_select/styles/disabled = SubResource("StyleBoxEmpty_veseh")
+world_select/styles/disabled_mirrored = SubResource("StyleBoxEmpty_po7wj")
+world_select/styles/focus = SubResource("StyleBoxFlat_o16kq")
+world_select/styles/hover = SubResource("StyleBoxFlat_28g4f")
+world_select/styles/hover_mirrored = SubResource("StyleBoxFlat_rl6ji")
+world_select/styles/hover_pressed = SubResource("StyleBoxFlat_qxam1")
+world_select/styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_v8op1")
+world_select/styles/normal = SubResource("StyleBoxEmpty_grl6k")
+world_select/styles/normal_mirrored = SubResource("StyleBoxEmpty_28g4f")
+world_select/styles/pressed = SubResource("StyleBoxFlat_aid8s")
+world_select/styles/pressed_mirrored = SubResource("StyleBoxFlat_ydcq0")
+world_select_icon/base_type = &"Button"
+world_select_icon/styles/focus = SubResource("StyleBoxTexture_afsnl")
+world_select_icon/styles/hover = SubResource("StyleBoxTexture_3ko2c")
+world_select_icon/styles/hover_mirrored = SubResource("StyleBoxTexture_4uil6")
+world_select_icon/styles/hover_pressed = SubResource("StyleBoxTexture_385a1")
+world_select_icon/styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_1sr2m")
+world_select_icon/styles/normal = SubResource("StyleBoxTexture_2uvax")
+world_select_icon/styles/normal_mirrored = SubResource("StyleBoxTexture_jvy5m")
+world_select_icon/styles/pressed = SubResource("StyleBoxTexture_401md")
+world_select_icon/styles/pressed_mirrored = SubResource("StyleBoxTexture_6m0lv")

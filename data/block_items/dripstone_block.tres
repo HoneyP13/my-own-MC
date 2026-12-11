@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://im7osu6ih3y8"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_66ie3"]
 [ext_resource type="Texture2D" uid="uid://bjeh3aq5avme4" path="res://assets/textures/block/dripstone_block.png" id="1_xwq07"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_66ie3"]
 

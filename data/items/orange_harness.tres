@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bcpa8fci1005s"]
 
 [ext_resource type="Texture2D" uid="uid://d1nqqrgxhag3y" path="res://assets/textures/item/orange_harness.png" id="1_8rbu0"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_ymd1d"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_axfw3"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_ymd1d"]
 
 [resource]
 script = ExtResource("1_ymd1d")
 id = &"orange_harness"
 display_name = "orange_harness"
 icon = ExtResource("1_8rbu0")
-tags = Array[int]([86])
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+max_stack = 1
+tags = Array[String](["#harnesses"])

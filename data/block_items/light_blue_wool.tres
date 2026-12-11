@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bgilva2dhdle3"]
 
 [ext_resource type="Texture2D" uid="uid://tdhd3jqw3khh" path="res://assets/textures/block/light_blue_wool.png" id="1_pagud"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_tpvd4"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_tpvd4"]
 
 [resource]
@@ -9,4 +10,3 @@ block_id = &"light_blue_wool"
 id = &"light_blue_wool"
 display_name = "light_blue_wool"
 icon = ExtResource("1_pagud")
-tags = Array[int]([202])

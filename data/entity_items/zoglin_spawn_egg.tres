@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://djs2a3am83n20"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_l4m1v"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_8bloq"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_l4m1v"]
 [ext_resource type="Texture2D" uid="uid://cbj3qisd2oqd7" path="res://assets/textures/item/zoglin_spawn_egg.png" id="1_rd8lr"]
 
 [resource]

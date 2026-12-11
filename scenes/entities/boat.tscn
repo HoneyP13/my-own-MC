@@ -1,7 +1,16 @@
 [gd_scene format=4 uid="uid://d2oo41h42pgfp"]
 
-[ext_resource type="Material" uid="uid://db53mlx7wjuva" path="res://assets/materials/spruce_boat_mat.tres" id="1_r1b57"]
-[ext_resource type="Material" uid="uid://cf4tntn6q7c8u" path="res://assets/materials/oak_boat_mat.tres" id="2_ol2qa"]
+[ext_resource type="Script" uid="uid://1351oxnx7yc3" path="res://scripts/entity.gd" id="1_kpnc1"]
+[ext_resource type="Texture2D" uid="uid://jo5f8jy4um81" path="res://assets/textures/entity/boat/oak.png" id="2_735w6"]
+[ext_resource type="Texture2D" uid="uid://303675xc7unl" path="res://assets/textures/entity/boat/spruce.png" id="3_pxglp"]
+[ext_resource type="Texture2D" uid="uid://buwqg6w0d81l2" path="res://assets/textures/entity/boat/birch.png" id="4_a5220"]
+[ext_resource type="Texture2D" uid="uid://c2vt22ybqwgw4" path="res://assets/textures/entity/boat/mangrove.png" id="5_3qodx"]
+[ext_resource type="Texture2D" uid="uid://bbofhsvdy3fv1" path="res://assets/textures/entity/boat/acacia.png" id="6_rnbqv"]
+[ext_resource type="Texture2D" uid="uid://chxn1l6d1vew1" path="res://assets/textures/entity/boat/jungle.png" id="7_2tbbl"]
+[ext_resource type="Texture2D" uid="uid://6iseh2r81q0b" path="res://assets/textures/entity/boat/poplar.png" id="8_u37vi"]
+[ext_resource type="Texture2D" uid="uid://bl6qofp6chqss" path="res://assets/textures/entity/boat/dark_oak.png" id="9_ud2n3"]
+[ext_resource type="Texture2D" uid="uid://bet5s3bgwmacb" path="res://assets/textures/entity/boat/pale_oak.png" id="10_vyk8r"]
+[ext_resource type="Texture2D" uid="uid://br0praj6lgano" path="res://assets/textures/entity/boat/cherry.png" id="11_pb174"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_5o7mp"]
 _surfaces = [{
@@ -25,7 +34,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -57,7 +65,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -89,7 +96,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -121,7 +127,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -153,7 +158,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -185,7 +189,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -217,7 +220,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -249,7 +251,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -281,7 +282,6 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("2_ol2qa"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -292,13 +292,25 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_nemsg")
 
 [node name="blockbench_export" type="Node3D" unique_id=923363257]
+script = ExtResource("1_kpnc1")
+variants = Dictionary[StringName, Texture2D]({
+&"acacia": ExtResource("6_rnbqv"),
+&"birch": ExtResource("4_a5220"),
+&"cherry": ExtResource("11_pb174"),
+&"dark_oak": ExtResource("9_ud2n3"),
+&"jungle": ExtResource("7_2tbbl"),
+&"mangrove": ExtResource("5_3qodx"),
+&"oak": ExtResource("2_735w6"),
+&"pale_oak": ExtResource("10_vyk8r"),
+&"poplar": ExtResource("8_u37vi"),
+&"spruce": ExtResource("3_pxglp")
+})
 
 [node name="bottom2" type="Node3D" parent="." unique_id=743683213]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.125, 0)
 
 [node name="bottom" type="MeshInstance3D" parent="bottom2" unique_id=327846370]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.125, 0)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_drlf2")
 
 [node name="front2" type="Node3D" parent="." unique_id=2107820897]
@@ -306,7 +318,6 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, -0.9375, 1.5, 0)
 
 [node name="front" type="MeshInstance3D" parent="front2" unique_id=567847492]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9375, -1.5, 0)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_lvag8")
 
 [node name="back2" type="Node3D" parent="." unique_id=610816272]
@@ -314,7 +325,6 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0.9375, 1.5, 0)
 
 [node name="back" type="MeshInstance3D" parent="back2" unique_id=500768658]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9375, -1.5, 0)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_uc8lx")
 
 [node name="right2" type="Node3D" parent="." unique_id=1410580627]
@@ -322,7 +332,6 @@ transform = Transform3D(-1, 0, 1.2246469e-16, 0, 1, 0, -1.2246469e-16, 0, -1, 0,
 
 [node name="right" type="MeshInstance3D" parent="right2" unique_id=1789984522]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0.5625)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_f7uub")
 
 [node name="left2" type="Node3D" parent="." unique_id=1563688311]
@@ -330,7 +339,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0.5625)
 
 [node name="left" type="MeshInstance3D" parent="left2" unique_id=1454566674]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, -0.5625)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_rlw1r")
 
 [node name="paddle_left3" type="Node3D" parent="." unique_id=382640688]
@@ -338,12 +346,10 @@ transform = Transform3D(1, 0, 0, 0, 0.8660254, -0.50000006, 0, 0.50000006, 0.866
 
 [node name="paddle_left" type="MeshInstance3D" parent="paddle_left3" unique_id=1159809852]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, -1.75, -0.5625)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_fuh50")
 
 [node name="paddle_left2" type="MeshInstance3D" parent="paddle_left3" unique_id=63893148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, -1.75, -0.5625)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_kfs8o")
 
 [node name="paddle_right3" type="Node3D" parent="." unique_id=113893645]
@@ -351,10 +357,8 @@ transform = Transform3D(-1.0000002, -6.123234e-17, -1.06057525e-16, -3.3087225e-
 
 [node name="paddle_right" type="MeshInstance3D" parent="paddle_right3" unique_id=532891475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, -1.75, 0.5625)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_hlfvt")
 
 [node name="paddle_right2" type="MeshInstance3D" parent="paddle_right3" unique_id=191608051]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, -1.75, 0.5625)
-material_override = ExtResource("1_r1b57")
 mesh = SubResource("ArrayMesh_84u6w")

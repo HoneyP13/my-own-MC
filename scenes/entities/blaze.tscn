@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://b3uou877pcbkf"]
 
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_5tsot"]
 [ext_resource type="Texture2D" uid="uid://b78k27rg2scji" path="res://assets/models/blaze_model_0.png" id="1_dg36m"]
+[ext_resource type="Texture2D" uid="uid://x7nvajfowlov" path="res://assets/textures/entity/blaze/blaze.png" id="2_80skf"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hu4xr"]
 resource_name = "material_0"
@@ -429,7 +431,23 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_s4uqa")
 
-[node name="blockbench_export" type="Node3D" unique_id=2058577534]
+[sub_resource type="BoxShape3D" id="BoxShape3D_qjnml"]
+size = Vector3(1, 1.8000001, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8iiss"]
+size = Vector3(1, 0.02, 1)
+
+[node name="blaze" type="CharacterBody3D" unique_id=141430061 node_paths=PackedStringArray("model_node", "head_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_5tsot")
+mob_id = &"blaze"
+max_health = 1
+model_node = NodePath(".")
+head_pivot = NodePath("Head2")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eye")
+variants = Dictionary[StringName, Texture2D]({
+&"default": ExtResource("2_80skf")
+})
 
 [node name="upperBodyParts02" type="Node3D" parent="." unique_id=1817542905]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.625, -0.1875)
@@ -521,3 +539,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="Head" type="MeshInstance3D" parent="Head2" unique_id=33243162]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 mesh = SubResource("ArrayMesh_nwe44")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=1299850230]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8999999, 0)
+shape = SubResource("BoxShape3D_qjnml")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eye" type="CollisionShape3D" parent="." unique_id=1142945125]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+shape = SubResource("BoxShape3D_8iiss")
+debug_color = Color(1, 0, 0, 1)

@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c2y7avbb24b1g"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_53yen"]
 [ext_resource type="Texture2D" uid="uid://limcd1yal6vu" path="res://assets/textures/item/chainmail_leggings.png" id="1_vbg6k"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_xc6lf"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_xc6lf"]
 
 [resource]
 script = ExtResource("1_xc6lf")
 id = &"chainmail_leggings"
 display_name = "chainmail_leggings"
 icon = ExtResource("1_vbg6k")
-tags = Array[int]([102])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

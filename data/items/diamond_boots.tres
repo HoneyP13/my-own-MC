@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bd2rgomin0yvl"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_jsxau"]
 [ext_resource type="Texture2D" uid="uid://bwjbewf0u0xjd" path="res://assets/textures/item/diamond_boots.png" id="1_uqpsf"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_jsxau"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_jsxau"]
 
 [resource]
 script = ExtResource("2_jsxau")
@@ -9,11 +10,4 @@ id = &"diamond_boots"
 display_name = "diamond boots"
 icon = ExtResource("1_uqpsf")
 max_stack = 1
-item_type = 3
-attributes = Dictionary[int, float]({
-0: 429.0,
-2: 3.0,
-6: 2.0
-})
-tags = Array[int]([70])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,0 +1,27 @@
+[gd_resource type="Environment" format=3 uid="uid://c0x8dqp3fdeei"]
+
+[ext_resource type="Shader" uid="uid://bmoa3ktnvdxml" path="res://assets/shaders/panorama.gdshader" id="1_6cklk"]
+[ext_resource type="Texture2D" uid="uid://l016jv6t7cev" path="res://assets/panorama/26.4_panorama_0.png" id="2_qxhdf"]
+[ext_resource type="Texture2D" uid="uid://bm4dh0s6fleuq" path="res://assets/panorama/26.4_panorama_1.png" id="3_6o2lc"]
+[ext_resource type="Texture2D" uid="uid://h08smm7n0k1r" path="res://assets/panorama/26.4_panorama_2.png" id="4_n3231"]
+[ext_resource type="Texture2D" uid="uid://xo1np0qe5ksu" path="res://assets/panorama/26.4_panorama_3.png" id="5_hix65"]
+[ext_resource type="Texture2D" uid="uid://dw6i28in6fexq" path="res://assets/panorama/26.4_panorama_4.png" id="6_p6whk"]
+[ext_resource type="Texture2D" uid="uid://d21ngr5ufrwt2" path="res://assets/panorama/26.4_panorama_5.png" id="7_03o76"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w4k55"]
+shader = ExtResource("1_6cklk")
+shader_parameter/texture_0 = ExtResource("2_qxhdf")
+shader_parameter/texture_1 = ExtResource("3_6o2lc")
+shader_parameter/texture_2 = ExtResource("4_n3231")
+shader_parameter/texture_3 = ExtResource("5_hix65")
+shader_parameter/texture_4 = ExtResource("6_p6whk")
+shader_parameter/texture_5 = ExtResource("7_03o76")
+shader_parameter/rotation_speed = 0.036
+shader_parameter/brightness = 1.0
+
+[sub_resource type="Sky" id="Sky_pjc4c"]
+sky_material = SubResource("ShaderMaterial_w4k55")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky_pjc4c")

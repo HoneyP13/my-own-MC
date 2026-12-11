@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c4vmm2p6t6f2m"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_mjy86"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_7e8eg"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_mjy86"]
 [ext_resource type="Texture2D" uid="uid://bvkh6prcpi0uk" path="res://assets/textures/item/gold_nugget.png" id="1_ss4xa"]
 
 [resource]
@@ -8,5 +9,4 @@ script = ExtResource("1_mjy86")
 id = &"gold_nugget"
 display_name = "gold nugget"
 icon = ExtResource("1_ss4xa")
-tags = Array[int]([113])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

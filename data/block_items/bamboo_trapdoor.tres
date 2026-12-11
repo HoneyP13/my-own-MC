@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://djjgah6r03v7a"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ftn2r"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_jtk6l"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_whp2u"]
+
+[resource]
+script = ExtResource("3_whp2u")
+block_id = &"bamboo_trapdoor"
+id = &"bamboo_trapdoor"
+display_name = "bamboo_trapdoor"
+tags = Array[String](["#trapdoors", "#wooden_trapdoors"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

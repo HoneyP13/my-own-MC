@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cgmptwta7acjs"]
 
 [ext_resource type="Texture2D" uid="uid://m8ns0w5b2ask" path="res://assets/textures/item/brown_bundle.png" id="1_7yqth"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_vsy54"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_kfd5e"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_vsy54"]
 
 [resource]
 script = ExtResource("1_vsy54")
 id = &"brown_bundle"
 display_name = "brown_bundle"
 icon = ExtResource("1_7yqth")
-tags = Array[int]([18])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -9,5 +9,4 @@ script = ExtResource("2_3klcl")
 id = &"birch_chest_boat"
 display_name = "birch_chest_boat"
 icon = ExtResource("1_kt81e")
-max_stack = 1
 tags = Array[String](["#chest_boats"])

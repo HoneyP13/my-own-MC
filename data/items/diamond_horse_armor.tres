@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dein01j4vaffo"]
 
 [ext_resource type="Texture2D" uid="uid://dlvusu648ql68" path="res://assets/textures/item/diamond_horse_armor.png" id="1_3jqkg"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_o2lwp"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_o2lwp"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_xeord"]
 
 [resource]
 script = ExtResource("1_o2lwp")

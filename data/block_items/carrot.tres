@@ -6,9 +6,9 @@
 
 [resource]
 script = ExtResource("1_ie734")
-block_id = &"carrot_stage0"
+block_id = &"carrots"
 id = &"carrot"
 display_name = "carrot"
 icon = ExtResource("1_1vv8x")
-tags = Array[String](["#villager_picks_up", "#villager_plantable_seeds"])
+tags = Array[String](["#villager_picks_up", "#villager_plantable_seeds", "#horse_food", "#horse_tempt_items", "#pig_food"])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

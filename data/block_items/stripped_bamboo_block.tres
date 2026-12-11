@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bt6jx8toccms1"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_8asoq"]
 [ext_resource type="Texture2D" uid="uid://bf2jgxjkldhji" path="res://assets/textures/block/stripped_bamboo_block.png" id="1_fxlml"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_8asoq"]
 
@@ -9,4 +10,3 @@ block_id = &"stripped_bamboo_block"
 id = &"stripped_bamboo_block"
 display_name = "stripped_bamboo_block"
 icon = ExtResource("1_fxlml")
-tags = Array[int]([6])

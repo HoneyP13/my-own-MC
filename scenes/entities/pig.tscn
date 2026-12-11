@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_b0iiv"]
 [ext_resource type="Texture2D" uid="uid://bjk0atopscbx8" path="res://assets/models/pig_model_0.png" id="2_1e55h"]
-[ext_resource type="Material" uid="uid://kolsa3ws582a" path="res://assets/materials/pig_temperate_mat.tres" id="3_bpuwh"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk8ue"]
 resource_name = "material_0"
@@ -300,12 +299,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.4375)
 [node name="head" type="MeshInstance3D" parent="pig_model/head3" unique_id=1121978868]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0.4375)
 mesh = SubResource("ArrayMesh_stmhs")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="head2" type="MeshInstance3D" parent="pig_model/head3" unique_id=1724376573]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0.4375)
 mesh = SubResource("ArrayMesh_ofue5")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="body3" type="Node3D" parent="pig_model" unique_id=291423870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6875, 0.5625)
@@ -313,13 +310,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6875, 0.5625)
 [node name="body" type="MeshInstance3D" parent="pig_model/body3" unique_id=620798354]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 mesh = SubResource("ArrayMesh_gsv5l")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="body2" type="MeshInstance3D" parent="pig_model/body3" unique_id=921385609]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 visible = false
 mesh = SubResource("ArrayMesh_rku2l")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="leg02" type="Node3D" parent="pig_model" unique_id=199801520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.375, 0.375)
@@ -327,7 +322,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.375, 0.375)
 [node name="leg0" type="MeshInstance3D" parent="pig_model/leg02" unique_id=969783829]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -0.375, -0.375)
 mesh = SubResource("ArrayMesh_elogj")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="leg12" type="Node3D" parent="pig_model" unique_id=948463292]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.375, 0.375)
@@ -335,7 +329,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.375, 0.375)
 [node name="leg1" type="MeshInstance3D" parent="pig_model/leg12" unique_id=1816801998]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, -0.375, -0.375)
 mesh = SubResource("ArrayMesh_x5b3d")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="leg32" type="Node3D" parent="pig_model" unique_id=1169148000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.375, -0.375)
@@ -343,7 +336,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.375, -0.375)
 [node name="leg3" type="MeshInstance3D" parent="pig_model/leg32" unique_id=2026971532]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, -0.375, 0.375)
 mesh = SubResource("ArrayMesh_mdfic")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="leg22" type="Node3D" parent="pig_model" unique_id=490557163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.375, -0.375)
@@ -351,12 +343,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.375, -0.375)
 [node name="leg2" type="MeshInstance3D" parent="pig_model/leg22" unique_id=1425485895]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -0.375, 0.375)
 mesh = SubResource("ArrayMesh_stqn1")
-surface_material_override/0 = ExtResource("3_bpuwh")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=751988572]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.055)
 shape = SubResource("BoxShape3D_fk0bp")
-debug_color = Color(0, 0, 1, 1)
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
 
 [node name="eyelvl" type="CollisionShape3D" parent="." unique_id=1369886011]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -0.055)

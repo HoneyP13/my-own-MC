@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dthkt872ohlns"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ctg6y"]
+[ext_resource type="Texture2D" uid="uid://bh11owlorqijo" path="res://assets/textures/item/pumpkin_seeds.png" id="2_ctg6y"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_k42kw"]
+
+[resource]
+script = ExtResource("3_k42kw")
+block_id = &"pumpkin_stem"
+id = &"pumpkin_seeds"
+display_name = "pumpkin_seeds"
+icon = ExtResource("2_ctg6y")
+tags = Array[String](["#parrot_food", "#chicken_food"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

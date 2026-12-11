@@ -1,11 +1,3 @@
-[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_yn6i5"]
+[gd_resource type="Resource" format=3 uid="uid://bxu4vx84sir5g"]
 
 [resource]
-script = ExtResource("1_yn6i5")
-id = &"luck"
-display_name = "Luck"
-category = "beneficial"
-instant = false
-color = Color(1, 1, 1, 1)

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bp2o7b6nj8bly"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_fa21x"]
+[ext_resource type="Texture2D" uid="uid://bm3iqd2j5y1vh" path="res://assets/textures/item/dark_oak_hanging_sign.png" id="2_670yp"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_3t7tc"]
+
+[resource]
+script = ExtResource("3_3t7tc")
+block_id = &"dark_oak_hanging_sign"
+id = &"dark_oak_hanging_sign"
+display_name = "dark_oak_hanging_sign"
+icon = ExtResource("2_670yp")
+tags = Array[String](["#hanging_signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

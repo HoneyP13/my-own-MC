@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dg3pjti3vkyly"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_iuwgj"]
 [ext_resource type="Texture2D" uid="uid://dfai1bty5msxl" path="res://assets/textures/item/magenta_dye.png" id="1_jjy1b"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_iuwgj"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_iuwgj"]
 
 [resource]
 script = ExtResource("2_iuwgj")
 id = &"magenta_dye"
 display_name = "magenta dye"
 icon = ExtResource("1_jjy1b")
-tags = Array[int]([62, 23, 157, 108, 191, 0])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

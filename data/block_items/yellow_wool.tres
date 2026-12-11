@@ -9,5 +9,4 @@ script = ExtResource("1_3bht6")
 block_id = &"yellow_wool"
 id = &"yellow_wool"
 display_name = "yellow_wool"
-icon = ExtResource("2_m3jam")
 tags = Array[String](["#wool", "#dampens_vibrations"])

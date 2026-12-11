@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://p772ldrguaum"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_3x2tq"]
+[ext_resource type="Texture2D" uid="uid://df5xwitg7vi04" path="res://assets/textures/item/beetroot_seeds.png" id="2_3x2tq"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_7fmtw"]
+
+[resource]
+script = ExtResource("3_7fmtw")
+block_id = &"beetroots"
+id = &"beetroot_seeds"
+display_name = "beetroot_seeds"
+icon = ExtResource("2_3x2tq")
+tags = Array[String](["#parrot_food", "#chicken_food", "#villager_plantable_seeds", "#villager_plantable_seeds"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://d0vsse56hllu5"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_mqnxa"]
+[ext_resource type="Texture2D" uid="uid://xoac7fw3tcqp" path="res://assets/textures/block/sunflower_front.png" id="2_yxpua"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_oqnpw"]
+
+[resource]
+script = ExtResource("3_oqnpw")
+block_id = &"sunflower"
+id = &"sunflower"
+display_name = "sunflower"
+icon = ExtResource("2_yxpua")

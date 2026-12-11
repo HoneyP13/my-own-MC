@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_y6s0v"]
 [ext_resource type="Texture2D" uid="uid://cpdiufx3aq6wf" path="res://assets/models/cow_model_0.png" id="2_ifq6p"]
-[ext_resource type="Material" uid="uid://dr2ay6ik1woky" path="res://assets/materials/cow_temperate_mat.tres" id="3_ifq6p"]
+[ext_resource type="Texture2D" uid="uid://de2ky5spam1cd" path="res://assets/textures/entity/cow/cow_temperate.png" id="2_vg2fe"]
+[ext_resource type="Texture2D" uid="uid://286tvegxjwa4" path="res://assets/textures/entity/cow/cow_cold.png" id="3_iqv4j"]
+[ext_resource type="Texture2D" uid="uid://o3n7s2tbxugb" path="res://assets/textures/entity/cow/cow_warm.png" id="4_o01hf"]
+[ext_resource type="Texture2D" uid="uid://b6lmrk8h3j81" path="res://assets/textures/entity/cow/mooshroom_red.png" id="5_amfbr"]
+[ext_resource type="Texture2D" uid="uid://cqhqd18xn23ns" path="res://assets/textures/entity/cow/mooshroom_brown.png" id="6_xu8ec"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfue7"]
 resource_name = "material_0"
@@ -332,7 +336,7 @@ script = ExtResource("1_y6s0v")
 mob_id = &"cow"
 max_health = 5
 walking_speed = 2.0
-running_speed = 2.0
+running_speed = 6.0
 model_node = NodePath("cow_model")
 head_pivot = NodePath("cow_model/head5")
 FL_pivot = NodePath("cow_model/leg32")
@@ -341,6 +345,13 @@ BL_pivot = NodePath("cow_model/leg12")
 BR_pivot = NodePath("cow_model/leg02")
 hit_box = NodePath("Hitbox")
 eye_level = NodePath("eye")
+variants = Dictionary[StringName, Texture2D]({
+&"cold": ExtResource("3_iqv4j"),
+&"mooshroom_brown": ExtResource("6_xu8ec"),
+&"mooshroom_red": ExtResource("5_amfbr"),
+&"temperate": ExtResource("2_vg2fe"),
+&"warm": ExtResource("4_o01hf")
+})
 
 [node name="cow_model" type="Node3D" parent="." unique_id=444102938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0625)
@@ -351,22 +362,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.5)
 [node name="head" type="MeshInstance3D" parent="cow_model/head5" unique_id=1936006989]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0.5625)
 mesh = SubResource("ArrayMesh_8c6f8")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="head2" type="MeshInstance3D" parent="cow_model/head5" unique_id=711229877]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0.5625)
 mesh = SubResource("ArrayMesh_61av4")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="head3" type="MeshInstance3D" parent="cow_model/head5" unique_id=2075889262]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0.5625)
 mesh = SubResource("ArrayMesh_r1gfk")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="head4" type="MeshInstance3D" parent="cow_model/head5" unique_id=1037141339]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, 0.5625)
 mesh = SubResource("ArrayMesh_11d3a")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="body3" type="Node3D" parent="cow_model" unique_id=255861890]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1875, 0.125)
@@ -374,12 +381,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1875, 0.125)
 [node name="body" type="MeshInstance3D" parent="cow_model/body3" unique_id=763993293]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.0625, 1.1875)
 mesh = SubResource("ArrayMesh_esfiy")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="body2" type="MeshInstance3D" parent="cow_model/body3" unique_id=1661540210]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, -0.0625, 1.1875)
 mesh = SubResource("ArrayMesh_8gtti")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="leg02" type="Node3D" parent="cow_model" unique_id=1492484190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.75, 0.4375)
@@ -387,7 +392,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.75, 0.4375)
 [node name="leg0" type="MeshInstance3D" parent="cow_model/leg02" unique_id=1399096721]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.75, -0.375)
 mesh = SubResource("ArrayMesh_u8ojr")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="leg12" type="Node3D" parent="cow_model" unique_id=1674064350]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, 0.4375)
@@ -395,7 +399,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, 0.4375)
 [node name="leg1" type="MeshInstance3D" parent="cow_model/leg12" unique_id=728727491]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.75, -0.375)
 mesh = SubResource("ArrayMesh_r7jqk")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="leg22" type="Node3D" parent="cow_model" unique_id=240840188]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.75, -0.375)
@@ -403,7 +406,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.75, -0.375)
 [node name="leg2" type="MeshInstance3D" parent="cow_model/leg22" unique_id=530410960]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, -0.75, 0.4375)
 mesh = SubResource("ArrayMesh_mb08i")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="leg32" type="Node3D" parent="cow_model" unique_id=260979049]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.375)
@@ -411,12 +413,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.75, -0.375)
 [node name="leg3" type="MeshInstance3D" parent="cow_model/leg32" unique_id=189412329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.75, -0.3)
 mesh = SubResource("ArrayMesh_ifq6p")
-surface_material_override/0 = ExtResource("3_ifq6p")
 
 [node name="Hitbox" type="CollisionShape3D" parent="." unique_id=1805176093]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69, 0)
 shape = SubResource("BoxShape3D_ifq6p")
-debug_color = Color(0, 0, 1, 1)
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
 
 [node name="eye" type="CollisionShape3D" parent="." unique_id=1889464809]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.29, 0)

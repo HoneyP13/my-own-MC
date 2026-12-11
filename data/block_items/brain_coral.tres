@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cq3snre8skc5e"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4igu3"]
 [ext_resource type="Texture2D" uid="uid://p76ceol5dlnl" path="res://assets/textures/block/brain_coral.png" id="1_u7ras"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_4igu3"]
 

@@ -17,7 +17,8 @@ extends Resource
 @export var id: StringName
 ## The in-game name. Blank = made from the id ("iron_sword" shows as "Iron Sword"), see name_text().
 @export var display_name: String
-@export var icon: Texture2D
+@export var icon: Texture2D = preload("uid://ds35ahaikm67p")
+@export var overlay: Texture2D
 @export_enum("1:1", "16:16", "64:64") var max_stack: int = 64
 @export_enum("common", "uncommon", "rare", "epic") var rarity: String = "common"
 ## Item tags. Any name starting with # is accepted; the list below is only suggestions.

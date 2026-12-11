@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_dbxy3")
-block_id = &"potatos_stage0"
+block_id = &"potatoes"
 id = &"potato"
 display_name = "potato"
 icon = ExtResource("1_83jvd")

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://ci26mvfmhnp0b"]
 
 [ext_resource type="Texture2D" uid="uid://4i3equwt7hib" path="res://assets/textures/item/popped_chorus_fruit.png" id="1_h503s"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_o2jqs"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_l6mba"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_o2jqs"]
 
 [resource]
 script = ExtResource("1_o2jqs")

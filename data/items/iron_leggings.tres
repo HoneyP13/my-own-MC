@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://0w0gp47fnhlf"]
 
 [ext_resource type="Texture2D" uid="uid://cng617wuh57b0" path="res://assets/textures/item/iron_leggings.png" id="1_68gng"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_b5iev"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_b5iev"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_b5iev"]
 
 [resource]
 script = ExtResource("2_b5iev")
@@ -9,11 +10,4 @@ id = &"iron_leggings"
 display_name = "iron leggings"
 icon = ExtResource("1_68gng")
 max_stack = 1
-item_type = 3
-attributes = Dictionary[int, float]({
-0: 225.0,
-2: 5.0,
-6: 0.0
-})
-tags = Array[int]([102])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

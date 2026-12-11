@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bhq51h4du8qni"]
 
 [ext_resource type="Texture2D" uid="uid://uhxykjkgbpnq" path="res://assets/textures/item/iron_nautilus_armor.png" id="1_ncxnn"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_wjd12"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_p6jy8"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_wjd12"]
 
 [resource]
 script = ExtResource("1_wjd12")

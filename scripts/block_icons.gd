@@ -29,8 +29,11 @@ const AMBIENT := Color(0.55, 0.55, 0.55)
 ## biome_tint.gd has its own default colours, use those here instead. Add ids to either list.
 const GRASS_TINT := Color("79c05a")
 const FOLIAGE_TINT := Color("59ae30")
-const GRASS_TINTED: Array[StringName] = [&"short_grass", &"grass", &"tall_grass", &"fern", &"large_fern", &"sugar_cane"]
+const LEATHER_TINT := Color("a06540")
+const GRASS_TINTED: Array[StringName] = [&"short_grass", &"grass", &"tall_grass", &"fern", &"large_fern", &"bush"]
 const FOLIAGE_TINTED: Array[StringName] = [&"vine", &"lily_pad"]
+const LEATHER_TINTED: Array[StringName] = [&"leather_helmet", &"leather_chestplate", &"leather_leggings",
+&"leather_boots", &"leather_horse_armor", &"dyed_wolf_armor"]
 
 ## Colour to multiply a FLAT icon by (white = leave as is). Not needed for the 3D renders,
 ## which already get their tint from the "as_item" shader parameter.
@@ -39,6 +42,8 @@ static func tint_for(id: StringName) -> Color:
 		return GRASS_TINT
 	if id in FOLIAGE_TINTED:
 		return FOLIAGE_TINT
+	if id in LEATHER_TINTED:
+		return LEATHER_TINT
 	return Color.WHITE
 
 
@@ -126,6 +131,29 @@ func _find_library() -> MeshLibrary:
 		return node.mesh_library
 	return null
 
+## for the textures that use an overlay, such as leather armor and bundles
+func combine_textures(textures: Array[Texture2D], positions: Array[Vector2i], canvas_size: Vector2i) -> ImageTexture:
+	# Create a blank transparent image canvas
+	var combined_image := Image.create(canvas_size.x, canvas_size.y, false, Image.FORMAT_RGBA8)
+	
+	for i in range(textures.size()):
+		var img: Image = textures[i].get_image()
+		if img == null: continue
+		
+		# Decompress if the texture was imported as VRAM compressed
+		if img.is_compressed():
+			img.decompress()
+			
+		# Ensure the format matches the canvas
+		if img.get_format() != Image.FORMAT_RGBA8:
+			img.convert(Image.FORMAT_RGBA8)
+			
+		var src_rect := Rect2i(Vector2i.ZERO, img.get_size())
+		combined_image.blend_rect(img, src_rect, positions[i])
+		
+	# Convert back to a Texture2D
+	return ImageTexture.create_from_image(combined_image)
+
 
 func _render_batch(lib: MeshLibrary) -> void:
 	_busy = true
@@ -137,7 +165,7 @@ func _render_batch(lib: MeshLibrary) -> void:
 		var mesh := _block_mesh(id, lib)
 		if mesh == null:
 			var def := Registry.get_item(id)
-			_cache[id] = def.icon if def != null else null    # not a 3D block: keep the flat sprite
+			_cache[id] = combine_textures([def.icon, def.overlay], [Vector2i(0, 0), Vector2i(0, 0)], Vector2i(16, 16)) if def != null and def.overlay != null else def.icon if def != null else null    # not a 3D block: keep the flat sprite
 			continue
 		_add_tile(mesh, tiled.size())
 		tiled.append(id)

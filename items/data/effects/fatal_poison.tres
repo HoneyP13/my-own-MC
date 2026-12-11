@@ -1,11 +1,3 @@
-[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_xa557"]
+[gd_resource type="Resource" format=3 uid="uid://ch65j6hsdsjvp"]
 
 [resource]
-script = ExtResource("1_xa557")
-id = &"fatal_poison"
-display_name = "Fatal Poison"
-category = "harmful"
-instant = false
-color = Color(1, 1, 1, 1)

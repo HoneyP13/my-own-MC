@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://38cuvbg2uecc"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_d1tcc"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_aefoy"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_d1tcc"]
 [ext_resource type="Texture2D" uid="uid://dkghsit663ydl" path="res://assets/textures/item/friend_pottery_sherd.png" id="1_odkqj"]
 
 [resource]

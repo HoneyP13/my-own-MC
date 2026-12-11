@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dl0ko53ysgnau"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_luafn"]
 [ext_resource type="Texture2D" uid="uid://cwgnalkrr7ioq" path="res://assets/textures/block/spruce_planks.png" id="1_s1mkp"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_luafn"]
 
@@ -9,4 +10,3 @@ block_id = &"spruce_planks"
 id = &"spruce_planks"
 display_name = "Spruce Planks"
 icon = ExtResource("1_s1mkp")
-tags = Array[int]([139, 200])

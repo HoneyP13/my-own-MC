@@ -3,11 +3,13 @@
 [ext_resource type="Texture2D" uid="uid://bgortds8iq5fc" path="res://assets/textures/item/leather_chestplate.png" id="1_sq578"]
 [ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_x7oqe"]
 [ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_7q7sh"]
+[ext_resource type="Texture2D" uid="uid://b5aota10hxoq5" path="res://assets/textures/item/leather_chestplate_overlay.png" id="3_qcdiw"]
 
 [resource]
 script = ExtResource("2_7q7sh")
 id = &"leather_chestplate"
 display_name = "leather tunic"
 icon = ExtResource("1_sq578")
+overlay = ExtResource("3_qcdiw")
 max_stack = 1
 tags = Array[String](["#chest_armor"])

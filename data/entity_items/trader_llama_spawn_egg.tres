@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dxmqux1pvdkbx"]
 
 [ext_resource type="Texture2D" uid="uid://7mgewc7xfpu8" path="res://assets/textures/item/trader_llama_spawn_egg.png" id="1_2byww"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_x4c3c"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_5qd13"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_x4c3c"]
 
 [resource]
 script = ExtResource("1_x4c3c")

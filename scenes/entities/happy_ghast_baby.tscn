@@ -1,6 +1,5 @@
-[gd_scene format=4 uid="uid://qdkbbsfkauae"]
+[gd_scene format=4 uid="uid://88pqik6bxajm"]
 
-[ext_resource type="Material" uid="uid://dm50nr5xd2tel" path="res://assets/materials/happy_ghast_baby_mat.tres" id="1_51xww"]
 [ext_resource type="Texture2D" uid="uid://4f20item0tdh" path="res://assets/models/happy_ghast_model_0.png" id="2_5gy4a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e7xt1"]
@@ -371,11 +370,9 @@ shadow_mesh = SubResource("ArrayMesh_h8lk7")
 [node name="body3" type="Node3D" parent="." unique_id=1135718208]
 
 [node name="body" type="MeshInstance3D" parent="body3" unique_id=109090716]
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_dq1ft")
 
 [node name="body2" type="MeshInstance3D" parent="body3" unique_id=1939797619]
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_qxvxc")
 
 [node name="tentacles_02" type="Node3D" parent="body3" unique_id=2069836654]
@@ -383,7 +380,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2375, 0.0625, -0.3125)
 
 [node name="tentacles_0" type="MeshInstance3D" parent="body3/tentacles_02" unique_id=1227940014]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2375, -0.0625, 0.3125)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_wludx")
 
 [node name="tentacles_12" type="Node3D" parent="body3" unique_id=1143138196]
@@ -391,7 +387,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08125, 0.0625, -0.3125)
 
 [node name="tentacles_1" type="MeshInstance3D" parent="body3/tentacles_12" unique_id=1285991961]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08125, -0.0625, 0.3125)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_p4glc")
 
 [node name="tentacles_22" type="Node3D" parent="body3" unique_id=779357179]
@@ -399,7 +394,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39375, 0.0625, -0.3125)
 
 [node name="tentacles_2" type="MeshInstance3D" parent="body3/tentacles_22" unique_id=1462221980]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39375, -0.0625, 0.3125)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_cfjrc")
 
 [node name="tentacles_32" type="Node3D" parent="body3" unique_id=1565233972]
@@ -407,7 +401,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39375, 0.0625, 0)
 
 [node name="tentacles_3" type="MeshInstance3D" parent="body3/tentacles_32" unique_id=1876120767]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39375, -0.0625, 0)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_q7fcd")
 
 [node name="tentacles_42" type="Node3D" parent="body3" unique_id=1374891845]
@@ -415,7 +408,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08125, 0.0625, 0)
 
 [node name="tentacles_4" type="MeshInstance3D" parent="body3/tentacles_42" unique_id=1795671022]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08125, -0.0625, 0)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_lpwd5")
 
 [node name="tentacles_52" type="Node3D" parent="body3" unique_id=1989810068]
@@ -423,7 +415,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2375, 0.0625, 0)
 
 [node name="tentacles_5" type="MeshInstance3D" parent="body3/tentacles_52" unique_id=654960321]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2375, -0.0625, 0)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_tgskv")
 
 [node name="tentacles_62" type="Node3D" parent="body3" unique_id=642686991]
@@ -431,7 +422,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2375, 0.0625, 0.3125)
 
 [node name="tentacles_6" type="MeshInstance3D" parent="body3/tentacles_62" unique_id=738197728]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2375, -0.0625, -0.3125)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_ef1n0")
 
 [node name="tentacles_72" type="Node3D" parent="body3" unique_id=1110748738]
@@ -439,7 +429,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08125, 0.0625, 0.3125)
 
 [node name="tentacles_7" type="MeshInstance3D" parent="body3/tentacles_72" unique_id=473101738]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08125, -0.0625, -0.3125)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_ge3sx")
 
 [node name="tentacles_82" type="Node3D" parent="body3" unique_id=1063388904]
@@ -447,5 +436,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.39375, 0.0625, 0.3125)
 
 [node name="tentacles_8" type="MeshInstance3D" parent="body3/tentacles_82" unique_id=1747841586]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.39375, -0.0625, -0.3125)
-material_override = ExtResource("1_51xww")
 mesh = SubResource("ArrayMesh_urivx")

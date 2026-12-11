@@ -1,8 +1,28 @@
 [gd_scene format=3 uid="uid://g35v4ah5c2y2"]
 
 [ext_resource type="Script" uid="uid://bwr4rkbho1038" path="res://scripts/title_screen.gd" id="1_l6cm7"]
+[ext_resource type="Theme" uid="uid://dsm3c4tchqr80" path="res://assets/themes/mojangles.tres" id="2_8ln24"]
+[ext_resource type="Environment" uid="uid://c0x8dqp3fdeei" path="res://assets/panorama.tres" id="2_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://cyuifpkb2x1jd" path="res://assets/textures/gui/title/minecraft.png" id="3_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://bgrtbqx35cns" path="res://assets/textures/gui/sprites/widget/button.png" id="3_rtw2f"]
+[ext_resource type="Texture2D" uid="uid://dqltm448uf3uj" path="res://assets/textures/gui/title/edition.png" id="4_5dd4i"]
+[ext_resource type="Texture2D" uid="uid://ckspidq7i04kw" path="res://assets/textures/gui/sprites/widget/button_highlighted.png" id="4_oa1go"]
+[ext_resource type="Texture2D" uid="uid://mttsd2wbnsir" path="res://assets/textures/gui/sprites/widget/button_disabled.png" id="5_tbmy8"]
+[ext_resource type="Texture2D" uid="uid://c8qidpn1l4lb7" path="res://assets/textures/gui/sprites/friends/sort_presence.png" id="6_7b55j"]
+[ext_resource type="Texture2D" uid="uid://by8qxnsfr6mcg" path="res://assets/textures/gui/sprites/icon/accessibility.png" id="8_5pajh"]
+[ext_resource type="Texture2D" uid="uid://bm222jsxpwvvg" path="res://assets/textures/gui/header_separator.png" id="9_j7ex8"]
+[ext_resource type="Texture2D" uid="uid://djhqvqns8exta" path="res://assets/textures/gui/sprites/icon/language.png" id="9_jk1qb"]
+[ext_resource type="Texture2D" uid="uid://bojelbft1qe7j" path="res://assets/textures/gui/menu_list_background.png" id="10_a8gd2"]
+[ext_resource type="Texture2D" uid="uid://c4yva1uucwvye" path="res://assets/textures/gui/presets/isles.png" id="11_hstxw"]
+[ext_resource type="Texture2D" uid="uid://b7guxscwylroe" path="res://assets/textures/gui/footer_separator.png" id="12_8egab"]
 
-[node name="MainMenu" type="Control" unique_id=2045772779]
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_y3o8s"]
+dof_blur_far_enabled = true
+dof_blur_amount = 0.25
+
+[node name="Main" type="Control" unique_id=2045772779]
+texture_filter = 1
+texture_repeat = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,125 +31,391 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_l6cm7")
 
-[node name="BG" type="Panel" parent="." unique_id=526049461]
+[node name="Panorama" type="SubViewportContainer" parent="." unique_id=1979610598]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+stretch = true
 
-[node name="TitleScreen" type="CenterContainer" parent="." unique_id=808349719]
+[node name="SubViewport" type="SubViewport" parent="Panorama" unique_id=1927192788]
+handle_input_locally = false
+size = Vector2i(1280, 720)
+size_2d_override_stretch = true
+
+[node name="Camera3D" type="Camera3D" parent="Panorama/SubViewport" unique_id=853675595]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0)
+environment = ExtResource("2_tbmy8")
+attributes = SubResource("CameraAttributesPractical_y3o8s")
+current = true
+fov = 90.0
+size = 0.05
+
+[node name="TitleScreen" type="Control" parent="." unique_id=1581804503]
 visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="TitleScreen" unique_id=136585667]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 108.0
+offset_right = 1132.0
+offset_bottom = 256.0
+scale = Vector2(0.75, 0.75)
+pivot_offset_ratio = Vector2(0.5, 1.5)
+texture = ExtResource("3_jk1qb")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="TitleScreen" unique_id=1447713621]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 364.0
+offset_right = 876.0
+offset_bottom = 64.0
+grow_horizontal = 2
+scale = Vector2(0.75, 0.75)
+pivot_offset_ratio = Vector2(0.5, 12.97)
+texture = ExtResource("4_5dd4i")
+stretch_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="TitleScreen" unique_id=808349719]
+texture_filter = 1
+texture_repeat = 1
+propagate_maximum_size = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -4.0
-offset_top = -17.5
-offset_right = 4.0
-offset_bottom = 17.5
+offset_left = 520.0
+offset_top = 281.0
+offset_right = 720.0
+offset_bottom = 399.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset_ratio = Vector2(0.5, 0)
 metadata/_edit_group_ = true
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="TitleScreen" unique_id=233724652]
+[node name="VBoxContainer2" type="VBoxContainer" parent="TitleScreen/CenterContainer" unique_id=233724652]
+propagate_maximum_size = false
 layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 17
 
-[node name="Label" type="Label" parent="TitleScreen/VBoxContainer2" unique_id=1110444768]
+[node name="Button" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=1045393270]
+custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "MEINKRAFT"
+size_flags_horizontal = 17
+size_flags_vertical = 19
+focus_neighbor_bottom = NodePath("../HBoxContainer2/Button4")
+theme = ExtResource("2_8ln24")
+text = "Singleplayer"
 
-[node name="Button" type="Button" parent="TitleScreen/VBoxContainer2" unique_id=809155286]
+[node name="Button2" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=1190888617]
+custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
-focus_neighbor_bottom = NodePath("../Button2")
-text = "PLAY"
+focus_neighbor_bottom = NodePath("../HBoxContainer/Button2")
+theme = ExtResource("2_8ln24")
+disabled = true
+text = "Multiplayer"
 
-[node name="Button2" type="Button" parent="TitleScreen/VBoxContainer2" unique_id=48333857]
+[node name="Button3" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=629496694]
+custom_minimum_size = Vector2(200, 20)
 layout_mode = 2
-focus_neighbor_top = NodePath("../Button")
-text = "QUIT"
+focus_neighbor_bottom = NodePath("../HBoxContainer/Button2")
+theme = ExtResource("2_8ln24")
+disabled = true
+text = "Minecraft Realms"
 
-[node name="Saves" type="MarginContainer" parent="." unique_id=554113680]
+[node name="HBoxContainer2" type="HBoxContainer" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=1023943554]
+layout_mode = 2
+alignment = 1
+
+[node name="Button4" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer2" unique_id=196715379]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../Button")
+theme = ExtResource("2_8ln24")
+disabled = true
+icon = ExtResource("6_7b55j")
+
+[node name="Button5" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer2" unique_id=444886807]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../Button")
+theme = ExtResource("2_8ln24")
+disabled = true
+icon = ExtResource("9_jk1qb")
+
+[node name="Button6" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer2" unique_id=892249876]
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../Button")
+theme = ExtResource("2_8ln24")
+disabled = true
+icon = ExtResource("8_5pajh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=425594052]
+propagate_maximum_size = false
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button3" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer" unique_id=327626098]
+custom_minimum_size = Vector2(98, 20)
+layout_mode = 2
+focus_neighbor_top = NodePath("../../Button")
+theme = ExtResource("2_8ln24")
+disabled = true
+text = "Options..."
+
+[node name="Button2" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer" unique_id=2010773950]
+custom_minimum_size = Vector2(98, 20)
+layout_mode = 2
+focus_neighbor_top = NodePath("../../Button")
+theme = ExtResource("2_8ln24")
+text = "Quit Game"
+
+[node name="WorldMenu" type="Control" parent="." unique_id=37190470]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 128
-theme_override_constants/margin_right = 128
 
-[node name="PanelContainer" type="PanelContainer" parent="Saves" unique_id=1559123395]
+[node name="VBoxContainer" type="VBoxContainer" parent="WorldMenu" unique_id=903022914]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -213.92896
+offset_top = -120.42026
+offset_right = 213.93005
+offset_bottom = 120.41974
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="WorldMenu/VBoxContainer" unique_id=118576655]
+layout_mode = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WorldMenu/VBoxContainer/MarginContainer2" unique_id=1520022393]
 layout_mode = 2
 
-[node name="Button" type="Button" parent="Saves/PanelContainer" unique_id=828550145]
-custom_minimum_size = Vector2(0, 147)
+[node name="Label" type="Label" parent="WorldMenu/VBoxContainer/MarginContainer2/VBoxContainer" unique_id=186151901]
 layout_mode = 2
-size_flags_vertical = 0
-focus_neighbor_bottom = NodePath("../../WorldOptions/Button")
-toggle_mode = true
+theme = ExtResource("2_8ln24")
+text = "Select World"
+horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Saves/PanelContainer/Button" unique_id=393195320]
-layout_mode = 0
-offset_left = 291.0
-offset_right = 605.0
-offset_bottom = 96.0
-size_flags_horizontal = 4
-size_flags_vertical = 0
-theme_override_constants/separation = 74
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Saves/PanelContainer/Button/HBoxContainer" unique_id=198598685]
+[node name="TextureRect" type="TextureRect" parent="WorldMenu/VBoxContainer" unique_id=105019626]
+custom_maximum_size = Vector2(-1, 2)
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 3
+texture = ExtResource("9_j7ex8")
+stretch_mode = 1
 
-[node name="Label" type="Label" parent="Saves/PanelContainer/Button/HBoxContainer/VBoxContainer" unique_id=646025817]
+[node name="TextureRect3" type="TextureRect" parent="WorldMenu/VBoxContainer" unique_id=1331605934]
 layout_mode = 2
-theme_override_font_sizes/font_size = 42
-text = "World 1"
+size_flags_vertical = 3
+texture = ExtResource("10_a8gd2")
 
-[node name="Label2" type="Label" parent="Saves/PanelContainer/Button/HBoxContainer/VBoxContainer" unique_id=975413743]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Singleplayer Survival"
+[node name="MarginContainer" type="MarginContainer" parent="WorldMenu/VBoxContainer/TextureRect3" unique_id=2070998861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 96
+theme_override_constants/margin_right = 96
 
-[node name="Label3" type="Label" parent="Saves/PanelContainer/Button/HBoxContainer/VBoxContainer" unique_id=201051681]
+[node name="World" type="MarginContainer" parent="WorldMenu/VBoxContainer/TextureRect3/MarginContainer" unique_id=196781395]
+custom_maximum_size = Vector2(-1, 42)
 layout_mode = 2
-text = "user://world_save.dat"
-horizontal_alignment = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
 
-[node name="TextureRect" type="TextureRect" parent="Saves/PanelContainer/Button/HBoxContainer" unique_id=1699390003]
-custom_maximum_size = Vector2(128, 128)
+[node name="HBoxContainer" type="HBoxContainer" parent="WorldMenu/VBoxContainer/TextureRect3/MarginContainer/World" unique_id=573311427]
 layout_mode = 2
 
-[node name="WorldOptions" type="HBoxContainer" parent="Saves" unique_id=1511655368]
+[node name="TextureRect" type="TextureRect" parent="WorldMenu/VBoxContainer/TextureRect3/MarginContainer/World/HBoxContainer" unique_id=1262380578]
+custom_maximum_size = Vector2(38, 38)
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-theme_override_constants/separation = 74
+texture = ExtResource("11_hstxw")
 
-[node name="Button" type="Button" parent="Saves/WorldOptions" unique_id=1450602082]
+[node name="Label" type="Label" parent="WorldMenu/VBoxContainer/TextureRect3/MarginContainer/World/HBoxContainer" unique_id=992987821]
 layout_mode = 2
-focus_neighbor_top = NodePath("../../PanelContainer/Button")
-theme_override_font_sizes/font_size = 32
-text = "Play"
+theme = ExtResource("2_8ln24")
+text = "New World
+Creation Date
+Gamemode, {commands}, Version"
 
-[node name="Button3" type="Button" parent="Saves/WorldOptions" unique_id=1818737817]
+[node name="Button2" type="Button" parent="WorldMenu/VBoxContainer/TextureRect3/MarginContainer" unique_id=428074424]
+custom_maximum_size = Vector2(-1, 42)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("2_8ln24")
+theme_type_variation = &"world_select"
+action_mode = 0
+keep_pressed_outside = true
+
+[node name="Button" type="Button" parent="WorldMenu/VBoxContainer/TextureRect3/MarginContainer" unique_id=895737379]
+custom_maximum_size = Vector2(42, 42)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
+theme_type_variation = &"world_select_icon"
+action_mode = 0
+expand_icon = true
+
+[node name="TextureRect2" type="TextureRect" parent="WorldMenu/VBoxContainer" unique_id=1348599841]
+custom_maximum_size = Vector2(-1, 2)
+layout_mode = 2
+size_flags_vertical = 3
+texture = ExtResource("12_8egab")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="WorldMenu/VBoxContainer" unique_id=280381765]
+layout_mode = 2
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WorldMenu/VBoxContainer/MarginContainer" unique_id=973100520]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=672848024]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Button" type="Button" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1547478340]
+custom_minimum_size = Vector2(140, 20)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
 disabled = true
-text = "Create World"
+text = "Play Selected World"
 
-[node name="Button2" type="Button" parent="Saves/WorldOptions" unique_id=1639306459]
+[node name="Button2" type="Button" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1208819632]
+custom_minimum_size = Vector2(140, 20)
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme = ExtResource("2_8ln24")
+text = "Create New World"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1063051951]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="Button" type="Button" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=457295429]
+custom_minimum_size = Vector2(66, 20)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
 disabled = true
 text = "Edit"
 
-[connection signal="pressed" from="TitleScreen/VBoxContainer2/Button" to="." method="_on_singleplayer_pressed"]
-[connection signal="pressed" from="TitleScreen/VBoxContainer2/Button2" to="." method="_on_quit_pressed"]
-[connection signal="toggled" from="Saves/PanelContainer/Button" to="." method="_on_world_button_toggled"]
-[connection signal="pressed" from="Saves/WorldOptions/Button" to="." method="_on_play_pressed"]
+[node name="Button2" type="Button" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=895042191]
+custom_minimum_size = Vector2(66, 20)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
+disabled = true
+text = "Delete"
+
+[node name="Button3" type="Button" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1528835959]
+custom_minimum_size = Vector2(66, 20)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
+disabled = true
+text = "Re-Create"
+
+[node name="Button4" type="Button" parent="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1357834722]
+custom_minimum_size = Vector2(66, 20)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
+text = "Back"
+
+[node name="MenuBar" type="TabContainer" parent="." unique_id=252644808]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="Panel" type="Panel" parent="MenuBar" unique_id=11085969]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="LineEdit" type="LineEdit" parent="MenuBar/Panel" unique_id=1480009581]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -65.25
+offset_top = -12.5
+offset_right = 65.25
+offset_bottom = 12.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme = ExtResource("2_8ln24")
+text = "New World"
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+middle_mouse_paste_enabled = false
+drag_and_drop_selection_enabled = false
+
+[node name="TextureButton" type="TextureButton" parent="MenuBar/Panel" unique_id=1463159351]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(4, 4)
+texture_normal = ExtResource("3_rtw2f")
+texture_pressed = ExtResource("3_rtw2f")
+texture_hover = ExtResource("4_oa1go")
+texture_disabled = ExtResource("5_tbmy8")
+texture_focused = ExtResource("4_oa1go")
+
+[node name="Panel2" type="Panel" parent="MenuBar" unique_id=1606538747]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
+
+[connection signal="pressed" from="TitleScreen/CenterContainer/VBoxContainer2/Button" to="." method="_on_singleplayer_pressed"]
+[connection signal="pressed" from="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer/Button2" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="WorldMenu/VBoxContainer/TextureRect3/MarginContainer/Button2" to="." method="_on_world_pressed"]
+[connection signal="pressed" from="WorldMenu/VBoxContainer/TextureRect3/MarginContainer/Button" to="." method="_on_world_icon_pressed"]
+[connection signal="pressed" from="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_play_selected_world_pressed"]
+[connection signal="pressed" from="WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer2/Button4" to="." method="_on_back_pressed"]

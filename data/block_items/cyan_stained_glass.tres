@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c42knrgs5f10w"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_20cgl"]
 [ext_resource type="Texture2D" uid="uid://dd7rgxqq48r6l" path="res://assets/textures/block/cyan_stained_glass.png" id="1_djolw"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_20cgl"]
 

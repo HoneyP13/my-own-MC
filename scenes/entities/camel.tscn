@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://de8kk0ek83cqe"]
 
 [ext_resource type="Texture2D" uid="uid://b7gi4tjpwoe8x" path="res://assets/models/camel_model_0.png" id="1_abrdl"]
-[ext_resource type="Material" uid="uid://bica6mnx7p213" path="res://assets/materials/camel_mat.tres" id="1_k1tnj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_psoly"]
 resource_name = "material_0"
@@ -759,15 +758,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03125, 1.25, 0.59375)
 
 [node name="body" type="MeshInstance3D" parent="root/body2" unique_id=239033775]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.25, -0.59375)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_fo84b")
 
 [node name="saddle" type="Node3D" parent="root/body2" unique_id=1273501053]
-visible = false
 
 [node name="saddle layer" type="MeshInstance3D" parent="root/body2/saddle" unique_id=1266271353]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.25, -0.59375)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_bg6wb")
 
 [node name="saddle layer2" type="MeshInstance3D" parent="root/body2/saddle" unique_id=1844185741]
@@ -776,7 +772,6 @@ mesh = SubResource("ArrayMesh_t4tpp")
 
 [node name="saddle layer3" type="MeshInstance3D" parent="root/body2/saddle" unique_id=528191601]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.25, -0.59375)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_a5yl5")
 
 [node name="tail2" type="Node3D" parent="root/body2" unique_id=68434818]
@@ -784,7 +779,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, 0.5625, 0.21875)
 
 [node name="tail" type="MeshInstance3D" parent="root/body2/tail2" unique_id=1939669520]
 transform = Transform3D(-1, 0, -1.2246469e-16, 0, 1, 0, 1.2246469e-16, 0, -1, 0, 0, 0)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_v5l2e")
 
 [node name="head4" type="Node3D" parent="root/body2" unique_id=155570154]
@@ -792,45 +786,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3125, -1.21875)
 
 [node name="head" type="MeshInstance3D" parent="root/body2/head4" unique_id=1484836354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_j5cb3")
 
 [node name="head2" type="MeshInstance3D" parent="root/body2/head4" unique_id=2008237438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_e0sus")
 
 [node name="head3" type="MeshInstance3D" parent="root/body2/head4" unique_id=511706747]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_knkjy")
 
 [node name="bridle3" type="Node3D" parent="root/body2/head4" unique_id=1461952439]
-visible = false
 
 [node name="bridle layer" type="MeshInstance3D" parent="root/body2/head4/bridle3" unique_id=19095056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_gucul")
 
 [node name="bridle layer2" type="MeshInstance3D" parent="root/body2/head4/bridle3" unique_id=361509878]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_rtwt0")
 
 [node name="bridle layer3" type="MeshInstance3D" parent="root/body2/head4/bridle3" unique_id=184933193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_3fyfd")
 
 [node name="bridle" type="MeshInstance3D" parent="root/body2/head4/bridle3" unique_id=1155808619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_jt4sw")
 
 [node name="bridle2" type="MeshInstance3D" parent="root/body2/head4/bridle3" unique_id=1655472596]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -1.5625, 0.625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_sbshv")
 
 [node name="left_ear2" type="Node3D" parent="root/body2/head4" unique_id=1382617441]
@@ -838,7 +823,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, 1.125, -0.59375)
 
 [node name="left_ear" type="MeshInstance3D" parent="root/body2/head4/left_ear2" unique_id=744168404]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, -2.6875, 1.21875)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_kdrmr")
 
 [node name="right_ear2" type="Node3D" parent="root/body2/head4" unique_id=1932612590]
@@ -846,16 +830,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21875, 1.125, -0.59375)
 
 [node name="right_ear" type="MeshInstance3D" parent="root/body2/head4/right_ear2" unique_id=599252288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -2.6875, 1.21875)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_hwwi8")
 
 [node name="reins" type="Node3D" parent="root/body2/head4" unique_id=2073061719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1, -1.0625)
-visible = false
 
 [node name="reins layer" type="MeshInstance3D" parent="root/body2/head4/reins" unique_id=725099784]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23125, -2.5625, 1.6875)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_vdbnj")
 
 [node name="reins layer2" type="MeshInstance3D" parent="root/body2/head4/reins" unique_id=1338072598]
@@ -864,7 +845,6 @@ mesh = SubResource("ArrayMesh_50mvl")
 
 [node name="reins layer3" type="MeshInstance3D" parent="root/body2/head4/reins" unique_id=71182281]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23125, -2.5625, 1.6875)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_knqcp")
 
 [node name="hump2" type="Node3D" parent="root/body2" unique_id=2063544608]
@@ -872,7 +852,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.59375)
 
 [node name="hump" type="MeshInstance3D" parent="root/body2/hump2" unique_id=381980193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -2, 0)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_vr1lo")
 
 [node name="right_front_leg2" type="Node3D" parent="root" unique_id=463503950]
@@ -880,7 +859,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30625, 1.4375, -0.65625)
 
 [node name="right_front_leg" type="MeshInstance3D" parent="root/right_front_leg2" unique_id=1412703345]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30625, -1.4375, 0.65625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_d77nn")
 
 [node name="left_front_leg2" type="Node3D" parent="root" unique_id=1632681424]
@@ -888,7 +866,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30625, 1.4375, -0.65625)
 
 [node name="left_front_leg" type="MeshInstance3D" parent="root/left_front_leg2" unique_id=1847353204]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30625, -1.4375, 0.65625)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_n4bro")
 
 [node name="left_hind_leg2" type="Node3D" parent="root" unique_id=1456415506]
@@ -896,7 +873,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30625, 1.4375, 0.59375)
 
 [node name="left_hind_leg" type="MeshInstance3D" parent="root/left_hind_leg2" unique_id=1305257207]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30625, -1.4375, -0.59375)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_cphlr")
 
 [node name="right_hind_leg2" type="Node3D" parent="root" unique_id=268273393]
@@ -904,5 +880,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30625, 1.4375, 0.59375)
 
 [node name="right_hind_leg" type="MeshInstance3D" parent="root/right_hind_leg2" unique_id=1489667725]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30625, -1.4375, -0.59375)
-material_override = ExtResource("1_k1tnj")
 mesh = SubResource("ArrayMesh_btw8g")

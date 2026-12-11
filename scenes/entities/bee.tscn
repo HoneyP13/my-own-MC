@@ -1,7 +1,11 @@
 [gd_scene format=4 uid="uid://dd240d7klfv3o"]
 
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_mveu5"]
 [ext_resource type="Texture2D" uid="uid://dk20t2s2p06k8" path="res://assets/models/bee_model_0.png" id="1_q5ac5"]
-[ext_resource type="Material" uid="uid://mqivbafnyinb" path="res://assets/materials/bee_mat.tres" id="1_qh47x"]
+[ext_resource type="Texture2D" uid="uid://bcxcnebb6a2wn" path="res://assets/textures/entity/bee/bee.png" id="2_h6tn1"]
+[ext_resource type="Texture2D" uid="uid://c5q05m2aigxvu" path="res://assets/textures/entity/bee/bee_nectar.png" id="3_om5bu"]
+[ext_resource type="Texture2D" uid="uid://1cnmrgpwif41" path="res://assets/textures/entity/bee/bee_angry.png" id="4_dqykv"]
+[ext_resource type="Texture2D" uid="uid://bw3r1wyojb83w" path="res://assets/textures/entity/bee/bee_angry_nectar.png" id="5_4x3j1"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lo3o"]
 resource_name = "material_0"
@@ -302,24 +306,40 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_6faw3")
 
-[node name="blockbench_export" type="Node3D" unique_id=1231405358]
+[sub_resource type="BoxShape3D" id="BoxShape3D_uhp16"]
+size = Vector3(0.5, 0.6, 0.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_47c00"]
+size = Vector3(0.5, 0.02, 0.6)
+
+[node name="bee" type="CharacterBody3D" unique_id=1783779895 node_paths=PackedStringArray("model_node", "FL_pivot", "FR_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_mveu5")
+mob_id = &"bee"
+model_node = NodePath("body4")
+FL_pivot = NodePath("body4/leftwing_bone2")
+FR_pivot = NodePath("body4/rightwing_bone2")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyelevel")
+variants = Dictionary[StringName, Texture2D]({
+&"angry": ExtResource("4_dqykv"),
+&"angry_nectar": ExtResource("5_4x3j1"),
+&"default": ExtResource("2_h6tn1"),
+&"nectar": ExtResource("3_om5bu")
+})
 
 [node name="body4" type="Node3D" parent="." unique_id=1449081304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03125, 0.3125, 0)
 
 [node name="body" type="MeshInstance3D" parent="body4" unique_id=2106838390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -0.3125, 0)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_8st25")
 
 [node name="body2" type="MeshInstance3D" parent="body4" unique_id=1968304037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -0.3125, 0)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_5xnbf")
 
 [node name="body3" type="MeshInstance3D" parent="body4" unique_id=2059562484]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -0.3125, 0)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_4tuog")
 
 [node name="stinger2" type="Node3D" parent="body4" unique_id=732687670]
@@ -327,7 +347,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0625, 0.0625)
 
 [node name="stinger" type="MeshInstance3D" parent="body4/stinger2" unique_id=1292458590]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -0.375, -0.0625)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_3712x")
 
 [node name="rightwing_bone2" type="Node3D" parent="body4" unique_id=1579461193]
@@ -335,7 +354,6 @@ transform = Transform3D(0.9659258, -0.0669873, 0.25, 0, 0.9659258, 0.25881904, -
 
 [node name="rightwing_bone" type="MeshInstance3D" parent="body4/rightwing_bone2" unique_id=1008329202]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0625, -0.5625, 0.1875)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_f02i4")
 
 [node name="leftwing_bone2" type="Node3D" parent="body4" unique_id=1912444534]
@@ -343,7 +361,6 @@ transform = Transform3D(0.9659258, 0.0669873, -0.25, 0, 0.9659258, 0.25881904, 0
 
 [node name="leftwing_bone" type="MeshInstance3D" parent="body4/leftwing_bone2" unique_id=1892684400]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.5625, 0.1875)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_vp6kq")
 
 [node name="leg_front2" type="Node3D" parent="body4" unique_id=1449530971]
@@ -351,7 +368,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09375, -0.1875, -0.125)
 
 [node name="leg_front" type="MeshInstance3D" parent="body4/leg_front2" unique_id=1401370086]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.125, 0.125)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_ogw4c")
 
 [node name="leg_mid2" type="Node3D" parent="body4" unique_id=2011237135]
@@ -359,7 +375,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09375, -0.1875, 0)
 
 [node name="leg_mid" type="MeshInstance3D" parent="body4/leg_mid2" unique_id=307394145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.125, 0)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_gv4mn")
 
 [node name="leg_back2" type="Node3D" parent="body4" unique_id=1452224752]
@@ -367,5 +382,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09375, -0.1875, 0.125)
 
 [node name="leg_back" type="MeshInstance3D" parent="body4/leg_back2" unique_id=1070076135]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -0.125, -0.125)
-material_override = ExtResource("1_qh47x")
 mesh = SubResource("ArrayMesh_jh0xk")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=1979373026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050000012, 0.3, 0)
+shape = SubResource("BoxShape3D_uhp16")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyelevel" type="CollisionShape3D" parent="." unique_id=935863205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050000012, 0.3, 0)
+shape = SubResource("BoxShape3D_47c00")
+debug_color = Color(1, 0, 0, 1)

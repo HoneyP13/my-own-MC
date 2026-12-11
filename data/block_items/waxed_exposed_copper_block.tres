@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://b7itqbd131pka"]
 
 [ext_resource type="Texture2D" uid="uid://bw2ch17umlnp1" path="res://assets/textures/block/exposed_copper.png" id="1_6gm7j"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hcsej"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_hcsej"]
 
 [resource]
@@ -9,5 +10,4 @@ block_id = &"waxed_exposed_copper_block"
 id = &"waxed_exposed_copper_block"
 display_name = "waxed_exposed_copper_block"
 icon = ExtResource("1_6gm7j")
-tags = Array[int]([41])
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

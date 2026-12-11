@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bogqp5nq2yxje"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ygngp"]
+[ext_resource type="Texture2D" uid="uid://dtvj7qvwuwu1h" path="res://assets/textures/item/acacia_sign.png" id="2_r0w1q"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_iilhj"]
+
+[resource]
+script = ExtResource("3_iilhj")
+block_id = &"acacia_sign"
+id = &"acacia_sign"
+display_name = "acacia_sign"
+icon = ExtResource("2_r0w1q")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

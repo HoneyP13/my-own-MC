@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c7g3cl4vn4exv"]
 
 [ext_resource type="Texture2D" uid="uid://c6k2nigfhgqs1" path="res://assets/textures/item/buried_ancient_city_map.png" id="1_besv8"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_ssmh5"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_ssmh5"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_tonrs"]
 
 [resource]
 script = ExtResource("1_ssmh5")

@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bknrmg7567mj"]
 
 [ext_resource type="Texture2D" uid="uid://dhc3k1dslv2ek" path="res://assets/textures/item/end_crystal.png" id="1_hnpq8"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_xoebi"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pc5sr"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_xoebi"]
 
 [resource]
 script = ExtResource("1_xoebi")

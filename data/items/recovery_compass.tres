@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c5tmouden34j7"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_4tout"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_4tout"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_6xipv"]
 [ext_resource type="Texture2D" uid="uid://c4j73jryecfji" path="res://assets/textures/item/recovery_compass_00.png" id="1_mf6p8"]
 
 [resource]

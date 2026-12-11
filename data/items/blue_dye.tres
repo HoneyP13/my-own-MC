@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://c7jjq08d738ab"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_6f55e"]
 [ext_resource type="Texture2D" uid="uid://cxo8hb23hh3u6" path="res://assets/textures/item/blue_dye.png" id="1_b1vjo"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_qgm0k"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_qgm0k"]
 
 [resource]
 script = ExtResource("1_qgm0k")
 id = &"blue_dye"
 display_name = "blue dye"
 icon = ExtResource("1_b1vjo")
-tags = Array[int]([62, 23, 157, 108, 191, 0])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

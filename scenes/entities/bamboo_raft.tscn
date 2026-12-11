@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://bcog7ra5q6cux"]
 
-[ext_resource type="Material" uid="uid://pqnwm6xkfj68" path="res://assets/materials/bamboo_raft_mat.tres" id="1_2ausu"]
+[ext_resource type="Script" uid="uid://1351oxnx7yc3" path="res://scripts/entity.gd" id="1_hufve"]
 [ext_resource type="Texture2D" uid="uid://b1hrnfxojaa2f" path="res://assets/models/bamboo_raft_model_0.png" id="1_sebug"]
+[ext_resource type="Texture2D" uid="uid://dyld06hhinpir" path="res://assets/textures/entity/boat/bamboo.png" id="2_u77s5"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nloha"]
 resource_name = "material_0"
@@ -207,18 +208,20 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_5tdb7")
 
 [node name="blockbench_export" type="Node3D" unique_id=1593561823]
+script = ExtResource("1_hufve")
+variants = Dictionary[StringName, Texture2D]({
+&"default": ExtResource("2_u77s5")
+})
 
 [node name="raft3" type="Node3D" parent="." unique_id=34938854]
 transform = Transform3D(0, -1, 0, 0, 0, 1, -1, 0, 0, 0, 0.0625, -0.125)
 
 [node name="raft" type="MeshInstance3D" parent="raft3" unique_id=97065639]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.125)
-material_override = ExtResource("1_2ausu")
 mesh = SubResource("ArrayMesh_ql8h2")
 
 [node name="raft2" type="MeshInstance3D" parent="raft3" unique_id=454510080]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.125)
-material_override = ExtResource("1_2ausu")
 mesh = SubResource("ArrayMesh_6bp26")
 
 [node name="paddle_left3" type="Node3D" parent="." unique_id=578781124]
@@ -226,12 +229,10 @@ transform = Transform3D(0.25881904, 0.7399421, 0.62088513, -2.9802322e-08, 0.642
 
 [node name="paddle_left" type="MeshInstance3D" parent="paddle_left3" unique_id=1593528156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71875, -0.75, -0.0625)
-material_override = ExtResource("1_2ausu")
 mesh = SubResource("ArrayMesh_qtd8c")
 
 [node name="paddle_left2" type="MeshInstance3D" parent="paddle_left3" unique_id=1343684221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.71875, -0.75, -0.0625)
-material_override = ExtResource("1_2ausu")
 mesh = SubResource("ArrayMesh_jre53")
 
 [node name="paddle_right3" type="Node3D" parent="." unique_id=672580126]
@@ -239,10 +240,8 @@ transform = Transform3D(0.25881904, -0.7399421, -0.62088513, 2.9802322e-08, 0.64
 
 [node name="paddle_right" type="MeshInstance3D" parent="paddle_right3" unique_id=1728246475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46875, -0.75, 0)
-material_override = ExtResource("1_2ausu")
 mesh = SubResource("ArrayMesh_pesfu")
 
 [node name="paddle_right2" type="MeshInstance3D" parent="paddle_right3" unique_id=1171208520]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46875, -0.75, 0)
-material_override = ExtResource("1_2ausu")
 mesh = SubResource("ArrayMesh_w2qr0")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bwo5nqkd3f7lu"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ff6xi"]
+[ext_resource type="Texture2D" uid="uid://b6i80dwvvtrro" path="res://assets/textures/item/birch_sign.png" id="2_o2g2v"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_3lu63"]
+
+[resource]
+script = ExtResource("3_3lu63")
+block_id = &"birch_sign"
+id = &"birch_sign"
+display_name = "birch_sign"
+icon = ExtResource("2_o2g2v")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

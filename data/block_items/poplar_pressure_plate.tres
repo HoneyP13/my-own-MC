@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://hxklhlrt30gw"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_h4lj6"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_m3awm"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_boa3g"]
+
+[resource]
+script = ExtResource("3_boa3g")
+block_id = &"poplar_pressure_plate"
+id = &"poplar_pressure_plate"
+display_name = "poplar_pressure_plate"
+tags = Array[String](["#wooden_pressure_plates"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

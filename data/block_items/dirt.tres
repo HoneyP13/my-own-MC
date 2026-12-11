@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cih6ubinlm2p7"]
 
 [ext_resource type="Texture2D" uid="uid://di3snv7lmn1d0" path="res://assets/textures/block/dirt.png" id="1_p03i6"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_vlv27"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_vlv27"]
 
 [resource]

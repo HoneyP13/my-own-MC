@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bts4lbt0py641"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_27bwt"]
 [ext_resource type="Texture2D" uid="uid://hgtayt4e0bnb" path="res://assets/textures/item/cyan_dye.png" id="1_fmqnn"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_27bwt"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_27bwt"]
 
 [resource]
 script = ExtResource("2_27bwt")
 id = &"cyan_dye"
 display_name = "cyan dye"
 icon = ExtResource("1_fmqnn")
-tags = Array[int]([62, 23, 157, 108, 191, 0])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

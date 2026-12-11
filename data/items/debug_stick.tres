@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://qonbiajt30ad"]
 
 [ext_resource type="Texture2D" uid="uid://fu7xolyeleu" path="res://assets/textures/item/stick.png" id="1_bfh7u"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_d8fwk"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_d8fwk"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_hqlfa"]
 
 [resource]
 script = ExtResource("1_d8fwk")
 id = &"debug_stick"
 display_name = "debug_stick"
 icon = ExtResource("1_bfh7u")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"

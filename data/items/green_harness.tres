@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://jj15ibk1vm76"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4l5hb"]
 [ext_resource type="Texture2D" uid="uid://cvfi2blyi8sc" path="res://assets/textures/item/green_harness.png" id="1_idmf6"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_4l5hb"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_4l5hb"]
 
 [resource]
 script = ExtResource("2_4l5hb")
 id = &"green_harness"
 display_name = "Green Harness"
 icon = ExtResource("1_idmf6")
-tags = Array[int]([86])
+max_stack = 1
+tags = Array[String](["#harnesses"])

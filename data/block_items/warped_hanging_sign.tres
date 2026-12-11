@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dj5oe2jdcnfqf"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_0wt2c"]
+[ext_resource type="Texture2D" uid="uid://jpgc4o527r6e" path="res://assets/textures/item/warped_hanging_sign.png" id="2_wini4"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_vlhbg"]
+
+[resource]
+script = ExtResource("3_vlhbg")
+block_id = &"warped_hanging_sign"
+id = &"warped_hanging_sign"
+display_name = "warped_hanging_sign"
+icon = ExtResource("2_wini4")
+tags = Array[String](["#hanging_signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

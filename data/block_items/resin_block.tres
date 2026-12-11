@@ -9,5 +9,4 @@ script = ExtResource("3_j32lc")
 block_id = &"resin_block"
 id = &"resin_block"
 display_name = "resin_block"
-icon = ExtResource("2_wpiss")
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

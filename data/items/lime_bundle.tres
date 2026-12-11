@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bv6cb4sgyy02b"]
 
 [ext_resource type="Texture2D" uid="uid://bcn7sl23gl6n4" path="res://assets/textures/item/lime_bundle.png" id="1_4h7o4"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_jf0lu"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_jf0lu"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_lb6t5"]
 
 [resource]
 script = ExtResource("1_jf0lu")
 id = &"lime_bundle"
 display_name = "lime_bundle"
 icon = ExtResource("1_4h7o4")
-tags = Array[int]([18])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

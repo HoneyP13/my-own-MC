@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dur5x8r4kwe5c"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_gy0py"]
+[ext_resource type="Texture2D" uid="uid://dskuroj88l8k7" path="res://assets/textures/block/torchflower.png" id="2_gy0py"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_etqr5"]
+
+[resource]
+script = ExtResource("3_etqr5")
+block_id = &"torchflower"
+id = &"torchflower"
+display_name = "torchflower"
+icon = ExtResource("2_gy0py")
+tags = Array[String](["#small_flowers"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

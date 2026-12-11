@@ -32,6 +32,10 @@ extends CharacterBody3D
 @export var fuse_time: float = 0.0
 @export var explosion_radius: float = 0.0
 
+@export_group("Variants")
+@export var variants: Dictionary[StringName, Texture2D]
+
+
 ## ROAM:   passive mobs wander. When hurt they FLEE for a while, then go back to ROAM.
 ## HUNT:   hostile mobs wander too, but scan for the player. The moment they notice one they CHASE.
 ## CHASE:  run at the player. Close enough -> ATTACK. Lose them for a few seconds -> back to HUNT.

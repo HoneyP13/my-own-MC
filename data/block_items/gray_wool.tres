@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://d4d5j5q0we1na"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_fh11d"]
 [ext_resource type="Texture2D" uid="uid://btwt36w26rpkj" path="res://assets/textures/block/gray_wool.png" id="1_gxr18"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_fh11d"]
 
@@ -9,4 +10,3 @@ block_id = &"gray_wool"
 id = &"gray_wool"
 display_name = "Gray Wool"
 icon = ExtResource("1_gxr18")
-tags = Array[int]([202])

@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b28of2773ptu7"]
 
 [ext_resource type="Texture2D" uid="uid://oh7ijtv2vheo" path="res://assets/textures/item/globe_banner_pattern.png" id="1_dtj1d"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_yka01"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_wbco6"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_yka01"]
 
 [resource]
 script = ExtResource("1_yka01")
 id = &"globe_banner_pattern"
 display_name = "globe_banner_pattern"
 icon = ExtResource("1_dtj1d")
-tags = Array[int]([109])
 metadata/_custom_type_script = "uid://cu3dgxq723uac"

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://csuwy3l71yg3v"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_a5tl3"]
 [ext_resource type="Texture2D" uid="uid://cier0u1e6jr34" path="res://assets/textures/block/gray_concrete_powder.png" id="1_noqaa"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_a5tl3"]
 
@@ -9,4 +10,3 @@ block_id = &"gray_concrete_powder"
 id = &"gray_concrete_powder"
 display_name = "Gray Concrete Powder"
 icon = ExtResource("1_noqaa")
-tags = Array[int]([38])

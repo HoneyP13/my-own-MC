@@ -1,11 +1,3 @@
-[gd_resource type="Resource" script_class="MobEffectDef" load_steps=2 format=3]
-
-[ext_resource type="Script" path="res://scripts/data/components/mob_effect_def.gd" id="1_yha17"]
+[gd_resource type="Resource" format=3 uid="uid://brxye2opqr25g"]
 
 [resource]
-script = ExtResource("1_yha17")
-id = &"weaving"
-display_name = "Weaving"
-category = "harmful"
-instant = false
-color = Color(1, 1, 1, 1)

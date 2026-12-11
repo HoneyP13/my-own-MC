@@ -9,5 +9,4 @@ script = ExtResource("2_l0dec")
 block_id = &"warped_stem"
 id = &"warped_stem"
 display_name = "Warped Stem"
-icon = ExtResource("1_78i0d")
 tags = Array[String](["#warped_stems"])

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bf1ruu74jlcxv"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_2asl5"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="1_5fnpo"]
 [ext_resource type="Texture2D" uid="uid://b3qythcev8vnk" path="res://assets/textures/block/pink_wool.png" id="1_f0384"]
 
@@ -9,4 +10,3 @@ block_id = &"pink_wool"
 id = &"pink_wool"
 display_name = "pink_wool"
 icon = ExtResource("1_f0384")
-tags = Array[int]([202])

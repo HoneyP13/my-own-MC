@@ -9,5 +9,4 @@ script = ExtResource("3_xwh8w")
 block_id = &"stone_pressure_plate"
 id = &"stone_pressure_plate"
 display_name = "stone_pressure_plate"
-icon = ExtResource("2_bv6ek")
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

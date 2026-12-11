@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c8a4re6i38v8c"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_edhqe"]
+[ext_resource type="Texture2D" uid="uid://dc0qw2ng7d116" path="res://assets/textures/item/crimson_sign.png" id="2_ve53w"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_4gmle"]
+
+[resource]
+script = ExtResource("3_4gmle")
+block_id = &"crimson_sign"
+id = &"crimson_sign"
+display_name = "crimson_sign"
+icon = ExtResource("2_ve53w")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

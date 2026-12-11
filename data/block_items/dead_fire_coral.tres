@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dalf0gp78x3nj"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_pkdyd"]
 [ext_resource type="Texture2D" uid="uid://c2xfn1qpe30dw" path="res://assets/textures/block/dead_fire_coral.png" id="1_rxyuk"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_pkdyd"]
 

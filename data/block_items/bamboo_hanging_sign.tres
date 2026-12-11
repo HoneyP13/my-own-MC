@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://d2yslr8kkvna6"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_8ytyi"]
+[ext_resource type="Texture2D" uid="uid://bmfhukbsl3op0" path="res://assets/textures/item/bamboo_hanging_sign.png" id="2_dahkf"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_sc18l"]
+
+[resource]
+script = ExtResource("3_sc18l")
+block_id = &"bamboo_hanging_sign"
+id = &"bamboo_hanging_sign"
+display_name = "bamboo_hanging_sign"
+icon = ExtResource("2_dahkf")
+tags = Array[String](["#hanging_signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

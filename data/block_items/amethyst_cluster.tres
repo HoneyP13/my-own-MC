@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c1oqi1msuilr7"]
 
 [ext_resource type="Texture2D" uid="uid://d3jalpspp3tyb" path="res://assets/textures/block/amethyst_cluster.png" id="1_tkpl1"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_vw0g7"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_vw0g7"]
 
 [resource]

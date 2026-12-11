@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dm1n7lul40bxk"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_e8rgp"]
+[ext_resource type="Texture2D" uid="uid://hmiufaq0gq50" path="res://assets/textures/item/wheat_seeds.png" id="2_3621k"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_gwf7v"]
+
+[resource]
+script = ExtResource("3_gwf7v")
+block_id = &"wheat"
+id = &"wheat_seeds"
+display_name = "wheat_seeds"
+icon = ExtResource("2_3621k")
+tags = Array[String](["#parrot_food", "#chicken_food", "#villager_plantable_seeds", "#villager_plantable_seeds"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

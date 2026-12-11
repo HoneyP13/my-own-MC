@@ -10,4 +10,4 @@ block_id = &"oxidized_copper_door"
 id = &"oxidized_copper_door"
 display_name = "Oxidized Copper Door"
 icon = ExtResource("1_t265w")
-tags = Array[String](["#doors"])
+tags = Array[String](["#doors", "#copper"])

@@ -9,5 +9,4 @@ script = ExtResource("3_lltgr")
 block_id = &"sculk_sensor"
 id = &"sculk_sensor"
 display_name = "sculk_sensor"
-icon = ExtResource("2_lmal6")
 metadata/_custom_type_script = "uid://bw6b1s4do376f"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bratkcvgv1ocp"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_cue0f"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_phhgo"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_brdvm"]
+
+[resource]
+script = ExtResource("3_brdvm")
+block_id = &"bamboo_pressure_plate"
+id = &"bamboo_pressure_plate"
+display_name = "bamboo_pressure_plate"
+tags = Array[String](["#wooden_pressure_plates"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

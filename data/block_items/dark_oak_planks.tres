@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://cgtrk8au8r3ui"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_6ghdg"]
 [ext_resource type="Texture2D" uid="uid://ck0h50ywek165" path="res://assets/textures/block/dark_oak_planks.png" id="1_iauf2"]
 [ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="2_6ghdg"]
 
@@ -9,4 +10,3 @@ block_id = &"dark_oak_planks"
 id = &"dark_oak_planks"
 display_name = "Dark Oak Planks"
 icon = ExtResource("1_iauf2")
-tags = Array[int]([139, 200])

@@ -1,7 +1,26 @@
 [gd_scene format=4 uid="uid://dej45mdtl1qkl"]
 
-[ext_resource type="Material" uid="uid://bmkoc3n16u1q5" path="res://assets/materials/general_mat.tres" id="1_nlkdp"]
+[ext_resource type="Script" uid="uid://1351oxnx7yc3" path="res://scripts/entity.gd" id="1_xn386"]
+[ext_resource type="Texture2D" uid="uid://ccstgsklnv8og" path="res://assets/textures/block/sand.png" id="2_a2qnr"]
 [ext_resource type="Texture2D" uid="uid://cbjskff2qxhb" path="res://assets/models/block_model_0.png" id="2_owjvg"]
+[ext_resource type="Texture2D" uid="uid://boauomu8s3g6p" path="res://assets/textures/block/gravel.png" id="3_i0jp0"]
+[ext_resource type="Texture2D" uid="uid://3ijg1srt47k0" path="res://assets/textures/block/red_sand.png" id="4_4nx3v"]
+[ext_resource type="Texture2D" uid="uid://dn3hb54be0e85" path="res://assets/textures/block/black_concrete_powder.png" id="5_msr65"]
+[ext_resource type="Texture2D" uid="uid://bgmbbfrdq4w2h" path="res://assets/textures/block/red_concrete_powder.png" id="6_ervsu"]
+[ext_resource type="Texture2D" uid="uid://c4rg3yf2xkcm2" path="res://assets/textures/block/orange_concrete_powder.png" id="7_3iipl"]
+[ext_resource type="Texture2D" uid="uid://dxewkrxl4611d" path="res://assets/textures/block/yellow_concrete_powder.png" id="8_08ilg"]
+[ext_resource type="Texture2D" uid="uid://cier0u1e6jr34" path="res://assets/textures/block/gray_concrete_powder.png" id="9_khh7o"]
+[ext_resource type="Texture2D" uid="uid://0tctplxkojof" path="res://assets/textures/block/light_blue_concrete_powder.png" id="10_x8xip"]
+[ext_resource type="Texture2D" uid="uid://drhsi86uebcie" path="res://assets/textures/block/light_gray_concrete_powder.png" id="11_v451y"]
+[ext_resource type="Texture2D" uid="uid://be712ou56mf78" path="res://assets/textures/block/white_concrete_powder.png" id="12_5h7a8"]
+[ext_resource type="Texture2D" uid="uid://bgr36n1f2ia2a" path="res://assets/textures/block/purple_concrete_powder.png" id="13_cxlo7"]
+[ext_resource type="Texture2D" uid="uid://d1xovksl2fn3l" path="res://assets/textures/block/green_concrete_powder.png" id="14_vgc8g"]
+[ext_resource type="Texture2D" uid="uid://bjo5e6rb8g3p4" path="res://assets/textures/block/lime_concrete_powder.png" id="15_vikej"]
+[ext_resource type="Texture2D" uid="uid://4eedaatx207m" path="res://assets/textures/block/blue_concrete_powder.png" id="16_ovoit"]
+[ext_resource type="Texture2D" uid="uid://c1mvqhtrcfee" path="res://assets/textures/block/brown_concrete_powder.png" id="17_k0s3f"]
+[ext_resource type="Texture2D" uid="uid://dtal372ks8egu" path="res://assets/textures/block/pink_concrete_powder.png" id="18_wmnbk"]
+[ext_resource type="Texture2D" uid="uid://cp76b6468iodu" path="res://assets/textures/block/magenta_concrete_powder.png" id="19_86g7s"]
+[ext_resource type="Texture2D" uid="uid://g5ea45cl8pka" path="res://assets/textures/block/cyan_concrete_powder.png" id="20_r73bg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8exbq"]
 resource_name = "material_0"
@@ -46,10 +65,31 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_rvn84")
 
-[node name="blockbench_export" type="Node3D" unique_id=1753874017]
+[node name="falling_block" type="Node3D" unique_id=1753874017]
+script = ExtResource("1_xn386")
+variants = Dictionary[StringName, Texture2D]({
+&"black_concrete_powder": ExtResource("5_msr65"),
+&"blue_concrete_powder": ExtResource("16_ovoit"),
+&"brown_concrete_powder": ExtResource("17_k0s3f"),
+&"cyan_concrete_powder": ExtResource("20_r73bg"),
+&"gravel": ExtResource("3_i0jp0"),
+&"gray_concrete_powder": ExtResource("9_khh7o"),
+&"green_concrete_powder": ExtResource("14_vgc8g"),
+&"light_blue_concrete_powder": ExtResource("10_x8xip"),
+&"light_gray_concrete_powder": ExtResource("11_v451y"),
+&"lime_concrete_powder": ExtResource("15_vikej"),
+&"magenta_concrete_powder": ExtResource("19_86g7s"),
+&"orange_concrete_powder": ExtResource("7_3iipl"),
+&"pink_concrete_powder": ExtResource("18_wmnbk"),
+&"purple_concrete_powder": ExtResource("13_cxlo7"),
+&"red_concrete_powder": ExtResource("6_ervsu"),
+&"red_sand": ExtResource("4_4nx3v"),
+&"sand": ExtResource("2_a2qnr"),
+&"white_concrete_powder": ExtResource("12_5h7a8"),
+&"yellow_concrete_powder": ExtResource("8_08ilg")
+})
 
 [node name="block2" type="Node3D" parent="." unique_id=754182679]
 
 [node name="block" type="MeshInstance3D" parent="block2" unique_id=1704281250]
-material_override = ExtResource("1_nlkdp")
 mesh = SubResource("ArrayMesh_3cdce")

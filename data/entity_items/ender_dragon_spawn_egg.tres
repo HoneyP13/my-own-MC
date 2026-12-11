@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dxvejp8iu5xvd"]
 
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="1_82s4w"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="1_82s4w"]
 [ext_resource type="Texture2D" uid="uid://b5ag6ul1d16m6" path="res://assets/textures/item/ender_dragon_spawn_egg.png" id="1_dkthn"]
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_ut0cw"]
 
 [resource]
 script = ExtResource("1_82s4w")

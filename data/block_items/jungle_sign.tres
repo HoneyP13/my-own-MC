@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c2ya2nx8y7anl"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_plyp2"]
+[ext_resource type="Texture2D" uid="uid://bl5p05vknh74f" path="res://assets/textures/item/jungle_sign.png" id="2_0kre0"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_mkicd"]
+
+[resource]
+script = ExtResource("3_mkicd")
+block_id = &"jungle_sign"
+id = &"jungle_sign"
+display_name = "jungle_sign"
+icon = ExtResource("2_0kre0")
+tags = Array[String](["#signs"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

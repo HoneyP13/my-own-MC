@@ -1,7 +1,8 @@
 [gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bl10gx4dy5q3g"]
 
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_a8ch4"]
 [ext_resource type="Texture2D" uid="uid://b1qnyuda0uww1" path="res://assets/textures/item/tropical_fish_bucket.png" id="1_yp6hc"]
-[ext_resource type="Script" uid="uid://cd6ejrouoy73d" path="res://items/scripts/data/item_def.gd" id="2_a8ch4"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="2_a8ch4"]
 
 [resource]
 script = ExtResource("2_a8ch4")
