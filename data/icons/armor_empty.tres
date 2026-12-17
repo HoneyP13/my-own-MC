@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HUDIcon" format=3 uid="uid://dsfhqg02uac7s"]
+
+[ext_resource type="Texture2D" uid="uid://bqqkccdneevdl" path="res://assets/textures/gui/sprites/hud/armor_empty.png" id="1_x06kx"]
+[ext_resource type="Script" uid="uid://wca6pstcqivk" path="res://scripts/data/hud_icon.gd" id="2_2ihuf"]
+
+[resource]
+script = ExtResource("2_2ihuf")
+id = &"armor_empty"
+icon = ExtResource("1_x06kx")
+metadata/_custom_type_script = "uid://wca6pstcqivk"

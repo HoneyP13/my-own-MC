@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://db3gaida60hs6"]
+
+[ext_resource type="Texture2D" uid="uid://blp3eoa3v2en2" path="res://assets/textures/mob_effect/levitation.png" id="1_p8psi"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_nvwpg"]
+
+[resource]
+script = ExtResource("2_nvwpg")
+id = &"levitation"
+icon = ExtResource("1_p8psi")
+particle_color = Color(0.80784315, 1, 1, 1)
+beneficial = false
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

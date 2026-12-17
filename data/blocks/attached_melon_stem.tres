@@ -6,7 +6,7 @@
 script = ExtResource("1_gado8")
 id = &"attached_melon_stem"
 mesh_name = "attached_melon_stem"
-drop_id = &"attached_melon_stem"
+drop_id = &"melon_seeds"
 transparent = true
 full_cube = false
 collides = false

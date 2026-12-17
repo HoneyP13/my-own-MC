@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://ckcrkhag7ucd3"]
+
+[ext_resource type="Texture2D" uid="uid://qn6fwdqboyi5" path="res://assets/textures/mob_effect/resistance.png" id="1_os0jt"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_edccf"]
+
+[resource]
+script = ExtResource("2_edccf")
+id = &"resistance"
+icon = ExtResource("1_os0jt")
+particle_color = Color(0.5686275, 0.27450982, 0.9411765, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

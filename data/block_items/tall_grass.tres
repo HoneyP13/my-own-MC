@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dle3n2x6i76jq"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_b6sag"]
+[ext_resource type="Texture2D" uid="uid://cs8jifglckvlu" path="res://assets/textures/block/tall_grass_top.png" id="2_ulawo"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_dveu2"]
+
+[resource]
+script = ExtResource("3_dveu2")
+block_id = &"tall_grass"
+id = &"tall_grass"
+display_name = "tall_grass"
+icon = ExtResource("2_ulawo")
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

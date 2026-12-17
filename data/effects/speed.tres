@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://4ddilweb32au"]
+
+[ext_resource type="Texture2D" uid="uid://dsanxvhpsqs5q" path="res://assets/textures/mob_effect/speed.png" id="1_2oukt"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_6tl3x"]
+
+[resource]
+script = ExtResource("2_6tl3x")
+id = &"speed"
+icon = ExtResource("1_2oukt")
+particle_color = Color(0.2, 0.92156863, 1, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

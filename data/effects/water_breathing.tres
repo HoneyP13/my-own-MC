@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://c7c7lo3vrkx37"]
+
+[ext_resource type="Texture2D" uid="uid://b8llth5ri3uve" path="res://assets/textures/mob_effect/water_breathing.png" id="1_3pxxb"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_jb2pg"]
+
+[resource]
+script = ExtResource("2_jb2pg")
+id = &"water_breathing"
+icon = ExtResource("1_3pxxb")
+particle_color = Color(0.59607846, 0.85490197, 0.7529412, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

@@ -19,6 +19,7 @@ const DAY_LENGTH := 1200.0    # 20 minutes, like the game you're cloning
 const SUN_ENERGY := 1.0
 const MOON_ENERGY := 0.07
 const MORNING := 0.02         # where "skip to morning" puts the clock
+const SKY_DARKEN_NIGHT := 11.0
 
 @export var time_scale := 1.0
 ## Set true to freeze the clock (the /time command can use it).
@@ -62,8 +63,7 @@ func setup(p_env: Environment, p_sun: DirectionalLight3D = null) -> void:
 
 
 func _process(delta: float) -> void:
-	#if paused or _world.player.is_game_paused:
-		#return
+	if paused: return
 	time += delta * time_scale
 	if time >= DAY_LENGTH:
 		time -= DAY_LENGTH
@@ -132,6 +132,7 @@ func _apply(force_colours: bool) -> void:
 	sun.light_color = Color(1.0, 0.72, 0.48).lerp(Color(1.0, 0.97, 0.9), smoothstep(0.0, 0.5, h)) \
 		if h > 0.0 else Color(0.55, 0.65, 1.0)
 	sun.visible = sun.light_energy > 0.002    # no point paying for shadows while it's off
+	RenderingServer.global_shader_parameter_set(&"sky_darken", (1.0 - smoothstep(-0.15, 0.3, h)) * SKY_DARKEN_NIGHT)
 
 	# The sky gets repainted a few times a second, not every frame: changing a sky material
 	# makes the engine re-process it, and nobody can see the difference.

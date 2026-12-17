@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bi47spe0tbe42"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_rkpr6"]
+[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="2_j40r4"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_st6bg"]
+
+[resource]
+script = ExtResource("3_st6bg")
+block_id = &"prismarine_bricks"
+id = &"prismarine_bricks"
+display_name = "prismarine_bricks"

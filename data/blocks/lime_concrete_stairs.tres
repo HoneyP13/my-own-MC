@@ -15,4 +15,5 @@ waterloggable = true
 kind = &"stairs"
 full_cube = false
 climbable = true
+block_tags = Array[String](["#concrete"])
 break_sound = "dig/stone"

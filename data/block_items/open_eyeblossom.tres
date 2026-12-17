@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://r0ajba4oey6l"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_8em5p"]
+[ext_resource type="Texture2D" uid="uid://brhlbasufwe50" path="res://assets/textures/block/open_eyeblossom.png" id="2_fbupl"]
+[ext_resource type="Texture2D" uid="uid://hq1yps878336" path="res://assets/textures/block/open_eyeblossom_emissive.png" id="3_f0fmd"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="4_d0twf"]
+
+[resource]
+script = ExtResource("4_d0twf")
+block_id = &"open_eyeblossom"
+id = &"open_eyeblossom"
+display_name = "open_eyeblossom"
+icon = ExtResource("2_fbupl")
+overlay = ExtResource("3_f0fmd")
+tags = Array[String](["#small_flowers"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

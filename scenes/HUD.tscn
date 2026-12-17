@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkmwp2xjikna6" path="res://port/hud.gd" id="1_qpvh6"]
 [ext_resource type="Texture2D" uid="uid://c0440tbal0ars" path="res://assets/textures/gui/sprites/hud/crosshair.png" id="2_p625d"]
-[ext_resource type="Texture2D" uid="uid://dt1mf4rfyi6v1" path="res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__A__Button.webp" id="8_u5cq1"]
+[ext_resource type="Texture2D" uid="uid://nvjv4mi1lvoc" path="res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__A__Button.webp" id="8_u5cq1"]
 [ext_resource type="Theme" uid="uid://dsm3c4tchqr80" path="res://assets/themes/mojangles.tres" id="9_8cuoo"]
 [ext_resource type="Texture2D" uid="uid://cntqf1lyw6py7" path="res://assets/textures/gui/sprites/container/slot/helmet.png" id="9_natmc"]
 [ext_resource type="Texture2D" uid="uid://7eyu0yaa1jsr" path="res://assets/textures/gui/container/inventory.png" id="9_pn61u"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://dwislqjr2hhaj" path="res://assets/textures/gui/sprites/container/slot/leggings.png" id="11_wi42t"]
 [ext_resource type="Texture2D" uid="uid://cx4bewo5me3ad" path="res://assets/textures/gui/sprites/container/slot/boots.png" id="12_rq3sv"]
 [ext_resource type="Texture2D" uid="uid://crchhvtkguobh" path="res://assets/textures/gui/sprites/container/slot/shield.png" id="13_u5cq1"]
+[ext_resource type="Script" uid="uid://dmblnirxnlsy4" path="res://scripts/settings_menu.gd" id="15_n7bdd"]
 [ext_resource type="Texture2D" uid="uid://230ytf3r4kyp" path="res://assets/textures/gui/container/crafter.png" id="16_fuvlu"]
 [ext_resource type="Texture2D" uid="uid://dy224vnxa50hu" path="res://assets/textures/gui/container/furnace.png" id="16_rq3sv"]
 [ext_resource type="Texture2D" uid="uid://dqj6ppyqy1ux4" path="res://assets/textures/gui/sprites/hud/hotbar.png" id="16_yy3iv"]
@@ -4148,6 +4149,7 @@ offset_right = 400.0
 offset_bottom = 85.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("15_n7bdd")
 metadata/_edit_group_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="SettingsMenu" unique_id=231198400]
@@ -5452,6 +5454,7 @@ stretch_mode = 2
 
 [node name="Container" type="Panel" parent="." unique_id=151784402]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

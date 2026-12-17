@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://dddtfwrw202tp"]
 
-[ext_resource type="Material" uid="uid://clwc62mknjwug" path="res://assets/materials/silverfish_mat.tres" id="1_fs3sy"]
 [ext_resource type="Texture2D" uid="uid://bumdtov2y61iy" path="res://assets/models/silverfish_model_0.png" id="1_ws6hw"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfdqo"]
@@ -341,7 +340,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0.0625)
 
 [node name="bodyPart_2" type="MeshInstance3D" parent="bodyPart_22" unique_id=1663897770]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.0625)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_60hwg")
 
 [node name="bodyPart_02" type="Node3D" parent="bodyPart_22" unique_id=1210246780]
@@ -349,7 +347,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, -0.28125)
 
 [node name="bodyPart_0" type="MeshInstance3D" parent="bodyPart_22/bodyPart_02" unique_id=591610627]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0.21875)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_gi86d")
 
 [node name="bodyPart_12" type="Node3D" parent="bodyPart_22" unique_id=50509295]
@@ -357,7 +354,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, -0.15625)
 
 [node name="bodyPart_1" type="MeshInstance3D" parent="bodyPart_22/bodyPart_12" unique_id=823289569]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0.09375)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_aoqns")
 
 [node name="bodyLayer_22" type="Node3D" parent="bodyPart_22/bodyPart_12" unique_id=3969063]
@@ -365,7 +361,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 
 [node name="bodyLayer_2" type="MeshInstance3D" parent="bodyPart_22/bodyPart_12/bodyLayer_22" unique_id=1713158904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3125, 0.09375)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_cu1ut")
 
 [node name="bodyPart_32" type="Node3D" parent="bodyPart_22" unique_id=1725221214]
@@ -373,7 +368,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, 0.1875)
 
 [node name="bodyPart_3" type="MeshInstance3D" parent="bodyPart_22/bodyPart_32" unique_id=250141376]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, -0.25)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_dcc8c")
 
 [node name="bodyPart_42" type="Node3D" parent="bodyPart_22" unique_id=703737143]
@@ -381,7 +375,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, 0.375)
 
 [node name="bodyPart_4" type="MeshInstance3D" parent="bodyPart_22/bodyPart_42" unique_id=1677115800]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.125, -0.4375)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_o8fpc")
 
 [node name="bodyLayer_12" type="Node3D" parent="bodyPart_22/bodyPart_42" unique_id=1544964692]
@@ -389,7 +382,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.125, 0)
 
 [node name="bodyLayer_1" type="MeshInstance3D" parent="bodyPart_22/bodyPart_42/bodyLayer_12" unique_id=1170342602]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, -0.4375)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_kcjun")
 
 [node name="bodyPart_52" type="Node3D" parent="bodyPart_22" unique_id=1075618999]
@@ -397,7 +389,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0.53125)
 
 [node name="bodyPart_5" type="MeshInstance3D" parent="bodyPart_22/bodyPart_52" unique_id=1935464685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, -0.59375)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_kmmjd")
 
 [node name="bodyPart_62" type="Node3D" parent="bodyPart_22" unique_id=645982684]
@@ -405,7 +396,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1875, 0.65625)
 
 [node name="bodyPart_6" type="MeshInstance3D" parent="bodyPart_22/bodyPart_62" unique_id=677422755]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0625, -0.71875)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_7x0ty")
 
 [node name="bodyLayer_02" type="Node3D" parent="bodyPart_22" unique_id=1829933983]
@@ -413,5 +403,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
 
 [node name="bodyLayer_0" type="MeshInstance3D" parent="bodyPart_22/bodyLayer_02" unique_id=485832336]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -0.0625)
-material_override = ExtResource("1_fs3sy")
 mesh = SubResource("ArrayMesh_cqqtf")

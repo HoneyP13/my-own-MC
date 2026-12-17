@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://53iild3qorqp"]
+
+[ext_resource type="Texture2D" uid="uid://cs6m81ro1e8fj" path="res://assets/textures/mob_effect/strength.png" id="1_34ojt"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_ukugl"]
+
+[resource]
+script = ExtResource("2_ukugl")
+id = &"strength"
+icon = ExtResource("1_34ojt")
+particle_color = Color(1, 0.78039217, 0, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

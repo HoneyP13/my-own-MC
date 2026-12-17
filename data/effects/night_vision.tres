@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://d24apvxn0xbt1"]
+
+[ext_resource type="Texture2D" uid="uid://kvicf74idlh0" path="res://assets/textures/mob_effect/night_vision.png" id="1_48jcd"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_shevr"]
+
+[resource]
+script = ExtResource("2_shevr")
+id = &"night_vision"
+icon = ExtResource("1_48jcd")
+particle_color = Color(0.7607843, 1, 0.4, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

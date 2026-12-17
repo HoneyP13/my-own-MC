@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("3_3f1mo")
-block_id = &"redstone"
+block_id = &"redstone_wire"
 id = &"redstone"
 display_name = "redstone"
 icon = ExtResource("2_upt5y")

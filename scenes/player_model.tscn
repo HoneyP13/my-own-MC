@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://d3qmtn3smcvyn" path="res://scripts/player.gd" id="1_cggpe"]
 [ext_resource type="Material" uid="uid://bsy7nw54y5wwo" path="res://assets/models/material_0.tres" id="1_fr7j6"]
 [ext_resource type="Script" uid="uid://dol2th3jux7nx" path="res://scripts/inventory.gd" id="2_73kw6"]
+[ext_resource type="Material" uid="uid://cj2l4h0lmrns1" path="res://assets/materials/wide_player_mat.tres" id="3_aw2h2"]
+[ext_resource type="FontFile" uid="uid://dyldf58p43j5a" path="res://assets/fonts/MinecraftRegular-Bmg3.otf" id="5_hdi6l"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_e2xjw"]
 _surfaces = [{
@@ -388,53 +390,13 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_1l56w")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fr7j6"]
-radius = 0.25
-height = 1.8
+[sub_resource type="BoxShape3D" id="BoxShape3D_d8m6y"]
+size = Vector3(0.6, 2, 0.6)
 
 [node name="player" type="CharacterBody3D" unique_id=408094235]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
 script = ExtResource("1_cggpe")
 username = &"hello"
-can_move = null
-has_gravity = null
-can_jump = null
-can_sprint = null
-can_freefly = null
-look_speed = null
-joy_look_speed = null
-base_speed = null
-jump_velocity = null
-sprint_speed = null
-freefly_speed = null
-crouch_speed = null
-swim_speed = null
-boat_speed = null
-input_left = null
-input_right = null
-input_forward = null
-input_back = null
-input_jump = null
-input_sprint = null
-input_crouch = null
-input_hit = null
-input_use = null
-input_open_inventory = null
-input_drop_item = null
-input_debug_menu = null
-input_open_chat = null
-input_open_command = null
-input_scroll_up = null
-input_scroll_down = null
-input_select = null
-input_hide_ui = null
-input_go_back = null
-input_accept = null
-input_settings = null
-input_look_left = null
-input_look_right = null
-input_look_up = null
-input_look_down = null
-reach = null
 
 [node name="player_model" type="Node3D" parent="." unique_id=1756990693]
 
@@ -449,10 +411,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 [node name="Head" type="MeshInstance3D" parent="player_model/Waist/Head2" unique_id=505517367]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 mesh = SubResource("ArrayMesh_otdb6")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Hat Layer" type="MeshInstance3D" parent="player_model/Waist/Head2" unique_id=1416458132]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 mesh = SubResource("ArrayMesh_jvvkg")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Body2" type="Node3D" parent="player_model/Waist" unique_id=1086610131]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
@@ -460,10 +424,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
 [node name="Body" type="MeshInstance3D" parent="player_model/Waist/Body2" unique_id=857681719]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 mesh = SubResource("ArrayMesh_wp4ig")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Body Layer" type="MeshInstance3D" parent="player_model/Waist/Body2" unique_id=1541450043]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 0)
 mesh = SubResource("ArrayMesh_cymhb")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Right Arm2" type="Node3D" parent="player_model/Waist" unique_id=897636275]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, 0.625, 0)
@@ -471,10 +437,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, 0.625, 0)
 [node name="Right Arm" type="MeshInstance3D" parent="player_model/Waist/Right Arm2" unique_id=1368105693]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, -1.375, 0)
 mesh = SubResource("ArrayMesh_o7blj")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Right Arm Layer" type="MeshInstance3D" parent="player_model/Waist/Right Arm2" unique_id=1380903688]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, -1.375, 0)
 mesh = SubResource("ArrayMesh_amsai")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Left Arm2" type="Node3D" parent="player_model/Waist" unique_id=2105068549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, 0.625, 0)
@@ -482,10 +450,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, 0.625, 0)
 [node name="Left Arm" type="MeshInstance3D" parent="player_model/Waist/Left Arm2" unique_id=659713666]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, -1.375, 0)
 mesh = SubResource("ArrayMesh_0mvtv")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Left Arm Layer" type="MeshInstance3D" parent="player_model/Waist/Left Arm2" unique_id=1870292000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, -1.375, 0)
 mesh = SubResource("ArrayMesh_qite6")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Right Leg2" type="Node3D" parent="player_model" unique_id=600741363]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11875, 0.75, 0)
@@ -493,10 +463,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11875, 0.75, 0)
 [node name="Right Leg" type="MeshInstance3D" parent="player_model/Right Leg2" unique_id=1497923722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11875, -0.75, 0)
 mesh = SubResource("ArrayMesh_3o02o")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Right Leg Layer" type="MeshInstance3D" parent="player_model/Right Leg2" unique_id=927995837]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11875, -0.75, 0)
 mesh = SubResource("ArrayMesh_aleg2")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Left Leg2" type="Node3D" parent="player_model" unique_id=832906922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11875, 0.75, 0)
@@ -504,17 +476,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11875, 0.75, 0)
 [node name="Left Leg" type="MeshInstance3D" parent="player_model/Left Leg2" unique_id=582923319]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11875, -0.75, 0)
 mesh = SubResource("ArrayMesh_4yd40")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Left Leg Layer" type="MeshInstance3D" parent="player_model/Left Leg2" unique_id=563659568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11875, -0.75, 0)
 mesh = SubResource("ArrayMesh_2b14u")
+surface_material_override/0 = ExtResource("3_aw2h2")
 
 [node name="Collider" type="CollisionShape3D" parent="." unique_id=1287607218]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
-shape = SubResource("CapsuleShape3D_fr7j6")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 1.0025002, 0)
+shape = SubResource("BoxShape3D_d8m6y")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
 
 [node name="Inventory" type="Node" parent="." unique_id=1942807524]
 script = ExtResource("2_73kw6")
+
+[node name="NameTag" type="Label3D" parent="." unique_id=1624223859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1111112, 0)
+visible = false
+transparency = 0.5
+visibility_range_end = 50.0
+billboard = 1
+double_sided = false
+alpha_scissor_threshold = 0.05
+texture_filter = 2
+modulate = Color(0.91764706, 0.92941177, 0.92941177, 1)
+text = "Player"
+font = ExtResource("5_hdi6l")
+font_size = 30
+outline_size = 0
 
 [connection signal="current_gamemode_changed" from="." to="." method="_on_current_gamemode_changed"]
 [connection signal="is_dead_changed" from="." to="." method="_on_is_dead_changed"]

@@ -6,10 +6,15 @@
 script = ExtResource("1_k7cps")
 id = &"farmland"
 mesh_name = "farmland"
-drop_id = &"farmland"
+drop_id = &"dirt"
+hardness = 0.6
+tool_kind = &"shovel"
+blast_resistance = 0.6
 transparent = true
 full_cube = false
 step_sound = "step/gravel"
 place_sound = "dig/gravel"
 hit_sound = "dig/gravel"
 break_sound = "dig/gravel"
+use_sound = "item/hoe/till"
+block_tags = Array[String](["#mineable/shovel"])

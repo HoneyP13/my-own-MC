@@ -47,4 +47,5 @@ void fragment() {
 	ALBEDO = c.rgb * tint;
 	ALPHA = c.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	ALBEDO *= COLOR.rgb; // TEST
 }

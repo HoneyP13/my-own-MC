@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="GlintMaterialSet" format=3 uid="uid://cf80plaef5x8u"]
+
+[ext_resource type="Script" uid="uid://da82j4mioh36y" path="res://scripts/data/glint_material_set.gd" id="1_wyvwp"]
+
+[resource]
+script = ExtResource("1_wyvwp")
+metadata/_custom_type_script = "uid://da82j4mioh36y"

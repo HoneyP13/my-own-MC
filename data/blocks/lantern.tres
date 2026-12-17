@@ -9,4 +9,6 @@ mesh_name = "lantern"
 drop_id = &"lantern"
 transparent = true
 full_cube = false
-break_sound = "dig/stone"
+block_tags = Array[String](["#lanterns"])
+place_sound = "block/lantern/sound"
+break_sound = "block/lantern/break"

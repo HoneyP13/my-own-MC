@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://cfk8at6l6sl66"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_egb0q"]
+[ext_resource type="Texture2D" uid="uid://5adbp372nltp" path="res://assets/textures/item/lingering_potion.png" id="2_egb0q"]
+[ext_resource type="Texture2D" uid="uid://dg8qgajpflk3h" path="res://assets/textures/item/potion_overlay.png" id="3_vtdoh"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="4_ocist"]
+
+[resource]
+script = ExtResource("4_ocist")
+id = &"lingering_potion"
+display_name = "lingering_potion"
+icon = ExtResource("2_egb0q")
+overlay = ExtResource("3_vtdoh")
+max_stack = 1

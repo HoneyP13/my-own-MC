@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dengyc16sggsh"]
+
+[ext_resource type="Texture2D" uid="uid://c5kk23px0q1r3" path="res://assets/textures/mob_effect/darkness.png" id="1_xj720"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_0sllj"]
+
+[resource]
+script = ExtResource("2_0sllj")
+id = &"darkness"
+icon = ExtResource("1_xj720")
+particle_color = Color(0.16078432, 0.15294118, 0.12941177, 1)
+beneficial = false
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

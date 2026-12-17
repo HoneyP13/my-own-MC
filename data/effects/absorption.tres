@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dasycg1jjhgae"]
+
+[ext_resource type="Texture2D" uid="uid://q66j20ifk2wo" path="res://assets/textures/mob_effect/absorption.png" id="1_727n7"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_727n7"]
+
+[resource]
+script = ExtResource("2_727n7")
+id = &"absorption"
+icon = ExtResource("1_727n7")
+particle_color = Color(0.14509805, 0.32156864, 0.64705884, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

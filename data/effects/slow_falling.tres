@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dtayqti1qsqdi"]
+
+[ext_resource type="Texture2D" uid="uid://dv0n4qrwmi27u" path="res://assets/textures/mob_effect/slow_falling.png" id="1_ai2ns"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_0l5lp"]
+
+[resource]
+script = ExtResource("2_0l5lp")
+id = &"slow_falling"
+icon = ExtResource("1_ai2ns")
+particle_color = Color(0.9529412, 0.8117647, 0.7254902, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

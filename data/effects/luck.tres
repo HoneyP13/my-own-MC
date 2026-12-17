@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://cxi4f0rrf5nnl"]
+
+[ext_resource type="Texture2D" uid="uid://de17a5pxqvro3" path="res://assets/textures/mob_effect/luck.png" id="1_yix4k"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_bgph3"]
+
+[resource]
+script = ExtResource("2_bgph3")
+id = &"luck"
+icon = ExtResource("1_yix4k")
+particle_color = Color(0.34901962, 0.75686276, 0.023529412, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://7shuxf0r2joh" path="res://assets/textures/entity/chicken/chicken_temperate.png" id="2_qm1a5"]
 [ext_resource type="Texture2D" uid="uid://chwy3ki5kjpwu" path="res://assets/textures/entity/chicken/chicken_cold.png" id="3_tse2j"]
 [ext_resource type="Texture2D" uid="uid://baqdofl5mr8v8" path="res://assets/textures/entity/chicken/chicken_warm.png" id="4_vr1sk"]
+[ext_resource type="Material" uid="uid://p7od85cua5mb" path="res://assets/materials/empty_mat.tres" id="6_tse2j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gfr37"]
 resource_name = "material_0"
@@ -285,17 +286,23 @@ mob_id = &"chicken"
 max_health = 5
 walking_speed = 2.0
 running_speed = 2.0
+drop_id_1 = &"chicken"
+drop_chance_1 = 1.0
+drop_id_2 = &"feather"
+drop_chance_2 = 0.5
 model_node = NodePath("chicken_model")
 head_pivot = NodePath("chicken_model/head2")
 FL_pivot = NodePath("chicken_model/leg12")
 FR_pivot = NodePath("chicken_model/leg02")
 hit_box = NodePath("hitbox")
 eye_level = NodePath("eyelvl")
+sfx_id = &"chicken"
 variants = Dictionary[StringName, Texture2D]({
 &"cold": ExtResource("3_tse2j"),
 &"temperate": ExtResource("2_qm1a5"),
 &"warm": ExtResource("4_vr1sk")
 })
+variant = &"temperate"
 
 [node name="chicken_model" type="Node3D" parent="." unique_id=1990482637]
 
@@ -305,6 +312,7 @@ transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0.5, 0)
 [node name="body" type="MeshInstance3D" parent="chicken_model/body2" unique_id=695459115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("ArrayMesh_s3sln")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="head2" type="Node3D" parent="chicken_model" unique_id=834210970]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5625, -0.25)
@@ -312,18 +320,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5625, -0.25)
 [node name="head" type="MeshInstance3D" parent="chicken_model/head2" unique_id=172149234]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5625, 0.25)
 mesh = SubResource("ArrayMesh_vycan")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="comb2" type="Node3D" parent="chicken_model/head2" unique_id=24165678]
 
 [node name="comb" type="MeshInstance3D" parent="chicken_model/head2/comb2" unique_id=1144218785]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5625, 0.25)
 mesh = SubResource("ArrayMesh_hxoy6")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="beak2" type="Node3D" parent="chicken_model/head2" unique_id=1255150206]
 
 [node name="beak" type="MeshInstance3D" parent="chicken_model/head2/beak2" unique_id=1679505129]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5625, 0.25)
 mesh = SubResource("ArrayMesh_im6av")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="leg02" type="Node3D" parent="chicken_model" unique_id=287796265]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.3125, 0.0625)
@@ -331,6 +342,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 0.3125, 0.0625)
 [node name="leg0" type="MeshInstance3D" parent="chicken_model/leg02" unique_id=469552390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -0.3125, -0.0625)
 mesh = SubResource("ArrayMesh_6augr")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="leg12" type="Node3D" parent="chicken_model" unique_id=705440012]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0625, 0.3125, 0.0625)
@@ -338,6 +350,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0625, 0.3125, 0.0625)
 [node name="leg1" type="MeshInstance3D" parent="chicken_model/leg12" unique_id=560015676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0625, -0.3125, -0.0625)
 mesh = SubResource("ArrayMesh_6ia5k")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="wing02" type="Node3D" parent="chicken_model" unique_id=1041581357]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.6875, 0)
@@ -345,6 +358,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 0.6875, 0)
 [node name="wing0" type="MeshInstance3D" parent="chicken_model/wing02" unique_id=152123651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -0.6875, 0)
 mesh = SubResource("ArrayMesh_pjrek")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="wing12" type="Node3D" parent="chicken_model" unique_id=1609126754]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.6875, 0)
@@ -352,6 +366,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, 0.6875, 0)
 [node name="wing1" type="MeshInstance3D" parent="chicken_model/wing12" unique_id=56684524]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, -0.6875, 0)
 mesh = SubResource("ArrayMesh_ausjq")
+surface_material_override/0 = ExtResource("6_tse2j")
 
 [node name="hitbox" type="CollisionShape3D" parent="." unique_id=355847170]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4901161e-08, 0.4500001, 1.4901161e-08)

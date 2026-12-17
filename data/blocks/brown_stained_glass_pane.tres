@@ -16,4 +16,4 @@ waterloggable = true
 needs_silk_touch = true
 kind = &"pane"
 full_cube = false
-break_sound = "dig/stone"
+break_sound = "random/glass"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HUDIcon" format=3 uid="uid://d7qp6tmm13cl"]
+
+[ext_resource type="Texture2D" uid="uid://dv80hqv8ldi0k" path="res://assets/textures/gui/sprites/hud/heart/vehicle_container.png" id="1_wd4wn"]
+[ext_resource type="Script" uid="uid://wca6pstcqivk" path="res://scripts/data/hud_icon.gd" id="2_bs50r"]
+
+[resource]
+script = ExtResource("2_bs50r")
+id = &"vehicle_container"
+icon = ExtResource("1_wd4wn")
+metadata/_custom_type_script = "uid://wca6pstcqivk"

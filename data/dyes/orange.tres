@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DyeType" format=3 uid="uid://c4kg8gtio0scy"]
+
+[ext_resource type="Script" uid="uid://bbktlgdt4k70m" path="res://scripts/data/dye_type.gd" id="1_cwx33"]
+
+[resource]
+script = ExtResource("1_cwx33")
+id = &"orange"
+display_name = "Orange"
+color = Color(0.9411765, 0.4627451, 0.07450981, 1)
+sheep_tint = Color(0.7294118, 0.3764706, 0.08235294, 1)
+dye_tint = Color(0.9764706, 0.5019608, 0.11372549, 1)
+metadata/_custom_type_script = "uid://bbktlgdt4k70m"

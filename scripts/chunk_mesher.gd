@@ -42,6 +42,7 @@ class Builder:
 	var uv2 := PackedVector2Array()
 	var c0 := PackedFloat32Array()
 	var c1 := PackedFloat32Array()
+	var col := PackedColorArray()
 	var idx := PackedInt32Array()
 
 
@@ -74,6 +75,20 @@ static func _dir_of(v: Vector3) -> int:
 	return 5
 
 
+## The vertex colour for a face of the cell at padded index `p` looking in world direction `d` (0..5), or for the
+## cell itself when d < 0. A face is lit by the cell in FRONT of it; the cell's own light is also counted so
+## blocks that are not full cubes (torches, flowers, slabs) still get lit.
+##   r = sky light / 15     g = block light / 15     b = 0 ("this is a chunk mesh": items and meshes without
+##   vertex colours are white, so shaders can tell them apart)
+## The shader turns this into brightness, which is what lets day and night change without re-meshing.
+static func _face_light(lsnap: PackedByteArray, p: int, d: int) -> Color:
+	var a := lsnap[p]
+	var b := lsnap[p + _NOFF[d]] if d >= 0 else a
+	var sky := maxi(a >> 4, b >> 4)
+	var blk := maxi(a & 15, b & 15)
+	return Color(sky / 15.0, blk / 15.0, 0.0, 1.0)
+
+
 ## Gather section `si` of `chunk` plus its border. The four neighbouring chunks may be null (treated as
 ## air). Cheap: it copies whole rows instead of reading cells one at a time.
 static func snapshot(chunk: ChunkData, si: int, neg_x: ChunkData, pos_x: ChunkData, neg_z: ChunkData, pos_z: ChunkData) -> PackedInt32Array:
@@ -97,8 +112,31 @@ static func snapshot(chunk: ChunkData, si: int, neg_x: ChunkData, pos_x: ChunkDa
 	return out
 
 
+## Same as snapshot(), but for the light bytes (high nibble = sky, low nibble = block). Same 18x18x18 layout,
+## so the light of the cell at snap index p is at lsnap[p].
+static func snapshot_light(chunk: ChunkData, si: int, neg_x: ChunkData, pos_x: ChunkData, neg_z: ChunkData, pos_z: ChunkData) -> PackedByteArray:
+	var out := PackedByteArray()
+	var base_y := ChunkData.MIN_Y + si * S
+	for yo in range(-1, S + 1):
+		var y := base_y + yo
+		for zo in range(-1, S + 1):
+			if zo >= 0 and zo < S:
+				out.append(neg_x.get_light(15, y, zo) if neg_x != null else 0)
+				out.append_array(chunk.get_light_row(y, zo))
+				out.append(pos_x.get_light(0, y, zo) if pos_x != null else 0)
+			else:
+				out.append(0)
+				var nb := neg_z if zo < 0 else pos_z
+				if nb != null:
+					out.append_array(nb.get_light_row(y, 15 if zo < 0 else 0))
+				else:
+					out.append_array(ChunkData.ZERO_LIGHT_ROW)
+				out.append(0)
+	return out
+
+
 ## `origin` is the world position of the section's lowest corner cell.
-static func build_section(snap: PackedInt32Array, origin: Vector3i, models: BlockModels) -> Result:
+static func build_section(snap: PackedInt32Array, lsnap: PackedByteArray, origin: Vector3i, models: BlockModels) -> Result:
 	_tables()
 	var res := Result.new()
 	var builders := {}   # Material -> Builder
@@ -117,9 +155,9 @@ static func build_section(snap: PackedInt32Array, origin: Vector3i, models: Bloc
 				if rid != 0:
 					var model := models.model_for(cell)
 					if model != null:
-						_emit_block(snap, p, x, y, z, cell, rid, model, models, builders, origin, res)
+						_emit_block(snap, lsnap, p, x, y, z, cell, rid, model, models, builders, origin, res)
 				if Cell.has_fluid(cell):
-					_emit_fluid(snap, p, x, y, z, cell, models, builders, origin, occ)
+					_emit_fluid(snap, lsnap, p, x, y, z, cell, models, builders, origin, occ)
 	for mat: Material in builders:
 		var b: Builder = builders[mat]
 		if b.idx.is_empty():
@@ -132,13 +170,14 @@ static func build_section(snap: PackedInt32Array, origin: Vector3i, models: Bloc
 		arrays[Mesh.ARRAY_TEX_UV2] = b.uv2
 		arrays[Mesh.ARRAY_CUSTOM0] = b.c0
 		arrays[Mesh.ARRAY_CUSTOM1] = b.c1
+		arrays[Mesh.ARRAY_COLOR] = b.col
 		arrays[Mesh.ARRAY_INDEX] = b.idx
 		res.surfaces.append({"material": mat, "arrays": arrays, "flags": CUSTOM_FLAGS})
 		res.triangles += b.idx.size() / 3
 	return res
 
 
-static func _emit_block(snap: PackedInt32Array, p: int, x: int, y: int, z: int, cell: int, rid: int, model: BlockModels.Model,
+static func _emit_block(snap: PackedInt32Array, lsnap: PackedByteArray, p: int, x: int, y: int, z: int, cell: int, rid: int, model: BlockModels.Model,
 		models: BlockModels, builders: Dictionary, origin: Vector3i, res: Result) -> void:
 	var o := Cell.orientation(cell)
 	var occ := models.occludes
@@ -175,6 +214,7 @@ static func _emit_block(snap: PackedInt32Array, p: int, x: int, y: int, z: int, 
 			var cd := s.cull[t]
 			if want_vis and cd < BlockModels.NEVER and (vis_hidden >> rot[cd]) & 1 == 1:
 				continue
+			var br := _face_light(lsnap, p, rot[cd] if cd < BlockModels.NEVER else -1)
 			for k in 3:
 				var vi := s.idx[t * 3 + k]
 				var ni := remap[vi]
@@ -187,6 +227,7 @@ static func _emit_block(snap: PackedInt32Array, p: int, x: int, y: int, z: int, 
 					b.nrm.append(basis * ln)
 					b.uv.append(s.uv[vi])
 					b.uv2.append(cell_xz)
+					b.col.append(br)
 					b.c0.append(lv.x); b.c0.append(lv.y); b.c0.append(lv.z); b.c0.append(1.0)
 					b.c1.append(ln.x); b.c1.append(ln.y); b.c1.append(ln.z); b.c1.append(0.0)
 				b.idx.append(ni)
@@ -233,7 +274,7 @@ static func _face_corners(d: int, lo: Vector3, hi: Vector3) -> Array[Vector3]:
 
 # --- Fluids -----------------------------------------------------------------------------------------------------
 
-static func _emit_fluid(snap: PackedInt32Array, p: int, x: int, y: int, z: int, cell: int, models: BlockModels,
+static func _emit_fluid(snap: PackedInt32Array, lsnap: PackedByteArray, p: int, x: int, y: int, z: int, cell: int, models: BlockModels,
 		builders: Dictionary, origin: Vector3i, occ: PackedByteArray) -> void:
 	var kind: StringName = &"lava" if Cell.fluid_is_lava(cell) else &"water"
 	var mat: Material = models.fluid_materials.get(kind)
@@ -262,10 +303,10 @@ static func _emit_fluid(snap: PackedInt32Array, p: int, x: int, y: int, z: int, 
 			continue
 		var dir := Vector3(BlockModels.DIRS[d])
 		var q := _face_corners(d, lo, hi)
-		_add_quad(b, q, dir, cell_xz)
+		_add_quad(b, q, dir, cell_xz, _face_light(lsnap, p, d))
 
 
-static func _add_quad(b: Builder, q: Array[Vector3], n: Vector3, cell_xz: Vector2) -> void:
+static func _add_quad(b: Builder, q: Array[Vector3], n: Vector3, cell_xz: Vector2, br: Color) -> void:
 	# Godot front faces are clockwise seen from outside; flip the loop if this one came out the other way.
 	if (q[1] - q[0]).cross(q[2] - q[0]).dot(n) > 0.0:
 		q = [q[0], q[3], q[2], q[1]]
@@ -275,6 +316,7 @@ static func _add_quad(b: Builder, q: Array[Vector3], n: Vector3, cell_xz: Vector
 		b.nrm.append(n)
 		b.uv.append(Vector2.ZERO)
 		b.uv2.append(cell_xz)
+		b.col.append(br)
 		b.c0.append(0.0); b.c0.append(0.0); b.c0.append(0.0); b.c0.append(1.0)
 		b.c1.append(n.x); b.c1.append(n.y); b.c1.append(n.z); b.c1.append(0.0)
 	b.idx.append(base); b.idx.append(base + 1); b.idx.append(base + 2)

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dwa1kui3u5wgc"]
+
+[ext_resource type="Texture2D" uid="uid://m4nwvvew0a24" path="res://assets/textures/mob_effect/saturation.png" id="1_fqheb"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_56riw"]
+
+[resource]
+script = ExtResource("2_56riw")
+id = &"saturation"
+icon = ExtResource("1_fqheb")
+particle_color = Color(0.972549, 0.14117648, 0.13725491, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

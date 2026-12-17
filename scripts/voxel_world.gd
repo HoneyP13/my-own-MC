@@ -58,6 +58,7 @@ class Job extends RefCounted:
 	var cd: ChunkData
 	var origin: Vector3i
 	var snap: PackedInt32Array
+	var lsnap: PackedByteArray
 	var models: BlockModels
 	var task_id := -1
 	var result: ChunkMesher.Result
@@ -71,6 +72,8 @@ func setup(p_gen: TerrainGenerator, p_models: BlockModels, p_runtime_blocks: Arr
 	models = p_models
 	runtime_blocks = p_runtime_blocks
 	runtime_of = p_runtime_of
+	light_engine = LightEngine.new()
+	light_engine.setup(self, runtime_blocks)
 	gen_ids = {}
 	for rid in range(1, runtime_blocks.size()):
 		var def: BlockDef = runtime_blocks[rid]
@@ -136,8 +139,11 @@ func set_cell(cell: Vector3i, value: int, player_edit := true) -> bool:
 		return false
 	var lx := posmod(cell.x, SIZE)
 	var lz := posmod(cell.z, SIZE)
+	var old := cd.get_cell(lx, cell.y, lz)
 	if not cd.set_cell(lx, cell.y, lz, value, player_edit):
 		return false
+	if light_engine != null:
+		light_engine.on_cell_changed(cell, old, value)
 	_pending[ck] = true
 	# On a chunk edge the neighbouring chunk's faces next to this cell change too.
 	if lx == 0: _touch(ck + Vector2i(-1, 0), cell.y)
@@ -253,6 +259,7 @@ func load_chunk(chunk: Vector2i) -> void:
 		gen.fill_chunk(cd, gen_ids)
 	loaded[chunk] = cd   # before the signal, so anything reacting to it sees the chunk as loaded
 	_pending[chunk] = true
+	light_engine.light_chunk(chunk)
 	# The four neighbours drew their border faces assuming nothing was here; now something may be.
 	for off in _SIDES:
 		var n: ChunkData = loaded.get(chunk + off)
@@ -368,7 +375,9 @@ func _start_job(ck: Vector2i, si: int) -> bool:
 	job.origin = Vector3i(ck.x * SIZE, ChunkData.MIN_Y + si * ChunkData.SECTION_HEIGHT, ck.y * SIZE)
 	job.models = models
 	job.snap = ChunkMesher.snapshot(cd, si, loaded.get(ck + Vector2i(-1, 0)), loaded.get(ck + Vector2i(1, 0)),
-			loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
+		loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
+	job.lsnap = ChunkMesher.snapshot_light(cd, si, loaded.get(ck + Vector2i(-1, 0)), loaded.get(ck + Vector2i(1, 0)),
+		loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
 	job.task_id = WorkerThreadPool.add_task(_build_job.bind(job), false, "Mesh section")
 	_jobs[key] = job
 	_busy[ck] = int(_busy.get(ck, 0)) + 1
@@ -377,7 +386,7 @@ func _start_job(ck: Vector2i, si: int) -> bool:
 
 ## Runs on a worker thread. Touches nothing but the job.
 func _build_job(job: Job) -> void:
-	job.result = ChunkMesher.build_section(job.snap, job.origin, job.models)
+	job.result = ChunkMesher.build_section(job.snap, job.lsnap, job.origin, job.models)
 
 
 ## Picks up sections the workers have finished and turns them into meshes. Only a few ms per frame.
@@ -452,7 +461,9 @@ func _mesh_section(ck: Vector2i, si: int) -> void:
 	var origin := Vector3i(ck.x * SIZE, ChunkData.MIN_Y + si * ChunkData.SECTION_HEIGHT, ck.y * SIZE)
 	var snap := ChunkMesher.snapshot(cd, si, loaded.get(ck + Vector2i(-1, 0)), loaded.get(ck + Vector2i(1, 0)),
 			loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
-	var res := ChunkMesher.build_section(snap, origin, models)
+	var lsnap = ChunkMesher.snapshot_light(cd, si, loaded.get(ck + Vector2i(-1, 0)), loaded.get(ck + Vector2i(1, 0)),
+		loaded.get(ck + Vector2i(0, -1)), loaded.get(ck + Vector2i(0, 1)))
+	var res := ChunkMesher.build_section(snap, lsnap, origin, models)
 	stats["sections_meshed"] += 1
 	stats["triangles"] += res.triangles
 	var view: SectionView = _views.get(key)
@@ -485,6 +496,40 @@ func _free_view(key: Vector3i) -> void:
 
 func view_count() -> int:
 	return _views.size()
+
+# --- Lighting -----------------------------------------------------------------------------------------------
+
+
+var light_engine: LightEngine
+
+func get_light(cell: Vector3i) -> int:
+	var cd: ChunkData = loaded.get(chunk_of_xz(cell.x, cell.z))
+	if cd == null:
+		return 0
+	return cd.get_light(posmod(cell.x, SIZE), cell.y, posmod(cell.z, SIZE))
+
+func set_light(cell: Vector3i, value: int) -> void:
+	var ck := chunk_of_xz(cell.x, cell.z)
+	var cd: ChunkData = loaded.get(ck)
+	if cd == null:
+		return
+	var lx := posmod(cell.x, SIZE)
+	var lz := posmod(cell.z, SIZE)
+	if not cd.set_light(lx, cell.y, lz, value):
+		return
+	# faces next to this cell will sample its light, so its section and the touching ones must re-mesh
+	var yy := cell.y - ChunkData.MIN_Y
+	var si := yy >> 4
+	cd.dirty_mask |= 1 << si
+	if yy & 15 == 0 and si > 0:
+		cd.dirty_mask |= 1 << (si - 1)
+	elif yy & 15 == 15 and si < ChunkData.SECTION_COUNT - 1:
+		cd.dirty_mask |= 1 << (si + 1)
+	_pending[ck] = true
+	if lx == 0: _touch(ck + Vector2i(-1, 0), cell.y)
+	elif lx == SIZE - 1: _touch(ck + Vector2i(1, 0), cell.y)
+	if lz == 0: _touch(ck + Vector2i(0, -1), cell.y)
+	elif lz == SIZE - 1: _touch(ck + Vector2i(0, 1), cell.y)
 
 
 # --- Saving -----------------------------------------------------------------------------------------------

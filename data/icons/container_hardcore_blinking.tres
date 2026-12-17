@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HUDIcon" format=3 uid="uid://n5bvj0qh7lxn"]
+
+[ext_resource type="Texture2D" uid="uid://dx1vaj33inf7l" path="res://assets/textures/gui/sprites/hud/heart/container_hardcore_blinking.png" id="1_u0odp"]
+[ext_resource type="Script" uid="uid://wca6pstcqivk" path="res://scripts/data/hud_icon.gd" id="2_kiqny"]
+
+[resource]
+script = ExtResource("2_kiqny")
+id = &"container_hardcore_blinking"
+icon = ExtResource("1_u0odp")
+metadata/_custom_type_script = "uid://wca6pstcqivk"

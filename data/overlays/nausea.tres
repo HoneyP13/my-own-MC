@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScreenOverlay" format=3 uid="uid://cy1bmajsslv6x"]
+
+[ext_resource type="Script" uid="uid://dcphgdksj1ihi" path="res://scripts/data/screen_overlay.gd" id="1_8s1s4"]
+[ext_resource type="Texture2D" uid="uid://duw3rxlh2ueaj" path="res://assets/textures/misc/nausea.png" id="2_56vdy"]
+
+[resource]
+script = ExtResource("1_8s1s4")
+id = &"nausea"
+texture = ExtResource("2_56vdy")
+metadata/_custom_type_script = "uid://dcphgdksj1ihi"

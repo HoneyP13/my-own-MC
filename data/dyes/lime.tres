@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DyeType" format=3 uid="uid://dr7o1wks3d36w"]
+
+[ext_resource type="Script" uid="uid://bbktlgdt4k70m" path="res://scripts/data/dye_type.gd" id="1_drib5"]
+
+[resource]
+script = ExtResource("1_drib5")
+id = &"lime"
+display_name = "Lime"
+color = Color(0.4392157, 0.7254902, 0.09803922, 1)
+sheep_tint = Color(0.3764706, 0.58431375, 0.09019608, 1)
+dye_tint = Color(0.5019608, 0.78039217, 0.12156863, 1)
+metadata/_custom_type_script = "uid://bbktlgdt4k70m"

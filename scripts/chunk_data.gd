@@ -35,12 +35,32 @@ var modified := false
 
 var _counts := PackedInt32Array()   # non-air cells per section, so empty sections can be freed
 
+var light := PackedByteArray()   # high nibble = sky, low nibble = block
+
+
+func get_light(x: int, y: int, z: int) -> int:
+	var yy := y - MIN_Y
+	if yy < 0 or yy >= HEIGHT:
+		return 0
+	return light[(yy << 8) | (z << 4) | x]
+
+## Returns true if the value changed.
+func set_light(x: int, y: int, z: int, v: int) -> bool:
+	var yy := y - MIN_Y
+	if yy < 0 or yy >= HEIGHT:
+		return false
+	var i := (yy << 8) | (z << 4) | x
+	if light[i] == v:
+		return false
+	light[i] = v
+	return true
 
 func _init(p_pos := Vector2i.ZERO) -> void:
 	pos = p_pos
 	for i in SECTION_COUNT:
 		sections.append(PackedInt32Array())
 	_counts.resize(SECTION_COUNT)
+	light.resize(HEIGHT * SIZE * SIZE)   # one byte per cell of the whole column, zero-filled
 
 
 static func index_in_section(x: int, y_in_section: int, z: int) -> int:
@@ -60,6 +80,20 @@ func get_cell(x: int, y: int, z: int) -> int:
 
 ## Shared all-air row. Read-only: never modify it.
 static var ZERO_ROW := _make_zero_row()
+
+static var ZERO_LIGHT_ROW := _make_zero_light_row()
+
+static func _make_zero_light_row() -> PackedByteArray:
+	var a := PackedByteArray()
+	a.resize(SIZE)
+	return a
+
+func get_light_row(y: int, z: int) -> PackedByteArray:
+	var yy := y - MIN_Y
+	if yy < 0 or yy >= HEIGHT:
+		return ZERO_LIGHT_ROW
+	var i := (yy << 8) | (z << 4)
+	return light.slice(i, i + 16)
 
 
 static func _make_zero_row() -> PackedInt32Array:

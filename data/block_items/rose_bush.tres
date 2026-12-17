@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://dk1aacfebu0m"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_4doxs"]
+[ext_resource type="Texture2D" uid="uid://uj4fgnq5rvnm" path="res://assets/textures/block/rose_bush_top.png" id="2_uy7t4"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_uvk0u"]
+
+[resource]
+script = ExtResource("3_uvk0u")
+block_id = &"rose_bush"
+id = &"rose_bush"
+display_name = "rose_bush"
+icon = ExtResource("2_uy7t4")
+tags = Array[String](["#flowers"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

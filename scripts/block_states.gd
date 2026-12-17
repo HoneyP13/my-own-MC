@@ -343,24 +343,36 @@ func interact(cell: Vector3i, player: Player) -> bool:
 	match BlockRules.kind_for(block):
 		&"door":
 			if block.id == &"iron_door": return false    # redstone only
-			_toggle_open(cell)
+			var now := _toggle_open(cell)
+			_play_open_sound(cell, block, now)
 			return true
 		&"trapdoor", &"fence_gate":
 			if String(block.id).begins_with("iron_"): return false
-			_toggle_cell_open(cell, block, player)
+			var now := _toggle_cell_open(cell, block, player)
+			_play_open_sound(cell, block, now)
 			return true
 	return false
 
 
-func _toggle_open(cell: Vector3i) -> void:
+func _play_open_sound(cell: Vector3i, block: BlockDef, opened: bool) -> void:
+	var group := "wooden_door"
+	match BlockRules.kind_for(block):
+		&"trapdoor": group = "wooden_trapdoor"
+		&"fence_gate": group = "fence_gate"
+	Sfx.play_at("block/%s/%s" % [group, "open" if opened else "close"],
+			world.cell_center(cell), world, 0.0, 0.05)
+
+
+func _toggle_open(cell: Vector3i) -> bool:
 	var now: bool = not get_state(cell).get("open", false)
-	for c in cells_of(cell):          # bottom and top halves together
+	for c in cells_of(cell):
 		set_state(c, &"open", now)
+	return now
 
 
 ## Trapdoors and gates keep "open" in the cell's own bit (BlockModels swaps to the "<mesh>_open" model).
 ## A gate swings AWAY from whoever opens it, so if you stand on the side it would swing toward, it turns round first.
-func _toggle_cell_open(cell: Vector3i, block: BlockDef, player: Player) -> void:
+func _toggle_cell_open(cell: Vector3i, block: BlockDef, player: Player) -> bool:
 	var value: int = world.chunks.get_cell(cell)
 	var now := not Cell.is_open(value)
 	if now and BlockRules.kind_for(block) == &"fence_gate" and data.has(cell) and data[cell].has("turns"):
@@ -370,6 +382,7 @@ func _toggle_cell_open(cell: Vector3i, block: BlockDef, player: Player) -> void:
 			data[cell]["turns"] = posmod(t + 2, 4)
 	world.chunks.set_cell(cell, Cell.with_open(value, now))
 	refresh(cell)
+	return now
 
 
 # --- Doors: which side the hinge goes on ------------------------------------------------------------------------------

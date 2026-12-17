@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PotionType" format=3 uid="uid://csn548ajaq1om"]
+
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="1_ro0lc"]
+[ext_resource type="Resource" uid="uid://dpoqkiqegwjuy" path="res://data/effects/instant_health.tres" id="2_j4x1q"]
+[ext_resource type="Script" uid="uid://dk4y8xtj3w8hk" path="res://scripts/data/potion_type.gd" id="2_sww1r"]
+
+[resource]
+script = ExtResource("2_sww1r")
+id = &"instant_health"
+tint = Color(0.972549, 0.14117648, 0.13725491, 1)
+effects = Array[ExtResource("1_ro0lc")]([ExtResource("2_j4x1q")])
+metadata/_custom_type_script = "uid://dk4y8xtj3w8hk"

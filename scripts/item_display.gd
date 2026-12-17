@@ -35,7 +35,7 @@ const SPRITE_SUFFIXES: Array[String] = ["_torch", "_sapling", "_rail", "_door", 
 
 ## Always 3D, even though they are normally split into parts or aren't a plain block item.
 const MODEL_IDS: Array[StringName] = [&"shield"]
-const MODEL_SUFFIXES: Array[String] = ["_bed"]
+const MODEL_SUFFIXES: Array[String] = ["_bed", "_fence", "_wall"]
 
 ## id -> library item name, when the item mesh isn't called "<id>_item" or the block's mesh_name.
 const MESH_OVERRIDES := {}

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dt6yrg71ptknf"]
+
+[ext_resource type="Texture2D" uid="uid://bgt38qxwp3lqm" path="res://assets/textures/mob_effect/haste.png" id="1_yh01r"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_bue8a"]
+
+[resource]
+script = ExtResource("2_bue8a")
+id = &"haste"
+icon = ExtResource("1_yh01r")
+particle_color = Color(0.8509804, 0.7529412, 0.2627451, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

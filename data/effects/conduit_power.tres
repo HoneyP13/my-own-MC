@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://doel18pj5v7ih"]
+
+[ext_resource type="Texture2D" uid="uid://drav6gf4ys0oy" path="res://assets/textures/mob_effect/conduit_power.png" id="1_kal7x"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_xt462"]
+
+[resource]
+script = ExtResource("2_xt462")
+id = &"conduit_power"
+icon = ExtResource("1_kal7x")
+particle_color = Color(0.11372549, 0.7607843, 0.81960785, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

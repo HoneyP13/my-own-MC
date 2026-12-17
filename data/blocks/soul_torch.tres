@@ -11,3 +11,4 @@ transparent = true
 full_cube = false
 collides = false
 break_sound = "dig/stone"
+interaction_boxes = Array[AABB]([AABB(-0.062, -0.5, -0.062, 0.125, 0.625, 0.125)])

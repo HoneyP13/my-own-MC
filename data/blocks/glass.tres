@@ -7,5 +7,5 @@ script = ExtResource("1_7qdd2")
 id = &"glass"
 mesh_name = "glass"
 transparent = true
-step_sound = "step/glass"
+needs_silk_touch = true
 break_sound = "random/glass"

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://2tfrk56f3hbh"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_de5ks"]
+[ext_resource type="Texture2D" uid="uid://q2ychyj4x8xe" path="res://assets/textures/block/peony_top.png" id="2_mfmww"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_kwgnb"]
+
+[resource]
+script = ExtResource("3_kwgnb")
+block_id = &"peony"
+id = &"peony"
+display_name = "peony"
+icon = ExtResource("2_mfmww")
+tags = Array[String](["#flowers"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

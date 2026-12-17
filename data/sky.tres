@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="SkyTextures" format=3 uid="uid://dhpiyvs5576pi"]
+
+[ext_resource type="Texture2D" uid="uid://djgidnvrvy5qm" path="res://assets/textures/environment/clouds.png" id="1_c4itj"]
+[ext_resource type="Texture2D" uid="uid://csmp6re8papbe" path="res://assets/textures/environment/end_sky.png" id="2_tdvec"]
+[ext_resource type="Texture2D" uid="uid://c3nbdmnt27dsf" path="res://assets/textures/environment/celestial/moon/full_moon.png" id="3_8tmlt"]
+[ext_resource type="Texture2D" uid="uid://554208jmluvd" path="res://assets/textures/environment/celestial/moon/waning_gibbous.png" id="4_gxhhc"]
+[ext_resource type="Texture2D" uid="uid://buwg2ex37q02u" path="res://assets/textures/environment/celestial/moon/third_quarter.png" id="5_x67qd"]
+[ext_resource type="Texture2D" uid="uid://cqs6y3qwhm23p" path="res://assets/textures/environment/celestial/moon/waning_crescent.png" id="6_1u528"]
+[ext_resource type="Texture2D" uid="uid://b8hde3ysrcepg" path="res://assets/textures/environment/celestial/moon/new_moon.png" id="7_belba"]
+[ext_resource type="Texture2D" uid="uid://bt4n58xgdp8gg" path="res://assets/textures/environment/celestial/moon/waxing_crescent.png" id="8_k1ejp"]
+[ext_resource type="Texture2D" uid="uid://shicxfa7sb7e" path="res://assets/textures/environment/celestial/moon/first_quarter.png" id="9_b8j0i"]
+[ext_resource type="Texture2D" uid="uid://mmo6j8616qdq" path="res://assets/textures/environment/celestial/moon/waxing_gibbous.png" id="10_dnf8g"]
+[ext_resource type="Texture2D" uid="uid://ymh2fq6bljj6" path="res://assets/textures/environment/rain.png" id="11_i4dd2"]
+[ext_resource type="Script" uid="uid://dd7rpm8ydv5tt" path="res://scripts/data/sky.gd" id="12_8gak8"]
+[ext_resource type="Texture2D" uid="uid://ccacdvauduqgl" path="res://assets/textures/environment/snow.png" id="13_fi0er"]
+[ext_resource type="Texture2D" uid="uid://di00k8odopujs" path="res://assets/textures/environment/celestial/sun.png" id="14_wjrwx"]
+
+[resource]
+script = ExtResource("12_8gak8")
+clouds = ExtResource("1_c4itj")
+rain = ExtResource("11_i4dd2")
+snow = ExtResource("13_fi0er")
+end_sky = ExtResource("2_tdvec")
+sun = ExtResource("14_wjrwx")
+moon_phases = Array[Texture2D]([ExtResource("3_8tmlt"), ExtResource("4_gxhhc"), ExtResource("5_x67qd"), ExtResource("6_1u528"), ExtResource("7_belba"), ExtResource("8_k1ejp"), ExtResource("9_b8j0i"), ExtResource("10_dnf8g")])
+metadata/_custom_type_script = "uid://dd7rpm8ydv5tt"

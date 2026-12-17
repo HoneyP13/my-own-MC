@@ -8,6 +8,9 @@ extends Node
 ##   * under a thin cover (a tree canopy, a one-block roof): same as in the open, only at night
 ## That means a tunnel you dig yourself will spawn zombies in it, even at noon, like the real game.
 ## Placing torches won't stop that until you add block light. That's the natural next feature.
+##
+## Game rules: spawn_mobs and spawn_monsters switch spawning off (mobs already out there stay),
+## /tick freeze stops the checks entirely, and so does the pause menu.
 
 const CHECK_INTERVAL := 2.0
 const MAX_HOSTILE := 8          # the world is only 96x96, so keep this small
@@ -30,16 +33,22 @@ func setup(p_world: Node3D) -> void:
 
 
 func _process(delta: float) -> void:
-	#if not enabled or world.player.is_dead or world.player.is_game_paused:
-		#return
+	if not enabled or world == null or not world.ticks.running:
+		return
+	var players := get_tree().get_nodes_in_group(&"players")
+	if players.all(func(p: Player) -> bool: return p.is_game_paused):
+		return    # everyone is in the pause menu
 	_timer -= delta
 	if _timer > 0.0:
 		return
 	_timer = CHECK_INTERVAL
 	_despawn_far()
-	for player in get_tree().get_nodes_in_group(&"players"):
+	if not world.rules.spawn_mobs or not world.rules.spawn_monsters:
+		return
+	for player: Player in players:
 		if player.can_be_hurt and not player.is_dead:
 			_try_spawn(player)
+
 
 func _try_spawn(player: Player) -> void:
 	if get_tree().get_nodes_in_group("hostile").size() >= MAX_HOSTILE: return

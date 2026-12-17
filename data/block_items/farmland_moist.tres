@@ -6,6 +6,6 @@
 
 [resource]
 script = ExtResource("3_vfb30")
-block_id = &"farmland"
-id = &"farmland"
+block_id = &"farmland_moist"
+id = &"farmland_moist"
 display_name = "Farmland"

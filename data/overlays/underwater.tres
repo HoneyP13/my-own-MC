@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScreenOverlay" format=3 uid="uid://df1c5f42hvx7c"]
+
+[ext_resource type="Script" uid="uid://dcphgdksj1ihi" path="res://scripts/data/screen_overlay.gd" id="1_2rm1t"]
+[ext_resource type="Texture2D" uid="uid://dwdqs3r1yo72q" path="res://assets/textures/misc/underwater.png" id="2_khlja"]
+
+[resource]
+script = ExtResource("1_2rm1t")
+id = &"underwater"
+texture = ExtResource("2_khlja")
+metadata/_custom_type_script = "uid://dcphgdksj1ihi"

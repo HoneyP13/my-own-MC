@@ -6,6 +6,8 @@
 script = ExtResource("1_4unu8")
 id = &"budding_amethyst"
 mesh_name = "budding_amethyst"
-drop_id = &"budding_amethyst"
-transparent = true
-break_sound = "dig/stone"
+drop_chance = 0
+step_sound = "block/amethyst/step"
+place_sound = "block/amethyst/resonate"
+hit_sound = "block/amethyst/resonate"
+break_sound = "block/amethyst/break"

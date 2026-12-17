@@ -40,6 +40,7 @@ static func for_icon(tex: Texture2D, depth := 1.0 / 16.0) -> ArrayMesh:
 	mat.albedo_texture = tex
 	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mat.alpha_scissor_threshold = 0.05
 	mesh.surface_set_material(0, mat)
 	_cache[tex] = mesh
 	return mesh

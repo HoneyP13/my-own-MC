@@ -16,6 +16,8 @@ extends RefCounted
 const KIND_SUFFIXES := {
 	"_bed": &"bed", "_fence": &"fence", "_fence_gate": &"fence_gate", "_door": &"door",
 	"_trapdoor": &"trapdoor", "_slab": &"slab", "_stairs": &"stairs", "_chest": &"chest",
+	"_rose_bush": &"flower", "_tall_grass": &"flower", "_peony": &"flower", "_large_fern": &"flower",
+	"_pitcher_plant": &"flower", "_tall_seagrass": &"flower", "_lilac": &"flower",
 }
 
 ## How a block is turned when the player places it. Decided by id so that every wood and every furnace-like
@@ -43,11 +45,13 @@ const PLACEMENT_NAMES := {
 }
 
 const AXIS_SUFFIXES: Array[String] = ["_log", "_wood", "_stem", "_hyphae", "_pillar", "_chain"]
-const AXIS_IDS: Array[StringName] = [&"hay_block", &"bone_block", &"basalt", &"smooth_basalt"]
-const FACING_SUFFIXES: Array[String] = ["_furnace", "_chest", "_sign", "_hanging_sign"]
-const FACING_IDS: Array[StringName] = [&"smoker", &"carved_pumpkin", &"jack_o_lantern"]
+const AXIS_IDS: Array[StringName] = [&"hay_block", &"bone_block", &"basalt", &"polished_basalt"]
+const FACING_SUFFIXES: Array[String] = ["_furnace", "_chest"]
+const FACING_IDS: Array[StringName] = [&"smoker", &"carved_pumpkin", &"jack_o_lantern", &"chest", &"furnace"]
 const FACING_6_IDS: Array[StringName] = [&"dispenser", &"dropper", &"observer", &"piston", &"sticky_piston"]
-const FACE_IDS: Array[StringName] = [&"end_rod", &"lightning_rod"]
+const FACE_SUFFIXES: Array[String] = ["_button", "_coral_fan", "_amethyst_bud", "_fire"]
+const FACE_IDS: Array[StringName] = [&"end_rod", &"lightning_rod", &"painting", &"item_frame", &"lever", &"sculk_vein", &"glow_lichen", &"fire"]
+const FREE_SUFFIXES: Array[String] = ["_sign", "_hanging_sign", "_banner", "_skull", "_head"]
 const FREE_IDS: Array[StringName] = []
 
 ## Which way an UNROTATED model's front faces. Your furnaces and chests are drawn with the front on +Z, so a block
@@ -70,12 +74,16 @@ const MULTI := {
 		"mesh_turns": 2,
 	},
 	&"door": {
-		"parts": {&"bottom": Vector3i(0, 0, 0), &"top": Vector3i(0, 1, 0)},
+		"parts": {&"bottom_right": Vector3i(0, 0, 0), &"top_right": Vector3i(0, 1, 0)},
 		# The door models sit on their -X edge, which is the way a door faces EAST. A door faces the way you look,
 		# so facing north (turns 0) needs one extra quarter-turn. (This was 0, which laid doors along your view.)
 		"mesh_turns": 1,
 		# Right-hinged meshes: extra models for the same two cells, picked by the cell's part number (2, 3).
-		"extra_meshes": [&"bottom_right", &"top_right"],
+		"extra_meshes": [&"bottom", &"top"],
+	},
+	&"flower": {
+		"parts": {&"bottom": Vector3i(0, 0, 0), &"top": Vector3i(0, 1, 0)},
+		"mesh_turns": 0,
 	},
 }
 
@@ -86,6 +94,19 @@ const VARIANT_MESHES := {
 	&"slab": ["", "_top", "_double"],
 	&"stairs": ["", "_inner", "_outer"],
 	&"trapdoor": ["", "_top"],
+	&"chest": ["", "_left", "_right"],
+	&"piston": ["", "_base", "_head", "_head_short"],
+	&"sticky_piston": ["", "piston_base", "piston_head_sticky", "piston_head_short_sticky"], # the suffixes won't work here
+	&"redstone_torch": ["_lit", ""],
+	&"campfire": ["_lit", ""],
+	&"redstone_lamp": ["", "_lit"],
+	&"furnace": ["", "_lit"],
+	&"smoker": ["", "_lit"],
+	&"blast_furnace": ["", "_lit"],
+	#&"coral": ["", "dead"],
+	&"potatoes": ["", "_stage1", "_stage2", "_stage3"],
+	&"lightning_rod": ["", "_on"],
+	
 }
 
 ## Mesh-name endings that mark "a variant of another block's mesh" (door hinges, open gates, fence arms...).
@@ -129,8 +150,14 @@ static func placement_of(block_id: StringName) -> Placement:
 			return Placement.AXIS
 	if block_id in FACING_6_IDS:
 		return Placement.FACING_6
+	for suffix: String in FACE_SUFFIXES:
+		if String(block_id).ends_with(suffix):
+			return Placement.FACE
 	if block_id in FACE_IDS:
 		return Placement.FACE
+	for suffix: String in FREE_SUFFIXES:
+		if String(block_id).ends_with(suffix):
+			return Placement.FREE
 	if block_id in FREE_IDS:
 		return Placement.FREE
 	if block_id in FACING_IDS:

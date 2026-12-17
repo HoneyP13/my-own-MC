@@ -59,19 +59,53 @@ const TINT_RULES := {
 	&"leaf_litter": {"map": "dry_foliage"},
 	&"spruce_leaves": {"fixed": Color(0.380, 0.600, 0.380)}, &"birch_leaves": {"fixed": Color(0.502, 0.655, 0.333)},
 	&"lily_pad": {"fixed": Color(0.125, 0.502, 0.188)},
+	&"melon_stem": {"fixed": Color(0.0, 1.0, 0.0, 1.0)},
+	&"pumpkin_stem": {"fixed": Color(0.0, 1.0, 0.0, 1.0)},
+	&"melon_stem_stage1": {"fixed": Color(0.125, 0.969, 0.016, 1.0)},
+	&"pumpkin_stem_stage1": {"fixed": Color(0.125, 0.969, 0.016, 1.0)},
+	&"melon_stem_stage2": {"fixed": Color(0.251, 0.937, 0.031, 1.0)},
+	&"pumpkin_stem_stage2": {"fixed": Color(0.251, 0.937, 0.031, 1.0)},
+	&"melon_stem_stage3": {"fixed": Color(0.376, 0.906, 0.047, 1.0)},
+	&"pumpkin_stem_stage3": {"fixed": Color(0.376, 0.906, 0.047, 1.0)},
+	&"melon_stem_stage4": {"fixed": Color(0.502, 0.875, 0.063, 1.0)},
+	&"pumpkin_stem_stage4": {"fixed": Color(0.502, 0.875, 0.063, 1.0)},
+	&"melon_stem_stage5": {"fixed": Color(0.627, 0.843, 0.078, 1.0)},
+	&"pumpkin_stem_stage5": {"fixed": Color(0.627, 0.843, 0.078, 1.0)},
+	&"melon_stem_stage6": {"fixed": Color(0.753, 0.812, 0.094, 1.0)},
+	&"pumpkin_stem_stage6": {"fixed": Color(0.753, 0.812, 0.094, 1.0)},
+	&"melon_stem_stage7": {"fixed": Color(0.878, 0.78, 0.11, 1.0)},
+	&"pumpkin_stem_stage7": {"fixed": Color(0.878, 0.78, 0.11, 1.0)},
+	&"attached_melon_stem": {"fixed": Color(0.878, 0.78, 0.11, 1.0)},
+	&"attached_pumpkin_stem": {"fixed": Color(0.878, 0.78, 0.11, 1.0)},
 }
 
 # ---- settings: set these before calling import_into() ----
 var pack_dir := ""                      # the folder that CONTAINS "assets/" (an unzipped resource pack / client jar)
 var shader_dir := "res://assets/shaders/"
 var only: Array[String] = []            # block ids to import; empty = every blockstate in the pack
-var overwrite := false                  # false = leave library items that already exist untouched
+var overwrite := true                  # false = leave library items that already exist untouched
 var rename := {}                        # block id -> library item name, if your mesh_name differs from the id
-var atlas_width := 1024
+var atlas_width := 2048
 var atlas_png_path := ""                # optional: also save the atlas here, to look at it
+
+# ---- atlas seam tuning: the knobs for see-through outlines around blocks and items ----
+## Pixels of gutter around EVERY texture in the atlas, filled by repeating that texture's own edge pixels.
+## Whatever the GPU samples just past a face's edge is then the face's own colour, never a neighbouring tile.
+## 0 = old behaviour (tiles touch). Raise to 4 or 8 if outlines survive at a distance or with MSAA on.
+var atlas_padding := 8
+## Pulls every UV that sits on a texture's own border this many texels inward. 0 = off, 0.01 to 0.1 is plenty.
+var uv_inset_px := 0.1
+## Fully transparent texels take the colour of the nearest visible ones instead of black (alpha stays 0).
+## Stops dark fringes when anything filters or mip-maps the atlas.
+var bleed_transparent_rgb := true
+## Generate mipmaps for the atlas (distant blocks stop shimmering). Needs atlas_padding >= 8, otherwise
+## neighbouring tiles blend into each other at distance. Also switch texture_filter to ..._WITH_MIPMAPS.
+var atlas_mipmaps := true
+var texture_filter: BaseMaterial3D.TextureFilter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+var alpha_scissor := 0.05
 var placeholder_for_unmodelled := true  # blocks with no usable model (beds, chests...) get a magenta cube instead of being left out
 var aliases := {}                       # item name -> Array of extra names the same mesh should also be filed under
-var clear_first := false                # true = empty the library before importing
+var clear_first := true                # true = empty the library before importing
 
 var log_lines: Array[String] = []
 var report: Array[String] = []          # one line per block: what happened to it
@@ -606,25 +640,96 @@ func _build_atlas(blocks: Array[BlockData]) -> void:
 		if ia.get_height() != ib.get_height():
 			return ia.get_height() > ib.get_height()
 		return a < b)
+	var pad := maxi(atlas_padding, 0)
 	var x := 0
 	var y := 0
 	var row_h := 0
 	for p: String in list:
 		var img: Image = _tex[p]["image"]
-		if x + img.get_width() > atlas_width:
+		var cell_w := img.get_width() + pad * 2
+		var cell_h := img.get_height() + pad * 2
+		if x + cell_w > atlas_width:
 			x = 0
 			y += row_h
 			row_h = 0
-		_atlas_rects[p] = Rect2i(x, y, img.get_width(), img.get_height())
-		x += img.get_width()
-		row_h = maxi(row_h, img.get_height())
+		# The rect that UVs map into is the texture itself; its gutter lies OUTSIDE this rect.
+		_atlas_rects[p] = Rect2i(x + pad, y + pad, img.get_width(), img.get_height())
+		x += cell_w
+		row_h = maxi(row_h, cell_h)
 	var h := nearest_po2(maxi(y + row_h, 16))
 	var atlas_img := Image.create(atlas_width, h, false, Image.FORMAT_RGBA8)
 	for p: String in list:
 		var r: Rect2i = _atlas_rects[p]
-		atlas_img.blit_rect(_tex[p]["image"], Rect2i(Vector2i.ZERO, r.size), r.position)
+		var img: Image = _tex[p]["image"]
+		if bleed_transparent_rgb and _tex[p]["cls"] != "opaque":
+			img = _bleed_rgb(img)
+		var padded := _with_gutter(img, pad)
+		atlas_img.blit_rect(padded, Rect2i(Vector2i.ZERO, padded.get_size()), r.position - Vector2i(pad, pad))
 	_atlas_size = Vector2(atlas_width, h)
+	if atlas_mipmaps:
+		atlas_img.generate_mipmaps()
 	atlas = ImageTexture.create_from_image(atlas_img)
+
+
+## `img` with `pad` pixels around it, filled by repeating the image's own edge pixels (clamp-to-edge).
+static func _with_gutter(img: Image, pad: int) -> Image:
+	var w := img.get_width()
+	var h := img.get_height()
+	var out := Image.create(w + pad * 2, h + pad * 2, false, Image.FORMAT_RGBA8)
+	out.blit_rect(img, Rect2i(0, 0, w, h), Vector2i(pad, pad))
+	for i in pad:
+		out.blit_rect(img, Rect2i(0, 0, w, 1), Vector2i(pad, i))
+		out.blit_rect(img, Rect2i(0, h - 1, w, 1), Vector2i(pad, pad + h + i))
+		out.blit_rect(img, Rect2i(0, 0, 1, h), Vector2i(i, pad))
+		out.blit_rect(img, Rect2i(w - 1, 0, 1, h), Vector2i(pad + w + i, pad))
+	for yy in pad:
+		for xx in pad:
+			out.set_pixel(xx, yy, img.get_pixel(0, 0))
+			out.set_pixel(pad + w + xx, yy, img.get_pixel(w - 1, 0))
+			out.set_pixel(xx, pad + h + yy, img.get_pixel(0, h - 1))
+			out.set_pixel(pad + w + xx, pad + h + yy, img.get_pixel(w - 1, h - 1))
+	return out
+
+
+## Copy of `img` where fully transparent texels take the average colour of nearby visible ones
+## (alpha stays 0). Texels farther than `passes` pixels from any visible one stay as they were.
+static func _bleed_rgb(img: Image, passes := 4) -> Image:
+	var out := img.duplicate() as Image
+	var w := out.get_width()
+	var h := out.get_height()
+	var solid := PackedByteArray()
+	solid.resize(w * h)
+	for yy in h:
+		for xx in w:
+			if out.get_pixel(xx, yy).a > 0.0:
+				solid[yy * w + xx] = 1
+	var dirs: Array[Vector2i] = [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]
+	for _pass in passes:
+		var newly: Array = []
+		for yy in h:
+			for xx in w:
+				if solid[yy * w + xx] == 1:
+					continue
+				var sum := Vector3.ZERO
+				var n := 0
+				for d: Vector2i in dirs:
+					var nx := xx + d.x
+					var ny := yy + d.y
+					if nx < 0 or ny < 0 or nx >= w or ny >= h:
+						continue
+					if solid[ny * w + nx] == 1:
+						var c := out.get_pixel(nx, ny)
+						sum += Vector3(c.r, c.g, c.b)
+						n += 1
+				if n > 0:
+					newly.append([xx, yy, sum / float(n)])
+		if newly.is_empty():
+			break
+		for e in newly:
+			var rgb: Vector3 = e[2]
+			out.set_pixel(e[0], e[1], Color(rgb.x, rgb.y, rgb.z, 0.0))
+			solid[e[1] * w + e[0]] = 1
+	return out
 
 
 # --------------------------------------------------------------------------------------------------------
@@ -670,7 +775,10 @@ func _build_mesh(bd: BlockData) -> ArrayMesh:
 				uv = uv / 16.0
 			else:
 				var r: Rect2i = _atlas_rects[f.tex]
-				uv = (Vector2(r.position) + uv / 16.0 * Vector2(r.size)) / _atlas_size
+				var px := uv / 16.0 * Vector2(r.size)
+				var ins := Vector2(uv_inset_px, uv_inset_px)
+				px = px.clamp(ins, Vector2(r.size) - ins)
+				uv = (Vector2(r.position) + px) / _atlas_size
 			g.uv.append(uv)
 		g.idx.append(base); g.idx.append(base + 1); g.idx.append(base + 2)
 		g.idx.append(base); g.idx.append(base + 2); g.idx.append(base + 3)
@@ -717,12 +825,17 @@ func _material_for(key: String, bd: BlockData, tex_path: String, t: Dictionary) 
 	else:
 		var sb := StandardMaterial3D.new()
 		sb.albedo_texture = atlas
-		sb.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+		sb.texture_filter = texture_filter
 		sb.cull_mode = BaseMaterial3D.CULL_BACK
+		sb.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+		sb.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		sb.specular_mode = BaseMaterial3D.SPECULAR_TOON
+		sb.disable_ambient_light = true
+		sb.disable_receive_shadows = true
 		match String(t["cls"]):
 			"cutout":
 				sb.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-				sb.alpha_scissor_threshold = 0.5
+				sb.alpha_scissor_threshold = alpha_scissor
 			"translucent":
 				sb.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat = sb

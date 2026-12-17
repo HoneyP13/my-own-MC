@@ -239,6 +239,7 @@ func _ready() -> void:
 	_build_furnace_menu()
 	_build_chest_menu()
 	_setup_inventory_slots()
+	Global.settings_changed.connect(_on_global_setting_changed)
 	_build_tooltip()
 	_build_creative_menu()
 	_build_player_preview()
@@ -262,7 +263,11 @@ func _ready() -> void:
 	_on_player_hunger_changed(player.hunger)
 	_setup_glyphs()
 
-
+func _on_global_setting_changed(key: String, _value) -> void:
+	if key != "ui_scale": return
+	var s := Vector2.ONE * float(Global.settings["ui_scale"])
+	if cursor_icon: cursor_icon.scale = s
+	if cursor_dot: cursor_dot.scale = s
 
 var tooltip: PanelContainer
 var tooltip_label: Label
@@ -317,7 +322,7 @@ func _build_player_preview() -> void:
 
 
 func _build_creative_menu() -> void:
-	var ids := Registry.items.keys(); ids.sort()
+	var ids: Array = Registry.items.keys(); ids.sort()
 	for i in ids.size():
 		player.inv.creative_menu[i] = {"id": ids[i], "count": 1}
 		var s := _make_slot()
@@ -332,6 +337,8 @@ func _build_creative_menu() -> void:
 		_fill_slot(creative_hot_bar.get_child(i), player.inv.hotbar[i])
 
 func _build_hotbar() -> void:
+	Registry.hud_icons[&"container"].icon
+	Registry.hud_icons[&"food_empty"].icon
 	pass
 
 func _build_inventory() -> void:
@@ -554,7 +561,7 @@ func _slot_click(button: int, area: int, index: int) -> void:
 		refresh_slots()
 		return
 	if area == SlotArea.CREATIVE:
-		var def := Registry.get_item(player.inv.creative_menu[index].id)
+		var def: ItemDef = Registry.get_item(player.inv.creative_menu[index].id)
 		if cursor_item != null:
 			cursor_item = null   # holding something: clicking the menu deletes it
 		elif button == MOUSE_BUTTON_LEFT:
@@ -590,7 +597,7 @@ func _left_click(slots: Array, i: int, area: SlotArea) -> void:
 	if is_shift_pressed and slot != null: _quick_move(slots, i, area); return
 	# Same item on both sides: pour the cursor stack into the slot, up to the stack limit.
 	if slot != null and cursor_item != null and slot.id == cursor_item.id:
-		var max_stack := Registry.get_item(slot.id).max_stack
+		var max_stack: int = Registry.get_item(slot.id).max_stack
 		var moved := mini(max_stack - slot.count, cursor_item.count)
 		slot.count += moved
 		cursor_item.count -= moved
@@ -623,7 +630,7 @@ func _right_click(slots: Array, i: int) -> void:
 func _quick_move(slots: Array, i: int, area: SlotArea) -> void:
 	var stack = slots[i]
 	if stack == null: return
-	var max_stack := Registry.get_item(stack.id).max_stack
+	var max_stack: int = Registry.get_item(stack.id).max_stack
 	var dest: Array
 	match area:
 		SlotArea.HOTBAR: dest = player.inv.single_chest_slots if ui_state == UIState.CHEST else player.inv.inventory
@@ -650,7 +657,7 @@ func _take_result() -> void:
 	match ui_state:
 		UIState.INVENTORY, UIState.CONTAINER:
 			if craft_output == null: return
-			var max_stack := Registry.get_item(craft_output.id).max_stack
+			var max_stack: int = Registry.get_item(craft_output.id).max_stack
 			if cursor_item == null:
 				cursor_item = craft_output.duplicate()
 			elif cursor_item.id == craft_output.id and cursor_item.count + craft_output.count <= max_stack:
@@ -664,7 +671,7 @@ func _take_result() -> void:
 		UIState.FURNACE:
 			var out = player.inv.furnace_slots[2]
 			if out == null: return
-			var max_stack := Registry.get_item(out.id).max_stack
+			var max_stack: int = Registry.get_item(out.id).max_stack
 			if cursor_item == null:
 				cursor_item = out
 				player.inv.furnace_slots[2] = null
@@ -705,7 +712,7 @@ func _process(delta: float) -> void:
 	var show_tip: bool = stack != null and cursor_item == null and menu_open
 	tooltip.visible = show_tip
 	if show_tip:
-		var def := Registry.get_item(stack.id)
+		var def: ItemDef = Registry.get_item(stack.id)
 		tooltip_label.text = def.display_name.capitalize() if def else str(stack.id)
 		tooltip.reset_size()
 		var pos := _pointer() + Vector2(16, -8)
@@ -822,11 +829,13 @@ func update_inventory() -> void:
 		_fill_slot(chest_hotbar.get_child(i), player.inv.hotbar[i])
 
 func _icon_for(id: StringName) -> Texture2D:
-	var def := Registry.get_item(id)
+	var def: ItemDef = Registry.get_item(id)
+	if def == null: return load("res://assets/placeholder_texture_2d.tres")
+	if def.overlay != null:
+		return BlockIcons.flat_icon(def)      # base + overlay (+ tint) already combined
 	if def is BlockItemDef and def.id == def.block_id:
 		var tex := block_icons.get_icon(id)   # null until rendered, then the flat sprite shows
 		if tex != null: return tex
-	if def == null: return load("res://assets/placeholder_texture_2d.tres")
 	return def.icon
 
 ## The renders are 64px, so they must be allowed to shrink to the slot size and use smooth filtering.
@@ -946,25 +955,35 @@ func _on_type_interface_text_submitted(new_text: String) -> void:
 func _chat_print(line: String) -> void:
 	chat_history.add_text(line)
 	chat_history.newline()
-	if ui_state == UIState.PLAYING:
-		var popup := Label.new()
-		popup.hide()
-		popup.set_theme(load("res://assets/themes/mojangles.tres"))
-		#popup.scale = Vector2(4.0, 4.0) # tie-in with global[]
-		popup.set_text(line)
-		popup.position = Vector2(chat_history.position.x, chat_history.position.y - chat_history.size.y) # so it still works in split-screen
-		popup.set_self_modulate(Color.TRANSPARENT)
-		popup.show()
-		add_child(popup)
-		var t = create_tween()
-		t.set_trans(Tween.TRANS_SINE)
-		t.set_ease(Tween.EASE_OUT)
-		t.tween_property(popup, "modulate", Color.WHITE, 1.0)
-		await get_tree().create_timer(3.0).timeout
-		t.set_ease(Tween.EASE_IN)
-		t.tween_property(popup, "modulate", Color.TRANSPARENT, 1.0)
-		popup.queue_free()
-		t.kill()
+	# While chat is open, the history panel already shows everything.
+	if ui_state == UIState.CHAT:
+		return
+
+	var popup := Label.new()
+	popup.set_theme(load("res://assets/themes/mojangles.tres"))
+	popup.set_text(line)
+	popup.modulate = Color.TRANSPARENT   # start invisible; don't touch self_modulate
+	_get_popup_box().add_child(popup)
+
+	var t := create_tween()
+	t.tween_property(popup, "modulate", Color.WHITE, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	t.tween_interval(3.0)
+	t.tween_property(popup, "modulate", Color.TRANSPARENT, 1.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_callback(popup.queue_free)
+
+var _popup_box: VBoxContainer
+
+## One container that stacks popups, pinned to the bottom-left so they never overlap or leave the screen.
+func _get_popup_box() -> VBoxContainer:
+	if _popup_box == null:
+		_popup_box = VBoxContainer.new()
+		_popup_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_popup_box.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+		_popup_box.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		_popup_box.position += Vector2(8, -90)   # nudge above the hotbar; adjust to taste
+		add_child(_popup_box)
+	return _popup_box
+
 
 func _on_player_is_dead_changed(is_true: bool) -> void:
 	set_ui_state(UIState.DEAD if is_true else UIState.PLAYING)
@@ -993,6 +1012,11 @@ func _on_player_health_changed(hp: int) -> void:
 func _on_player_hunger_changed(hunger: int) -> void:
 	# Hunger drains from the left, like Minecraft, so count the slots from the right
 	_set_icons(hunger_bar, hunger, FOOD_FULL, FOOD_HALF, true)
+
+func _on_player_breath_changed(air: int) -> void: pass
+## No bubble bar on the HUD yet.
+## That is a hud.gd job: show `ceili(air / 1.5)` bubbles while `air < 15`.)
+
 
 func _on_player_current_gamemode_changed(Gamemode: Variant) -> void:
 	health_bar.visible = false if Gamemode == player.Gamemode.CREATIVE else true
@@ -1046,87 +1070,87 @@ func _setup_glyphs() -> void:
 			pad_category = "ps5"
 	match pad_category:
 		"xbox":
-			menu_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__Menu__Button.webp")
-			look_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Right_Stick__RS_.webp")
-			jump_fly_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__A__Button.webp")
-			drop_item_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Down__Button.webp")
-			attack_destroy_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox_Right_Trigger__RT__Button.webp")
-			use_item_place_block_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox_Left_Trigger__LT__Button.webp")
-			crafting_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__X__Button.webp")
-			inventory_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__Y__Button.webp")
-			cycle_item_right_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox_Right_Bumper__RB__Button.webp")
-			cycle_item_left_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox_Left_Bumper__LB__Button.webp")
-			toggle_perspective_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Up__Button.webp")
-			sneak_fly_down_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__B__Button.webp")
-			sprint_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox_Left_Stick_Click__LS_.webp")
-			fly_down_slow_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox_Right_Stick_Click__RS_.webp")
-			emote_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Left__Button.webp")
-			open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Xbox__Select__Button.webp")
-			chat_button_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Right__Button.webp")
-			strafe_left_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Left_.webp")
-			strafe_right_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Right_.webp")
-			walk_backwards_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Up_.webp")
-			walk_forwards_glyph = load("res://assets/glyphs/xbox/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Down_.webp")
+			menu_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__Menu__Button.webp")
+			look_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Right_Stick__RS_.webp")
+			jump_fly_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__A__Button.webp")
+			drop_item_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Down__Button.webp")
+			attack_destroy_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox_Right_Trigger__RT__Button.webp")
+			use_item_place_block_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox_Left_Trigger__LT__Button.webp")
+			crafting_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__X__Button.webp")
+			inventory_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__Y__Button.webp")
+			cycle_item_right_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox_Right_Bumper__RB__Button.webp")
+			cycle_item_left_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox_Left_Bumper__LB__Button.webp")
+			toggle_perspective_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Up__Button.webp")
+			sneak_fly_down_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__B__Button.webp")
+			sprint_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox_Left_Stick_Click__LS_.webp")
+			fly_down_slow_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox_Right_Stick_Click__RS_.webp")
+			emote_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Left__Button.webp")
+			open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Xbox__Select__Button.webp")
+			chat_button_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Right__Button.webp")
+			strafe_left_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Left_.webp")
+			strafe_right_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Right_.webp")
+			walk_backwards_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Up_.webp")
+			walk_forwards_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Down_.webp")
 		"ps4", "ps5":
-			look_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Right_Stick__RS_.webp")
-			drop_item_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Down__Button.webp")
-			attack_destroy_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_Right_Trigger__R2__Button.webp")
-			use_item_place_block_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_Left_Trigger__L2__Button.webp")
-			cycle_item_right_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_Right_Bumper__R1__Button.webp")
-			cycle_item_left_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_Left_Bumper__L1__Button.webp")
-			toggle_perspective_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Up__Button.webp")
-			sprint_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_Left_Stick_Click__L3_.webp")
-			fly_down_slow_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_Right_Stick_Click__R3_.webp")
-			emote_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Left__Button.webp")
-			chat_button_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Right__Button.webp")
-			strafe_left_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Left_.webp")
-			strafe_right_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Right_.webp")
-			walk_backwards_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Down_.webp")
-			walk_forwards_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Up_.webp")
+			look_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Right_Stick__RS_.webp")
+			drop_item_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Down__Button.webp")
+			attack_destroy_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_Right_Trigger__R2__Button.webp")
+			use_item_place_block_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_Left_Trigger__L2__Button.webp")
+			cycle_item_right_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_Right_Bumper__R1__Button.webp")
+			cycle_item_left_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_Left_Bumper__L1__Button.webp")
+			toggle_perspective_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Up__Button.webp")
+			sprint_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_Left_Stick_Click__L3_.webp")
+			fly_down_slow_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_Right_Stick_Click__R3_.webp")
+			emote_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Left__Button.webp")
+			chat_button_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_D-Pad_Arrow__Right__Button.webp")
+			strafe_left_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Left_.webp")
+			strafe_right_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Right_.webp")
+			walk_backwards_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Down_.webp")
+			walk_forwards_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_and_Xbox_Left_Stick_Arrow__LS-Up_.webp")
 			match pad_category:
 				"ps4":
-					menu_glyph = load("res://assets/glyphs/ps4/Ore_UI_-_Control_Icon_-_PlayStation_4__Menu__Button.webp")
-					jump_fly_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Cross__Button.webp")
-					crafting_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Square__Button.webp")
-					inventory_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Triangle__Button.webp")
-					sneak_fly_down_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Circle__Button.webp")
-					open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/ps4/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Touch_Pad_.webp")
+					menu_glyph = load("res://assets/glyphs/Ore_UI_-_Control_Icon_-_PlayStation_4__Menu__Button.webp")
+					jump_fly_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Cross__Button.webp")
+					crafting_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Square__Button.webp")
+					inventory_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Triangle__Button.webp")
+					sneak_fly_down_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Circle__Button.webp")
+					open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_4__Touch_Pad_.webp")
 				"ps5":
-					menu_glyph = load("res://assets/glyphs/ps5/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Menu__Button.webp")
-					jump_fly_glyph = load("res://assets/glyphs/ps5/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Cross__Button.webp")
-					crafting_glyph = load("res://assets/glyphs/ps5/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Square__Button.webp")
-					inventory_glyph = load("res://assets/glyphs/ps5/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Triangle__Button.webp")
-					sneak_fly_down_glyph = load("res://assets/glyphs/ps5/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Circle__Button.webp")
-					open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/ps5/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Touch_Pad_.webp")
+					menu_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Menu__Button.webp")
+					jump_fly_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Cross__Button.webp")
+					crafting_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Square__Button.webp")
+					inventory_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Triangle__Button.webp")
+					sneak_fly_down_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Circle__Button.webp")
+					open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_PlayStation_5__Touch_Pad_.webp")
 		"switch", "joycon":
-			menu_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_D-Pad__Menu__Button.webp")
-			look_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Stick__R_.webp")
-			jump_fly_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__A__Button.webp")
-			attack_destroy_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Trigger__ZR__Button.webp")
-			use_item_place_block_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Trigger__ZL__Button.webp")
-			crafting_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__Y__Button.webp")
-			inventory_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__X__Button.webp")
-			cycle_item_right_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Bumper__R__Button.webp")
-			cycle_item_left_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Bumper__L__Button.webp")
-			sneak_fly_down_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__B__Button.webp")
-			sprint_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Click__L_.webp")
-			fly_down_slow_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Stick_Click__R_.webp")
-			open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__Select__Button.webp")
-			strafe_left_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Left_.webp")
-			strafe_right_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Right_.webp")
-			walk_backwards_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Down_.webp")
-			walk_forwards_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Up_.webp")
+			menu_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_D-Pad__Menu__Button.webp")
+			look_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Stick__R_.webp")
+			jump_fly_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__A__Button.webp")
+			attack_destroy_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Trigger__ZR__Button.webp")
+			use_item_place_block_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Trigger__ZL__Button.webp")
+			crafting_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__Y__Button.webp")
+			inventory_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__X__Button.webp")
+			cycle_item_right_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Bumper__R__Button.webp")
+			cycle_item_left_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Bumper__L__Button.webp")
+			sneak_fly_down_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__B__Button.webp")
+			sprint_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Click__L_.webp")
+			fly_down_slow_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Right_Stick_Click__R_.webp")
+			open_notification_social_drawer_mob_effects_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch__Select__Button.webp")
+			strafe_left_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Left_.webp")
+			strafe_right_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Right_.webp")
+			walk_backwards_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Down_.webp")
+			walk_forwards_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Left_Stick_Arrow__L-Up_.webp")
 			match pad_category:
 				"switch":
-					drop_item_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Down__Button.webp")
-					toggle_perspective_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Up__Button.webp")
-					emote_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Left__Button.webp")
-					chat_button_glyph = load("res://assets/glyphs/switch/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Right__Button.webp")
+					drop_item_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Down__Button.webp")
+					toggle_perspective_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Up__Button.webp")
+					emote_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Left__Button.webp")
+					chat_button_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_and_Xbox_D-Pad_Arrow__Right__Button.webp")
 				"joycon":
-					drop_item_glyph = load("res://assets/glyphs/joycon/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Down__Button.webp")
-					toggle_perspective_glyph = load("res://assets/glyphs/joycon/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Up__Button.webp")
-					emote_glyph = load("res://assets/glyphs/joycon/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Left__Button.webp")
-					chat_button_glyph = load("res://assets/glyphs/joycon/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Right__Button.webp")
+					drop_item_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Down__Button.webp")
+					toggle_perspective_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Up__Button.webp")
+					emote_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Left__Button.webp")
+					chat_button_glyph = load("res://assets/glyphs/25px-Ore_UI_-_Control_Icon_-_Nintendo_Switch_Arrow__Right__Button.webp")
 	_refresh_hints()
 
 func _on_player_input_changed() -> void:

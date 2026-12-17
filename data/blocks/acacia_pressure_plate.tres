@@ -17,3 +17,4 @@ step_sound = "dig/wood"
 place_sound = "dig/wood"
 hit_sound = "dig/wood"
 break_sound = "dig/wood"
+interaction_boxes = Array[AABB]([AABB(-0.437, -0.5, -0.437, 0.875, 0.063, 0.875)])

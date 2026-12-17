@@ -10,6 +10,7 @@ drop_id = &"lilac"
 transparent = true
 full_cube = false
 collides = false
+block_tags = Array[String](["#flowers"])
 step_sound = "step/wet_grass"
 place_sound = "dig/wet_grass"
 hit_sound = "dig/wet_grass"

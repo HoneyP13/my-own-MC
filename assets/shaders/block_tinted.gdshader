@@ -1,13 +1,14 @@
 shader_type spatial;
-render_mode cull_back, vertex_lighting;
+render_mode cull_back, unshaded;
 
+#include "res://assets/shaders/light.gdshaderinc"
 #include "res://assets/shaders/biome_tint.gdshaderinc" // adjust to wherever you put it
 
 // UV-based biome-tinted surface for importer / Blockbench meshes (grass block top, leaves, short grass, vines...).
 // The importer makes one material per colormap (grass / foliage / dry_foliage) and one per fixed colour.
 // BiomeTint.apply() finds it through the climate_map uniform in the include, same as the other tint shaders.
 
-uniform sampler2D albedo_texture: source_color, filter_nearest, repeat_disable; // the block atlas
+uniform sampler2D albedo_texture: source_color, filter_nearest_mipmap, repeat_disable; // the block atlas
 uniform bool cutout = false;
 uniform int tint_mode: hint_enum("Biome", "Fixed") = 0;
 uniform vec3 fixed_tint = vec3(1.0);            // plain sRGB numbers, used when tint_mode = Fixed
@@ -28,6 +29,7 @@ void vertex() {
 void fragment() {
 	vec4 c = texture(albedo_texture, UV);
 	ALBEDO = c.rgb * tint;
+	ALBEDO *= block_light_factor(COLOR);
 	if (cutout) {
 		ALPHA = c.a;
 		ALPHA_SCISSOR_THRESHOLD = 0.5;

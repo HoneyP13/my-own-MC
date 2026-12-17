@@ -38,6 +38,14 @@ const LEATHER_TINTED: Array[StringName] = [&"leather_helmet", &"leather_chestpla
 ## Colour to multiply a FLAT icon by (white = leave as is). Not needed for the 3D renders,
 ## which already get their tint from the "as_item" shader parameter.
 static func tint_for(id: StringName) -> Color:
+	var def := Registry.get_item(id)
+	if def != null and def.overlay != null:
+		return Color.WHITE        # the tint is already baked into the composite (see flat_icon)
+	return _raw_tint(id)
+
+
+## The plain tint colour for an id, ignoring overlays.
+static func _raw_tint(id: StringName) -> Color:
 	if id in GRASS_TINTED:
 		return GRASS_TINT
 	if id in FOLIAGE_TINTED:
@@ -131,28 +139,50 @@ func _find_library() -> MeshLibrary:
 		return node.mesh_library
 	return null
 
-## for the textures that use an overlay, such as leather armor and bundles
-func combine_textures(textures: Array[Texture2D], positions: Array[Vector2i], canvas_size: Vector2i) -> ImageTexture:
-	# Create a blank transparent image canvas
-	var combined_image := Image.create(canvas_size.x, canvas_size.y, false, Image.FORMAT_RGBA8)
-	
-	for i in range(textures.size()):
-		var img: Image = textures[i].get_image()
-		if img == null: continue
-		
-		# Decompress if the texture was imported as VRAM compressed
-		if img.is_compressed():
-			img.decompress()
-			
-		# Ensure the format matches the canvas
-		if img.get_format() != Image.FORMAT_RGBA8:
-			img.convert(Image.FORMAT_RGBA8)
-			
-		var src_rect := Rect2i(Vector2i.ZERO, img.get_size())
-		combined_image.blend_rect(img, src_rect, positions[i])
-		
-	# Convert back to a Texture2D
-	return ImageTexture.create_from_image(combined_image)
+## The flat sprite for an item with its overlay layer and tint baked in. Static and cached, so the HUD and
+## dropped items can use it without a BlockIcons instance or the render queue.
+static var _flat_cache := {}     # item id -> Texture2D
+
+static func flat_icon(def: ItemDef) -> Texture2D:
+	if def == null:
+		return null
+	if _flat_cache.has(def.id):
+		return _flat_cache[def.id]
+	var tex: Texture2D = def.icon
+	var tint := _raw_tint(def.id)
+	if def.overlay != null:
+		tex = _combine(def.icon, def.overlay, tint)
+	elif tint != Color.WHITE:
+		tex = _combine(def.icon, null, tint)
+	_flat_cache[def.id] = tex
+	return tex
+
+
+static func _readable(tex: Texture2D) -> Image:
+	var img := tex.get_image()
+	if img == null: img = Image.new(); img.resize(16, 16, Image.INTERPOLATE_NEAREST); return img
+	if img.is_compressed():
+		img.decompress()                   # the texture may have been imported VRAM-compressed
+	if img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
+	return img
+
+
+## Tints the base layer only (the overlay keeps its own colours), then draws the overlay on top.
+## The canvas is the base texture's size, and the overlay is scaled to match if it differs.
+static func _combine(base: Texture2D, overlay: Texture2D, base_tint: Color) -> ImageTexture:
+	var img := _readable(base)
+	var size := img.get_size()
+	if base_tint != Color.WHITE:
+		for y in size.y:
+			for x in size.x:
+				img.set_pixel(x, y, img.get_pixel(x, y) * base_tint)
+	if overlay != null:
+		var ov := _readable(overlay)
+		if ov.get_size() != size:
+			ov.resize(size.x, size.y, Image.INTERPOLATE_NEAREST)
+		img.blend_rect(ov, Rect2i(Vector2i.ZERO, size), Vector2i.ZERO)
+	return ImageTexture.create_from_image(img)
 
 
 func _render_batch(lib: MeshLibrary) -> void:
@@ -165,7 +195,13 @@ func _render_batch(lib: MeshLibrary) -> void:
 		var mesh := _block_mesh(id, lib)
 		if mesh == null:
 			var def := Registry.get_item(id)
-			_cache[id] = combine_textures([def.icon, def.overlay], [Vector2i(0, 0), Vector2i(0, 0)], Vector2i(16, 16)) if def != null and def.overlay != null else def.icon if def != null else null    # not a 3D block: keep the flat sprite
+			# not a 3D block: keep the flat sprite (with its overlay baked in, if it has one)
+			if def == null:
+				_cache[id] = null
+			elif def.overlay != null:
+				_cache[id] = flat_icon(def)
+			else:
+				_cache[id] = def.icon
 			continue
 		_add_tile(mesh, tiled.size())
 		tiled.append(id)

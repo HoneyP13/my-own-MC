@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScreenOverlay" format=3 uid="uid://bguq4e11se3s5"]
+
+[ext_resource type="Script" uid="uid://dcphgdksj1ihi" path="res://scripts/data/screen_overlay.gd" id="1_a6si5"]
+[ext_resource type="Texture2D" uid="uid://b7uudmq4o2tn1" path="res://assets/textures/misc/powder_snow_outline.png" id="2_ul3sg"]
+
+[resource]
+script = ExtResource("1_a6si5")
+id = &"powder_snow_outline"
+texture = ExtResource("2_ul3sg")
+metadata/_custom_type_script = "uid://dcphgdksj1ihi"

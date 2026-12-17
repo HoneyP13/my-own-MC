@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScreenOverlay" format=3 uid="uid://dssx401jy5c5k"]
+
+[ext_resource type="Script" uid="uid://dcphgdksj1ihi" path="res://scripts/data/screen_overlay.gd" id="1_8gkf0"]
+[ext_resource type="Texture2D" uid="uid://do76srtodwss8" path="res://assets/textures/misc/pumpkinblur.png" id="2_6a4vc"]
+
+[resource]
+script = ExtResource("1_8gkf0")
+id = &"pumpkinblur"
+texture = ExtResource("2_6a4vc")
+metadata/_custom_type_script = "uid://dcphgdksj1ihi"

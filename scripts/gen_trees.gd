@@ -317,7 +317,7 @@ func _mega_jungle() -> void:
 	for i in n:
 		var ang := TAU * i / n + rng.randf()
 		var by := int(h * rng.randf_range(0.55, 0.8))
-		var length := rng.randi_range(3, 5)
+		var length := rng.randi_range(3, 4)   # was (3, 5)
 		var ex := 0
 		var ez := 0
 		for s in range(1, length + 1):
@@ -379,7 +379,10 @@ func _dark_oak(log_b: int, leaf_b: int, hole: float) -> void:
 		var ang := rng.randf() * TAU
 		var ex := roundi(cos(ang) * 3.0)
 		var ez := roundi(sin(ang) * 3.0)
-		_log(roundi(ex * 0.5), h - 2, roundi(ez * 0.5), log_b, 1 if absf(ex) > absf(ez) else 2)
+		var along_x := absf(ex) > absf(ez)
+		var bx := (2 if ex > 0 else -1) if along_x else clampi(ex, 0, 1)
+		var bz := clampi(ez, 0, 1) if along_x else (2 if ez > 0 else -1)
+		_log(bx, h - 2, bz, log_b, 1 if along_x else 2)
 		_ell(ex + 0.5, h - 1, ez + 0.5, 2.4, 1.7, 2.4, leaf_b, hole)
 
 

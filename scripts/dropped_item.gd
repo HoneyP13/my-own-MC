@@ -41,7 +41,7 @@ func setup(id: StringName, n: int) -> void:
 		_model.scale = Vector3.ONE * 0.25
 		_model.set_instance_shader_parameter("as_item", 1.0)
 	else:
-		_model.mesh = ItemMesh.for_icon(def.icon)
+		_model.mesh = ItemMesh.for_icon(BlockIcons.flat_icon(def))
 		_model.scale = Vector3.ONE * 0.4
 
 func _physics_process(delta: float) -> void:

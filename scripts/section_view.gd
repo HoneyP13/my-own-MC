@@ -24,7 +24,7 @@ func apply(res: ChunkMesher.Result) -> void:
 		var mesh := ArrayMesh.new()
 		for s: Dictionary in res.surfaces:
 			mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, s["arrays"], [], {}, s["flags"])
-			mesh.surface_set_material(mesh.get_surface_count() - 1, s["material"])
+			mesh.surface_set_material(mesh.get_surface_count() - 1, LitMaterials.for_chunk(s["material"]))
 		mesh_instance.mesh = mesh
 	if res.collision.is_empty():
 		shape_node.shape = null

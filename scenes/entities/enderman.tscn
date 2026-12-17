@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_cjkpp"]
 [ext_resource type="Texture2D" uid="uid://dyor0ynrewy5" path="res://assets/textures/entity/enderman/enderman.png" id="2_cjkpp"]
+[ext_resource type="Material" uid="uid://p7od85cua5mb" path="res://assets/materials/empty_mat.tres" id="3_idxw8"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_qe8vn"]
 _surfaces = [{
@@ -243,6 +244,7 @@ eye_level = NodePath("eyelvl")
 variants = Dictionary[StringName, Texture2D]({
 &"default": ExtResource("2_cjkpp")
 })
+variant = &"default"
 
 [node name="Head2" type="Node3D" parent="." unique_id=311471964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
@@ -250,10 +252,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 [node name="Head" type="MeshInstance3D" parent="Head2" unique_id=931967748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.65, 0)
 mesh = SubResource("ArrayMesh_tpnss")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="Head layer" type="MeshInstance3D" parent="Head2" unique_id=1780759623]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.53, 0)
 mesh = SubResource("ArrayMesh_3iqp8")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="Body2" type="Node3D" parent="." unique_id=739984359]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.375, 0)
@@ -261,6 +265,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.375, 0)
 [node name="Body" type="MeshInstance3D" parent="Body2" unique_id=1147988737]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.375, 0)
 mesh = SubResource("ArrayMesh_wlff2")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="RightArm2" type="Node3D" parent="." unique_id=1648060334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 2.25, 0)
@@ -268,6 +273,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1875, 2.25, 0)
 [node name="RightArm" type="MeshInstance3D" parent="RightArm2" unique_id=515249483]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1875, -2.25, 0)
 mesh = SubResource("ArrayMesh_6y3e7")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="LeftArm2" type="Node3D" parent="." unique_id=919832672]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, 2.25, 0)
@@ -275,6 +281,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3125, 2.25, 0)
 [node name="LeftArm" type="MeshInstance3D" parent="LeftArm2" unique_id=1058335079]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3125, -2.25, 0)
 mesh = SubResource("ArrayMesh_063qm")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="RightLeg2" type="Node3D" parent="." unique_id=349231810]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 1.625, 0)
@@ -282,6 +289,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, 1.625, 0)
 [node name="RightLeg" type="MeshInstance3D" parent="RightLeg2" unique_id=447507635]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, -1.625, 0)
 mesh = SubResource("ArrayMesh_fgbr0")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="LeftLeg2" type="Node3D" parent="." unique_id=963029424]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 1.625, 0)
@@ -289,6 +297,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.125, 1.625, 0)
 [node name="LeftLeg" type="MeshInstance3D" parent="LeftLeg2" unique_id=888463239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.125, -1.625, 0)
 mesh = SubResource("ArrayMesh_r623s")
+surface_material_override/0 = ExtResource("3_idxw8")
 
 [node name="hitbox" type="CollisionShape3D" parent="." unique_id=12302148]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

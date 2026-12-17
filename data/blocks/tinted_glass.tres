@@ -7,5 +7,6 @@ script = ExtResource("1_jfbd5")
 id = &"tinted_glass"
 mesh_name = "tinted_glass"
 drop_id = &"tinted_glass"
+needs_silk_touch = true
 full_cube = false
-break_sound = "dig/stone"
+break_sound = "random/glass"

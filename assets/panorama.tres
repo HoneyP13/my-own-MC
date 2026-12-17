@@ -19,9 +19,9 @@ shader_parameter/texture_5 = ExtResource("7_03o76")
 shader_parameter/rotation_speed = 0.036
 shader_parameter/brightness = 1.0
 
-[sub_resource type="Sky" id="Sky_pjc4c"]
+[sub_resource type="Sky" id="Sky_hs5np"]
 sky_material = SubResource("ShaderMaterial_w4k55")
 
 [resource]
 background_mode = 2
-sky = SubResource("Sky_pjc4c")
+sky = SubResource("Sky_hs5np")

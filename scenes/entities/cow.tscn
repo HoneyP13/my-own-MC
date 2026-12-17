@@ -1,23 +1,12 @@
 [gd_scene format=4 uid="uid://y4kxawccfa18"]
 
 [ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_y6s0v"]
-[ext_resource type="Texture2D" uid="uid://cpdiufx3aq6wf" path="res://assets/models/cow_model_0.png" id="2_ifq6p"]
 [ext_resource type="Texture2D" uid="uid://de2ky5spam1cd" path="res://assets/textures/entity/cow/cow_temperate.png" id="2_vg2fe"]
 [ext_resource type="Texture2D" uid="uid://286tvegxjwa4" path="res://assets/textures/entity/cow/cow_cold.png" id="3_iqv4j"]
 [ext_resource type="Texture2D" uid="uid://o3n7s2tbxugb" path="res://assets/textures/entity/cow/cow_warm.png" id="4_o01hf"]
 [ext_resource type="Texture2D" uid="uid://b6lmrk8h3j81" path="res://assets/textures/entity/cow/mooshroom_red.png" id="5_amfbr"]
 [ext_resource type="Texture2D" uid="uid://cqhqd18xn23ns" path="res://assets/textures/entity/cow/mooshroom_brown.png" id="6_xu8ec"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfue7"]
-resource_name = "material_0"
-transparency = 2
-alpha_scissor_threshold = 0.05
-alpha_antialiasing_mode = 0
-cull_mode = 2
-albedo_texture = ExtResource("2_ifq6p")
-texture_filter = 0
-texture_repeat = false
-metadata/_gltf_primary_texture_coord = 0
+[ext_resource type="Material" uid="uid://p7od85cua5mb" path="res://assets/materials/empty_mat.tres" id="7_o01hf"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_bnjec"]
 _surfaces = [{
@@ -41,7 +30,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -73,7 +62,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -105,7 +94,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -137,7 +126,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -169,7 +158,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -201,7 +190,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -233,7 +222,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -265,7 +254,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -297,7 +286,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -315,7 +304,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": SubResource("StandardMaterial3D_vfue7"),
+"material": ExtResource("7_o01hf"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -337,7 +326,7 @@ mob_id = &"cow"
 max_health = 5
 walking_speed = 2.0
 running_speed = 6.0
-model_node = NodePath("cow_model")
+model_node = NodePath(".")
 head_pivot = NodePath("cow_model/head5")
 FL_pivot = NodePath("cow_model/leg32")
 FR_pivot = NodePath("cow_model/leg22")
@@ -345,6 +334,7 @@ BL_pivot = NodePath("cow_model/leg12")
 BR_pivot = NodePath("cow_model/leg02")
 hit_box = NodePath("Hitbox")
 eye_level = NodePath("eye")
+sfx_id = &"cow"
 variants = Dictionary[StringName, Texture2D]({
 &"cold": ExtResource("3_iqv4j"),
 &"mooshroom_brown": ExtResource("6_xu8ec"),
@@ -352,6 +342,7 @@ variants = Dictionary[StringName, Texture2D]({
 &"temperate": ExtResource("2_vg2fe"),
 &"warm": ExtResource("4_o01hf")
 })
+variant = &"temperate"
 
 [node name="cow_model" type="Node3D" parent="." unique_id=444102938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0625)

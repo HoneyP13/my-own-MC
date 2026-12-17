@@ -1157,7 +1157,7 @@ func _ores(c: Ctx) -> void:
 		var mask: int = o[8]
 		var chance: int = o[9]
 		var list: Array = _blobs[size]
-		var rad := 4 if size <= 10 else (5 if size <= 20 else (8 if size <= 33 else 11))
+		var rad := 7 if size < 33 else 11
 		var full_span: int = o[4] - y0 + 1
 		for dcx in range(-1, 2):
 			for dcz in range(-1, 2):

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ScreenOverlay" format=3 uid="uid://bosy4q3bcmb51"]
+
+[ext_resource type="Script" uid="uid://dcphgdksj1ihi" path="res://scripts/data/screen_overlay.gd" id="1_qlqtm"]
+[ext_resource type="Texture2D" uid="uid://dfxaljroks5y" path="res://assets/textures/misc/vignette.png" id="2_87rph"]
+
+[resource]
+script = ExtResource("1_qlqtm")
+id = &"vignette"
+texture = ExtResource("2_87rph")
+metadata/_custom_type_script = "uid://dcphgdksj1ihi"

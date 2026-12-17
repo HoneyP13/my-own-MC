@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dfpgojgra8ft7"]
+
+[ext_resource type="Texture2D" uid="uid://dng3p3u7lewul" path="res://assets/textures/mob_effect/instant_health.png" id="1_u1y05"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_u1y05"]
+
+[resource]
+script = ExtResource("2_u1y05")
+id = &"instant_health"
+icon = ExtResource("1_u1y05")
+particle_color = Color(0.972549, 0.49019608, 0.13725491, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

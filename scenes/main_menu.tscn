@@ -8,17 +8,22 @@
 [ext_resource type="Texture2D" uid="uid://dqltm448uf3uj" path="res://assets/textures/gui/title/edition.png" id="4_5dd4i"]
 [ext_resource type="Texture2D" uid="uid://ckspidq7i04kw" path="res://assets/textures/gui/sprites/widget/button_highlighted.png" id="4_oa1go"]
 [ext_resource type="Texture2D" uid="uid://mttsd2wbnsir" path="res://assets/textures/gui/sprites/widget/button_disabled.png" id="5_tbmy8"]
-[ext_resource type="Texture2D" uid="uid://c8qidpn1l4lb7" path="res://assets/textures/gui/sprites/friends/sort_presence.png" id="6_7b55j"]
+[ext_resource type="Texture2D" uid="uid://c6hpsei2pfl1t" path="res://assets/textures/gui/sprites/friends/send_request.png" id="6_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://by8qxnsfr6mcg" path="res://assets/textures/gui/sprites/icon/accessibility.png" id="8_5pajh"]
+[ext_resource type="Script" uid="uid://c1nty3k6m42w1" path="res://scenes/label.gd" id="9_a8gd2"]
 [ext_resource type="Texture2D" uid="uid://bm222jsxpwvvg" path="res://assets/textures/gui/header_separator.png" id="9_j7ex8"]
 [ext_resource type="Texture2D" uid="uid://djhqvqns8exta" path="res://assets/textures/gui/sprites/icon/language.png" id="9_jk1qb"]
 [ext_resource type="Texture2D" uid="uid://bojelbft1qe7j" path="res://assets/textures/gui/menu_list_background.png" id="10_a8gd2"]
 [ext_resource type="Texture2D" uid="uid://c4yva1uucwvye" path="res://assets/textures/gui/presets/isles.png" id="11_hstxw"]
 [ext_resource type="Texture2D" uid="uid://b7guxscwylroe" path="res://assets/textures/gui/footer_separator.png" id="12_8egab"]
+[ext_resource type="Texture2D" uid="uid://bwjec6bnp2b4i" path="res://assets/textures/gui/title/mojangstudios.png" id="17_a8gd2"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_y3o8s"]
 dof_blur_far_enabled = true
 dof_blur_amount = 0.25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgxp2"]
+bg_color = Color(0.85882354, 0.12156863, 0.16078432, 1)
 
 [node name="Main" type="Control" unique_id=2045772779]
 texture_filter = 1
@@ -39,11 +44,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch = true
+metadata/_edit_group_ = true
 
 [node name="SubViewport" type="SubViewport" parent="Panorama" unique_id=1927192788]
 handle_input_locally = false
 size = Vector2i(1280, 720)
 size_2d_override_stretch = true
+render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="Panorama/SubViewport" unique_id=853675595]
 transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0, 0)
@@ -58,6 +65,7 @@ visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+metadata/_edit_group_ = true
 
 [node name="TextureRect" type="TextureRect" parent="TitleScreen" unique_id=136585667]
 layout_mode = 1
@@ -67,6 +75,7 @@ anchor_right = 0.5
 offset_left = 108.0
 offset_right = 1132.0
 offset_bottom = 256.0
+grow_horizontal = 2
 scale = Vector2(0.75, 0.75)
 pivot_offset_ratio = Vector2(0.5, 1.5)
 texture = ExtResource("3_jk1qb")
@@ -119,6 +128,7 @@ size_flags_horizontal = 17
 size_flags_vertical = 19
 focus_neighbor_bottom = NodePath("../HBoxContainer2/Button4")
 theme = ExtResource("2_8ln24")
+action_mode = 0
 text = "Singleplayer"
 
 [node name="Button2" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=1190888617]
@@ -127,6 +137,7 @@ layout_mode = 2
 focus_neighbor_bottom = NodePath("../HBoxContainer/Button2")
 theme = ExtResource("2_8ln24")
 disabled = true
+action_mode = 0
 text = "Multiplayer"
 
 [node name="Button3" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=629496694]
@@ -135,6 +146,7 @@ layout_mode = 2
 focus_neighbor_bottom = NodePath("../HBoxContainer/Button2")
 theme = ExtResource("2_8ln24")
 disabled = true
+action_mode = 0
 text = "Minecraft Realms"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=1023943554]
@@ -142,14 +154,14 @@ layout_mode = 2
 alignment = 1
 
 [node name="Button4" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer2" unique_id=196715379]
-custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 focus_neighbor_top = NodePath("../../Button")
 theme = ExtResource("2_8ln24")
 disabled = true
-icon = ExtResource("6_7b55j")
+action_mode = 0
+icon = ExtResource("6_j7ex8")
 
 [node name="Button5" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer2" unique_id=444886807]
 custom_minimum_size = Vector2(20, 20)
@@ -159,6 +171,7 @@ size_flags_vertical = 4
 focus_neighbor_top = NodePath("../../Button")
 theme = ExtResource("2_8ln24")
 disabled = true
+action_mode = 0
 icon = ExtResource("9_jk1qb")
 
 [node name="Button6" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer2" unique_id=892249876]
@@ -169,6 +182,7 @@ size_flags_vertical = 4
 focus_neighbor_top = NodePath("../../Button")
 theme = ExtResource("2_8ln24")
 disabled = true
+action_mode = 0
 icon = ExtResource("8_5pajh")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="TitleScreen/CenterContainer/VBoxContainer2" unique_id=425594052]
@@ -183,6 +197,7 @@ layout_mode = 2
 focus_neighbor_top = NodePath("../../Button")
 theme = ExtResource("2_8ln24")
 disabled = true
+action_mode = 0
 text = "Options..."
 
 [node name="Button2" type="Button" parent="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer" unique_id=2010773950]
@@ -190,7 +205,19 @@ custom_minimum_size = Vector2(98, 20)
 layout_mode = 2
 focus_neighbor_top = NodePath("../../Button")
 theme = ExtResource("2_8ln24")
+action_mode = 0
 text = "Quit Game"
+
+[node name="Label" type="Label" parent="TitleScreen" unique_id=1952028260]
+layout_mode = 0
+offset_left = 918.0
+offset_top = 218.00002
+offset_right = 1040.0
+offset_bottom = 238.00002
+theme = ExtResource("2_8ln24")
+theme_override_font_sizes/font_size = 20
+text = "Sample Text!"
+script = ExtResource("9_a8gd2")
 
 [node name="WorldMenu" type="Control" parent="." unique_id=37190470]
 visible = false
@@ -200,6 +227,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_group_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="WorldMenu" unique_id=903022914]
 layout_mode = 1
@@ -369,6 +397,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 current_tab = 0
+metadata/_edit_group_ = true
 
 [node name="Panel" type="Panel" parent="MenuBar" unique_id=11085969]
 layout_mode = 2
@@ -412,6 +441,67 @@ texture_focused = ExtResource("4_oa1go")
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="LoadingScreen" type="Control" parent="." unique_id=2989788]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_group_ = true
+
+[node name="Panel" type="Panel" parent="LoadingScreen" unique_id=1516811552]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rgxp2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LoadingScreen" unique_id=1889095585]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LoadingScreen/VBoxContainer" unique_id=376133336]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="NinePatchRect2" type="NinePatchRect" parent="LoadingScreen/VBoxContainer/HBoxContainer" unique_id=1301771133]
+custom_maximum_size = Vector2(512, 256)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("17_a8gd2")
+region_rect = Rect2(0, 0, 512, 256)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="LoadingScreen/VBoxContainer/HBoxContainer" unique_id=302547784]
+custom_maximum_size = Vector2(512, 256)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("17_a8gd2")
+region_rect = Rect2(0, 256, 512, 256)
+
+[node name="Label" type="Label" parent="LoadingScreen/VBoxContainer" unique_id=817578139]
+layout_mode = 2
+theme = ExtResource("2_8ln24")
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="LoadingScreen/VBoxContainer" unique_id=1243631541]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme = ExtResource("2_8ln24")
+show_percentage = false
 
 [connection signal="pressed" from="TitleScreen/CenterContainer/VBoxContainer2/Button" to="." method="_on_singleplayer_pressed"]
 [connection signal="pressed" from="TitleScreen/CenterContainer/VBoxContainer2/HBoxContainer/Button2" to="." method="_on_quit_pressed"]

@@ -9,5 +9,4 @@ mesh_name = "glass_pane"
 drop_id = &"glass_pane"
 transparent = true
 full_cube = false
-step_sound = "step/glass"
 break_sound = "random/glass"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://dmv3xd2ygv6k2"]
+
+[ext_resource type="Texture2D" uid="uid://vx6rokcgy27o" path="res://assets/textures/mob_effect/dolphins_grace.png" id="1_h7t2f"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_56tr4"]
+
+[resource]
+script = ExtResource("2_56tr4")
+id = &"dolphins_grace"
+icon = ExtResource("1_h7t2f")
+particle_color = Color(0.53333336, 0.6392157, 0.74509805, 1)
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PotionType" format=3 uid="uid://ch2jnxjueb51s"]
+
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="1_higmk"]
+[ext_resource type="Script" uid="uid://dk4y8xtj3w8hk" path="res://scripts/data/potion_type.gd" id="2_6mtf7"]
+
+[resource]
+script = ExtResource("2_6mtf7")
+id = &"uncraftable"
+tint = Color(0.21960784, 0.3647059, 0.7764706, 1)
+metadata/_custom_type_script = "uid://dk4y8xtj3w8hk"

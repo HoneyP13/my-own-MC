@@ -29,6 +29,7 @@ var world_spawn : Vector3
 var players: Array[Node]
 var player_count: int
 var connected_joypads: Array[int]
+var _sleepers := {}
 const PLAYER_SCENE := preload("uid://dljbtsjb2dre6")
 const PIG_SCENE := preload("uid://cklif0t5p80ej")
 const CHICKEN_SCENE := preload("uid://cp4gvss1tri6i")
@@ -46,8 +47,18 @@ const MOB_SCENES := {
 var states: BlockStates      # per-cell block state: lit furnaces, bed halves, fence arms
 var day_night: DayNight      # the clock, the sun and the sky
 var spawner: MobSpawner      # hostile mobs
+var rules := GameRule.new()   # this world's game rules, saved with it
+var ticks: TickManager        # /tick rate and /tick freeze
+var random_ticker: RandomTicker
 
 func _ready() -> void:
+	var loading := LoadingScreen.new()
+	add_child(loading)
+	_set_loading(true)
+	loading.set_status("Preparing...", 0.05)
+	await get_tree().process_frame
+	await get_tree().process_frame
+
 	var s := PLAYER_SCENE.instantiate()
 	var player := s.get_child(0).get_child(0)
 	var pads := Input.get_connected_joypads()
@@ -69,6 +80,11 @@ func _ready() -> void:
 	spawner = MobSpawner.new()
 	add_child(spawner)
 	spawner.setup(self)
+	ticks = TickManager.new()
+	add_child(ticks)
+	random_ticker = RandomTicker.new()
+	add_child(random_ticker)
+	random_ticker.setup(self)
 	chunks = VoxelWorld.new()
 	add_child(chunks)
 	chunks.chunk_loaded.connect(_on_chunk_loaded)
@@ -82,12 +98,21 @@ func _ready() -> void:
 	if fluids_map.mesh_library == null:
 		fluids_map.mesh_library = preload("uid://bt86017oxii2w")
 	_setup_water_surface()
+	loading.set_status("Baking block models...", 0.25)
+	await get_tree().process_frame
 	models = BlockModels.from_library(grid_map.mesh_library)
 	models.attach(Registry.runtime_blocks)
 	models.set_fluid_materials(fluids_map.mesh_library)
+
+	loading.set_status("Generating terrain...", 0.4)
+	await get_tree().process_frame
 	if not load_game():
 		_init_generator(randi())
 		generate_world()
+
+	loading.set_status("Finishing up...", 0.9)
+	await get_tree().process_frame
+
 	for b in Registry.blocks.values():
 		if grid_map.mesh_library.find_item_by_name(b.mesh_name) == GridMap.INVALID_CELL_ITEM:
 			push_warning("Block '%s': no mesh '%s' in terrain library" % [b.id, b.mesh_name])
@@ -101,7 +126,24 @@ func _ready() -> void:
 	Pathfinder.fluid_at = func(c: Vector3i) -> StringName:
 		return fluid_at(Vector3(c) + Vector3(0.5, 0.5, 0.5))
 
+	_set_loading(false)
+	loading.finish()
+
+## While loading, nothing in the world should tick, and players shouldn't fall through unloaded chunks.
+func _set_loading(on: bool) -> void:
+	set_process(not on)
+	set_physics_process(not on)
+	set_process_unhandled_input(not on)   # a controller pressing Start mustn't add a player mid-load
+	for v in viewports:
+		v.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_F6:
+		var pl := get_tree().get_nodes_in_group(&"players")
+		if not pl.is_empty():
+			chunks.light_engine.debug_dump(VoxelWorld.cell_of_pos(players[0].global_position) + Vector3i(0, 1, 0))
 	# A new controller presses Settings (Start) and joins as the next free player.
 	if not event.is_action_pressed("settings") or event.device == InputEvent.DEVICE_ID_KEYBOARD:
 		return
@@ -248,6 +290,7 @@ func _setup_outline() -> void:
 	_outline_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_outline_mat.albedo_color = Color(0, 0, 0, 0.8)
 	_outline_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	#_outline_mat.no_depth_test = true
 
 
 ## A wireframe mesh with one box per entry of `boxes` (block-local, from InteractionBoxes), cached by shape.
@@ -272,12 +315,15 @@ func _outline_for(boxes: Array, key: int) -> Mesh:
 	_outline_cache[key] = mesh
 	return mesh
 
+const OVERLAY_BITS := 0b1111 << 14   # layers 15-18, one per player
 
 func _create_fx(p: Player) -> PlayerFX:
 	var f := PlayerFX.new()
-	var bit := 1 << (9 + p.player_slot)   # render layers 11-14, one per player
+	#var bit := 1 << (9 + p.player_slot)   # render layers 11-14, one per player
+	var bit := 1 << (13 + p.player_slot)   # slots 1-4 -> layers 15-18
 	f.outline = MeshInstance3D.new()
 	f.outline.layers = bit
+	#f.outline.layers = 1
 	f.outline.visible = false
 	add_child(f.outline)
 	f.crack_mat = ShaderMaterial.new()
@@ -294,6 +340,7 @@ func _create_fx(p: Player) -> PlayerFX:
 	if cam:
 		var e := env.duplicate()          # the Sky resource stays shared, which is what you want
 		cam.environment = e
+		Global.apply_quality(p.get_viewport(), e)
 		f.env = e                          # add `var env: Environment` to PlayerFX
 		day_night.setup(e)
 		if viewports.size() > 1: cam.keep_aspect = Camera3D.KEEP_WIDTH
@@ -345,6 +392,7 @@ const ANIMAL_CHUNK_CHANCE := 0.3    # chance that a newly generated chunk gets a
 ## A new chunk sometimes gets a herd of one kind of animal. Chunks restored from a save don't (their animals
 ## aren't saved, so they'd come back as extras), and animals don't outlive their chunk: see _on_chunk_unloading.
 func _spawn_animals(chunk: Vector2i) -> void:
+	if not rules.spawn_mobs: return
 	if randf() > ANIMAL_CHUNK_CHANCE: return
 	var animals := get_tree().get_nodes_in_group("mobs").filter(func(m: Node) -> bool: return not m.is_in_group("hostile"))
 	if animals.size() >= ANIMAL_CAP: return
@@ -416,12 +464,16 @@ const STARVING_INTERVAL := 5.0
 
 func _process(delta: float) -> void:
 	var active: Array = players.filter(func(p): return not p.is_game_paused)
+	# One switch for the clock: the advance_time rule, /tick freeze, or everybody being in the pause menu.
+	day_night.paused = not rules.advance_time or not ticks.running or active.is_empty()
 	if active.is_empty(): return   # everyone is paused
+	if not _sleepers.is_empty() and not day_night.is_night(): _sleepers.clear()
 	_update_fog()
-	_tick_furnaces(delta)   # once per frame, not once per player
+	_tick_furnaces(ticks.sim_delta(delta))
 	for player: Player in active:
 		var f: PlayerFX = fx[player]
 		var t := get_targeted_block(player)
+		#print(t != null, " ", player.hud.ui_state)
 		f.outline.visible = t != null and player.hud.ui_state == player.hud.UIState.PLAYING
 		if f.outline.visible:
 			f.outline.global_position = cell_center(t.cell)
@@ -431,11 +483,13 @@ func _process(delta: float) -> void:
 				f.outline_key = key
 				f.outline.mesh = _outline_for(boxes, key)
 		_update_breaking(delta, player)
-		if player.is_debug_enabled:
+		if rules.reduced_debug_info:
+			player.hud.get_node("DebugInfo/coordinates").text = "Reduced debug info"
+		else: if player.is_debug_enabled:
 			var pos := player.global_position
 			player.hud.get_node("DebugInfo/coordinates").text = "X: %.1f Y: %.1f Z: %.1f  Biome: %s  Day %d %s" % [pos.x, pos.y, pos.z, generator.biome_at(floori(pos.x), floori(pos.z)), day_night.day_count + 1, day_night.get_clock_string()]
-		var in_lava := fluid_at(player.global_position) == &"lava" \
-				or fluid_at(player.global_position + Vector3.DOWN * 0.8) == &"lava"
+		var in_lava: bool = rules.fire_damage and (fluid_at(player.global_position) == &"lava" \
+			or fluid_at(player.global_position + Vector3.DOWN * 0.8) == &"lava")
 		if (f.in_void or player.global_position.y < VOID_Y or in_lava or player.is_starving) and not player.is_dead and player.can_be_hurt:
 			player.taking_damage = true
 			f.hurt_timer += delta
@@ -448,7 +502,14 @@ func _process(delta: float) -> void:
 			player.taking_damage = false
 
 func _on_character_body_3d_player_died(player: Player) -> void:
+	if rules.immediate_respawn:
+		_respawn_now.call_deferred(player)   # deferred: die() is still busy dropping the inventory
+		return
 	player.hud.set_ui_state(player.hud.UIState.DEAD)
+
+func _respawn_now(player: Player) -> void:
+	if player.is_dead:   # (this can be called twice if both death signals are connected)
+		player.respawn(_respawn_point(player))
 
 func _on_respawn_pressed(player: Player) -> void:
 	if player.hud.ui_state != player.hud.UIState.DEAD: return
@@ -624,6 +685,12 @@ func place_block(block_id: StringName, hit: VoxelRaycast.Hit, player: Player) ->
 	Sfx.play_at("%s" % block.place_sound, cell_center(cell), self)
 	states.refresh(cell)               # e.g. a new fence looks around for neighbours; stairs find their corner shape
 	states.refresh_neighbors(cell)     # ...and the neighbours look at it
+	#if block.luminous != 0:
+	#	var le := LightEngine.new()
+	#	le.add_light(hit.place_cell)
+	#	for d in le.DIRS:
+	#		le._spread(ChunkData.light)
+	#		le._get_block_light(d)
 	return true
 
 ## Where inside the NEW cell the click landed (0..1 on each axis). The raycast doesn't hand over the exact point, so
@@ -734,50 +801,65 @@ func stuck_factor_at(pos: Vector3, height: float) -> Vector3:
 			f = Vector3(minf(f.x, b.move_factor.x), minf(f.y, b.move_factor.y), minf(f.z, b.move_factor.z))
 	return f
 
+const DESTROY_STAGE_0 = preload("uid://biwuj483br6ms")
+const DESTROY_STAGE_1 = preload("uid://bntlslvxmypj8")
+const DESTROY_STAGE_2 = preload("uid://ktsw34ff5srf")
+const DESTROY_STAGE_3 = preload("uid://ddk2voj10g7bq")
+const DESTROY_STAGE_4 = preload("uid://c23tvj2xl2sa5")
+const DESTROY_STAGE_5 = preload("uid://ifxkru1qwggn")
+const DESTROY_STAGE_6 = preload("uid://bgmr86grb6qax")
+const DESTROY_STAGE_7 = preload("uid://dvflv6k2sbv5f")
+const DESTROY_STAGE_8 = preload("uid://cm8l7nkx8v4ny")
+const DESTROY_STAGE_9 = preload("uid://cihqmwkwgsexy")
 
+const DESTROY_OIT_STAGE_0 = preload("uid://dj46kf3vpnmsg")
+const DESTROY_OIT_STAGE_1 = preload("uid://iiuqd6q5aofl")
+const DESTROY_OIT_STAGE_2 = preload("uid://dyqhjh4dj7e6x")
+const DESTROY_OIT_STAGE_3 = preload("uid://p62prked1fom")
+const DESTROY_OIT_STAGE_4 = preload("uid://ct8lm45pulf3")
+const DESTROY_OIT_STAGE_5 = preload("uid://qd200uyo37x4")
+const DESTROY_OIT_STAGE_6 = preload("uid://1fybcupsd1p3")
+const DESTROY_OIT_STAGE_7 = preload("uid://cd33k4myd7nwa")
+const DESTROY_OIT_STAGE_8 = preload("uid://dnmap03umvtvd")
+const DESTROY_OIT_STAGE_9 = preload("uid://b8gl7i2uer6lg")
 
 const CRACK_STAGES := 10
 const NO_CELL := Vector3i(0, -999999, 0)
 const TOOL_SPEED := {"wooden": 2.0, "stone": 4.0, "copper": 5.0, "iron": 6.0, "diamond": 8.0, "netherite": 9.0, "golden": 12.0}
 
-var _crack_textures: Array[ImageTexture] = []
+var _crack_textures: Array[Texture2D] = [DESTROY_STAGE_0, DESTROY_STAGE_1, DESTROY_STAGE_2, DESTROY_STAGE_3, DESTROY_STAGE_4, DESTROY_STAGE_5, DESTROY_STAGE_6, DESTROY_STAGE_7, DESTROY_STAGE_8, DESTROY_STAGE_9]
+#var _crack_oit: Array[Texture2D] = [DESTROY_OIT_STAGE_0, DESTROY_OIT_STAGE_1, DESTROY_OIT_STAGE_2, DESTROY_OIT_STAGE_3, DESTROY_OIT_STAGE_4, DESTROY_OIT_STAGE_5, DESTROY_OIT_STAGE_6, DESTROY_OIT_STAGE_7, DESTROY_OIT_STAGE_8, DESTROY_OIT_STAGE_9]
 var _crack_shader: Shader
 var _crack_box: BoxMesh
 
-func _setup_crack() -> void:
-	# Random pixels get darker as the stage goes up. Swap in your own textures here later.
-	var order := range(256)
-	order.shuffle()
-	var rank := PackedInt32Array()
-	rank.resize(256)
-	for k in 256:
-		rank[order[k]] = k
-	for s in CRACK_STAGES:
-		var img := Image.create(16, 16, false, Image.FORMAT_RGBA8)
-		var limit := int(256 * 0.55 * (s + 1) / CRACK_STAGES)
-		for i in 256:
-			if rank[i] < limit:
-				img.set_pixel(i % 16, i / 16, Color(0, 0, 0, 0.65))
-		_crack_textures.append(ImageTexture.create_from_image(img))
-
-	_crack_shader = Shader.new()
-	_crack_shader.code = """
+## BoxMesh UVs are one atlas split over all six faces, so the crack texture is mapped per face from the
+## vertex position instead. If the DESTROY_STAGE textures have no alpha, switch to the OIT set or use
+## `ALPHA = c.a * (1.0 - c.r);`.
+const CRACK_SHADER_CODE := """
 shader_type spatial;
-render_mode unshaded, depth_draw_never;
-uniform sampler2D crack_tex : filter_nearest, repeat_disable;
-varying vec3 p;
-varying vec3 n;
-void vertex() { p = VERTEX + vec3(0.5); n = NORMAL; }
+render_mode unshaded, depth_draw_never, shadows_disabled, cull_back;
+uniform sampler2D crack_tex : source_color, filter_nearest;
+varying vec3 v_pos;
+varying vec3 v_nrm;
+void vertex() { v_pos = VERTEX; v_nrm = NORMAL; }
 void fragment() {
-	vec3 a = abs(n);
-	vec2 uv = (a.x >= a.y && a.x >= a.z) ? p.zy : ((a.y >= a.z) ? p.xz : p.xy);
+	vec3 p = v_pos / 1.003 + 0.5;
+	vec3 n = abs(v_nrm);
+	vec2 uv;
+	if (n.x > n.y && n.x > n.z) uv = vec2(p.z, 1.0 - p.y);
+	else if (n.y > n.z)         uv = vec2(p.x, p.z);
+	else                        uv = vec2(p.x, 1.0 - p.y);
 	vec4 c = texture(crack_tex, uv);
 	ALBEDO = c.rgb;
 	ALPHA = c.a;
 }
 """
+
+func _setup_crack() -> void:
 	_crack_box = BoxMesh.new()
 	_crack_box.size = Vector3.ONE * 1.003
+	_crack_shader = Shader.new()
+	_crack_shader.code = CRACK_SHADER_CODE
 
 ## The BlockDef for a cell's mesh. Variant meshes ("furnace_lit", "bed_head"...) are looked up
 ## FIRST, so they always resolve to their base block however the Registry happens to list them.
@@ -895,7 +977,7 @@ func _break_block(cell: Vector3i, block: BlockDef, player: Variant, drop := true
 		chests.erase(cell)
 	# Drops. This used to bail out for player == null before reaching here, so explosions never dropped anything,
 	# and drop_chance / drop_id_2 were commented out.
-	if not drop: return
+	if not drop or not rules.block_drops: return
 	if player != null and player.current_gamemode == Player.Gamemode.CREATIVE: return
 	var can_harvest: bool = player == null or block.req_tier == &"" or _tool_tier(block, player) >= _tier_level(block.req_tier)
 	if not can_harvest: return
@@ -944,6 +1026,7 @@ func save_game() -> void:
 		"block_states": states.pack(),
 		"clock": day_night.to_dict(),
 		"players": packed,
+		"gamerules": rules.to_dict(),
 	}
 	var f := FileAccess.open(Global.save_path, FileAccess.WRITE)
 	if f == null:
@@ -967,6 +1050,7 @@ func load_game() -> bool:
 		_import_old_save(data)
 	states.unpack(data.get("block_states", {}))
 	day_night.from_dict(data.get("clock", {}))
+	rules.from_dict(data.get("gamerules", {}))
 
 	world_spawn = generator.find_spawn()
 	furnaces = data.get("furnaces", {})
@@ -1044,20 +1128,22 @@ func _on_chunk_loaded(chunk: Vector2i, fresh: bool) -> void:
 
 ## The chunk is drawn and has collision: now things can safely stand on it.
 func _on_chunk_ready(chunk: Vector2i) -> void:
+	random_ticker.chunk_added(chunk)
 	for d in get_children():                       # items that were waiting here can fall again
-		if d is DroppedItem and d.has_meta(&"chunk_frozen") and chunks.chunk_of_pos(d.global_position) == chunk:
+		if d is DroppedItem and d.has_meta(&"chunk_frozen") and VoxelWorld.chunk_of_pos(d.global_position) == chunk:
 			d.freeze = false
 			d.remove_meta(&"chunk_frozen")
 	if _fresh_chunks.erase(chunk):
 		_spawn_animals(chunk)
 
 func _on_chunk_unloading(chunk: Vector2i) -> void:
+	random_ticker.chunk_removed(chunk)
 	_fresh_chunks.erase(chunk)
 	for m: Node3D in get_tree().get_nodes_in_group("mobs"):
-		if chunks.chunk_of_pos(m.global_position) == chunk:
+		if VoxelWorld.chunk_of_pos(m.global_position) == chunk:
 			m.queue_free()
 	for d in get_children():                       # nothing to land on: hold items still instead of letting them fall
-		if d is DroppedItem and chunks.chunk_of_pos(d.global_position) == chunk:
+		if d is DroppedItem and VoxelWorld.chunk_of_pos(d.global_position) == chunk:
 			d.freeze = true
 			d.set_meta(&"chunk_frozen", true)
 	states.remove_overlays_in_chunk(chunk)         # overlays (fence arms) are nodes, not cells, so they need removing
@@ -1136,7 +1222,8 @@ func spawn_mob(id: StringName, pos: Vector3) -> Mob:
 	if mob == null:    # a scene whose root doesn't use mob.gd
 		node.queue_free()
 		return null
-	mob.mob_id = id    # set BEFORE add_child so the mob's _ready() applies the right preset
+	mob.mob_id = id    
+	Mob.pick_variant(id, generator.biome_at(floori(pos.x), floori(pos.z)), mob.variants.keys())# set BEFORE add_child so the mob's _ready() applies the right preset
 	add_child(mob)
 	mob.global_position = pos
 	return mob
@@ -1146,25 +1233,34 @@ func spawn_mob(id: StringName, pos: Vector3) -> Mob:
 
 ## Blow a round hole. Bedrock (hardness < 0) survives. About a third of destroyed blocks drop, up to a dozen items,
 ## and only one sound plays instead of one per block.
-func explode(center: Vector3, radius := 3.0) -> void:
+## `source` is what caused it, and decides which rules apply: &"mob" (creeper), &"tnt" or &"block".
+func explode(center: Vector3, radius := 3.0, source: StringName = &"block") -> void:
 	Sfx.play_at("random/explode", center, self, 6.0, 0.15)
 	spawn_puff(center, 40, Color(0.6, 0.6, 0.6, 0.9), 4.0, 0.6)
+	var breaks_blocks: bool = source != &"mob" or rules.mob_griefing
+	var decay: bool = rules.mob_explosion_drop_decay if source == &"mob" \
+			else rules.tnt_explosion_drop_decay if source == &"tnt" \
+			else rules.block_explosion_drop_decay
+	# With decay each block only drops with a 1/radius chance. Without it everything drops, but
+	# the cap keeps a big blast from creating hundreds of item entities.
+	var drop_chance := 1.0 / maxf(radius, 1.0) if decay else 1.0
+	var drops_left := 12 if decay else 64
 	var c := world_to_cell(center)
 	var r := ceili(radius)
-	var drops_left := 12
-	for dx in range(-r, r + 1):
-		for dy in range(-r, r + 1):
-			for dz in range(-r, r + 1):
-				if Vector3(dx, dy, dz).length() > radius: continue
-				var cell := c + Vector3i(dx, dy, dz)
-				if cell.y < MIN_BUILD_HEIGHT or cell.y > MAX_BUILD_HEIGHT: continue
-				if not chunks.is_loaded_at(cell.x, cell.z): continue
-				var b := block_at_cell(cell)
-				if b != null and b.hardness >= 0.0:
-					var drop := drops_left > 0 and randf() < 0.3
-					if drop: drops_left -= 1
-					_break_block(cell, b, null, drop, true)
-				set_fluid_if(cell, &"")    # water and lava in the way are blown away too
+	if breaks_blocks:
+		for dx in range(-r, r + 1):
+			for dy in range(-r, r + 1):
+				for dz in range(-r, r + 1):
+					if Vector3(dx, dy, dz).length() > radius: continue
+					var cell := c + Vector3i(dx, dy, dz)
+					if cell.y < MIN_BUILD_HEIGHT or cell.y > MAX_BUILD_HEIGHT: continue
+					if not chunks.is_loaded_at(cell.x, cell.z): continue
+					var b := block_at_cell(cell)
+					if b != null and b.hardness >= 0.0:
+						var drop := drops_left > 0 and randf() < drop_chance
+						if drop: drops_left -= 1
+						_break_block(cell, b, null, drop, true)
+					set_fluid_if(cell, &"")
 	# Whoever is nearby gets hurt, less the further they are.
 	var reach := radius * 2.0
 	for player in get_tree().get_nodes_in_group(&"players"):
@@ -1302,6 +1398,12 @@ func _use_bed(cell: Vector3i, player: Player) -> void:
 		if Vector2(d.x, d.z).length() < 10.0 and absf(d.y) < 5.0:
 			player.hud._chat_print("You may not rest now, there are monsters nearby.")
 			return
+	_sleepers[player] = true
+	var needed := maxi(1, ceili(players.size() * rules.players_sleeping_percentage / 100.0))
+	if _sleepers.size() < needed:
+		player.hud._chat_print("%d/%d players sleeping" % [_sleepers.size(), needed])
+		return
+	_sleepers.clear()
 	day_night.skip_to_morning()
 	player.hud._chat_print("Good morning!")
 
@@ -1315,8 +1417,19 @@ func _respawn_point(player: Player) -> Vector3:
 			return cell_center(player.bed_spawn) + Vector3.UP * 1.0
 		player.hud._chat_print("Your home bed was missing or obstructed.")
 		player.bed_spawn = NO_CELL
-	return world_spawn
+	return _scatter(world_spawn)
 
+## respawn_radius: land somewhere within this many blocks of the world spawn (only the world spawn, not beds).
+func _scatter(center: Vector3) -> Vector3:
+	var radius: int = rules.respawn_radius
+	if radius <= 0: return center
+	for _try in 10:
+		var x := floori(center.x) + randi_range(-radius, radius)
+		var z := floori(center.z) + randi_range(-radius, radius)
+		if not in_world_bounds(x, z): continue
+		var y := find_standing_y(x, z, floori(center.y))
+		if y != NO_Y: return Vector3(x + 0.5, y + 0.05, z + 0.5)
+	return center
 
 func _on_hud_disconnect_player(player: Player) -> void:
 	_remove_player(player)
@@ -1327,6 +1440,7 @@ func _remove_player(player: Player) -> void:
 	_saved_players.append(d)
 	connected_joypads.erase(player.device_id)
 	players.erase(player)
+	_sleepers.erase(player)
 	var f: PlayerFX = fx.get(player)
 	if f:
 		f.outline.queue_free()

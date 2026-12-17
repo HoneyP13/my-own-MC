@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://qhja83k71a6"]
+
+[ext_resource type="Texture2D" uid="uid://d0lcsj42qkuex" path="res://assets/textures/mob_effect/wither.png" id="1_bsg2m"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_1gk4s"]
+
+[resource]
+script = ExtResource("2_1gk4s")
+id = &"wither"
+icon = ExtResource("1_bsg2m")
+particle_color = Color(0.4509804, 0.38039216, 0.3372549, 1)
+beneficial = false
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

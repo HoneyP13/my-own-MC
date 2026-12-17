@@ -12,6 +12,7 @@ extends Control
 @onready var create_world: Button = $WorldMenu/VBoxContainer/MarginContainer/VBoxContainer/HBoxContainer/Button2
 @onready var panorama: SubViewportContainer = $Panorama
 @onready var cam: Camera3D = $Panorama/SubViewport/Camera3D
+@onready var splash: Label = $TitleScreen/Label
 
 enum UI { MAIN, SAVES, SETTINGS, EDIT }
 var ui_state := UI.MAIN
@@ -32,8 +33,37 @@ func _ready() -> void:
 	world_icon.custom_minimum_size = Vector2(128, 128)   # .size gets overwritten by the container
 	uses_gamepad = false if Input.get_connected_joypads().is_empty() else true
 	set_ui_state(UI.MAIN)
+	setup_splash_text()
 	if uses_gamepad: singleplayer_button.grab_focus()
 	
+
+
+func setup_splash_text():
+	var s := splash
+	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	s.add_theme_color_override("font_color", Color.YELLOW)
+	s.text = pick_random_splash()
+	var length_factor: float = 76.0 / (s.text.length() + 32.0)
+	s.base_scale = length_factor
+	s.position = Vector2(Window.get_focused_window().size.x / 2.0 + 123 * length_factor, 69 * length_factor * 1.67)
+	s.pivot_offset = Vector2(s.size.x / 2.0, s.size.y / 2.0)
+	s.rotation_degrees = -20.0
+	
+func pick_random_splash() -> String:
+	if not FileAccess.file_exists("res://assets/splashes.txt"):
+		push_warning("Splash file not found: " + "res://assets/splashes.txt")
+		return ""
+	
+	var file := FileAccess.open("res://assets/splashes.txt", FileAccess.READ)
+	var content: String = file.get_as_text()
+	
+	# Split by newline and skip empty lines
+	var lines: PackedStringArray = content.split("\n", false)
+	if lines.size() > 0:
+		# strip_edges() removes hidden carriage returns (\r) on Windows
+		return lines[randi() % lines.size()].strip_edges()
+	return ""
+
 
 func set_ui_state(s: UI):
 	var old_state := ui_state
@@ -62,10 +92,6 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("go back"):
 		if ui_state != UI.MAIN: set_ui_state(UI.MAIN)
 		if uses_gamepad: quit_game_button.grab_focus()
-	if event.is_action_pressed("fullscreen toggle"):
-		var f : bool = Global.settings["fullscreen"]
-		get_window().mode = Window.MODE_WINDOWED if f else Window.MODE_FULLSCREEN
-		Global.settings["fullscreen"] = false if f else true
 
 
 func _on_singleplayer_pressed() -> void:
@@ -93,11 +119,22 @@ func _on_world_pressed() -> void:
 func _on_world_icon_pressed() -> void:
 	selected_world = "World 1"
 	Global.save_path = "user://world_save.dat"
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	_start_world()
 
 
 func _on_play_selected_world_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/world.tscn")
+	_start_world()
+
+
+var _starting := false
+
+## Shows the loading screen and loads the world scene in the background (see loading_screen.gd).
+func _start_world() -> void:
+	if _starting: return   # a double click / second "accept" press mustn't start it twice
+	_starting = true
+	var loading := LoadingScreen.new()
+	add_child(loading)
+	loading.load_scene("res://scenes/world.tscn")
 
 
 func _on_back_pressed() -> void:

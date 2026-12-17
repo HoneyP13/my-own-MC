@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DyeType" format=3 uid="uid://7gbu76ghnjqb"]
+
+[ext_resource type="Script" uid="uid://bbktlgdt4k70m" path="res://scripts/data/dye_type.gd" id="1_ag8hy"]
+
+[resource]
+script = ExtResource("1_ag8hy")
+id = &"black"
+display_name = "Black"
+color = Color(0.078431375, 0.08235294, 0.09803922, 1)
+sheep_tint = Color(0.08235294, 0.08235294, 0.09411765, 1)
+dye_tint = Color(0.11372549, 0.11372549, 0.12941177, 1)
+metadata/_custom_type_script = "uid://bbktlgdt4k70m"

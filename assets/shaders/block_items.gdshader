@@ -1,5 +1,7 @@
 shader_type spatial;
-render_mode vertex_lighting, cull_disabled;
+render_mode cull_disabled, unshaded;
+
+#include "res://assets/shaders/light.gdshaderinc"
 
 uniform sampler2D texture_top: source_color, repeat_enable, filter_nearest;
 uniform sampler2D texture_north: source_color, repeat_enable, filter_nearest; // +X face
@@ -40,4 +42,5 @@ void fragment() {
 	}
 	ALBEDO = albedo;
 	ALPHA_SCISSOR_THRESHOLD = is_transparent ? 0.5 : 0.0;
+	ALBEDO *= block_light_factor(COLOR);
 }

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://bfxheiof8isus"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_2rdfw"]
+[ext_resource type="Texture2D" uid="uid://de87lwbvookc" path="res://assets/textures/item/pink_petals.png" id="2_l68rq"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_8takr"]
+
+[resource]
+script = ExtResource("3_8takr")
+block_id = &"pink_petals"
+id = &"pink_petals"
+display_name = "pink_petals"
+icon = ExtResource("2_l68rq")
+tags = Array[String](["#small_flowers"])

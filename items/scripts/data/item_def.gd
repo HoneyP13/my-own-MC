@@ -124,6 +124,7 @@ func use_on_block(world: Node, hit: VoxelRaycast.Hit, player: Player) -> bool:
 	if hit != null and hit.block != null and has_tag(Tag.HOES):
 		match hit.block.id:
 			&"dirt", &"grass_block", &"mycelium", &"coarse_dirt", &"podzol", &"dirt_path":
+				Sfx.play_at("item/hoe/till", world.cell_center(hit.place_cell), world)
 				return world.set_block(hit.cell, &"farmland")
 			&"rooted_dirt":
 				return world.set_block(hit.cell, &"dirt")

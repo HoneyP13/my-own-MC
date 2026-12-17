@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://bjf0vwofkgyyc"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_od76a"]
+[ext_resource type="Texture2D" uid="uid://dxu6we1t1ldxf" path="res://assets/textures/item/splash_potion.png" id="2_od76a"]
+[ext_resource type="Texture2D" uid="uid://dg8qgajpflk3h" path="res://assets/textures/item/potion_overlay.png" id="3_362of"]
+[ext_resource type="Script" uid="uid://bh1k7lxgnl3te" path="res://items/scripts/data/item_def.gd" id="4_p80hr"]
+
+[resource]
+script = ExtResource("4_p80hr")
+id = &"splash_potion"
+display_name = "splash_potion"
+icon = ExtResource("2_od76a")
+overlay = ExtResource("3_362of")
+max_stack = 1

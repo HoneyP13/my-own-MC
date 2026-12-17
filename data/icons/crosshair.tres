@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HUDIcon" format=3 uid="uid://sfqxr3bwhudq"]
+
+[ext_resource type="Texture2D" uid="uid://c0440tbal0ars" path="res://assets/textures/gui/sprites/hud/crosshair.png" id="1_f2lqn"]
+[ext_resource type="Script" uid="uid://wca6pstcqivk" path="res://scripts/data/hud_icon.gd" id="2_02y4k"]
+
+[resource]
+script = ExtResource("2_02y4k")
+id = &"crosshair"
+icon = ExtResource("1_f2lqn")
+metadata/_custom_type_script = "uid://wca6pstcqivk"

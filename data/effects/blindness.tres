@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="StatusEffect" format=3 uid="uid://bbnt5w7i1dsuc"]
+
+[ext_resource type="Texture2D" uid="uid://1qe1gklkbg5e" path="res://assets/textures/mob_effect/blindness.png" id="1_p6fab"]
+[ext_resource type="Script" uid="uid://cav3bt5ico28v" path="res://scripts/data/status_effect.gd" id="2_4dnes"]
+
+[resource]
+script = ExtResource("2_4dnes")
+id = &"blindness"
+icon = ExtResource("1_p6fab")
+particle_color = Color(0.12156863, 0.12156863, 0.13725491, 1)
+beneficial = false
+metadata/_custom_type_script = "uid://cav3bt5ico28v"

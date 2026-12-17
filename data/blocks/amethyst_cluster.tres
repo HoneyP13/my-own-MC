@@ -6,7 +6,15 @@
 script = ExtResource("1_kk58k")
 id = &"amethyst_cluster"
 mesh_name = "amethyst_cluster"
-drop_id = &"amethyst_cluster"
+drop_id = &"amethyst_shard"
 tool_kind = &"pickaxe"
 req_tier = &"1"
-break_sound = "dig/stone"
+transparent = true
+waterloggable = true
+needs_silk_touch = true
+full_cube = false
+step_sound = "block/amethyst/step"
+place_sound = "block/amethyst_cluster/place"
+hit_sound = "block/amethyst/resonate"
+break_sound = "block/amethyst_cluster/break"
+ambient_sound = "block/amethyst/shimmer"

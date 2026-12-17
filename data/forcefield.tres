@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://37fjdl65rlxu"]
+
+[ext_resource type="Shader" uid="uid://b0wi3tlxcjp8y" path="res://data/glint.gdshader" id="1_y8tlj"]
+[ext_resource type="Texture2D" uid="uid://uj5252wc3vem" path="res://assets/textures/misc/forcefield.png" id="2_y8tlj"]
+
+[resource]
+shader = ExtResource("1_y8tlj")
+shader_parameter/overlay = ExtResource("2_y8tlj")

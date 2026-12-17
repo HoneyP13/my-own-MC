@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="HUDIcon" format=3 uid="uid://cqdtyy6kdt6sj"]
+
+[ext_resource type="Texture2D" uid="uid://coulqxwv2rctr" path="res://assets/textures/gui/sprites/hud/heart/container_blinking.png" id="1_71qyw"]
+[ext_resource type="Script" uid="uid://wca6pstcqivk" path="res://scripts/data/hud_icon.gd" id="2_xe7tf"]
+
+[resource]
+script = ExtResource("2_xe7tf")
+id = &"container_blinking"
+icon = ExtResource("1_71qyw")
+metadata/_custom_type_script = "uid://wca6pstcqivk"

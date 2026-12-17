@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="BlockItemDef" format=3 uid="uid://c5q80b86ugjho"]
+
+[ext_resource type="Script" uid="uid://db6yoykltexn7" path="res://items/scripts/data/components/item_component.gd" id="1_1d328"]
+[ext_resource type="Texture2D" uid="uid://b6xttnhx61egg" path="res://assets/textures/block/lilac_top.png" id="2_larm1"]
+[ext_resource type="Script" uid="uid://bw6b1s4do376f" path="res://scripts/data/block_item_def.gd" id="3_ro1av"]
+
+[resource]
+script = ExtResource("3_ro1av")
+block_id = &"lilac"
+id = &"lilac"
+display_name = "lilac"
+icon = ExtResource("2_larm1")
+tags = Array[String](["#flowers"])
+metadata/_custom_type_script = "uid://bw6b1s4do376f"

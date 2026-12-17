@@ -19,7 +19,18 @@ extends CharacterBody3D
 @export var BL_pivot : Node3D
 @export var BR_pivot : Node3D
 @export var hit_box : CollisionShape3D
-@export var eye_level : CollisionShape3D
+@export var eye_level : CollisionShape3D    # only its position is used: see get_eye_position()
+
+@export_group("Sound")
+## Sounds come from mob/<sfx_id>/say|hurt|death|attack. Leave empty to use mob_id. A variant can set this
+## for itself in VARIANT_RULES below (so a mooshroom can sound different from a cow).
+@export var sfx_id: StringName
+
+@export_group("Curiosity")
+## Passive mobs sometimes stop, turn their head and watch a nearby player for a few seconds.
+@export var look_range := 7.0
+## Chance that each "maybe look" roll (every 6-16 s) actually starts a stare. 0 turns it off.
+@export var look_chance := 0.35
 
 ## These only matter for hostile mobs. Leave them at 0 in the scene and the PRESETS below fill them in.
 @export_group("Hostile")
@@ -34,6 +45,8 @@ extends CharacterBody3D
 
 @export_group("Variants")
 @export var variants: Dictionary[StringName, Texture2D]
+## Which key of `variants` this mob wears. Set it BEFORE add_child (the world does, see Mob.pick_variant).
+@export var variant: StringName
 
 
 ## ROAM:   passive mobs wander. When hurt they FLEE for a while, then go back to ROAM.
@@ -64,6 +77,35 @@ const PATH_PRESETS := {
 	&"creeper":  {"max_drop": 3},
 	&"villager": {"max_drop": 2, "water_cost": 12.0},
 }
+## Where each variant lives and what makes it different. Everything is optional.
+##   "biomes": only spawns in these biomes. Leave out = can spawn anywhere (the "generic" pool).
+##   "weight": how common it is within its pool (default 1).
+##   anything else is a property of Mob that gets overwritten: sfx_id, max_health, walking_speed, drop_id_1 ...
+## If the biome matches at least one variant's "biomes" list, ONLY those are considered there; otherwise the
+## generic ones are. Biome names must match what generator.biome_at() returns (the Biome: text in your F3 screen).
+## A variant that isn't listed here never spawns by itself, but /summon can still ask for it by name.
+const VARIANT_RULES := {
+	&"cow": {
+		&"temperate": {"weight": 10},
+		&"cold": {"biomes": [&"taiga", &"snowy_plains", &"snowy_taiga"]},
+		&"warm": {"biomes": [&"desert", &"savanna", &"badlands"]},
+		&"mooshroom_red": {"biomes": [&"mushroom_fields"], "weight": 9, "sfx_id": &"mooshroom"},
+		&"mooshroom_brown": {"biomes": [&"mushroom_fields"], "weight": 1, "sfx_id": &"mooshroom"},
+	},
+	# Same idea for the others. Rename the keys to whatever your scene's `variants` dictionary uses:
+	&"sheep": {&"white": {"weight": 81.8}, &"black": {"weight": 5}, &"gray": {"weight": 5}, &"light_gray": {"weight": 5}, &"brown": {"weight": 3}, &"pink": {"weight": 0.2}},
+	&"pig": {&"temperate": {"weight": 10}, &"cold": {"biomes": [&"taiga", &"snowy_plains"]}, &"warm": {"biomes": [&"desert", &"savanna"]}},
+	&"chicken": {&"temperate": {"weight": 10}, &"cold": {"biomes": [&"taiga", &"snowy_plains"]}, &"warm": {"biomes": [&"desert", &"savanna"]}},
+	&"bogged": {&"default": {"biomes": [&"swamp"]}},
+	&"spider": {&"default": {"weight": 10}, &"cave": {"biomes": [&"caves"]}},
+	&"skeleton": {&"default": {"weight": 10}, &"wither": {"weight": 0}},
+	&"zombie": {&"default": {"weight": 10}, &"frostbite": {"biomes": [&"taiga", &"snowy_plains"]}, &"husk": {"biomes": [&"desert", &"savanna"]}, &"drowned": {"biomes": [&"deep_sea", &"dead_sea"]}},
+	&"villager": {&"plains": {"weight": 10}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
+	&"villager_baby": {&"plains": {"weight": 1}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
+	&"zombie_villager": {&"plains": {"weight": 10}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
+	&"zombie_villager_baby": {&"plains": {"weight": 1}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
+}
+
 var _agent: PathAgent
 var _flee_goal := Vector3.ZERO
 
@@ -86,6 +128,15 @@ var _sees_player := false
 var _lost_timer := 0.0
 var _burn_timer := 1.0
 var _fuse := -1.0    # < 0 means "not lit"
+
+static var _all: Array[Mob] = []    # every live mob, so separation doesn't have to ask the scene tree each frame
+var _body_radius := 0.4
+var _excepted := {}                 # instance ids of players this mob ignores in the physics engine
+var _exc_timer := 0.0
+var _stuck_timer := 0.0
+var _look_cooldown := randf_range(4.0, 10.0)
+var _look_time := 0.0
+var _look_target: Player = null
 @onready var world := get_parent()
 
 
@@ -94,6 +145,7 @@ static func is_hostile_id(id: StringName) -> bool:
 
 
 func _ready() -> void:
+	_apply_variant()    # first, so a variant's stats win over the scene's but the hostile PRESETS still fill gaps
 	_apply_preset()
 	health = max_health
 	collision_layer = 2   # mobs live on layer 2 so attack rays can target only them
@@ -104,6 +156,13 @@ func _ready() -> void:
 	if running_speed <= 0.0:
 		running_speed = walking_speed * 1.6
 	_agent = PathAgent.new(PathProfile.from_dict(PATH_PRESETS.get(mob_id, PATH_PRESETS[&"default"])))
+	_measure_body()
+	_all.append(self)
+	_sync_player_exceptions(0.0)
+
+
+func _exit_tree() -> void:
+	_all.erase(self)
 
 func find_nearest_player() -> Node:
 	var best: Node = null
@@ -132,6 +191,7 @@ var _say_timer := randf_range(4.0, 12.0)
 
 func _physics_process(delta: float) -> void:
 	if global_position.y < -20.0: queue_free(); return
+	if not world.ticks.running: return   # /tick freeze: mobs stand perfectly still
 	var all_paused := true
 	for p in get_tree().get_nodes_in_group(&"players"):
 		if not p.is_game_paused: all_paused = false
@@ -139,9 +199,12 @@ func _physics_process(delta: float) -> void:
 	_say_timer -= delta
 	if _say_timer <= 0.0:
 		_say_timer = randf_range(6.0, 16.0)
-		Sfx.play_at("mob/%s/say" % mob_id, global_position + Vector3.UP, world, -4.0)
+		Sfx.play_at(_sfx_path("say"), global_position + Vector3.UP, world, -4.0)
 	if not is_on_floor(): velocity += get_gravity() * delta
+	_sync_player_exceptions(delta)
+	var push := _soft_push()
 	_attack_timer -= delta
+	_check_cramming(delta)
 	_agent.needs_jump = false
 
 	# A player who can't be hurt (creative, flying, dead) is not a target. Give up at once, otherwise
@@ -197,15 +260,27 @@ func _physics_process(delta: float) -> void:
 			_dir = _agent.steer(self, goto_target, delta, 1.0)
 			if _flat_dist_to(goto_target) < 1.5: behavior = Behavior.ROAM
 		_:    # ROAM, HUNT
-			_wander(delta)
+			if _look_time > 0.0 and is_instance_valid(_look_target):
+				# Stopped to stare at the player. The head does the looking (see _update_head); the
+				# body only turns if the head would have to twist too far.
+				_look_time -= delta
+				_dir = Vector3.ZERO
+				var to_look := _flat_vector_to(_look_target)
+				if absf(angle_difference(rotation.y, atan2(-to_look.x, -to_look.z))) > 1.0:
+					face_target = to_look
+			else:
+				_look_target = null
+				_wander(delta)
+				if not hostile: _maybe_start_looking(delta)
 			if hostile:
 				_update_awareness(delta, find_nearest_player())
 				if _sees_player:
 					behavior = Behavior.CHASE
 					_lost_timer = FORGET_TIME
 
-	velocity.x = _dir.x * speed + _knockback.x
-	velocity.z = _dir.z * speed + _knockback.z
+	_dir = _avoid_hazards(_dir)    # no walking into water (unless it swims), lava, or off tall drops while wandering
+	velocity.x = _dir.x * speed + _knockback.x + push.x
+	velocity.z = _dir.z * speed + _knockback.z + push.z
 	_knockback = _knockback.move_toward(Vector3.ZERO, 20.0 * delta)
 	if _dir != Vector3.ZERO:
 		rotation.y = lerp_angle(rotation.y, atan2(-_dir.x, -_dir.z), minf(delta * 8.0, 1.0))
@@ -213,7 +288,12 @@ func _physics_process(delta: float) -> void:
 	elif face_target != Vector3.ZERO:
 		rotation.y = lerp_angle(rotation.y, atan2(-face_target.x, -face_target.z), minf(delta * 10.0, 1.0))
 	_animate_legs(delta)
+	_update_head(delta)
 	move_and_slide()
+	_stuck_timer -= delta
+	if _stuck_timer <= 0.0:
+		_stuck_timer = 0.5
+		_unstick()
 	if world.fluid_at(global_position) == &"lava":
 		_lava_timer -= delta
 		if _lava_timer <= 0.0:
@@ -221,6 +301,26 @@ func _physics_process(delta: float) -> void:
 			hurt(2, global_position)
 	if world.fluid_at(global_position) == &"water": velocity.y = 4.0
 	if burns_in_daylight: _burn_in_sun(delta)
+
+
+var _cram_timer := randf()   # staggered, so mobs don't all check on the same frame
+
+## Too many bodies in the same spot hurt (6 damage) once there are max_entity_cramming others. 0 turns it off.
+## Your mobs only collide with terrain, so they really can pile up inside each other.
+func _check_cramming(delta: float) -> void:
+	var limit: int = world.rules.max_entity_cramming
+	if limit <= 0: return
+	_cram_timer -= delta
+	if _cram_timer > 0.0: return
+	_cram_timer = 0.5
+	var others := 0
+	for group in [&"mobs", &"players"]:
+		for e: Node3D in get_tree().get_nodes_in_group(group):
+			if e != self and _flat_dist_to(e.global_position) < 0.6 and absf(e.global_position.y - global_position.y) < 1.0:
+				others += 1
+	if others >= limit:
+		_apply_damage(6, global_position, false)
+
 
 
 func _flat_dist_to(p: Vector3) -> float: return Vector2(p.x - global_position.x, p.z - global_position.z).length()
@@ -234,6 +334,190 @@ func _wander(delta: float) -> void:
 		else:
 			var a := randf() * TAU
 			_dir = Vector3(cos(a), 0, sin(a))
+
+
+# --- Variants ------------------------------------------------------------------------
+
+## Chooses a variant for a new mob from VARIANT_RULES. `available` is the mob's `variants.keys()`.
+## Returns &"" when there's nothing to choose (the mob keeps the skin its scene came with).
+static func pick_variant(id: StringName, biome: StringName, available: Array) -> StringName:
+	var rules: Dictionary = VARIANT_RULES.get(id, {})
+	var specific: Array = []
+	var generic: Array = []
+	for v in rules:
+		if not available.has(v): continue
+		var biomes: Array = rules[v].get("biomes", [])
+		if biomes.is_empty(): generic.append(v)
+		elif biomes.has(biome): specific.append(v)
+	var pool := specific if not specific.is_empty() else generic
+	if pool.is_empty(): return &""
+	var total := 0.0
+	for v in pool: total += float(rules[v].get("weight", 1.0))
+	var roll := randf() * total
+	for v in pool:
+		roll -= float(rules[v].get("weight", 1.0))
+		if roll <= 0.0: return v
+	return pool.back()
+
+
+func _apply_variant() -> void:
+	if variant == &"": return
+	var rules: Dictionary = VARIANT_RULES.get(mob_id, {}).get(variant, {})
+	for key in rules:
+		if key == "weight" or key == "biomes": continue
+		if key in self: set(key, rules[key])
+	if variants.has(variant) and model_node != null:
+		EntitySkin.apply(model_node, variants[variant])
+
+
+func _sfx_path(sound: String) -> String:
+	return "mob/%s/%s" % [sfx_id if sfx_id != &"" else mob_id, sound]
+
+
+# --- Eyes and head ----------------------------------------------------------------------
+
+## Where this mob's eyes are. Uses the `eye` shape's position, so each scene decides its own eye height.
+func get_eye_position() -> Vector3:
+	if eye_level != null: return eye_level.global_position
+	return global_position + Vector3.UP * 1.5
+
+
+func _maybe_start_looking(delta: float) -> void:
+	_look_cooldown -= delta
+	if _look_cooldown > 0.0: return
+	_look_cooldown = randf_range(6.0, 16.0)
+	if look_chance <= 0.0 or randf() > look_chance: return
+	var p := find_nearest_player() as Player
+	if p == null or p.is_dead or _flat_vector_to(p).length() > look_range: return
+	_look_target = p
+	_look_time = randf_range(2.0, 5.0)
+
+
+## Turns head_pivot toward whoever the mob is watching (a staring animal, or the player a hostile is
+## chasing) and eases it back to straight ahead otherwise.
+func _update_head(delta: float) -> void:
+	if head_pivot == null: return
+	var target: Player = null
+	if behavior == Behavior.CHASE or behavior == Behavior.ATTACK:
+		target = find_nearest_player() as Player
+	elif _look_time > 0.0:
+		target = _look_target
+	var pitch := 0.0
+	var yaw := 0.0
+	if target != null and is_instance_valid(target):
+		# The player's eye, in the head's parent space. The model faces -Z, same as rotation.y above.
+		var v: Vector3 = head_pivot.get_parent().global_transform.affine_inverse() * target.get_eye_position() - head_pivot.position
+		yaw = clampf(atan2(-v.x, -v.z), -1.2, 1.2)
+		pitch = clampf(atan2(v.y, Vector2(v.x, v.z).length()), -0.6, 0.6)
+	var k := minf(delta * 6.0, 1.0)
+	head_pivot.rotation.y = lerp_angle(head_pivot.rotation.y, yaw, k)
+	head_pivot.rotation.x = lerp_angle(head_pivot.rotation.x, pitch, k)
+
+
+# --- Soft collisions -------------------------------------------------------------------------
+# Mobs don't physically collide with each other (mask = terrain only) or with players (collision
+# exceptions below). Instead overlapping bodies nudge each other apart through `velocity`, and
+# move_and_slide() still stops that velocity at walls, so nothing can be shoved into a block.
+
+const PLAYER_RADIUS := 0.35
+const PUSH_SPEED := 2.5    # blocks/sec at full overlap
+
+func _measure_body() -> void:
+	if hit_box == null: return
+	if hit_box.shape is BoxShape3D:
+		var s: Vector3 = hit_box.shape.size
+		_body_radius = maxf(s.x, s.z) * 0.5
+	elif hit_box.shape is CapsuleShape3D or hit_box.shape is CylinderShape3D or hit_box.shape is SphereShape3D:
+		_body_radius = hit_box.shape.radius
+
+
+func _soft_push() -> Vector3:
+	var push := Vector3.ZERO
+	var here := global_position
+	for other in _all:
+		if other == self or other._dead or not is_instance_valid(other): continue
+		push += _push_from(here, other.global_position, other._body_radius)
+	for p in get_tree().get_nodes_in_group(&"players"):
+		push += _push_from(here, p.global_position, PLAYER_RADIUS)
+	return push.limit_length(PUSH_SPEED)
+
+
+func _push_from(here: Vector3, there: Vector3, other_radius: float) -> Vector3:
+	var away := here - there
+	if absf(away.y) > 1.0: return Vector3.ZERO    # one is above the other, not beside it
+	away.y = 0.0
+	var reach := _body_radius + other_radius
+	var d := away.length()
+	if d >= reach: return Vector3.ZERO
+	if d < 0.001: away = Vector3.RIGHT.rotated(Vector3.UP, randf() * TAU)    # exactly on top: pick a side
+	return away.normalized() * (reach - d) / reach * PUSH_SPEED
+
+
+## Players live on the same physics layer as terrain, so the mask can't exclude them. Ignore them by body.
+func _sync_player_exceptions(delta: float) -> void:
+	_exc_timer -= delta
+	if _exc_timer > 0.0: return
+	_exc_timer = 1.0    # also catches players who drop in later
+	for p in get_tree().get_nodes_in_group(&"players"):
+		if p is PhysicsBody3D and not _excepted.has(p.get_instance_id()):
+			add_collision_exception_with(p)
+			_excepted[p.get_instance_id()] = true
+
+
+## Safety net: if a mob ever ends up inside a block, lift it to the first free spot above.
+func _unstick() -> void:
+	var cell := Vector3i(floori(global_position.x), floori(global_position.y + 0.5), floori(global_position.z))
+	if not world.is_solid_at(cell): return
+	for k in range(1, 5):
+		var c := cell + Vector3i(0, k, 0)
+		if not world.is_solid_at(c) and not world.is_solid_at(c + Vector3i.UP):
+			global_position.y = float(c.y) + 0.01
+			velocity.y = 0.0
+			return
+
+
+# --- Hazards ------------------------------------------------------------------------------
+
+func _can_swim() -> bool:
+	return _agent.profile.can_swim
+
+
+## Filters the direction a mob wants to walk. Water (unless it swims) and lava are never stepped into,
+## wandering mobs also won't walk off a drop bigger than their path profile's max_drop, and a mob that
+## is already in water heads for the nearest dry spot.
+func _avoid_hazards(dir: Vector3) -> Vector3:
+	var wandering := behavior == Behavior.ROAM or behavior == Behavior.HUNT
+	if not _can_swim() and world.fluid_at(global_position + Vector3.UP * 0.2) == &"water":
+		return _dir_toward_dry(dir)
+	if dir == Vector3.ZERO or _step_is_safe(dir, wandering): return dir
+	for a in [0.7, -0.7, 1.4, -1.4, 2.1, -2.1]:    # try turning away from the hazard
+		var alt := dir.rotated(Vector3.UP, a)
+		if _step_is_safe(alt, wandering): return alt
+	return Vector3.ZERO
+
+
+func _step_is_safe(dir: Vector3, check_drop: bool) -> bool:
+	var ahead := global_position + dir * (_body_radius + 0.5)
+	for dy in [0.2, -0.5]:    # a fluid at foot height, and a fluid where the ground would be
+		var f: StringName = world.fluid_at(ahead + Vector3.UP * dy)
+		if f == &"lava" or (f == &"water" and not _can_swim()): return false
+	if check_drop:
+		var cell := Vector3i(floori(ahead.x), floori(global_position.y + 0.1), floori(ahead.z))
+		var max_drop: int = _agent.profile.max_drop
+		for k in range(0, max_drop + 1):
+			if world.is_solid_at(cell + Vector3i(0, -k - 1, 0)): return true
+		return false
+	return true
+
+
+func _dir_toward_dry(fallback: Vector3) -> Vector3:
+	for dist in [1.5, 3.0, 5.0]:
+		for i in 8:
+			var d := Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 8.0)
+			var p: Vector3 = global_position + d * dist
+			if world.fluid_at(p + Vector3.UP * 0.2) == &"" and world.fluid_at(p + Vector3.DOWN * 0.5) == &"":
+				return d
+	return fallback
 
 
 # --- Awareness ----------------------------------------------------------------------
@@ -269,7 +553,7 @@ func _update_awareness(delta: float, player: Player) -> void:
 			var d := global_position.distance_to(player.global_position)
 			if d < sight_range:
 				_sees_player = d < 6.0 or world.has_line_of_sight(
-					global_position + Vector3.UP * 1.5, player.get_eye_position(), player)
+					get_eye_position(), player.get_eye_position(), player)
 		if _sees_player:
 			_lost_timer = FORGET_TIME
 	_lost_timer -= delta
@@ -279,7 +563,7 @@ func _update_awareness(delta: float, player: Player) -> void:
 
 func _melee(player: Player) -> void:
 	_attack_timer = attack_cooldown if attack_cooldown > 0.0 else 1.0
-	Sfx.play_at("mob/%s/attack" % mob_id, global_position + Vector3.UP, world)
+	Sfx.play_at(_sfx_path("attack"), global_position + Vector3.UP, world)
 	player.hurt(attack_damage)
 	if player.has_method("apply_knockback"):
 		player.apply_knockback((player.global_position - global_position).normalized(), 6.0)
@@ -290,7 +574,7 @@ static var _fuse_overlay: StandardMaterial3D
 func _tick_fuse(delta: float) -> void:
 	if _fuse < 0.0:
 		_fuse = fuse_time
-		Sfx.play_at("random/fuse" % mob_id, global_position + Vector3.UP, world)
+		Sfx.play_at("random/fuse", global_position + Vector3.UP, world)
 	_fuse -= delta
 	var progress := 1.0 - _fuse / maxf(fuse_time, 0.01)    # 0 -> 1 as it nears going off
 	model_node.scale = Vector3.ONE * (1.0 + 0.3 * progress)
@@ -317,7 +601,7 @@ func _cancel_fuse() -> void:
 func _explode() -> void:
 	_dead = true    # so the blast can't "hurt" the creeper that caused it
 	set_physics_process(false)
-	world.explode(global_position + Vector3.UP * 0.5, explosion_radius)
+	world.explode(global_position + Vector3.UP * 0.5, explosion_radius, &"mob")
 	queue_free()
 
 
@@ -338,6 +622,7 @@ func hurt(amount: int, from: Vector3) -> void:
 	if _dead: return
 	_apply_damage(amount, from, true)
 	if _dead: return
+	_look_time = 0.0    # stop staring, you've just been hit
 	if hostile:
 		# Provoked: go straight for whoever hit you, even without line of sight.
 		if behavior != Behavior.ATTACK: behavior = Behavior.CHASE
@@ -354,7 +639,7 @@ func hurt(amount: int, from: Vector3) -> void:
 func _apply_damage(amount: int, from: Vector3, with_knockback: bool) -> void:
 	if _dead: return
 	_flash_red()
-	Sfx.play_at("mob/%s/hurt" % mob_id, global_position + Vector3.UP, world)
+	Sfx.play_at(_sfx_path("hurt"), global_position + Vector3.UP, world)
 	health -= amount
 	if with_knockback:
 		var away := global_position - from
@@ -395,13 +680,14 @@ func _flash_red() -> void:
 var _dead := false
 
 func _die() -> void:
-	Sfx.play_at("mob/%s/death" % mob_id, global_position + Vector3.UP, world)
+	Sfx.play_at(_sfx_path("death"), global_position + Vector3.UP, world)
 	world.spawn_puff(global_position + Vector3.UP * 0.5, 14)
 	_dead = true
 	_cancel_fuse()
-	if drop_id_1 != &"" and randf() <= drop_chance_1: world.spawn_drop(drop_id_1, 1, global_position + Vector3.UP * 0.5)
-	if drop_id_2 != &"" and randf() <= drop_chance_2: world.spawn_drop(drop_id_2, 1, global_position + Vector3.UP * 0.5)
-	if drop_id_3 != &"" and randf() <= drop_chance_3: world.spawn_drop(drop_id_3, 1, global_position + Vector3.UP * 0.5)
+	if world.rules.mob_drops:
+		if drop_id_1 != &"" and randf() <= drop_chance_1: world.spawn_drop(drop_id_1, 1, global_position + Vector3.UP * 0.5)
+		if drop_id_2 != &"" and randf() <= drop_chance_2: world.spawn_drop(drop_id_2, 1, global_position + Vector3.UP * 0.5)
+		if drop_id_3 != &"" and randf() <= drop_chance_3: world.spawn_drop(drop_id_3, 1, global_position + Vector3.UP * 0.5)
 	collision_layer = 0                 # can't be hit or blocked while falling over
 	set_physics_process(false)
 	var tw := create_tween()

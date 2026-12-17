@@ -1,11 +1,12 @@
 shader_type spatial;
-render_mode vertex_lighting, cull_disabled, shadows_disabled;
+render_mode unshaded;
 
+#include "res://assets/shaders/light.gdshaderinc"
 #include "res://assets/shaders/animated_texture.gdshaderinc" // adjust to wherever you put it
 
 uniform float transparency: hint_range(0.0, 1.0) = 0.0;
 uniform bool emissive = false;
-uniform sampler2D albedo_texture: source_color, repeat_enable, filter_nearest;
+uniform sampler2D albedo_texture: source_color, repeat_enable, filter_nearest_mipmap;
 
 // Animation. Frame count comes from the texture; fps = 20 / frametime from the .mcmeta.
 uniform float fps = 10.0;
@@ -61,4 +62,5 @@ void fragment() {
 	ALBEDO = c.rgb * tint;
 	EMISSION.rgb = emissive ? c.rgb : vec3(0);
 	ALPHA -= emissive ? 0.0 : transparency;
+	ALBEDO *= block_light_factor(COLOR);
 }

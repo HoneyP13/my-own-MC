@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dbpky831ctrfx"]
+
+[ext_resource type="Shader" uid="uid://b0wi3tlxcjp8y" path="res://data/glint.gdshader" id="1_idr2g"]
+[ext_resource type="Texture2D" uid="uid://cx5esut8h5pju" path="res://assets/textures/misc/enchanted_glint_item.png" id="2_x7r21"]
+
+[resource]
+shader = ExtResource("1_idr2g")
+shader_parameter/overlay = ExtResource("2_x7r21")
