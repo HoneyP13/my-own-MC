@@ -31,17 +31,9 @@ var player_count: int
 var connected_joypads: Array[int]
 var _sleepers := {}
 const PLAYER_SCENE := preload("uid://dljbtsjb2dre6")
-const PIG_SCENE := preload("uid://cklif0t5p80ej")
-const CHICKEN_SCENE := preload("uid://cp4gvss1tri6i")
-const COW_SCENE = preload("uid://y4kxawccfa18")
-const SHEEP_SCENE = preload("uid://cu00mooctc7b5")
-const CREEPER_SCENE = preload("uid://bbnqxxkrt56m0")
-const ZOMBIE_SCENE = preload("uid://b76qcri4gl1we")
+
+var entities := []
 ## mob id -> scene, for spawn_mob() (the /summon command and the hostile spawner use it)
-const MOB_SCENES := {
-	&"pig": PIG_SCENE, &"chicken": CHICKEN_SCENE, &"cow": COW_SCENE, &"sheep": SHEEP_SCENE,
-	&"creeper": CREEPER_SCENE, &"zombie": ZOMBIE_SCENE,
-}
 
 # The three systems this file now drives. They're plain child nodes, created in _ready().
 var states: BlockStates      # per-cell block state: lit furnaces, bed halves, fence arms
@@ -396,7 +388,7 @@ func _spawn_animals(chunk: Vector2i) -> void:
 	if randf() > ANIMAL_CHUNK_CHANCE: return
 	var animals := get_tree().get_nodes_in_group("mobs").filter(func(m: Node) -> bool: return not m.is_in_group("hostile"))
 	if animals.size() >= ANIMAL_CAP: return
-	var scene: PackedScene = [CHICKEN_SCENE, COW_SCENE, SHEEP_SCENE, PIG_SCENE].pick_random()
+	var scene: PackedScene = SpawnEntity.passive_scenes().pick_random()
 	var x0 := chunk.x * TerrainGenerator.CHUNK_SIZE
 	var z0 := chunk.y * TerrainGenerator.CHUNK_SIZE
 	var wanted := randi_range(2, 4)
@@ -410,6 +402,7 @@ func _spawn_animals(chunk: Vector2i) -> void:
 		add_child(mob)
 		mob.global_position = Vector3(x + 0.5, h + 1.5, z + 0.5)
 		wanted -= 1
+		entities.append(mob)
 
 func spawn_drop(item_id: StringName, count: int, pos: Vector3, vel := Vector3.ZERO) -> void:
 	var d := DroppedItem.new()
@@ -417,6 +410,7 @@ func spawn_drop(item_id: StringName, count: int, pos: Vector3, vel := Vector3.ZE
 	d.setup(item_id, count)
 	d.global_position = pos
 	d.linear_velocity = vel
+	entities.append(d)
 
 func _raycast_mobs(player: Player) -> Dictionary:
 	var space := get_world_3d().direct_space_state
@@ -1215,7 +1209,7 @@ func has_line_of_sight(from: Vector3, to: Vector3, player: Player) -> bool:
 	return space.intersect_ray(q).is_empty()
 
 func spawn_mob(id: StringName, pos: Vector3) -> Mob:
-	var scene: PackedScene = MOB_SCENES.get(id)
+	var scene: PackedScene = SpawnEntity.get_scene(id)
 	if scene == null: return null
 	var node := scene.instantiate()
 	var mob := node as Mob
@@ -1226,6 +1220,7 @@ func spawn_mob(id: StringName, pos: Vector3) -> Mob:
 	Mob.pick_variant(id, generator.biome_at(floori(pos.x), floori(pos.z)), mob.variants.keys())# set BEFORE add_child so the mob's _ready() applies the right preset
 	add_child(mob)
 	mob.global_position = pos
+	entities.append(mob)
 	return mob
 
 

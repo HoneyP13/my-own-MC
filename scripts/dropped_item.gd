@@ -52,6 +52,8 @@ func _physics_process(delta: float) -> void:
 	_model.rotation.y += delta
 	_model.position.y = 0.15 + sin(_age * 2.0) * 0.05
 	if _age > DESPAWN_TIME:
+		var world = get_parent()
+		if world.entities.has(self): world.entities.erase(self)
 		queue_free()
 		return
 	for player in get_tree().get_nodes_in_group(&"players"):

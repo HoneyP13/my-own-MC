@@ -94,6 +94,20 @@ static func execute_command(input: String, player: Player, world: Node3D):
 			_gamerule(parts, player, world)
 		"tick":
 			_tick(parts, player, world)
+		"kill":
+			var target := parts[1] if parts.size() > 1 else ""
+			match target:
+				"@e":
+					for e in world.entities:
+						if e is Mob:
+							(e as Mob)._die()
+							_feedback(player, world, "Killed " + str(e.mob_id))
+						if e is DroppedItem:
+							(e as DroppedItem).queue_free()
+							_feedback(player, world, "Killed " + str(e.count) + " " + str(e.item_id))
+						world.entities.clear()
+				"@s", "@p": player.die()
+				_: player.hud._chat_print("Invalid target: " + str(target))
 		_:
 			player.hud._chat_print("Unknown command: \"/" + cmd + "\"")
 

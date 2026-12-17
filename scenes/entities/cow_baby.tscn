@@ -319,7 +319,7 @@ mob_id = &"cow_baby"
 max_health = 1
 walking_speed = 2.0
 running_speed = 4.0
-model_node = NodePath("root")
+model_node = NodePath(".")
 head_pivot = NodePath("root/head5")
 FL_pivot = NodePath("root/leg32")
 FR_pivot = NodePath("root/leg22")
@@ -327,6 +327,7 @@ BL_pivot = NodePath("root/leg12")
 BR_pivot = NodePath("root/leg02")
 hit_box = NodePath("hitbox")
 eye_level = NodePath("eyelevel")
+sfx_id = &"cow_baby"
 variants = Dictionary[StringName, Texture2D]({
 &"cold": ExtResource("3_nd26x"),
 &"mooshroom_brown": ExtResource("6_gupkr"),
@@ -334,6 +335,7 @@ variants = Dictionary[StringName, Texture2D]({
 &"temperate": ExtResource("2_me0f7"),
 &"warm": ExtResource("4_208k2")
 })
+variant = &"temperate"
 
 [node name="root" type="Node3D" parent="." unique_id=1240500174]
 

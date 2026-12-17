@@ -1,6 +1,10 @@
 [gd_scene format=4 uid="uid://cwqv3wfbtpt53"]
 
 [ext_resource type="Texture2D" uid="uid://pwbdn3m1q50v" path="res://assets/models/pig_baby_model_0.png" id="1_cqoi0"]
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_vkmj7"]
+[ext_resource type="Texture2D" uid="uid://dkoksokcnwgts" path="res://assets/textures/entity/pig/pig_cold_baby.png" id="2_hmpx4"]
+[ext_resource type="Texture2D" uid="uid://db61cjt6odjdr" path="res://assets/textures/entity/pig/pig_temperate_baby.png" id="3_w0nuv"]
+[ext_resource type="Texture2D" uid="uid://darbixkxvloei" path="res://assets/textures/entity/pig/pig_warm_baby.png" id="4_w8asy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3mpis"]
 resource_name = "material_0"
@@ -237,7 +241,31 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_txl2t")
 
-[node name="blockbench_export" type="Node3D" unique_id=1677235521]
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5h70"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0jn5i"]
+size = Vector3(0.5, 0.02, 0.5)
+
+[node name="pig_baby" type="CharacterBody3D" unique_id=1958652033 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "BL_pivot", "BR_pivot", "hit_box", "eye_level")]
+script = ExtResource("1_vkmj7")
+mob_id = &"pig_baby"
+max_health = 1
+model_node = NodePath(".")
+head_pivot = NodePath("root/head3")
+FL_pivot = NodePath("root/leg32")
+FR_pivot = NodePath("root/leg22")
+BL_pivot = NodePath("root/leg12")
+BR_pivot = NodePath("root/leg02")
+hit_box = NodePath("hitbox")
+eye_level = NodePath("eyes")
+sfx_id = &"pig_baby"
+variants = Dictionary[StringName, Texture2D]({
+&"cold": ExtResource("2_hmpx4"),
+&"temperate": ExtResource("3_w0nuv"),
+&"warm": ExtResource("4_w8asy")
+})
+variant = &"temperate"
 
 [node name="root" type="Node3D" parent="." unique_id=709520762]
 
@@ -286,3 +314,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15625, 0.125, -0.1875)
 [node name="leg2" type="MeshInstance3D" parent="root/leg22" unique_id=305894564]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15625, -0.125, 0.1875)
 mesh = SubResource("ArrayMesh_g1rbx")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=750430596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_j5h70")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyes" type="CollisionShape3D" parent="." unique_id=306986737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4901161e-08, 0.45, 0)
+shape = SubResource("BoxShape3D_0jn5i")
+debug_color = Color(1, 0, 0, 1)

@@ -12,14 +12,15 @@ extends CharacterBody3D
 @export var drop_id_3: StringName
 @export var drop_chance_3: float = 0
 @export var behavior: Behavior
-@export var model_node : Node3D
-@export var head_pivot : Node3D
-@export var FL_pivot : Node3D
-@export var FR_pivot : Node3D
-@export var BL_pivot : Node3D
-@export var BR_pivot : Node3D
-@export var hit_box : CollisionShape3D
-@export var eye_level : CollisionShape3D    # only its position is used: see get_eye_position()
+@export var model_node: Node3D
+@export var head_pivot: Node3D
+@export var FL_pivot: Node3D
+@export var FR_pivot: Node3D
+@export var BL_pivot: Node3D
+@export var BR_pivot: Node3D
+@export var outer_layer: Array[MeshInstance3D]
+@export var hit_box: CollisionShape3D
+@export var eye_level: CollisionShape3D    # only its position is used: see get_eye_position()
 
 @export_group("Sound")
 ## Sounds come from mob/<sfx_id>/say|hurt|death|attack. Leave empty to use mob_id. A variant can set this
@@ -367,7 +368,8 @@ func _apply_variant() -> void:
 		if key == "weight" or key == "biomes": continue
 		if key in self: set(key, rules[key])
 	if variants.has(variant) and model_node != null:
-		EntitySkin.apply(model_node, variants[variant])
+		if mob_id != &"sheep": EntitySkin.apply(self, variants[variant])
+		else: EntitySkin.apply(self, variants[variant], variant)
 
 
 func _sfx_path(sound: String) -> String:
@@ -690,6 +692,7 @@ func _die() -> void:
 		if drop_id_3 != &"" and randf() <= drop_chance_3: world.spawn_drop(drop_id_3, 1, global_position + Vector3.UP * 0.5)
 	collision_layer = 0                 # can't be hit or blocked while falling over
 	set_physics_process(false)
+	if world.entities.has(self): world.entities.erase(self)
 	var tw := create_tween()
 	tw.tween_property(model_node, "rotation:z", PI / 2.0, 0.3)
 	tw.tween_callback(queue_free)

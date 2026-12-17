@@ -9,4 +9,4 @@ script = ExtResource("1_jdrgi")
 id = &"zombie_spawn_egg"
 display_name = "zombie_spawn_egg"
 icon = ExtResource("1_smfjs")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+spawns_mob = &"zombie"

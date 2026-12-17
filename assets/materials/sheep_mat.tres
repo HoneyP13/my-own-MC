@@ -1,13 +1,15 @@
 [gd_resource type="StandardMaterial3D" format=3 uid="uid://d35iy2iuea4oe"]
 
-[ext_resource type="Texture2D" uid="uid://ds35ahaikm67p" path="res://assets/placeholder_texture_2d.tres" id="1_01qwn"]
+[ext_resource type="Texture2D" uid="uid://dyqd5oa5cvd54" path="res://assets/textures/entity/sheep/sheep.png" id="1_01qwn"]
 
 [resource]
 transparency = 2
 alpha_scissor_threshold = 0.05
 alpha_antialiasing_mode = 0
 cull_mode = 2
+shading_mode = 0
 albedo_texture = ExtResource("1_01qwn")
+uv1_scale = Vector3(1, 2.015, 1)
 texture_filter = 0
 texture_repeat = false
 disable_receive_shadows = true

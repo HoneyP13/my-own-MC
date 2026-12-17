@@ -50,6 +50,7 @@ extends Resource
 "#wolf_food", "#wooden_buttons", "#wooden_doors", "#wooden_fences", "#wooden_pressure_plates", "#wooden_shelves", "#wooden_slabs", "#wooden_stairs",
 "#wooden_tool_materials", "#wooden_trapdoors", "#wool", "#wool_carpets", "#wool_slabs", "#wool_stairs", "#zombie_horse_food"
 ) var tags: Array[String]
+@export var spawns_mob: StringName = ""   # e.g. "cow", "zombie"; empty = not a spawn egg
 ## The default components of this item. Each entry is a different kind; use "Add Element" and pick one.
 @export var components: Array[ItemComponent]
 
@@ -121,13 +122,22 @@ func use_on_block(world: Node, hit: VoxelRaycast.Hit, player: Player) -> bool:
 		if c != null:
 			c.finish(player)
 		return true
-	if hit != null and hit.block != null and has_tag(Tag.HOES):
-		match hit.block.id:
-			&"dirt", &"grass_block", &"mycelium", &"coarse_dirt", &"podzol", &"dirt_path":
-				Sfx.play_at("item/hoe/till", world.cell_center(hit.place_cell), world)
-				return world.set_block(hit.cell, &"farmland")
-			&"rooted_dirt":
-				return world.set_block(hit.cell, &"dirt")
+	if hit != null and hit.block != null:
+		if not spawns_mob.is_empty():
+			# hit.position = block cell, hit.normal = face normal (adapt to your raycast result)
+			var spawn_pos: Vector3 = Vector3(hit.place_cell) + Vector3(hit.normal) + Vector3(0.5, 0.0, 0.5)
+			world.spawn_mob(spawns_mob, spawn_pos)
+
+			if not player.current_gamemode == player.Gamemode.CREATIVE:
+				world._consume_held_item(player)
+			return true
+		if has_tag(Tag.HOES):
+			match hit.block.id:
+				&"dirt", &"grass_block", &"mycelium", &"coarse_dirt", &"podzol", &"dirt_path":
+					Sfx.play_at("item/hoe/till", world.cell_center(hit.place_cell), world)
+					return world.set_block(hit.cell, &"farmland")
+				&"rooted_dirt":
+					return world.set_block(hit.cell, &"dirt")
 	return false
 
 

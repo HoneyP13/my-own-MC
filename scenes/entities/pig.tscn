@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_b0iiv"]
 [ext_resource type="Texture2D" uid="uid://bjk0atopscbx8" path="res://assets/models/pig_model_0.png" id="2_1e55h"]
+[ext_resource type="Texture2D" uid="uid://b5mjev10lgj3b" path="res://assets/textures/entity/pig/pig_cold.png" id="2_yt315"]
 [ext_resource type="Material" uid="uid://p7od85cua5mb" path="res://assets/materials/empty_mat.tres" id="3_b0iiv"]
+[ext_resource type="Texture2D" uid="uid://0brycsyy6jkq" path="res://assets/textures/entity/pig/pig_temperate.png" id="3_x17i2"]
+[ext_resource type="Texture2D" uid="uid://dq52jav5kcmky" path="res://assets/textures/entity/pig/pig_warm.png" id="4_x8nox"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nk8ue"]
 resource_name = "material_0"
@@ -294,6 +297,11 @@ BR_pivot = NodePath("pig_model/leg32")
 hit_box = NodePath("Hitbox")
 eye_level = NodePath("eyelvl")
 sfx_id = &"pig"
+variants = Dictionary[StringName, Texture2D]({
+&"cold": ExtResource("2_yt315"),
+&"temperate": ExtResource("3_x17i2"),
+&"warm": ExtResource("4_x8nox")
+})
 variant = &"temperate"
 
 [node name="pig_model" type="Node3D" parent="." unique_id=905152784]

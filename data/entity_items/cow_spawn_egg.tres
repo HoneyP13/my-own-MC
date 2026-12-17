@@ -9,4 +9,4 @@ script = ExtResource("1_58iww")
 id = &"cow_spawn_egg"
 display_name = "cow spawn egg"
 icon = ExtResource("1_j7m87")
-metadata/_custom_type_script = "uid://cu3dgxq723uac"
+spawns_mob = &"cow"

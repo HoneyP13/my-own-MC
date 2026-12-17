@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d1mxm05mp43hm"]
+
+[ext_resource type="Texture2D" uid="uid://c7ldw4g1vjov7" path="res://assets/textures/entity/sheep/sheep_wool.png" id="1_ihygj"]
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.05
+alpha_antialiasing_mode = 0
+cull_mode = 2
+shading_mode = 0
+albedo_texture = ExtResource("1_ihygj")
+uv1_scale = Vector3(1, 2, 1)
+uv1_offset = Vector3(0, -1, 0)
+texture_filter = 0
+texture_repeat = false
+disable_receive_shadows = true

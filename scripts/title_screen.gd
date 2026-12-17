@@ -14,7 +14,7 @@ extends Control
 @onready var cam: Camera3D = $Panorama/SubViewport/Camera3D
 @onready var splash: Label = $TitleScreen/Label
 
-enum UI { MAIN, SAVES, SETTINGS, EDIT }
+enum UI { MAIN, SAVES, SETTINGS, EDIT, LANGUAGES, FRIENDS, REALMS, ACCESSIBILTY, ONLINE}
 var ui_state := UI.MAIN
 var save_names: Array
 var selected_world = null
