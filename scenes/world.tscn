@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://v7uvkj5e8ale" path="res://port/world.gd" id="1_0nbtd"]
 [ext_resource type="MeshLibrary" uid="uid://dixhtowoa87s7" path="res://assets/meshes/terrain.tres" id="2_71j4m"]
 [ext_resource type="MeshLibrary" uid="uid://bt86017oxii2w" path="res://assets/meshes/fluids_mesh_library.tres" id="4_i7141"]
+[ext_resource type="Script" uid="uid://bos6axccwxr4w" path="res://scripts/clouds.gd" id="4_qfnet"]
+[ext_resource type="Resource" uid="uid://dhpiyvs5576pi" path="res://data/sky.tres" id="5_i7141"]
+[ext_resource type="Script" uid="uid://br3krl7rm2ys" path="res://scripts/weather.gd" id="6_4mrxx"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bvueo"]
 
@@ -39,6 +42,13 @@ cell_octant_size = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Void" unique_id=1058940562]
 shape = SubResource("WorldBoundaryShape3D_ogq8d")
+
+[node name="Clouds" type="MeshInstance3D" parent="." unique_id=1548199765]
+script = ExtResource("4_qfnet")
+sky = ExtResource("5_i7141")
+
+[node name="Weather" type="Node" parent="." unique_id=580565729]
+script = ExtResource("6_4mrxx")
 
 [connection signal="body_entered" from="Void" to="." method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="Void" to="." method="_on_void_body_exited"]

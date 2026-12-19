@@ -25,6 +25,12 @@ func _ready() -> void:
 	_load_dir("res://data/block_items", items)
 	_load_dir("res://data/entity_items", items)
 	_load_dir("res://data/blocks", blocks)
+	# Tags need the blocks to exist first: they are read from each BlockDef's own `tags` list.
+	Tags.clear()
+	for b: BlockDef in blocks.values():
+		for t in b.tags:
+			Tags.add_entry(StringName(t), b.id)
+	Tags.load_java_folder("res://data/minecraft/tags/block")      # the folder of vanilla tag JSON you already extracted
 	_build_indexes()
 	_validate_keys()
 	_load_dir("res://data/dyes", dyes)
@@ -71,6 +77,8 @@ func get_block(id: StringName) -> BlockDef:
 
 func get_block_by_mesh_name(mesh_name: String) -> BlockDef:
 	return blocks_by_mesh.get(mesh_name)
+
+
 
 
 # --- Tags ------------------------------------------------------------------------------------------------

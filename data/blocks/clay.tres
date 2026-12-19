@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://pkhbu3hwjgf4"]
 
+[ext_resource type="Script" uid="uid://cufl2qjxnbqcl" path="res://scripts/data/block_property.gd" id="1_fio4f"]
 [ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="1_u8oxl"]
+[ext_resource type="Script" uid="uid://psjya8vfag5a" path="res://scripts/data/block_shape_rule.gd" id="3_hn6js"]
 
 [resource]
 script = ExtResource("1_u8oxl")
 id = &"clay"
 mesh_name = "clay"
 drop_id = &"clay"
+tags = Array[String](["#axolotls_spawnable_on"])
 break_sound = "dig/stone"

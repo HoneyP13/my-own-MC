@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapColor" format=3 uid="uid://b7k7xasjboy3g"]
+
+[ext_resource type="Script" uid="uid://1phnnl3ckxy0" path="res://scripts/data/map_color.gd" id="1_bl6q7"]
+
+[resource]
+script = ExtResource("1_bl6q7")
+id = 13
+color_id = &"wood"
+color = Color(0.56078434, 0.46666667, 0.28235295, 1)
+metadata/_custom_type_script = "uid://1phnnl3ckxy0"

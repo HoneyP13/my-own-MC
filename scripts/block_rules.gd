@@ -124,9 +124,16 @@ static func kind_of(block_id: StringName) -> StringName:
 
 
 ## The kind of a BlockDef: from its id first (so new slabs / doors / chests need no data), else the data's own `kind`.
+const KIND_TAGS := {&"#doors": &"door", &"#trapdoors": &"trapdoor", &"#fence_gates": &"fence_gate", &"#fences": &"fence",
+		&"#slabs": &"slab", &"#stairs": &"stairs", &"#beds": &"bed", &"#buttons": &"button"}
 static func kind_for(block: BlockDef) -> StringName:
-	var k := kind_of(block.id)
-	return k if k != &"" else block.kind
+	var k := kind_of(block.id)                      # the old suffix rule stays as the fallback
+	if k != &"":
+		return k
+	for tag: StringName in KIND_TAGS:
+		if Tags.has(block.id, tag):
+			return KIND_TAGS[tag]
+	return block.kind
 
 
 ## How this block is placed: the BlockDef's `placement` if it names one, otherwise worked out from the id.

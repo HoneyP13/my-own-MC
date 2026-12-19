@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://t3yp57v5u1bs"]
+
+[node name="CreativeInventory" type="Panel" unique_id=286211169]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_group_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=503261854]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -960.0
+offset_bottom = -540.0
+scale = Vector2(4, 4)
+theme_override_constants/separation = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=71712178]
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer/ScrollContainer" unique_id=1076888380]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+
+[node name="HotBar" type="HBoxContainer" parent="VBoxContainer" unique_id=490800018]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 0
+theme_override_constants/separation = 0
+
+[node name="HBSlot1" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=196925114]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot2" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=708294683]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot3" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=910431797]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot4" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=1349345528]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot5" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=2049947410]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot6" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=1951527417]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot7" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=983238523]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot8" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=583130874]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot9" type="TextureRect" parent="VBoxContainer/HotBar" unique_id=876313585]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3

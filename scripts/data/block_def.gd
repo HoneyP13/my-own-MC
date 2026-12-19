@@ -69,7 +69,7 @@ extends Resource
 	"#lightning_rods", "#logs", "#logs_that_burn", "#lush_ground_replaceable", "#maintains_farmland", "#mangrove_logs",
 	"#mangrove_logs_can_grow_through", "#mangrove_roots_can_grow_through", "#melts_icicle_above", "#mob_interactable_doors",
 	"#mooshrooms_spawnable_on", "#moss_blocks", "#moss_replaceable", "#mud", "#needs_diamond_tool", "#needs_iron_tool",
-	"#needs_stone_tool", "#nether_portal_frame", "#nylium", "#oak_logs", "#occludes_vibration_signals", "#ores",
+	"#needs_stone_tool", "#nether_portal_frame", "#non_flammable_wood", "#nylium", "#oak_logs", "#occludes_vibration_signals", "#ores",
 	"#overrides_mushroom_light_requirement", "#overworld_natural_logs", "#pale_oak_logs", "#parrots_spawnable_on",
 	"#piglin_repellents", "#planks", "#polar_bear_immune_to", "#polar_bears_spawnable_on_alternate", "#poplar_logs",
 	"#portals", "#pressure_plates", "#prevent_mob_spawning_inside", "#prevents_nearby_leaf_decay", "#rabbits_spawnable_on",
@@ -103,7 +103,12 @@ extends Resource
 	"#wool_slabs", "#wool_stairs", "#mineable/axe", "#mineable/hoe", "#mineable/pickaxe", "#mineable/shovel",
 	"#pathfinding/avoid_in_air", "#pathfinding/damage_cautious", "#pathfinding/damaging", "#pathfinding/drop_down",
 	"#pathfinding/leaves", "#pathfinding/open", "#pathfinding/powder_snow", "#pathfinding/rails", "#pathfinding/sticky"
-) var block_tags: Array[String]
+) var tags: Array[String]
+@export_category("State")
+## What can change about this block. Only blocks that need it get any (a button: powered; a door: open, hinge...).
+@export var properties: Array[BlockProperty]
+## State -> targeting boxes. Empty = just use interaction_boxes.
+@export var shape_rules: Array[BlockShapeRule]
 @export_category("Sounds")
 @export var step_sound: String = "step/stone"
 @export var place_sound: String = "dig/stone"
@@ -111,3 +116,49 @@ extends Resource
 @export var break_sound: String = "random/break"
 @export var use_sound: String
 @export var ambient_sound: String
+@export_category("Other")
+@export var map_color: MapColor
+@export var note_block_instrument: NoteBlockInstrument
+
+const dependancies := {
+	"#air": ["#pathfinding/open", "#washed_away_by_fluids"],
+	"#all_hanging_signs": ["#ceiling_hanging_signs", "#wall_hanging_signs"],
+	"#all_signs": ["#signs", "wall_hanging_signs"],
+	"#ancient_city_replaceable": ["#halelujah"],
+	"#animals_spawnable_on": ["#grass_block"],
+	"#armadillo_spawnable_on": ["#animals_spawnable_on", "#badlands_terracotta"],
+	"#goats_spawnable_on": ["#animals_spawnable_on"],
+	"#temu": ["#halelujah"],
+	#"#temu": ["#halelujah"],
+	#"#temu": ["#halelujah"],
+	#"#temu": ["#halelujah"],
+	#"#temu": ["#halelujah"],
+	#"#temu": ["#halelujah"],
+	#"#temu": ["#halelujah"],
+	"#occludes_vibration_signals": ["#wool"],
+	"#logs_that_burn": ["#acacia_logs"],
+	"#blocks_fluid_flow": ["#all_signs"],
+}
+
+
+func get_property(prop_name: StringName) -> BlockProperty:
+	for p in properties:
+		if p.name == prop_name:
+			return p
+	return null
+
+func default_state() -> Dictionary:
+	var s := {}
+	for p in properties:
+		s[p.name] = p.default_value()
+	return s
+
+## Targeting boxes for a state, unrotated (InteractionBoxes turns them by the cell's orientation).
+func boxes_for(state: Dictionary) -> Array[AABB]:
+	if shape_rules.is_empty():
+		return interaction_boxes
+	var defaults := default_state()
+	for rule in shape_rules:
+		if rule.matches(state, defaults):
+			return rule.boxes
+	return interaction_boxes

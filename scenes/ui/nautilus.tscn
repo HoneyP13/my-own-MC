@@ -1,0 +1,705 @@
+[gd_scene format=3 uid="uid://cal5cmav1s68d"]
+
+[ext_resource type="Texture2D" uid="uid://dp3hhbqvho6l7" path="res://assets/textures/gui/container/nautilus.png" id="1_4ni3h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_eg0p3"]
+
+[node name="Nautilus" type="Panel" unique_id=1553903800]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_eg0p3")
+metadata/_edit_group_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=394546468]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -83.0
+offset_right = 88.0
+offset_bottom = 83.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=123078692]
+texture_filter = 1
+texture_repeat = 1
+custom_maximum_size = Vector2(176, 166)
+layout_mode = 2
+texture = ExtResource("1_4ni3h")
+stretch_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/TextureRect" unique_id=732640844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 17
+theme_override_constants/margin_right = 7
+theme_override_constants/margin_bottom = 7
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/TextureRect/MarginContainer" unique_id=1815140509]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="GridContainer2" type="GridContainer" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer" unique_id=1589493724]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+
+[node name="InvSlot1" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=941147475]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_left = NodePath("../InvSlot9")
+focus_neighbor_top = NodePath("../../../../MarginContainer/HBoxContainer2/ArmorSlots/BootsSlot")
+focus_neighbor_right = NodePath("../InvSlot2")
+focus_neighbor_bottom = NodePath("../InvSlot10")
+focus_next = NodePath("../InvSlot2")
+focus_previous = NodePath("../../../../MarginContainer/HBoxContainer2/OffhandSlot/TextureRect")
+stretch_mode = 3
+metadata/Slot = 1
+metadata/Location = "Inv"
+
+[node name="InvSlot2" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=2071603729]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 2
+metadata/Location = "Inv"
+
+[node name="InvSlot3" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=136175188]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 3
+metadata/Location = "Inv"
+
+[node name="InvSlot4" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1867568036]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 4
+metadata/Location = "Inv"
+
+[node name="InvSlot5" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1335199653]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 5
+metadata/Location = "Inv"
+
+[node name="InvSlot6" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1400672620]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 6
+metadata/Location = "Inv"
+
+[node name="InvSlot7" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1673436037]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 7
+metadata/Location = "Inv"
+
+[node name="InvSlot8" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=148960318]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 8
+metadata/Location = "Inv"
+
+[node name="InvSlot9" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1497292064]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 9
+metadata/Location = "Inv"
+
+[node name="InvSlot10" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=2104292928]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvSlot1")
+stretch_mode = 3
+metadata/Slot = 10
+metadata/Location = "Inv"
+
+[node name="InvSlot11" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=355788643]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 11
+metadata/Location = "Inv"
+
+[node name="InvSlot12" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=991247197]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 12
+metadata/Location = "Inv"
+
+[node name="InvSlot13" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1308687404]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 13
+metadata/Location = "Inv"
+
+[node name="InvSlot14" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1653213032]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 14
+metadata/Location = "Inv"
+
+[node name="InvSlot15" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=487772216]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 15
+metadata/Location = "Inv"
+
+[node name="InvSlot16" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=679646817]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 16
+metadata/Location = "Inv"
+
+[node name="InvSlot17" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=204256547]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 17
+metadata/Location = "Inv"
+
+[node name="InvSlot18" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1471820575]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 18
+metadata/Location = "Inv"
+
+[node name="InvSlot19" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1511346865]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvSlot10")
+stretch_mode = 3
+metadata/Slot = 19
+metadata/Location = "Inv"
+
+[node name="InvSlot20" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1116105158]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 20
+metadata/Location = "Inv"
+
+[node name="InvSlot21" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=604906354]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 21
+metadata/Location = "Inv"
+
+[node name="InvSlot22" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1778262084]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 22
+metadata/Location = "Inv"
+
+[node name="InvSlot23" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1218352729]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 23
+metadata/Location = "Inv"
+
+[node name="InvSlot24" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=388223749]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 24
+metadata/Location = "Inv"
+
+[node name="InvSlot25" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1003038880]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 25
+metadata/Location = "Inv"
+
+[node name="InvSlot26" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1341884371]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 26
+metadata/Location = "Inv"
+
+[node name="InvSlot27" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/GridContainer2" unique_id=1198909430]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 27
+metadata/Location = "Inv"
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer" unique_id=785169851]
+layout_mode = 2
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_bottom = 4
+
+[node name="GridContainer3" type="GridContainer" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer" unique_id=1354942267]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 9
+
+[node name="InvSlot1" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=183004748]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_left = NodePath("../InvSlot9")
+focus_neighbor_top = NodePath("../../../../MarginContainer/HBoxContainer2/ArmorSlots/BootsSlot")
+focus_neighbor_right = NodePath("../InvSlot2")
+focus_neighbor_bottom = NodePath("../InvSlot10")
+focus_next = NodePath("../InvSlot2")
+focus_previous = NodePath("../../../../MarginContainer/HBoxContainer2/OffhandSlot/TextureRect")
+stretch_mode = 3
+metadata/Slot = 1
+metadata/Location = "Inv"
+
+[node name="InvSlot2" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1847222770]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 2
+metadata/Location = "Inv"
+
+[node name="InvSlot3" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=887036528]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 3
+metadata/Location = "Inv"
+
+[node name="InvSlot4" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=466769159]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 4
+metadata/Location = "Inv"
+
+[node name="InvSlot5" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=507742714]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 5
+metadata/Location = "Inv"
+
+[node name="InvSlot6" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=383106101]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 6
+metadata/Location = "Inv"
+
+[node name="InvSlot7" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=718670190]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 7
+metadata/Location = "Inv"
+
+[node name="InvSlot8" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=2089881024]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 8
+metadata/Location = "Inv"
+
+[node name="InvSlot9" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=798710180]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 9
+metadata/Location = "Inv"
+
+[node name="InvSlot10" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1943601003]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvSlot1")
+stretch_mode = 3
+metadata/Slot = 10
+metadata/Location = "Inv"
+
+[node name="InvSlot11" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=828246341]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 11
+metadata/Location = "Inv"
+
+[node name="InvSlot12" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1431387559]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 12
+metadata/Location = "Inv"
+
+[node name="InvSlot13" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=2016479878]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 13
+metadata/Location = "Inv"
+
+[node name="InvSlot14" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1757526812]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 14
+metadata/Location = "Inv"
+
+[node name="InvSlot15" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1289537451]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 15
+metadata/Location = "Inv"
+
+[node name="InvSlot16" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=157209199]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 16
+metadata/Location = "Inv"
+
+[node name="InvSlot17" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1819440165]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 17
+metadata/Location = "Inv"
+
+[node name="InvSlot18" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1400217618]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 18
+metadata/Location = "Inv"
+
+[node name="InvSlot19" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1712380144]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_top = NodePath("../InvSlot10")
+stretch_mode = 3
+metadata/Slot = 19
+metadata/Location = "Inv"
+
+[node name="InvSlot20" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=756520503]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 20
+metadata/Location = "Inv"
+
+[node name="InvSlot21" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=2015492828]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 21
+metadata/Location = "Inv"
+
+[node name="InvSlot22" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=395938685]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 22
+metadata/Location = "Inv"
+
+[node name="InvSlot23" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1343253790]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 23
+metadata/Location = "Inv"
+
+[node name="InvSlot24" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1516385030]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 24
+metadata/Location = "Inv"
+
+[node name="InvSlot25" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=148879531]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 25
+metadata/Location = "Inv"
+
+[node name="InvSlot26" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=1651525955]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 26
+metadata/Location = "Inv"
+
+[node name="InvSlot27" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/MarginContainer/GridContainer3" unique_id=59958560]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+metadata/Slot = 27
+metadata/Location = "Inv"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer" unique_id=306364569]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HBSlot1" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1964755465]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+focus_neighbor_top = NodePath("../../Inventory/InvSlot19")
+stretch_mode = 3
+
+[node name="HBSlot2" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1665464591]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot3" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=590147882]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot4" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1898415449]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot5" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=437662100]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot6" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=765794598]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot7" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=929002626]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot8" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1688278136]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3
+
+[node name="HBSlot9" type="TextureRect" parent="CenterContainer/TextureRect/MarginContainer/VBoxContainer/HBoxContainer" unique_id=597050077]
+texture_filter = 1
+texture_repeat = 1
+custom_minimum_size = Vector2(18, 18)
+custom_maximum_size = Vector2(18, 18)
+layout_mode = 2
+stretch_mode = 3

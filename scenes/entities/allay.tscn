@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://dj3x7k5ic1qnt"]
 
-[ext_resource type="Material" uid="uid://c7c8gkbe25xgj" path="res://assets/materials/allay_mat.tres" id="1_7vf20"]
+[ext_resource type="Script" uid="uid://cm3c2kjqhapd4" path="res://scripts/mob.gd" id="1_v6a35"]
+[ext_resource type="Texture2D" uid="uid://cyepxsi1ab64b" path="res://assets/textures/entity/allay/allay.png" id="2_p4q6g"]
+[ext_resource type="Material" uid="uid://p7od85cua5mb" path="res://assets/materials/empty_mat.tres" id="3_smrkr"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_12lv8"]
 _surfaces = [{
@@ -24,7 +26,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -56,7 +58,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -88,7 +90,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -120,7 +122,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -152,7 +154,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
@@ -184,7 +186,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(2.0009766, 1.6865234, 0, 0),
@@ -216,7 +218,7 @@ _surfaces = [{
 "format": 34896613399,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAgABAAMABAAFAAYABgAFAAcACAAJAAoACgAJAAsADAANAA4ADgANAA8AEAARABIAEgARABMAFAAVABYAFgAVABcA"),
-"material": ExtResource("1_7vf20"),
+"material": ExtResource("3_smrkr"),
 "name": "material_0",
 "primitive": 3,
 "uv_scale": Vector4(2.0009766, 1.6865234, 0, 0),
@@ -226,7 +228,27 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_754fl")
 
-[node name="blockbench_export" type="Node3D" unique_id=1583034536]
+[sub_resource type="BoxShape3D" id="BoxShape3D_aug28"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0klyo"]
+size = Vector3(0.5, 0.02, 0.5)
+
+[node name="allay" type="CharacterBody3D" unique_id=516862791 node_paths=PackedStringArray("model_node", "head_pivot", "FL_pivot", "FR_pivot", "LW_pivot", "RW_pivot")]
+script = ExtResource("1_v6a35")
+mob_id = &"allay"
+model_node = NodePath(".")
+head_pivot = NodePath("root/head2")
+FL_pivot = NodePath("root/body3/left_arm2")
+FR_pivot = NodePath("root/body3/right_arm2")
+has_wings = true
+LW_pivot = NodePath("root/body3/left_wing2")
+RW_pivot = NodePath("root/body3/right_wing2")
+sfx_id = &"allay"
+variants = Dictionary[StringName, Texture2D]({
+&"default": ExtResource("2_p4q6g")
+})
+variant = &"default"
 
 [node name="root" type="Node3D" parent="." unique_id=1220666205]
 
@@ -278,3 +300,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03125, -0.0625, 0.0625)
 [node name="right_wing" type="MeshInstance3D" parent="root/body3/right_wing2" unique_id=29929650]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03125, -0.1875, -0.0625)
 mesh = SubResource("ArrayMesh_o3qus")
+
+[node name="hitbox" type="CollisionShape3D" parent="." unique_id=1064100155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_aug28")
+debug_color = Color(1, 1, 1, 1)
+debug_fill = false
+
+[node name="eyes" type="CollisionShape3D" parent="." unique_id=266519640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_0klyo")
+debug_color = Color(1, 0.015686275, 0, 1)

@@ -42,6 +42,43 @@ func set_state(cell: Vector3i, key: StringName, value: Variant) -> void:
 	data[cell] = s
 	refresh(cell)
 
+func block_at(cell: Vector3i) -> BlockDef:
+	return BlockLookup.block_of(world.chunks.get_cell(cell), Registry.runtime_blocks)
+
+
+## A property's value: what's stored, else the schema's default, else null (the block has no such property).
+func get_prop(cell: Vector3i, prop: StringName) -> Variant:
+	var s: Dictionary = data.get(cell, {})
+	if s.has(prop):
+		return s[prop]
+	var def := block_at(cell)
+	var p: BlockProperty = def.get_property(prop) if def != null else null
+	return p.default_value() if p != null else null
+
+
+## Like set_state, but checked against the block's schema, and a value equal to the default isn't stored at all
+## (saves stay small, and "no entry" always means "defaults").
+func set_prop(cell: Vector3i, prop: StringName, value: Variant) -> void:
+	var def := block_at(cell)
+	var p: BlockProperty = def.get_property(prop) if def != null else null
+	if p == null:
+		push_warning("BlockStates: %s has no property '%s'" % [def.id if def != null else &"air", prop])
+		return
+	if not p.allows(value):
+		push_warning("BlockStates: '%s' isn't a value of %s.%s (allowed: %s)" % [value, def.id, prop, p.values])
+		return
+	var s: Dictionary = data.get(cell, {})
+	if value == p.default_value():
+		s.erase(prop)
+	else:
+		s[prop] = value
+	if s.is_empty():
+		data.erase(cell)
+	else:
+		data[cell] = s
+	refresh(cell)
+
+
 
 func erase(cell: Vector3i) -> void:
 	data.erase(cell)

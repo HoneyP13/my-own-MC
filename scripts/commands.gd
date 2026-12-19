@@ -18,7 +18,7 @@ static func execute_command(input: String, player: Player, world: Node3D):
 	match cmd:
 		"help":
 			if parts.size() == 1:
-				player.hud._chat_print("Available commands: /clear, /give, /gamemode, /time, /summon, /gamerule, /tick")
+				player.hud._chat_print("Available commands: /clear, /give, /gamemode, /time, /summon, /gamerule, /tick, /weather")
 			else:
 				arg_1 = parts[1] if parts.size() > 1 else ""
 				match arg_1:
@@ -30,6 +30,8 @@ static func execute_command(input: String, player: Player, world: Node3D):
 						player.hud._chat_print("Usage: /gamemode s (survival) / c (creative)")
 					"gamerule":
 						player.hud._chat_print("Usage: /gamerule <rule> [value]. randomTickSpeed and random_tick_speed both work")
+					"weather":
+						player.hud._chat_print("Usage: /weather clear|rain|thunder [seconds]")
 					"tick":
 						player.hud._chat_print("Usage: /tick query | rate <n> | freeze | unfreeze | step [n]")
 					_:
@@ -94,6 +96,17 @@ static func execute_command(input: String, player: Player, world: Node3D):
 			_gamerule(parts, player, world)
 		"tick":
 			_tick(parts, player, world)
+		"weather":
+			var kind := parts[1] if parts.size() > 1 else ""
+			var secs := float(parts[2]) if parts.size() > 2 and parts[2].is_valid_float() else -1.0
+			match kind:
+				"clear": world.weather.set_clear(secs)
+				"rain": world.weather.set_rain(secs)
+				"thunder": world.weather.set_thunder(secs)
+				_:
+					player.hud._chat_print("Usage: /weather clear|rain|thunder [seconds]")
+					return
+			_feedback(player, world, "Weather set to " + kind)
 		"kill":
 			var target := parts[1] if parts.size() > 1 else ""
 			match target:
@@ -108,6 +121,8 @@ static func execute_command(input: String, player: Player, world: Node3D):
 						world.entities.clear()
 				"@s", "@p": player.die()
 				_: player.hud._chat_print("Invalid target: " + str(target))
+		#"play":
+			#var sfx := parts[1] if parts.size() > 1 else ""
 		_:
 			player.hud._chat_print("Unknown command: \"/" + cmd + "\"")
 

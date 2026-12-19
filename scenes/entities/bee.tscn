@@ -312,20 +312,24 @@ size = Vector3(0.5, 0.6, 0.6)
 [sub_resource type="BoxShape3D" id="BoxShape3D_47c00"]
 size = Vector3(0.5, 0.02, 0.6)
 
-[node name="bee" type="CharacterBody3D" unique_id=1783779895 node_paths=PackedStringArray("model_node", "FL_pivot", "FR_pivot", "hit_box", "eye_level")]
+[node name="bee" type="CharacterBody3D" unique_id=1783779895 node_paths=PackedStringArray("model_node", "head_pivot", "LW_pivot", "RW_pivot", "hit_box", "eye_level")]
 script = ExtResource("1_mveu5")
 mob_id = &"bee"
-model_node = NodePath("body4")
-FL_pivot = NodePath("body4/leftwing_bone2")
-FR_pivot = NodePath("body4/rightwing_bone2")
+model_node = NodePath(".")
+head_pivot = NodePath("body4")
+has_wings = true
+LW_pivot = NodePath("body4/leftwing_bone2")
+RW_pivot = NodePath("body4/rightwing_bone2")
 hit_box = NodePath("hitbox")
 eye_level = NodePath("eyelevel")
+sfx_id = &"bee"
 variants = Dictionary[StringName, Texture2D]({
 &"angry": ExtResource("4_dqykv"),
 &"angry_nectar": ExtResource("5_4x3j1"),
 &"default": ExtResource("2_h6tn1"),
 &"nectar": ExtResource("3_om5bu")
 })
+variant = &"default"
 
 [node name="body4" type="Node3D" parent="." unique_id=1449081304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.03125, 0.3125, 0)

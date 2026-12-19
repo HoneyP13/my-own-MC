@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapColor" format=3 uid="uid://55sbw2esf88m"]
+
+[ext_resource type="Script" uid="uid://1phnnl3ckxy0" path="res://scripts/data/map_color.gd" id="1_bl6q7"]
+
+[resource]
+script = ExtResource("1_bl6q7")
+id = 55
+color_id = &"warped_nylium"
+color = Color(0.08627451, 0.49411765, 0.5254902, 1)
+metadata/_custom_type_script = "uid://1phnnl3ckxy0"

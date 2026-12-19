@@ -2,15 +2,20 @@ class_name Mob
 extends CharacterBody3D
 
 @export var mob_id: StringName
-@export var max_health: int
-@export var walking_speed: float
+@export var max_health: int = 1
+@export var walking_speed: float = 0
 @export var running_speed: float = walking_speed
+@export_group("drops", "drop_")
 @export var drop_id_1: StringName
 @export var drop_chance_1: float = 0
 @export var drop_id_2: StringName
 @export var drop_chance_2: float = 0
 @export var drop_id_3: StringName
 @export var drop_chance_3: float = 0
+@export var drop_min_xp: float = 0
+@export var drop_max_xp: float = 0
+
+
 @export var behavior: Behavior
 @export var model_node: Node3D
 @export var head_pivot: Node3D
@@ -18,7 +23,13 @@ extends CharacterBody3D
 @export var FR_pivot: Node3D
 @export var BL_pivot: Node3D
 @export var BR_pivot: Node3D
+@export var has_wings := false
+@export var LW_pivot: Node3D
+@export var RW_pivot: Node3D
+@export var base_layer: Array[MeshInstance3D]
 @export var outer_layer: Array[MeshInstance3D]
+
+
 @export var hit_box: CollisionShape3D
 @export var eye_level: CollisionShape3D    # only its position is used: see get_eye_position()
 
@@ -26,6 +37,7 @@ extends CharacterBody3D
 ## Sounds come from mob/<sfx_id>/say|hurt|death|attack. Leave empty to use mob_id. A variant can set this
 ## for itself in VARIANT_RULES below (so a mooshroom can sound different from a cow).
 @export var sfx_id: StringName
+@export var pitch: float = 1.0
 
 @export_group("Curiosity")
 ## Passive mobs sometimes stop, turn their head and watch a nearby player for a few seconds.
@@ -39,10 +51,13 @@ extends CharacterBody3D
 @export var attack_range: float = 0.0
 @export var attack_cooldown: float = 0.0
 @export var sight_range: float = 0.0
+@export var weapon: StringName
 @export var burns_in_daylight := false
 @export var explodes := false
 @export var fuse_time: float = 0.0
 @export var explosion_radius: float = 0.0
+@export var can_ride: StringName
+
 
 @export_group("Variants")
 @export var variants: Dictionary[StringName, Texture2D]
@@ -50,12 +65,20 @@ extends CharacterBody3D
 @export var variant: StringName
 
 
-## ROAM:   passive mobs wander. When hurt they FLEE for a while, then go back to ROAM.
-## HUNT:   hostile mobs wander too, but scan for the player. The moment they notice one they CHASE.
-## CHASE:  run at the player. Close enough -> ATTACK. Lose them for a few seconds -> back to HUNT.
+## ROAM: passive mobs wander. When hurt they FLEE for a while, then go back to ROAM.
+enum Behavior { ROAM,
+## FLEE: passive mobs wander. When hurt they FLEE for a while, then go back to ROAM.
+FLEE,
+## HUNT: hostile mobs wander too, but scan for the player. The moment they notice one they CHASE.
+HUNT,
 ## ATTACK: zombies strike on a cooldown; creepers stand still and light their fuse.
+ATTACK,
+## CHASE: run at the player. Close enough -> ATTACK. Lose them for a few seconds -> back to HUNT.
+CHASE,
 ## FOLLOW: (pets) not written yet, acts like ROAM.
-enum Behavior { ROAM, FLEE, HUNT, ATTACK, CHASE, FOLLOW, GOTO }
+FOLLOW,
+## GOTO: (villagers) not written yet either, acts like ROAM.
+GOTO }
 
 ## Stats for the hostile mobs, keyed by mob_id. They fill in only what the scene left at 0, so
 ## anything you set on the scene itself wins. `behavior` is always forced to HUNT for these.
@@ -105,6 +128,12 @@ const VARIANT_RULES := {
 	&"villager_baby": {&"plains": {"weight": 1}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
 	&"zombie_villager": {&"plains": {"weight": 10}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
 	&"zombie_villager_baby": {&"plains": {"weight": 1}, &"snowy": {"biomes": [&"snowy_plains"]}, &"taiga": {"biomes": [&"taiga"]}, &"desert": {"biomes": [&"desert"]}, &"swamp": {"biomes": [&"swamp"]}, &"jungle": {"biomes": [&"jungle"]}, &"savanna": {"biomes": [&"savanna"]}},
+	&"bee": {
+		&"default": {"biomes": [&"plains"], "weight": 1},
+		&"angry": {"attack_damage": 1,"behavior": Behavior.CHASE},
+		&"nectar": {"goto_target": "assigned_beehive","behavior": Behavior.GOTO},
+		&"angry_nectar": {"attack_damage": 1,"behavior": Behavior.CHASE},
+	},
 }
 
 var _agent: PathAgent
@@ -114,6 +143,8 @@ const FLEE_TIME := 15.0
 const FORGET_TIME := 5.0    # how long a chasing mob keeps going after it loses sight of you
 
 var goto_target: Vector3
+
+var no_ai := false
 
 var health : int
 var hostile := false
@@ -191,7 +222,8 @@ func _apply_preset() -> void:
 var _say_timer := randf_range(4.0, 12.0)
 
 func _physics_process(delta: float) -> void:
-	if global_position.y < -20.0: queue_free(); return
+	if no_ai: return
+	if global_position.y < -64.0: queue_free(); return
 	if not world.ticks.running: return   # /tick freeze: mobs stand perfectly still
 	var all_paused := true
 	for p in get_tree().get_nodes_in_group(&"players"):

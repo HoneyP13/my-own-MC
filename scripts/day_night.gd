@@ -45,6 +45,7 @@ var _sky_horizon := _make_gradient(
 	 Color(0.95, 0.5, 0.3), Color(0.1, 0.1, 0.2), Color(0.03, 0.04, 0.09), Color(0.1, 0.1, 0.2),
 	 Color(0.95, 0.6, 0.4)])
 
+var weather: Weather
 
 func setup(p_env: Environment, p_sun: DirectionalLight3D = null) -> void:
 	envs.append(p_env)
@@ -89,6 +90,7 @@ func skip_to_morning() -> void:
 		day_count += 1
 	time = MORNING * DAY_LENGTH
 	_apply(true)
+	weather.on_slept()
 
 
 func is_night() -> bool:
@@ -144,6 +146,13 @@ func _apply(force_colours: bool) -> void:
 		return
 	var daylight := smoothstep(-0.15, 0.3, h)
 	env.ambient_light_energy = lerpf(0.3, 1.0, daylight)
+	var overcast := weather.overcast() if weather else 0.0
+	sun.light_energy *= 1.0 - 0.5 * overcast        # after the line that sets light_energy
+	var darken := (1.0 - smoothstep(-0.15, 0.3, h)) * SKY_DARKEN_NIGHT
+	if weather:
+		darken += weather.sky_darken_levels()
+		darken *= 1.0 - weather.flash               # lightning briefly lights everything up
+	RenderingServer.global_shader_parameter_set(&"sky_darken", darken)
 	var top: Color = _sky_top.sample(t)
 	var horizon: Color = _sky_horizon.sample(t)
 	if env.background_mode == Environment.BG_COLOR:
@@ -154,8 +163,12 @@ func _apply(force_colours: bool) -> void:
 		m.sky_horizon_color = horizon
 		m.ground_horizon_color = horizon
 		m.ground_bottom_color = top.darkened(0.5)
+		var grey := Color(0.45, 0.47, 0.52) * lerpf(0.2, 1.0, daylight)
+		top = top.lerp(grey, overcast * 0.8)
+		horizon = horizon.lerp(grey, overcast * 0.8)
 	else:
 		env.background_energy_multiplier = lerpf(0.06, 1.0, daylight)    # a texture sky: just dim it
+
 
 
 func _update_phase(t: float) -> void:

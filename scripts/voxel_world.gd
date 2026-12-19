@@ -557,11 +557,3 @@ func unpack(data: Dictionary) -> void:
 		else:
 			# Block ids moved since this was saved: rewrite them now so everything in `saved` uses today's ids.
 			saved[c] = ChunkData.from_save(c, chunks[c], remap).to_save()
-
-
-## Old saves (versions 3 to 5) kept GridMap cells and a list of dug-out cells. See LegacyImport.
-func import_legacy(snapshots: Dictionary, broken: PackedInt32Array, terrain_lib: MeshLibrary, fluid_lib: MeshLibrary,
-		cell_for_mesh: Callable) -> void:
-	var converted := LegacyImport.convert(snapshots, broken, gen, gen_ids, cell_for_mesh, terrain_lib, fluid_lib)
-	for c: Vector2i in converted:
-		saved[c] = converted[c]

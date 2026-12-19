@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapColor" format=3 uid="uid://bcb50gee6hefu"]
+
+[ext_resource type="Script" uid="uid://1phnnl3ckxy0" path="res://scripts/data/map_color.gd" id="1_bl6q7"]
+
+[resource]
+script = ExtResource("1_bl6q7")
+id = 61
+color_id = &"glow_lichen"
+color = Color(0.49803922, 0.654902, 0.5882353, 1)
+metadata/_custom_type_script = "uid://1phnnl3ckxy0"

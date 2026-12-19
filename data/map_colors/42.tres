@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapColor" format=3 uid="uid://d2fdjcuuqb6di"]
+
+[ext_resource type="Script" uid="uid://1phnnl3ckxy0" path="res://scripts/data/map_color.gd" id="1_bl6q7"]
+
+[resource]
+script = ExtResource("1_bl6q7")
+id = 42
+color_id = &"terracotta_pink"
+color = Color(0.627451, 0.3019608, 0.30588236, 1)
+metadata/_custom_type_script = "uid://1phnnl3ckxy0"

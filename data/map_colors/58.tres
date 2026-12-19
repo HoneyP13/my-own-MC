@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapColor" format=3 uid="uid://dkto370abe3uy"]
+
+[ext_resource type="Script" uid="uid://1phnnl3ckxy0" path="res://scripts/data/map_color.gd" id="1_bl6q7"]
+
+[resource]
+script = ExtResource("1_bl6q7")
+id = 58
+color_id = &"warped_wart_block"
+color = Color(0.078431375, 0.7058824, 0.52156866, 1)
+metadata/_custom_type_script = "uid://1phnnl3ckxy0"

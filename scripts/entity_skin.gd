@@ -20,7 +20,7 @@ static func material_for(tex: Texture2D) -> StandardMaterial3D:
 	return _cache[tex]
 
 
-static func apply(root: Mob, tex: Texture2D, col: Variant = null) -> void: # Node3D -> Mob / sheep
+static func apply(root: Node3D, tex: Texture2D, col: Variant = null) -> void: # Node3D -> Mob / sheep
 	if tex == null: return
 	var m := material_for(tex)
 	match root.mob_id:

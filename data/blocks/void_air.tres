@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="BlockDef" format=3 uid="uid://cc8lcxm2pyvdl"]
+
+[ext_resource type="Script" uid="uid://cufl2qjxnbqcl" path="res://scripts/data/block_property.gd" id="1_n0u78"]
+[ext_resource type="Script" uid="uid://hei6tbfej2j6" path="res://scripts/data/block_def.gd" id="2_w0fm6"]
+[ext_resource type="Script" uid="uid://psjya8vfag5a" path="res://scripts/data/block_shape_rule.gd" id="3_5i7jg"]
+
+[resource]
+script = ExtResource("2_w0fm6")
+id = &"void_air"
+mesh_name = "void_air"
+drop_chance = 0
+hardness = 0.0
+transparent = 0
+waterloggable = true
+full_cube = false
+collides = false
+move_factor = Vector3(0, 0, 0)
+tags = Array[String](["#air"])
+step_sound = ""
+place_sound = ""
+hit_sound = ""
+break_sound = ""

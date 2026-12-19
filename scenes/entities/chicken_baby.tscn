@@ -288,7 +288,7 @@ BL_pivot = NodePath("leg03")
 BR_pivot = NodePath("leg03")
 hit_box = NodePath("hitbox")
 eye_level = NodePath("eyes")
-sfx_id = &"chicken_baby"
+sfx_id = &"chicken/baby_chicken"
 variants = Dictionary[StringName, Texture2D]({
 &"cold": ExtResource("2_3wa14"),
 &"temperate": ExtResource("3_33ims"),

@@ -38,6 +38,8 @@ var entities := []
 # The three systems this file now drives. They're plain child nodes, created in _ready().
 var states: BlockStates      # per-cell block state: lit furnaces, bed halves, fence arms
 var day_night: DayNight      # the clock, the sun and the sky
+@onready var weather: Weather = $Weather   # rain and thunder (a node in world.tscn)
+@onready var clouds: Clouds = $Clouds      # the cloud layer (also in world.tscn)
 var spawner: MobSpawner      # hostile mobs
 var rules := GameRule.new()   # this world's game rules, saved with it
 var ticks: TickManager        # /tick rate and /tick freeze
@@ -86,6 +88,11 @@ func _ready() -> void:
 	_setup_crack()
 	_setup_players()
 	adjust_ui()
+	weather.focus = player
+	day_night.weather = weather
+	clouds.follow = player
+	clouds.day_night = day_night
+	clouds.weather = weather
 	Global.settings_changed.connect(_on_setting_changed)
 	if fluids_map.mesh_library == null:
 		fluids_map.mesh_library = preload("uid://bt86017oxii2w")
@@ -460,6 +467,8 @@ func _process(delta: float) -> void:
 	var active: Array = players.filter(func(p): return not p.is_game_paused)
 	# One switch for the clock: the advance_time rule, /tick freeze, or everybody being in the pause menu.
 	day_night.paused = not rules.advance_time or not ticks.running or active.is_empty()
+	weather.set_process(not day_night.paused)
+	weather.cycle_enabled = rules.advance_weather
 	if active.is_empty(): return   # everyone is paused
 	if not _sleepers.is_empty() and not day_night.is_night(): _sleepers.clear()
 	_update_fog()
@@ -1019,6 +1028,7 @@ func save_game() -> void:
 		"chests": chests,
 		"block_states": states.pack(),
 		"clock": day_night.to_dict(),
+		"weather": weather.to_dict(),
 		"players": packed,
 		"gamerules": rules.to_dict(),
 	}
@@ -1033,7 +1043,7 @@ func load_game() -> bool:
 	var f := FileAccess.open(Global.save_path, FileAccess.READ)
 	if f == null: return false
 	var data = f.get_var()
-	if typeof(data) != TYPE_DICTIONARY or not data.get("version", 0) in [3, 4, 5, SAVE_VERSION]:   # older saves just lack the new fields
+	if typeof(data) != TYPE_DICTIONARY or not data.get("version", 0) in [3, 4, 5, 6, SAVE_VERSION]:   # older saves just lack the new fields
 		push_warning("Save file missing or from another version, ignoring it.")
 		return false
 
@@ -1044,6 +1054,7 @@ func load_game() -> bool:
 		_import_old_save(data)
 	states.unpack(data.get("block_states", {}))
 	day_night.from_dict(data.get("clock", {}))
+	weather.from_dict(data.get("weather", {}))
 	rules.from_dict(data.get("gamerules", {}))
 
 	world_spawn = generator.find_spawn()
@@ -1400,6 +1411,7 @@ func _use_bed(cell: Vector3i, player: Player) -> void:
 		return
 	_sleepers.clear()
 	day_night.skip_to_morning()
+	weather.on_slept()
 	player.hud._chat_print("Good morning!")
 
 func _is_bed(cell: Vector3i) -> bool:

@@ -131,13 +131,31 @@ func use_on_block(world: Node, hit: VoxelRaycast.Hit, player: Player) -> bool:
 			if not player.current_gamemode == player.Gamemode.CREATIVE:
 				world._consume_held_item(player)
 			return true
+		if has_tag(Tag.SHOVELS):
+			match hit.block.id:
+				&"dirt", &"grass_block", &"mycelium", &"coarse_dirt", &"podzol", &"dirt_path":
+					Sfx.play_at("item/shovel/flatten", world.cell_center(hit.place_cell), world)
+					return world.set_block(hit.cell, &"dirt_path")
+				&"rooted_dirt":
+					Sfx.play_at("item/shovel/flatten", world.cell_center(hit.place_cell), world)
+					return world.set_block(hit.cell, &"dirt_path")
+		if has_tag(Tag.AXES):
+			match hit.block.tags:
+				&"dirt", &"grass_block", &"mycelium", &"coarse_dirt", &"podzol", &"dirt_path":
+					Sfx.play_at("item/axe/strip", world.cell_center(hit.place_cell), world)
+					return world.set_block(hit.cell, &"farmland")
+				&"rooted_dirt":
+					Sfx.play_at("block/rooted_dirt/break", world.cell_center(hit.place_cell), world)
+					world.spawn_drop(&"hanging_roots", 1, world.cell_center(hit.place_cell), Vector3(randf_range(-1, 1), 3, randf_range(-1, 1)))
+					return world.set_block(hit.cell, &"dirt")
 		if has_tag(Tag.HOES):
 			match hit.block.id:
 				&"dirt", &"grass_block", &"mycelium", &"coarse_dirt", &"podzol", &"dirt_path":
-					Sfx.play_at("item/hoe/till", world.cell_center(hit.place_cell), world)
-					return world.set_block(hit.cell, &"farmland")
+					Sfx.play_at("item/shovel/flatten", world.cell_center(hit.place_cell), world)
+					return world.set_block(hit.cell, &"dirt_path")
 				&"rooted_dirt":
-					return world.set_block(hit.cell, &"dirt")
+					Sfx.play_at("item/shovel/flatten", world.cell_center(hit.place_cell), world)
+					return world.set_block(hit.cell, &"dirt_path")
 	return false
 
 

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MapColor" format=3 uid="uid://cghj3njq7vorr"]
+
+[ext_resource type="Script" uid="uid://1phnnl3ckxy0" path="res://scripts/data/map_color.gd" id="1_bl6q7"]
+
+[resource]
+script = ExtResource("1_bl6q7")
+id = 60
+color_id = &"raw_iron"
+color = Color(0.84705883, 0.6862745, 0.5764706, 1)
+metadata/_custom_type_script = "uid://1phnnl3ckxy0"

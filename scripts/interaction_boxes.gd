@@ -40,12 +40,10 @@ static func boxes_for(world: Node, cell: Vector3i, value: int) -> Array:
 		return []
 	var block: BlockDef = BlockLookup.block_of(value, Registry.runtime_blocks)
 	var xf := Transform3D(Orient.basis_of(Cell.orientation(value)), Vector3.ZERO)
-
 	if block != null:
-		if "interaction_boxes" in block:
-			var custom: Array = block.get("interaction_boxes")
-			if not custom.is_empty():
-				return _turned(custom, xf)
+		var custom: Array = block.boxes_for(world.states.get_state(cell))      # state-aware; falls back to interaction_boxes
+		if not custom.is_empty():
+			return _turned(custom, xf)
 		if BLOCK_BOXES.has(block.id):
 			return _turned(BLOCK_BOXES[block.id], xf)
 		if BlockRules.kind_for(block) == &"fence":

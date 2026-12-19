@@ -23,7 +23,8 @@ static func find_recipe(grid: Array, width: int) -> Dictionary:
 			var pattern: Array = []
 			for e in r.ingredients:
 				pattern.append(e.keys()[0] if e != null else &"")
-			if _shaped_matches(_trimmed(pattern, 3), shape):
+			var pat := _trimmed(pattern, 3)
+			if _shaped_matches(pat, shape) or _shaped_matches(_mirrored(pat), shape):    # axes, stairs... work flipped too
 				return r
 	return {}
 
@@ -72,6 +73,17 @@ static func _shaped_matches(pattern: Dictionary, shape: Dictionary) -> bool:
 		if not key_is_empty and not Registry.matches(key, id):
 			return false
 	return true
+
+
+## The same pattern flipped left-to-right.
+static func _mirrored(p: Dictionary) -> Dictionary:
+	if p.is_empty():
+		return p
+	var out: Array = []
+	for y in p.h:
+		for x in range(p.w - 1, -1, -1):
+			out.append(p.ids[y * p.w + x])
+	return {"w": p.w, "h": p.h, "ids": out}
 
 
 ## Crops a row-by-row array to its filled area, so shapes match wherever they sit in the grid.
